@@ -1,6 +1,7 @@
 /* node tests/run.js   No Google and no real sheet: the files are served from disk and Google Sheets is a small copy in memory. */
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, ".."), HOST = "http://kitchen.test/", ID = "s".repeat(44);
+require("../food.js");
 const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 let bad = 0, made = 0; const check = (name, ok, extra) => { console.log((ok ? "PASS " : "FAIL ") + name + (ok || extra === undefined ? "" : "  " + JSON.stringify(extra))); if (!ok) bad++; };
 
@@ -56,7 +57,7 @@ const TESTS = {
     check("sw.js has the build code of these files (node tools/stamp.js)", sw.includes(`"${require("../tools/stamp.js").build()}"`));
   },
   async maths() {
-    require("../food.js"); const F = globalThis.Food;
+    const F = globalThis.Food;
     const cases = { "150": 150, "72,5": 72.5, "1,200": 1200, "2 000": 2000, "150 g": 150, "1.200,5": 1200.5, ".5": .5, "": null, "abc": null, "80-85": null, "-5": null, "1e9": null, "5 apples": null, "1.5 kg": 1500, "0,125": .125, "300 kcal": null, "0": 0 };
     for (const [t, v] of Object.entries(cases)) check(`numIn "${t}"`, F.numIn(t) === v, F.numIn(t));
     check("150 g of 165 kcal", F.forGrams({ kcal: 165, p: 31, c: 0, f: 3.6, fib: null }, 150).kcal === 248 && F.forGrams({ fib: null }, 150).fib === null);
@@ -188,6 +189,8 @@ const TESTS = {
 };
 (async () => {
   const only = process.argv.slice(2), b = await chromium.launch();
-  await Promise.all(Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n)).map(([n, f]) => f(b).catch(e => check(n + " stopped: " + e.message.split("\n")[0], false))));
+  const run = ([n, f]) => f(b).catch(e => check(n + " stopped: " + e.message.split("\n")[0], false)), todo = Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n));
+  await Promise.all(todo.filter(([n]) => n !== "twoYears").map(run));
+  for (const t of todo.filter(([n]) => n === "twoYears")) await run(t);   // measures time, so nothing else runs beside it
   await b.close(); console.log(bad ? bad + " failed" : "All passed"); process.exit(bad ? 1 : 0);
 })();

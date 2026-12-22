@@ -72,8 +72,8 @@ async function keep(items, changes, sent = []) {
   } catch (_) { full = true; }   // the changes stay in memory and are still sent while the app is open
   saving--;
 }
-async function readDb() {
-  for (const k of kinds) merge(k, (await all(k)).map(x => clean(k, x)));
+async function readItems() { for (const k of kinds) merge(k, (await all(k)).map(x => clean(k, x))); }
+async function readQueue() {
   for (const q of await all("queue")) { const x = q && TABS[q.kind] && clean(q.kind, q.x); if (x) { waiting.set(keyOf({ kind: q.kind, x }), { kind: q.kind, x }); merge(q.kind, [x]); } }
 }
 const queue = () => [...waiting.values()];
@@ -167,7 +167,7 @@ async function load() {
 }
 async function send() {
   // another window can have changes too, also one that is closed now
-  if (db && !full) await readDb().catch(() => {});
+  if (db && !full) await readQueue().catch(() => {});
   if (!waiting.size) return;
   // The headings are read before every save: a column added in the sheet must not put food under the wrong heading.
   checkHeads(await readTabs("1"));
@@ -228,7 +228,7 @@ async function newSheet() {
 addEventListener("online", () => sync(true));
 
 async function start() {
-  try { db = await openDb(); await readDb(); } catch (_) { full = true; }
+  try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
   readRedirect(); started = true;
 }
 globalThis.Store = { get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, sheetIdOf, gymSheet, useSheet, newSheet, sync,

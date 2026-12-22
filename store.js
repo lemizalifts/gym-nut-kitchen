@@ -21,9 +21,9 @@ const TABS = {
     head: ["Id", "Date", "Meal", "Food", "Grams", "Calories kcal", "Protein g", "Carbs g", "Fat g", "Fibre g", "Source", "Food id", "Deleted", "Saved at"] },
   foods: { title: "Kitchen foods", cols: ["id", "name", "kcal", "p", "c", "f", "fib", "por", "porG", "src", "code", "gone", "at"],
     head: ["Id", "Food", "Calories per 100 g", "Protein per 100 g", "Carbs per 100 g", "Fat per 100 g", "Fibre per 100 g", "Portion", "Portion g", "Source", "Barcode", "Deleted", "Saved at"] },
-  meals: { title: "Kitchen meals", cols: ["id", "name", "items", "gone", "at"], head: ["Id", "Meal", "Foods", "Deleted", "Saved at"] }
+  meals: { title: "Kitchen meals", cols: ["id", "name", "items", "serves", "cooked", "steps", "gone", "at"], head: ["Id", "Meal", "Foods", "Portions", "Cooked weight g", "Steps", "Deleted", "Saved at"] }
 };
-const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code"]);
+const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code", "steps"]);
 const MEAL_ITEM = ["name", "g", "kcal", "p", "c", "f", "fib", "src", "food"];
 const text = v => typeof v === "string" || typeof v === "number" ? String(v) : "";
 const number = v => v === "" || (typeof v !== "number" && typeof v !== "string") || !isFinite(+v) ? null : +v;
@@ -37,6 +37,7 @@ function clean(kind, raw) {
     const v = raw[c];
     x[c] = c === "gone" ? v === true || v === "yes" : c === "day" ? dayOf(v) : TEXT.has(c) ? text(v)
       : c === "items" ? (Array.isArray(v) ? v : []).filter(i => i && typeof i === "object").map(i => Object.fromEntries(MEAL_ITEM.map(k => [k, TEXT.has(k) ? text(i[k]) : number(i[k])]))).filter(i => i.g > 0)
+      : c === "serves" ? Number.isInteger(number(v)) && v >= 1 && v <= 50 ? +v : null : c === "cooked" ? number(v) >= 1 ? +v : null
       : number(v);
   }
   return /^[\w-]{1,64}$/.test(x.id) && x.at > 0 && (kind !== "log" || (x.g > 0 && /^\d{4}-\d\d-\d\d$/.test(x.day))) ? x : null;

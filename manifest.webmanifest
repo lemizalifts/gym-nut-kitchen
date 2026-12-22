@@ -1,0 +1,15 @@
+{
+  "name": "Gym Nut Kitchen",
+  "short_name": "Nut Kitchen",
+  "description": "Log your meals. Your data stays in your own Google Sheet.",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E4EEDF",
+  "theme_color": "#E4EEDF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

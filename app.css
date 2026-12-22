@@ -58,6 +58,9 @@ main{padding:16px 16px calc(var(--tabh) + env(safe-area-inset-bottom) + 24px);ma
 .item .k{flex:none;font:600 18px var(--num);white-space:nowrap}
 label{display:block;font-weight:600;font-size:15px}
 .in{display:block;width:100%;height:48px;margin-top:4px;padding:0 12px;border:var(--line);border-radius:var(--r);background:var(--card);font-size:16px}
+.say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pill{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px}.pill.got{background:var(--main)}
+.hand{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--soft)}.hand div{flex:1;min-width:0}.hand b,.hand span{display:block}.hand span{font-size:13px;color:var(--mut)}.hand output{min-width:34px;text-align:center;font:700 24px var(--num)}
 .chips button{max-width:100%}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.grid .wide{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}

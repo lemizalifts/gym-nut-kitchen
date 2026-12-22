@@ -99,5 +99,7 @@ function micros(rows, days, table, recipeOf) {
   for (const x of rows) add(x, 1, x.name, false);
   return { known: kcal ? known / kcal : 1, list: sum.map(s => ({ v: s.v / days, part: s.part, from: [...s.from].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]) })) };
 }
-globalThis.Food = { MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, fromRow, iso, addDays, ageOn };
+/* What 30 g of protein costs, the cheapest first. */
+const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
+globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, fromRow, iso, addDays, ageOn };
 })();

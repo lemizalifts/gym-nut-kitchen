@@ -1,7 +1,7 @@
 // The app's name lives here. manifest.webmanifest and index.html hold copies that tests/run.js compares with this file.
-window.KITCHEN = {
+globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
-  short: "GN Kitchen",
+  short: "Nut Kitchen",
   tagline: "Nuts about good food",
   version: "0.1.0",
   // Public by design (not a secret). The same Google client as the gym app, so both apps can open the same sheet.

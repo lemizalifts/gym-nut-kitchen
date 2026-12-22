@@ -9,7 +9,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 | `store.js` | Saves on the device, then to the sheet. Google sign-in. |
 | `app.js` | Screens: Today, Food, Meals, Me |
 | `foods.json` | 6,231 generic foods per 100 g, made by `tools/make-foods.py` |
-| `sw.js` | Offline use |
+| `sw.js` | Offline use. Run `node tools/stamp.js` after a change to an app file. |
 
 ## Run the tests
 
@@ -21,7 +21,7 @@ The app adds three tabs to the person's sheet: `Kitchen log`, `Kitchen foods` an
 
 ## Shared address with the gym app
 
-Both apps are on `lemizalifts.github.io`, so they share browser storage. This app uses keys that start with `gk.` and caches that start with `kitchen-`, and never changes the gym app's.
+Both apps are on `lemizalifts.github.io`, so they share browser storage. This app uses keys that start with `gk.` and caches that start with `kitchen-`, an IndexedDB database with the name `kitchen`, and never changes the gym app's.
 
 ## Before the first public release
 

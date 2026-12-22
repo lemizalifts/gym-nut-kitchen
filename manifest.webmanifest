@@ -1,6 +1,6 @@
 {
   "name": "Gym Nut Kitchen",
-  "short_name": "GN Kitchen",
+  "short_name": "Nut Kitchen",
   "description": "Log your meals. Your data stays in your own Google Sheet.",
   "start_url": "./#today",
   "scope": "./",

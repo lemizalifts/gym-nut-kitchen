@@ -1,12 +1,12 @@
 /* Screens. Food (maths) and Store (data) hold everything that is not on the screen. */
 (() => {
 "use strict";
-const CFG = window.KITCHEN, { numIn, forGrams, total, search, fromUsda, iso, addDays, ageOn } = Food;
+const CFG = KITCHEN, { numIn, forGrams, total, search, fromUsda, iso, addDays, ageOn } = Food;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MEALS = ["Breakfast", "Lunch", "Dinner", "Snacks"], TITLES = { today: "Today", food: "Food", meals: "Meals", me: "Me" };
 const today = () => iso(new Date());
-const fmt = v => v == null ? "–" : v.toLocaleString("en-GB");
+const fmt = v => typeof v === "number" && isFinite(v) ? v.toLocaleString("en-GB") : "–";
 let day = today(), route = "today", meal = "", q = "", usda = null;
 
 /* Age: nobody under 13, and 13 to 17 with a parent's or guardian's yes, as in the gym app. Under 18, calorie numbers are
@@ -19,7 +19,7 @@ const dayName = d => d === today() ? "Today" : d === addDays(today(), -1) ? "Yes
 const onDay = d => Store.list("log").filter(x => x.day === d).sort((a, b) => a.id < b.id ? -1 : 1);
 const mealNow = () => { const h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 17 ? "Snacks" : "Dinner"; };
 const gramsText = x => fmt(x.g) + " g";
-const kcalText = x => numbers() ? `<span class="k">${fmt(x.kcal)} kcal</span>` : "";
+const kcalText = x => numbers() && x.kcal != null ? `<span class="k">${fmt(x.kcal)} kcal</span>` : "";
 
 /* ---- foods ---- */
 const own = () => Store.list("foods").map(x => Object.assign({ own: 1, src: "My food" }, x));
@@ -39,14 +39,15 @@ const foodRow = f => `<li><button class="item" type="button" data-act="pick" dat
 const findFood = id => own().find(f => f.id === id) || (usda || []).find(f => f.id === id);
 
 /* ---- screens ---- */
-const tiles = t => `<div class="tiles">${[["p", "Protein"], ["c", "Carbs"], ["f", "Fat"], ["fib", "Fibre"]].map(([k, n]) => `<div><b>${fmt(t[k])}${t[k] == null ? "" : " g"}</b><span>${n}</span></div>`).join("")}</div>`;
+const plus = (t, k) => t.part && t.part.includes(k) ? "+" : "";
+const tiles = t => `<div class="tiles">${[["p", "Protein"], ["c", "Carbs"], ["f", "Fat"], ["fib", "Fibre"]].map(([k, n]) => `<div><b>${fmt(t[k])}${t[k] == null ? "" : plus(t, k) + " g"}</b><span>${n}</span></div>`).join("")}</div>${t.part && t.part.length ? `<p class="mut" style="margin-top:8px">+ means the real amount is higher: some foods have no figure.</p>` : ""}`;
 const VIEWS = {
   today() {
     const items = onDay(day), t = total(items);
     return `<div class="cols"><section class="card dots side"><div class="day"><button class="sq" type="button" data-act="day" data-n="-1" aria-label="Day before">‹</button><h2>${esc(dayName(day))}</h2><button class="sq" type="button" data-act="day" data-n="1" aria-label="Day after" ${day >= today() ? "disabled style=\"opacity:.35\"" : ""}>›</button></div>
-      ${!items.length ? `<p class="mut" style="margin-top:12px">No food logged for this day.</p>` : numbers() ? `<div class="big">${fmt(t.kcal)} <small>kcal eaten</small></div>${tiles(t)}` : `<p style="margin-top:12px">${items.length} food${items.length > 1 ? "s" : ""} logged.</p>`}
+      ${!items.length ? `<p class="mut" style="margin-top:12px">No food logged for this day.</p>` : numbers() ? `<div class="big">${fmt(t.kcal)}${plus(t, "kcal")} <small>kcal eaten</small></div>${tiles(t)}` : `<p style="margin-top:12px">${items.length} food${items.length > 1 ? "s" : ""} logged.</p>`}
       <button class="btn full" type="button" data-act="add" data-meal="${day === today() ? mealNow() : "Breakfast"}" style="margin-top:14px">Log a meal</button></section>
-      <div>${MEALS.map(m => { const xs = items.filter(x => x.meal === m); return `<section class="card" aria-label="${m}"><div class="mh"><h2>${m}</h2>${xs.length && numbers() ? `<span class="k">${fmt(total(xs).kcal)} kcal</span>` : ""}<button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button></div>
+      <div>${MEALS.map(m => { const xs = items.filter(x => x.meal === m); return `<section class="card" aria-label="${m}"><div class="mh"><h2>${m}</h2>${xs.length && numbers() ? `<span class="k">${fmt(total(xs).kcal)}${plus(total(xs), "kcal")} kcal</span>` : ""}<button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button></div>
         ${xs.length ? `<ul class="list">${xs.map(x => `<li><button class="item" type="button" data-act="entry" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><span>${gramsText(x)}</span></span>${kcalText(x)}</button></li>`).join("")}</ul><button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}</section>`; }).join("")}</div></div>`;
   },
   food() {
@@ -59,10 +60,10 @@ const VIEWS = {
     return `<section class="card dots"><h2>My meals</h2>${ms.length ? `<ul class="list">${ms.map(m => `<li><button class="item" type="button" data-act="usemeal" data-id="${esc(m.id)}"><span><b>${esc(m.name)}</b><span>${m.items.length} food${m.items.length === 1 ? "" : "s"}</span></span>${kcalText(total(m.items))}</button></li>`).join("")}</ul>` : `<p>Eat the same breakfast often? Log it once on Today, then tap <b>Save as a meal</b>. Next time you add all of it with one tap.</p>`}</section>`;
   },
   me() {
-    const id = Store.get("sheet", ""), wait = Store.queue().length, gym = Store.gymSheet();
-    return `<section class="card dots"><h2>My sheet</h2>${id ? `<p>Your meals are saved in <a href="https://docs.google.com/spreadsheets/d/${esc(id)}" target="_blank" rel="noopener">your Google Sheet</a>.</p><p class="mut" style="margin-top:6px">${wait ? wait + " change" + (wait > 1 ? "s" : "") + " waiting." : "Everything is saved."}</p>
+    const id = Store.get("sheet", ""), wait = Store.queue().length, gym = Store.gymSheet(), lost = Store.state.code === "noaccess";
+    return `<section class="card dots"><h2>My sheet</h2>${id && !lost ? `<p>Your meals are saved in <a href="https://docs.google.com/spreadsheets/d/${esc(id)}" target="_blank" rel="noopener">your Google Sheet</a>.</p><p class="mut" style="margin-top:6px">${wait ? wait + " change" + (wait > 1 ? "s" : "") + " waiting." : Store.state.code ? "" : "Everything is saved."}</p>
         <div class="row">${Store.token() ? `<button class="btn alt" type="button" data-act="sync">Sync now</button>` : `<button class="btn" type="button" data-act="signin">Sign in to sync</button>`}</div>`
-      : `<p>Your meals are only on this device now. Connect a Google Sheet to keep them safe and see them on your other devices.</p>${Store.token() ? `${gym ? `<button class="btn full" type="button" data-act="gymsheet" style="margin-top:12px">Use my Gym Nut sheet</button>` : ""}<button class="btn ${gym ? "alt" : ""} full" type="button" data-act="newsheet" style="margin-top:12px">Make a new sheet</button>
+      : `<p>${lost ? "The app cannot open your sheet. Your meals are still on this device. Choose a sheet, and the app saves all of them there." : "Your meals are only on this device now. Connect a Google Sheet to keep them safe and see them on your other devices."}</p>${Store.token() ? `${gym ? `<button class="btn full" type="button" data-act="gymsheet" style="margin-top:12px">Use my Gym Nut sheet</button>` : ""}<button class="btn ${gym ? "alt" : ""} full" type="button" data-act="newsheet" style="margin-top:12px">Make a new sheet</button>
         <label for="link" style="margin-top:16px">Or paste the link of a sheet from the gym app<input class="in" id="link" type="url" autocomplete="off"></label><p class="err" id="linkErr"></p><button class="btn alt full" type="button" data-act="linksheet" style="margin-top:10px">Use this sheet</button>` : `<button class="btn full" type="button" data-act="signin" style="margin-top:12px">Sign in with Google</button>`}`}</section>
       <section class="card"><h2>Display</h2><label class="tick"><input type="checkbox" id="numbers" ${numbers() ? "checked" : ""}> Show calorie and nutrient numbers</label><p class="mut">When this is off, you can log your meals with no numbers on the screens.</p></section>
       <section class="card"><h2>My data</h2><p>Sign out removes your meals from this device. Your sheet keeps them.</p><button class="btn alt full" type="button" data-act="signout" style="margin-top:12px">Sign out</button></section>
@@ -70,10 +71,11 @@ const VIEWS = {
   }
 };
 function results() {
-  const el = $("res"); if (!el) return;
+  const el = $("res"); if (!el) return; const had = nameOf(document.activeElement);
   const typed = q.trim(), list = typed ? search(own().concat(usda || []), typed) : recent();
   el.innerHTML = `<h2>${typed ? "Results" : "Recent"}</h2>${list.length ? `<ul class="list">${list.map(foodRow).join("")}</ul>` : `<p>${!usda ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Try one word, or add it as your own food.` : "Foods you log show here."}</p>`}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
+  focusOn(had);
 }
 function welcome() {
   $("app").classList.add("solo"); $("tabs").hidden = true; $("top").hidden = true;
@@ -81,8 +83,12 @@ function welcome() {
     <form class="card" id="ageForm" novalidate><label for="dob">Your birth date<input class="in" id="dob" type="date" max="${today()}" autocomplete="bday"></label><p class="mut" style="margin-top:6px">The app is for people aged 13 and over. Your birth date stays on this device.</p>
     <label class="tick" id="guardRow" hidden><input type="checkbox" id="guard"> A parent or guardian says I can use this app</label><p class="err" id="ageErr" role="alert"></p><button class="btn full" style="margin-top:14px">Start</button></form></div>`;
 }
+/* A drawn screen has new buttons. The one that had the focus is found again, so a keyboard or screen reader keeps its place. */
+const nameOf = el => !el || el === document.body ? "" : el.id ? "#" + CSS.escape(el.id) : el.dataset.act ? `[data-act="${el.dataset.act}"]` + ["id", "meal", "n"].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("") : "";
+const focusOn = name => { const el = name && document.querySelector(name); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); };
 function render(keepFocus) {
   if (!allowed()) return welcome();
+  const had = keepFocus && nameOf(document.activeElement);
   $("app").classList.remove("solo"); $("tabs").hidden = false; $("top").hidden = false;
   document.title = TITLES[route] + " · " + CFG.name;
   $("top").innerHTML = `<img src="icons/mark.svg" alt=""><div><h1>${TITLES[route]}</h1><p>${esc(CFG.tagline)}</p></div>`;
@@ -90,11 +96,11 @@ function render(keepFocus) {
   $("view").innerHTML = VIEWS[route]();
   if (route === "food") { results(); loadUsda(); }
   banner();
-  if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); }
+  if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
 }
 function banner() {
   const { code, msg } = Store.state, n = Store.queue().length, w = n + " change" + (n === 1 ? "" : "s") + " waiting. ";
-  const text = !allowed() ? "" : code === "full" ? "This device's storage is full. Free some space, or your last change can be lost when you close the app."
+  const text = !allowed() ? "" : Store.full ? "This device cannot keep your changes: its storage is full, or this is a private window. " + (n ? "Keep the app open until they are in your sheet." : "")
     : !Store.get("sheet") && !code ? "" : code === "auth" ? (n ? w : "") + "Your Google sign-in ran out (it lasts 1 hour)." : code === "offline" ? (n ? w + "They save when you are online." : "") : code === "busy" ? "Google is busy. The app tries again by itself."
     : code === "noaccess" ? "The app cannot open that sheet. Sign in with the Google account that made it in the gym app, or make a new sheet." : code ? "Not saved to your sheet: " + msg : "";
   $("banner").innerHTML = text ? `<div class="msg">${esc(text)}${code === "auth" ? ` <button class="link" type="button" data-act="signin">Sign in again</button>` : ""}</div>` : "";
@@ -108,9 +114,10 @@ function toast(text, undo) {
 }
 
 /* ---- windows ---- */
-const open = html => { $("dlg").innerHTML = html; if (!$("dlg").open) $("dlg").showModal(); };
+let opener = "";
+const open = html => { if (!$("dlg").open) opener = nameOf(document.activeElement); $("dlg").innerHTML = html; if (!$("dlg").open) $("dlg").showModal(); };
 const close = () => $("dlg").close();
-const head = t => `<div class="dh"><h2>${esc(t)}</h2><button class="sq" type="button" data-act="close" aria-label="Close">×</button></div>`;
+const head = t => `<div class="dh"><h2 id="dlgT">${esc(t)}</h2><button class="sq" type="button" data-act="close" aria-label="Close">×</button></div>`;
 /* One window for a new entry and for a change to one. food = values per 100 g. */
 function amount(food, entry) {
   let g = entry ? entry.g : food.lastG || food.porG || 100, m = entry ? entry.meal : meal;
@@ -128,18 +135,18 @@ function amount(food, entry) {
     if (b.id === "rm") { close(); Store.put("log", Object.assign({}, entry, { gone: true })); toast("Deleted.", () => Store.put("log", Object.assign({}, entry, { gone: false }))); } };
   $("f").onsubmit = e => { e.preventDefault(); const n = draw(); if (!n) { $("fErr").textContent = "Type an amount from 1 to 5,000 grams."; return; }
     close();
-    Store.put("log", Object.assign({}, entry || { day, name: food.name, src: food.src, food: food.id }, { g: n, meal: m }, forGrams(food, n)));
+    Store.put("log", Object.assign({}, entry || { day, name: food.name, src: food.src, food: food.id }, { g: n, meal: m }, entry && entry.g === n ? {} : forGrams(food, n)));
     toast(entry ? "Saved." : `Added to ${m}.`); };
 }
 // An entry keeps its own values, so a later change to a food does not change past days. Per 100 g is worked back from them.
-const perHundred = x => Object.assign({ id: x.food, name: x.name, src: x.src }, forGrams(x, 1e4 / x.g));
-function editEntry(id) { const x = Store.data.log[id]; if (x) amount(Object.assign({}, perHundred(x), findFood(x.food) && sameFood(findFood(x.food), x) ? findFood(x.food) : {}), x); }
-const sameFood = (f, x) => forGrams(f, x.g).kcal === x.kcal && forGrams(f, x.g).p === x.p;
+const perHundred = x => Object.assign({ id: x.food, name: x.name, src: x.src }, Object.fromEntries(Food.NUTS.map(k => [k, x[k] == null ? null : x[k] * 100 / x.g])));
+function editEntry(id) { const x = Store.find("log", id); const f = x && findFood(x.food); if (x) amount(f && sameFood(f, x) ? f : perHundred(x), x); }
+const sameFood = (f, x) => Food.NUTS.every(k => forGrams(f, x.g)[k] === x[k]);
 
 function editFood(food) {
-  const F = [["kcal", "Calories (kcal)", 900], ["p", "Protein (g)", 100], ["c", "Carbs (g)", 100], ["f", "Fat (g)", 100], ["fib", "Fibre (g), if shown", 100], ["porG", "One portion (g), if you want", 2000]];
+  const F = [["kcal", "Calories (kcal)", 900], ["p", "Protein (g)", 100], ["c", "Carbs (g)", 100], ["f", "Fat (g)", 100], ["fib", "Fibre (g), if shown", 100], ["porG", "One portion (g), if you want", 2000]].filter(([k]) => k === "porG" || numbers());
   const v = food || { name: q.trim() };
-  open(`${head(food ? "Change my food" : "Add my own food")}<form id="f" novalidate><label for="fn">Name<input class="in" id="fn" maxlength="80" autocomplete="off" value="${esc(v.name)}"></label><p class="mut" style="margin-top:12px">Copy the numbers from the "per 100 g" part of the label.</p>
+  open(`${head(food ? "Change my food" : "Add my own food")}<form id="f" novalidate><label for="fn">Name<input class="in" id="fn" maxlength="80" autocomplete="off" value="${esc(v.name)}"></label>${numbers() ? `<p class="mut" style="margin-top:12px">Copy the numbers from the "per 100 g" part of the label.</p>` : ""}
     <div class="grid">${F.map(([k, n]) => `<label for="f_${k}">${n}<input class="in" id="f_${k}" inputmode="decimal" autocomplete="off" value="${v[k] ?? ""}"></label>`).join("")}</div><p class="err" id="fErr" role="alert"></p>
     <div class="row">${food ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">Save</button></div></form>`);
   if (food) $("rm").onclick = () => { close(); Store.put("foods", Object.assign({}, clean(food), { gone: true })); toast("Deleted. Days you logged keep it.", () => Store.put("foods", Object.assign({}, clean(food), { gone: false }))); };
@@ -148,7 +155,7 @@ function editFood(food) {
     for (const [k, n, max] of F) { const t = $("f_" + k).value.trim(), opt = k === "fib" || k === "porG"; x[k] = t ? numIn(t) : null; if ((!t && !opt) || (t && x[k] == null)) return bad("f_" + k, n.split(" (")[0] + ": type a number."); if (x[k] > max) return bad("f_" + k, `${n.split(" (")[0]}: the most is ${fmt(max)}.`); }
     if (x.p + x.c + x.f > 101) return bad("f_p", "Protein, carbs and fat add up to more than 100 g. Check the label.");
     x.por = x.porG ? "1 portion" : ""; close();
-    const saved = Store.put("foods", Object.assign({}, food && clean(food), x));
+    const [saved] = Store.put("foods", Object.assign({}, food && clean(food), x));
     if (food) toast("Saved."); else amount(own().find(f => f.id === saved.id)); };
 }
 const clean = f => { const x = Object.assign({}, f); delete x.own; delete x.src; delete x.lastG; return x; };
@@ -158,18 +165,18 @@ function saveMeal(m) {
   $("f").onsubmit = e => { e.preventDefault(); const name = $("mn").value.trim(); if (!name) { $("fErr").textContent = "Type a name."; return; } close(); Store.put("meals", { name, items }); toast("Saved in Meals."); };
 }
 function useMeal(id) {
-  const x = Store.data.meals[id]; if (!x) return; let m = meal || mealNow();
+  const x = Store.find("meals", id); if (!x) return; let m = meal || mealNow();
   open(`${head(x.name)}<ul class="list">${x.items.map(i => `<li><span class="item"><span><b>${esc(i.name)}</b><span>${gramsText(i)}</span></span>${kcalText(i)}</span></li>`).join("")}</ul><form id="f"><p class="mut">Add to ${esc(dayName(day))}:</p><div class="chips" role="group" aria-label="Meal">${MEALS.map(y => `<button type="button" data-m="${y}" aria-pressed="${y === m}">${y}</button>`).join("")}</div>
     <div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn">Add all</button></div></form>`);
   $("f").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { m = b.dataset.m; for (const y of $("f").querySelectorAll("[data-m]")) y.setAttribute("aria-pressed", y === b); } };
   $("rm").onclick = () => { close(); Store.put("meals", Object.assign({}, x, { gone: true })); toast("Deleted.", () => Store.put("meals", Object.assign({}, x, { gone: false }))); };
-  $("f").onsubmit = e => { e.preventDefault(); close(); const made = x.items.map(i => Store.put("log", Object.assign({}, i, { day, meal: m }))); toast(`Added to ${m}.`, () => made.forEach(y => Store.put("log", Object.assign({}, y, { gone: true })))); };
+  $("f").onsubmit = e => { e.preventDefault(); close(); const made = Store.put("log", x.items.map(i => Object.assign({}, i, { day, meal: m }))); toast(`Added to ${m}.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); };
 }
 
 /* ---- taps ---- */
 const ACT = {
   day(b) { const d = addDays(day, +b.dataset.n); if (d <= today()) { day = d; render(); } },
-  add(b) { meal = b.dataset.meal; q = ""; location.hash = "#food"; },
+  add(b) { newDay(); meal = b.dataset.meal; q = ""; location.hash = "#food"; },
   meal(b) { meal = b.dataset.meal; render(true); },
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },
   entry(b) { editEntry(b.dataset.id); }, foodnew() { editFood(); }, foodedit(b) { editFood(findFood(b.dataset.id)); },
@@ -193,15 +200,16 @@ document.addEventListener("submit", e => { if (e.target.id !== "ageForm") return
   if (a < 18 && !$("guard").checked) { $("guardRow").hidden = false; $("ageErr").textContent = "Ask a parent or guardian first, then tick the box."; return; }
   Store.set("dob", v); Store.set("guardian", a < 18); render(); });
 $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) close(); });
-const go = () => { const r = location.hash.slice(1); route = VIEWS[r] ? r : "today"; if (!meal) meal = mealNow(); render(); };
-addEventListener("hashchange", go);
 // A phone keeps the app open overnight: come back to the new day, not to yesterday.
 let seen = today();
-document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (seen !== today()) { if (day === seen) day = today(); seen = today(); meal = mealNow(); if (!$("dlg").open) render(true); } Store.sync(true); });
+function newDay() { if (seen === today()) return false; if (day === seen) day = today(); seen = today(); meal = mealNow(); return true; }
+const go = () => { newDay(); const r = location.hash.slice(1); route = VIEWS[r] ? r : "today"; if (!meal) meal = mealNow(); render(); };
+addEventListener("hashchange", go);
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (newDay() && !$("dlg").open) render(true); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
 Store.onChange = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && document.activeElement?.id !== "link") render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
-$("dlg").addEventListener("close", () => { if (route !== "food") render(true); else results(); });
+$("dlg").addEventListener("close", () => { if (route !== "food") render(true); else results(); focusOn(opener); });
 
-Store.readRedirect(); go(); Store.sync(true);
+Store.start().then(() => { go(); Store.sync(true); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
 })();

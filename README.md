@@ -8,6 +8,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 | `food.js` | Food maths and search |
 | `store.js` | Saves on the device, then to the sheet. Google sign-in. |
 | `brand.js` | Branded foods from Open Food Facts, and the barcode reader |
+| `plan.js` | Maths of the calorie plan and the check-in. It must give the same first guess as `nutriPlan()` in gym-log |
 | `app.js` | Screens: Today, Food, Meals, Me |
 | `foods.json` | 6,231 generic foods per 100 g, made by `tools/make-foods.py` |
 | `sw.js` | Offline use. Run `node tools/stamp.js` after a change to an app file. |
@@ -18,7 +19,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 
 ## The sheet
 
-The app adds three tabs to the person's sheet: `Kitchen log`, `Kitchen foods` and `Kitchen meals`. Each tab is a list that only grows. A change adds a row with the same id, and the newest row wins. This makes a repeated request harmless and lets a person sort the tabs.
+The app adds five tabs to the person's sheet: `Kitchen log`, `Kitchen foods`, `Kitchen meals`, `Kitchen weights` and `Kitchen plan`. In the gym app's sheet it also reads the morning weights (`Daily`) and the calorie target (`Targets`), and never writes there. Each tab is a list that only grows. A change adds a row with the same id, and the newest row wins. This makes a repeated request harmless and lets a person sort the tabs.
 
 ## Shared address with the gym app
 

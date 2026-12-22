@@ -24,7 +24,8 @@ const TABS = {
   meals: { title: "Kitchen meals", cols: ["id", "name", "items", "serves", "cooked", "steps", "gone", "at"], head: ["Id", "Meal", "Foods", "Portions", "Cooked weight g", "Steps", "Deleted", "Saved at"] },
   weights: { title: "Kitchen weights", cols: ["id", "day", "kg", "gone", "at"], head: ["Id", "Date", "Body weight kg", "Deleted", "Saved at"] },
   plans: { title: "Kitchen plan", cols: ["id", "day", "goal", "sex", "cm", "level", "days", "mins", "act", "burn", "kcal", "gone", "at"],
-    head: ["Id", "Date", "Goal", "Sex", "Height cm", "Lifting", "Sessions a week", "Minutes", "Daily work", "Measured burn kcal", "Calories a day", "Deleted", "Saved at"] }
+    head: ["Id", "Date", "Goal", "Sex", "Height cm", "Lifting", "Sessions a week", "Minutes", "Daily work", "Measured burn kcal", "Calories a day", "Deleted", "Saved at"] },
+  prices: { title: "Kitchen prices", cols: ["id", "name", "pay", "g", "p", "kcal", "food", "gone", "at"], head: ["Id", "Food", "Price £", "Pack g", "Protein per 100 g", "Calories per 100 g", "Food id", "Deleted", "Saved at"] }
 };
 const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code", "steps", "goal", "sex", "level", "act"]);
 const MEAL_ITEM = ["name", "g", "kcal", "p", "c", "f", "fib", "src", "food"];
@@ -43,7 +44,7 @@ function clean(kind, raw) {
       : c === "serves" ? Number.isInteger(number(v)) && v >= 1 && v <= 50 ? +v : null : c === "cooked" ? number(v) >= 1 ? +v : null
       : number(v);
   }
-  return /^[\w-]{1,64}$/.test(x.id) && x.at > 0 && (!("day" in x) || /^\d{4}-\d\d-\d\d$/.test(x.day)) && (kind !== "log" || x.g > 0) && (kind !== "weights" || (x.kg >= 25 && x.kg <= 350)) ? x : null;
+  return /^[\w-]{1,64}$/.test(x.id) && x.at > 0 && (!("day" in x) || /^\d{4}-\d\d-\d\d$/.test(x.day)) && (kind !== "log" || x.g > 0) && (kind !== "prices" || (x.pay > 0 && x.g > 0 && x.p >= 1)) && (kind !== "weights" || (x.kg >= 25 && x.kg <= 350)) ? x : null;
 }
 const toRow = (kind, x) => TABS[kind].cols.map(c => c === "items" ? JSON.stringify(x.items) : c === "gone" ? (x.gone ? "yes" : "") : x[c] ?? "");
 function fromRow(kind, r) {
@@ -61,7 +62,7 @@ const list = kind => [...data[kind].values()].filter(x => !x.gone);
 let db = null, full = false, saving = 0, started = false;
 const waiting = new Map();   // "kind|id|at" -> { kind, x }
 const keyOf = q => q.kind + "|" + q.x.id + "|" + q.x.at;
-const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 2); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onblocked = () => say("blocked"); r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); if (state.code === "blocked") say(""); ok(r.result); }; r.onerror = () => no(r.error); });
+const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 3); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onblocked = () => say("blocked"); r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); if (state.code === "blocked") say(""); ok(r.result); }; r.onerror = () => no(r.error); });
 const done = tx => new Promise((ok, no) => { tx.oncomplete = () => ok(); tx.onerror = tx.onabort = () => no(tx.error); });
 const all = store => new Promise((ok, no) => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 async function keep(items, changes, sent = []) {

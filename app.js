@@ -79,7 +79,7 @@ const VIEWS = {
     const items = onDay(day), t = total(items), planned = plans().filter(x => x.day === day), water = glasses(day).length;
     return `<div class="cols"><section class="card dots side"><div class="day"><button class="sq" type="button" data-act="day" data-n="-1" aria-label="Day before">‹</button><h2>${esc(dayName(day))}</h2><button class="sq" type="button" data-act="day" data-n="1" aria-label="Day after" ${day >= today() ? "disabled style=\"opacity:.35\"" : ""}>›</button></div>
       ${!items.length ? `<p class="mut" style="margin-top:12px">No food logged for this day.</p>` : numbers() ? `<div class="big">${fmt(t.kcal)}${plus(t, "kcal")} <small>kcal eaten</small></div>${planKcal() ? `<p class="mut" style="margin-top:4px">Your plan is about ${fmt(planKcal())} kcal a day.</p>` : ""}${tiles(t)}` : `<p style="margin-top:12px">${items.length} food${items.length > 1 ? "s" : ""} logged.</p>`}
-      <button class="btn full" type="button" data-act="add" data-meal="${day === today() ? mealNow() : "Breakfast"}" style="margin-top:14px">Log a meal</button>${!items.length && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-top:12px">Copy the day before</button>` : ""}${age() >= 19 && numbers() ? `<button class="link" type="button" data-act="micro" style="margin-top:8px">Vitamins and minerals</button>` : ""}${planKcal() && items.length ? `<label class="tick" style="margin-top:8px"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}</section>
+      <button class="btn full" type="button" data-act="add" data-meal="${day === today() ? mealNow() : "Breakfast"}" style="margin-top:14px">Log a meal</button>${!items.length && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-top:12px">Copy the day before</button>` : ""}${age() >= 19 && numbers() ? `<button class="link" type="button" data-act="micro" style="margin-top:8px">Vitamins and minerals</button>` : ""}${day === today() ? `<button class="link" type="button" data-act="fuel" style="margin-top:8px">Training soon?</button>` : ""}${planKcal() && items.length ? `<label class="tick" style="margin-top:8px"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}</section>
       <div>${MEALS.map(m => { const xs = items.filter(x => x.meal === m); return `<section class="card" aria-label="${m}"><div class="mh"><h2>${m}</h2>${xs.length && numbers() ? `<span class="k">${fmt(total(xs).kcal)}${plus(total(xs), "kcal")} kcal</span>` : ""}<button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button></div>
         ${xs.length && numbers() ? proteinText(xs) : ""}${xs.length ? `<ul class="list">${xs.map(x => `<li><button class="item" type="button" data-act="entry" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><span>${gramsText(x)}</span></span>${kcalText(x)}</button></li>`).join("")}</ul><button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}${planned.filter(x => x.meal === PLAN + m).map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}</section>`; }).join("")}
       <section class="card" aria-label="Water"><div class="mh"><h2>Water</h2><span class="k">${water} glass${water === 1 ? "" : "es"}</span><button class="sq" type="button" data-act="water" data-n="-1" aria-label="One glass less" ${water ? "" : "aria-disabled=\"true\" style=\"opacity:.35\""}>−</button><button class="sq" type="button" data-act="water" data-n="1" aria-label="One glass more">+</button></div><p class="mut" style="margin-top:6px">${water ? fmt(water * GLASS / 1000) + " litres. " : ""}1 glass is ${GLASS} ml. Drink when you are thirsty.</p></section>
@@ -95,7 +95,8 @@ const VIEWS = {
     return `<section class="card dots"><h2>My meals</h2>${ms.length ? `<ul class="list">${ms.map(m => `<li><button class="item" type="button" data-act="usemeal" data-id="${esc(m.id)}"><span><b>${esc(m.name)}</b><span>${m.items.length} food${m.items.length === 1 ? "" : "s"}</span></span>${kcalText(total(m.items))}</button></li>`).join("")}</ul>` : `<p>Eat the same breakfast often? Log it once on Today, then tap <b>Save as a meal</b>. Next time you add all of it with one tap.</p>`}</section>
       <section class="card"><h2>My recipes</h2>${rs.length ? `<ul class="list">${rs.map(r => `<li><button class="item" type="button" data-act="recipe" data-id="${esc(r.id)}"><span><b>${esc(r.name)}</b><span>${r.serves} portion${r.serves === 1 ? "" : "s"}</span></span>${kcalText(share(r.items, 1 / r.serves))}</button></li>`).join("")}</ul>` : `<p>Cook one pot, eat it on more than one day. Add what goes in, and the app works out one portion.</p>`}<button class="btn full" type="button" data-act="newrecipe" style="margin-top:14px">${drafts().new ? "Finish my recipe" : "Make a recipe"}</button></section>
       ${next.length ? `<section class="card"><h2>Coming up</h2><ul class="list">${next.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${esc(dayName(x.day))}, ${esc(x.meal.slice(PLAN.length))}</span></span></span><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}, ${esc(dayName(x.day))}">×</button></li>`).join("")}</ul></section>` : ""}
-      <section class="card"><h2>Shopping list</h2><p>${next.length ? "What to buy for the meals you planned." : "Plan a recipe, and the app adds up what to buy. You can also add your own things."}</p><button class="btn full" type="button" data-act="shop" style="margin-top:12px">Open the list</button></section>`;
+      <section class="card"><h2>Shopping list</h2><p>${next.length ? "What to buy for the meals you planned." : "Plan a recipe, and the app adds up what to buy. You can also add your own things."}</p><button class="btn full" type="button" data-act="shop" style="margin-top:12px">Open the list</button></section>
+      ${numbers() ? `<section class="card"><h2>Cheap protein</h2><p>Type what you pay for a food, and see which one gives 30 g of protein for the least money.</p><button class="btn full" type="button" data-act="prices" style="margin-top:12px">Compare prices</button></section>` : ""}`;
   },
   me() {
     const id = Store.get("sheet", ""), wait = Store.queue().length, gym = Store.gymSheet(), lost = Store.state.code === "noaccess";
@@ -339,6 +340,61 @@ async function editRecipe(old) {
     const steps = $("rt").value.trim(); close(); setDraft(id); const [saved] = Store.put("meals", Object.assign({}, old, { name, items: xs, serves: n, cooked, steps })); recipe(saved.id); toast("Saved in Meals."); };
 }
 
+/* ---- food before training ----
+   Rules: a meal 1 to 3 h before a hard or long session, or a snack 30 to 60 min before; an easy session under 60 min needs
+   nothing (Fuel 12.9). Carbs for a hard session over 45 min after 8 h with no food (Fuel 7.2). Protein within 2 to 3 h
+   before or after, with no 30-minute window (Fuel 5.4). No numbers, so it is the same for every age. */
+const FUEL = [["Less than 1 h", "You have eaten. If it was a big meal, it can feel heavy in a hard session, so leave more time if you can."],
+  ["1 to 3 h", "This is a good time for a hard or long session. You need nothing more."],
+  ["3 to 8 h", "For an easy session of less than 60 minutes, you need nothing more. Before a hard or long one, a snack 30 to 60 minutes before can help: a banana, or toast with honey."],
+  ["8 h or more", "For an easy session of less than 60 minutes, this is fine. For a hard session of more than 45 minutes, or any long one, have some carbs before or during it: a banana, toast with honey, or a sports drink."]];
+/* When the last food of today was logged. The id starts with the time a row was made. A planned meal is made
+   earlier, so the time of "I ate it" is kept on this device; on another device its save time counts when it was planned before today. */
+function lastFood() {
+  const now = Date.now(), start = new Date().setHours(0, 0, 0, 0), ate = Store.get("ate", {}), all = onDay(today()).map(x => { const made = ate[x.id] || parseInt(x.id.slice(0, 8), 36); return { x, t: made >= start && made <= now ? made : x.at }; });
+  return all.sort((a, b) => b.t - a.t)[0] || null;
+}
+function fuel() {
+  const last = lastFood(), h = last ? (Date.now() - last.t) / 36e5 : null; let n = h == null ? -1 : h < 1 ? 0 : h < 3 ? 1 : h < 8 ? 2 : 3;
+  open(`${head("Training soon?")}<p>${last ? `Your last food was logged at ${new Date(last.t).toTimeString().slice(0, 5)}, in ${esc(last.x.meal)}. If you ate at another time, change it here.` : "No food is logged today. When did you last eat?"}</p>
+    <div class="chips" role="group" aria-label="Time since you last ate" id="ago">${FUEL.map(([t], i) => `<button type="button" data-i="${i}">${t}</button>`).join("")}</div><p id="fuelSay" role="status" style="margin-top:12px"></p>
+    <p class="mut" style="margin-top:12px">A meal with protein in the 2 to 3 hours before or after training is enough. You do not have to eat straight after. If you use insulin or have diabetes, follow the plan from your own care team.</p><div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`);
+  const draw = () => { for (const b of $("ago").children) b.setAttribute("aria-pressed", +b.dataset.i === n); $("fuelSay").textContent = n < 0 ? "" : FUEL[n][1]; };
+  $("ago").onclick = e => { const b = e.target.closest("[data-i]"); if (b) { n = +b.dataset.i; draw(); } };
+  draw();
+}
+
+/* ---- cheap protein: the person's own prices ---- */
+const money = n => n.toLocaleString("en-GB", { style: "currency", currency: "GBP" });
+function prices() {
+  // an own food that was corrected later counts with its new values
+  const mine = new Map(own().filter(f => f.p >= 1).map(f => [f.id, f])), now = x => { const f = mine.get(x.food); return f ? Object.assign({}, x, { name: f.name, p: f.p, kcal: f.kcal }) : x; };
+  const list = Food.byProtein(Store.list("prices").map(now));
+  open(`${head("Cheap protein")}<p class="mut">${list.length ? "The cost of 30 g of protein, the cheapest first." : "Add a food you buy, its price and the size of the pack."}</p>${list.length ? `<ul class="list">${list.map(({ x, g, cost, kcal }) => `<li><button class="item" type="button" data-price="${esc(x.id)}"><span><b>${esc(x.name)}</b><span>${fmt(Math.round(g))} g of it${kcal == null ? "" : `, ${fmt(Math.round(kcal))} kcal`} · price from ${new Date(x.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span></span><span class="k">${money(cost)}</span></button></li>`).join("")}</ul>` : ""}
+    <div class="row"><button class="btn" type="button" id="padd">Add a price</button></div>`);
+  $("padd").onclick = () => findPrice();
+  $("dlg").querySelectorAll("[data-price]").forEach(b => { b.onclick = () => editPrice(now(Store.find("prices", b.dataset.price))); });
+}
+function findPrice() {
+  let hits = [];
+  open(`${head("Add a price")}<form id="f" novalidate><label for="iq">Which food?<input class="in" id="iq" type="search" autocomplete="off" placeholder="Try chicken breast or lentils"></label><p class="mut" style="margin-top:6px">Choose the food as you buy it: raw chicken, not grilled.</p><ul class="list" id="ires"></ul></form>`);
+  const find = () => { const t = $("iq").value.trim(); hits = t ? search(own().concat(generic || []).filter(f => f.p >= 1), t).slice(0, 8) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.p)} g protein per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${generic ? "No food with protein found. You can add your own on the Food screen." : "Loading the food list…"}</p></li>` : ""); };
+  $("iq").oninput = find; $("f").onsubmit = e => { e.preventDefault(); $("ires").querySelector("[data-hit]")?.click(); };
+  $("ires").onclick = e => { const b = e.target.closest("[data-hit]"); if (b) { const f = hits[+b.dataset.hit]; editPrice(Object.assign({}, Store.list("prices").find(x => x.food === f.id), { name: f.name, p: f.p, kcal: f.kcal, food: f.id })); } };
+  $("iq").focus(); if (!generic) loadGeneric().then(() => { if ($("iq")) find(); });
+}
+function editPrice(x) {
+  if (!x) return prices();
+  open(`${head(x.name)}<form id="f" novalidate><div class="grid"><label for="pay">Price (£)<input class="in" id="pay" inputmode="decimal" autocomplete="off" value="${x.pay ?? ""}"></label><label for="pack">Food in the pack (g)<input class="in" id="pack" inputmode="decimal" autocomplete="off" value="${x.g ?? ""}"></label></div><p class="mut" style="margin-top:6px">1 kg is 1000. For a tin, use the drained weight on the label.</p><p class="err" id="fErr" role="alert"></p>
+    <div class="row">${x.id ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">Save</button></div></form>`);
+  if (x.id) $("rm").onclick = () => { close(); Store.put("prices", Object.assign({}, x, { gone: true })); toast("Deleted.", () => Store.put("prices", Object.assign({}, x, { gone: false }))); };
+  $("f").onsubmit = e => { e.preventDefault(); const bad = (id, t) => { $("fErr").textContent = t; $(id).focus(); }, pay = numIn($("pay").value.replace("£", "")), g = numIn($("pack").value);
+    if (!(pay >= .01 && pay <= 1000)) return bad("pay", "Price: type it in pounds, such as 3.50."); if (!(g >= 10 && g <= 50000)) return bad("pack", "Food in the pack: type the grams, from 10 to 50,000.");
+    // one id for each food, so two devices never make two prices for it
+    Store.put("prices", Object.assign({}, x, { id: x.id || ("p-" + x.food.replace(/[^\w-]/g, "-")).slice(0, 64), pay, g, gone: false })); prices(); };
+  $("pay").focus();
+}
+
 /* ---- vitamins and minerals ----
    The 7 days before today: one day says little, because the body keeps a store of most of them. */
 let microTable = null;
@@ -465,12 +521,12 @@ const ACT = {
   scan, hand, quick() { quick(); }, brands: findBrands,
   copyday() { const xs = onDay(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   recipe(b) { recipe(b.dataset.id); }, newrecipe() { editRecipe(); },
-  ate(b) { const x = Store.find("log", b.dataset.id); if (x && isPlan(x)) { const r = Store.find("meals", x.food), m = x.meal.slice(PLAN.length);   // a recipe that changed after the plan was made counts as it is now
+  ate(b) { const x = Store.find("log", b.dataset.id); if (x && isPlan(x)) { const t = Date.now(); Store.set("ate", Object.assign(Object.fromEntries(Object.entries(Store.get("ate", {})).filter(e => e[1] > t - 864e5)), { [x.id]: t })); const r = Store.find("meals", x.food), m = x.meal.slice(PLAN.length);   // a recipe that changed after the plan was made counts as it is now
     Store.put("log", Object.assign({}, x, r && !r.gone && r.serves && r.items.length ? portion(r, 1) : {}, { meal: m })); focusOn(`[data-act="add"][data-meal="${m}"]`); toast(`Added to ${x.meal.slice(PLAN.length)}.`, () => Store.put("log", Object.assign({}, x))); } },
   unplan(b) { const x = Store.find("log", b.dataset.id); if (x) { Store.put("log", Object.assign({}, x, { gone: true })); focusOn(route === "today" ? `[data-act="add"][data-meal="${x.meal.slice(PLAN.length)}"]` : "[data-act=newrecipe]"); toast("Plan removed.", () => Store.put("log", Object.assign({}, x, { gone: false }))); } },
   water(b) { newDay(); if (+b.dataset.n > 0) Store.put("log", { day, meal: WATER, name: WATER, g: GLASS, kcal: 0, p: 0, c: 0, f: 0, fib: 0 }); else { const last = glasses(day).at(-1); if (last) Store.put("log", Object.assign({}, last, { gone: true })); }
     const n = glasses(day).length; $("say").textContent = `${n} glass${n === 1 ? "" : "es"} of water`; },
-  micro, shop, weigh, checkin: checkIn, planedit() { editPlan(); },
+  micro, fuel, prices, shop, weigh, checkin: checkIn, planedit() { editPlan(); },
   planstop() { const p = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { gone: true })); toast("Plan removed. Your meals stay.", () => Store.put("plans", Object.assign({}, p, { gone: false }))); },
   signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   async gymsheet() { if (await Store.useSheet(Store.gymSheet())) toast("Connected."); render(true); },

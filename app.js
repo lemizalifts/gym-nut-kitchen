@@ -93,7 +93,8 @@ const VIEWS = {
     const all = Store.list("meals").sort((a, b) => a.name.localeCompare(b.name)), ms = all.filter(m => !m.serves), rs = all.filter(m => m.serves), next = plans().filter(x => x.day >= today());
     return `<section class="card dots"><h2>My meals</h2>${ms.length ? `<ul class="list">${ms.map(m => `<li><button class="item" type="button" data-act="usemeal" data-id="${esc(m.id)}"><span><b>${esc(m.name)}</b><span>${m.items.length} food${m.items.length === 1 ? "" : "s"}</span></span>${kcalText(total(m.items))}</button></li>`).join("")}</ul>` : `<p>Eat the same breakfast often? Log it once on Today, then tap <b>Save as a meal</b>. Next time you add all of it with one tap.</p>`}</section>
       <section class="card"><h2>My recipes</h2>${rs.length ? `<ul class="list">${rs.map(r => `<li><button class="item" type="button" data-act="recipe" data-id="${esc(r.id)}"><span><b>${esc(r.name)}</b><span>${r.serves} portion${r.serves === 1 ? "" : "s"}</span></span>${kcalText(share(r.items, 1 / r.serves))}</button></li>`).join("")}</ul>` : `<p>Cook one pot, eat it on more than one day. Add what goes in, and the app works out one portion.</p>`}<button class="btn full" type="button" data-act="newrecipe" style="margin-top:14px">${drafts().new ? "Finish my recipe" : "Make a recipe"}</button></section>
-      ${next.length ? `<section class="card"><h2>Coming up</h2><ul class="list">${next.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${esc(dayName(x.day))}, ${esc(x.meal.slice(PLAN.length))}</span></span></span><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}, ${esc(dayName(x.day))}">×</button></li>`).join("")}</ul></section>` : ""}`;
+      ${next.length ? `<section class="card"><h2>Coming up</h2><ul class="list">${next.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${esc(dayName(x.day))}, ${esc(x.meal.slice(PLAN.length))}</span></span></span><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}, ${esc(dayName(x.day))}">×</button></li>`).join("")}</ul></section>` : ""}
+      <section class="card"><h2>Shopping list</h2><p>${next.length ? "What to buy for the meals you planned." : "Plan a recipe, and the app adds up what to buy. You can also add your own things."}</p><button class="btn full" type="button" data-act="shop" style="margin-top:12px">Open the list</button></section>`;
   },
   me() {
     const id = Store.get("sheet", ""), wait = Store.queue().length, gym = Store.gymSheet(), lost = Store.state.code === "noaccess";
@@ -322,6 +323,32 @@ async function editRecipe(old) {
     const steps = $("rt").value.trim(); close(); setDraft(id); const [saved] = Store.put("meals", Object.assign({}, old, { name, items: xs, serves: n, cooked, steps })); recipe(saved.id); toast("Saved in Meals."); };
 }
 
+/* ---- shopping list ----
+   Ticks and own things stay on this device. After 7 days, food left in a pot no longer counts, and a tick on an own thing ends. */
+const week = () => plans().filter(x => x.day >= today() && x.day <= addDays(today(), 6));
+function readBag() {
+  const s = Store.get("shop", {}), got = {}, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d), old = d => addDays(d, 7) <= today();
+  for (const [k, t] of Object.entries(s.got || {})) if (t && isDay(t.day) && Array.isArray(t.ids) && addDays(t.day, 90) > today()) got[k] = { ids: t.ids, day: t.day, spare: old(t.day) ? {} : Object.assign({}, t.spare) };
+  return { got, own: (Array.isArray(s.own) ? s.own : []).filter(x => x && typeof x.name === "string").map(x => ({ name: x.name, day: isDay(x.day) && !old(x.day) ? x.day : "" })) };
+}
+function shop() {
+  const bag = readBag(), save = () => Store.set("shop", bag), xs = week(), recipeOf = id => { const r = Store.find("meals", id); return r && !r.gone ? r : null; };
+  let list = []; const grams = g => g >= 1000 ? fmt(Math.round(g / 10) / 100) + " kg" : fmt(g) + " g";
+  // today can be half eaten, so the protein is worked out from the days after it
+  const p = plan(), a = p && planKcal() ? aimOf(p) : null, later = xs.filter(x => x.day > today()), days = new Set(later.map(x => x.day)).size, t = total(later);
+  open(`${head("Shopping list")}<p class="mut">${xs.length ? "For the meals planned from today to " + esc(dayName(addDays(today(), 6))) + ". Weights are as you typed them in the recipe." : "No meals are planned for the next 7 days."}</p><div id="shopL"></div>
+    <form id="f" novalidate><label for="own" style="margin-top:14px">Add your own<input class="in" id="own" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Milk"></label><p class="mut" id="shopSay" role="status" style="margin-top:8px"></p><div class="row"><button class="btn alt" type="button" id="send">Share</button><button class="btn">Add</button></div></form>
+    ${a && days && t.p != null ? `<p class="mut" style="margin-top:12px">The meals planned after today give about ${fmt(Math.round(t.p / days))}${plus(t, "p")} g of protein a day on average. Your plan is ${fmt(a.prot)} g a day, from all your meals.</p>` : ""}`);
+  const draw = () => { const had = nameOf(document.activeElement); list = Food.toBuy(xs, recipeOf, bag.got);
+    $("shopL").innerHTML = `<ul class="list">${list.map((x, i) => `<li><label class="tick item"><input type="checkbox" id="b${i}" data-i="${i}" ${x.has ? "checked" : ""}><span><b>${esc(x.name)}</b></span><span class="k">${grams(x.g)}</span></label></li>`).join("")}${bag.own.map((x, i) => `<li><label class="tick item"><input type="checkbox" id="o${i}" data-o="${i}" ${x.day ? "checked" : ""}><span><b>${esc(x.name)}</b></span></label><button class="sq" type="button" data-rm="${i}" aria-label="Remove ${esc(x.name)}">×</button></li>`).join("")}</ul>`; focusOn(had); };
+  draw();
+  $("shopL").onchange = e => { const { i, o } = e.target.dataset, on = e.target.checked; if (i != null) { const k = list[i].key; if (on) bag.got[k] = Food.tickOff(xs, recipeOf, bag.got[k], today()); else delete bag.got[k]; } else bag.own[o].day = on ? today() : ""; save(); draw(); };
+  $("shopL").onclick = e => { const b = e.target.closest("[data-rm]"); if (b) { bag.own.splice(+b.dataset.rm, 1); save(); draw(); $("own").focus(); } };
+  $("f").onsubmit = e => { e.preventDefault(); const name = $("own").value.trim(); if (!name) return $("own").focus(); bag.own.push({ name, day: "" }); save(); $("own").value = ""; draw(); };
+  $("send").onclick = async () => { const say = m => { if ($("shopSay")) $("shopSay").textContent = m; }, text = [...list.filter(x => !x.has).map(x => `${x.name}, ${grams(x.g)}`), ...bag.own.filter(x => !x.day).map(x => x.name)].join("\n"); if (!text) return say("Nothing left to buy.");
+    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); say("List copied."); } } catch (e) { if (e.name !== "AbortError") say("This browser cannot share the list."); } };
+}
+
 /* ---- the plan's windows ---- */
 const HOLD = {
   bmi: `<p>From your height and weight, the app sets no calorie plan for losing fat. You can still log your meals.</p><p style="margin-top:10px">If food or body weight worries you, <a href="https://www.beateatingdisorders.org.uk" target="_blank" rel="noopener noreferrer">Beat</a> can help.</p>`,
@@ -411,7 +438,7 @@ const ACT = {
   unplan(b) { const x = Store.find("log", b.dataset.id); if (x) { Store.put("log", Object.assign({}, x, { gone: true })); focusOn(route === "today" ? `[data-act="add"][data-meal="${x.meal.slice(PLAN.length)}"]` : "[data-act=newrecipe]"); toast("Plan removed.", () => Store.put("log", Object.assign({}, x, { gone: false }))); } },
   water(b) { newDay(); if (+b.dataset.n > 0) Store.put("log", { day, meal: WATER, name: WATER, g: GLASS, kcal: 0, p: 0, c: 0, f: 0, fib: 0 }); else { const last = glasses(day).at(-1); if (last) Store.put("log", Object.assign({}, last, { gone: true })); }
     const n = glasses(day).length; $("say").textContent = `${n} glass${n === 1 ? "" : "es"} of water`; },
-  weigh, checkin: checkIn, planedit() { editPlan(); },
+  shop, weigh, checkin: checkIn, planedit() { editPlan(); },
   planstop() { const p = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { gone: true })); toast("Plan removed. Your meals stay.", () => Store.put("plans", Object.assign({}, p, { gone: false }))); },
   signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   async gymsheet() { if (await Store.useSheet(Store.gymSheet())) toast("Connected."); render(true); },

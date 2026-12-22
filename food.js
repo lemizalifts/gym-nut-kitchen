@@ -34,10 +34,10 @@ function share(items, part) {
 
 // Both spellings are in the list: UK names for everyday foods, USDA names for the rest.
 const SAME = { courgette: "zucchini", aubergine: "eggplant", coriander: "cilantro", rocket: "arugula", prawn: "shrimp", mince: "ground", porridge: "oatmeal",
-  crisps: "potato chips", chips: "french fried", beetroot: "beets", swede: "rutabagas", sultana: "raisins", sweetcorn: "corn sweet", gammon: "ham", rapeseed: "canola", wholemeal: "whole wheat" };
+  crisps: "potato chips", chips: "french fried", beetroot: "beets", swede: "rutabagas", sultana: "raisins", sweetcorn: "corn sweet", gammon: "ham", rapeseed: "canola", wholemeal: "whole wheat", jacket: "baked", marmite: "yeast extract", coke: "cola" };
 const plain = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /* Two UK spellings of one word are one word. */
-const words = s => plain(s).replace(/yoghurt/g, "yogurt").replace(/houmous/g, "hummus").replace(/\bchick pea/g, "chickpea").split(/[^\p{L}\p{N}%]+/u).filter(Boolean);
+const words = s => plain(s).replace(/yoghurt/g, "yogurt").replace(/houmous/g, "hummus").replace(/\bchick pea/g, "chickpea").replace(/\bcous cous\b/g, "couscous").split(/[^\p{L}\p{N}%]+/u).filter(Boolean);
 const stem = w => w.length > 3 ? w.replace(/(?:ies|y)$/, "i").replace(/(?:oes|o)$/, "o").replace(/s$/, "") : w;
 /* Every word typed must start a word of the name. The first word of a generic name is the food itself ("Bananas, raw"),
    so a hit there comes first, then the word as it was typed (crisps before potato chips), then UK foods, raw or cooked plain foods, and short names. */
@@ -86,17 +86,18 @@ function tickOff(plans, recipeOf, old, day) {
 const MICRO = [["Calcium", "mg", 700, 700], ["Iron", "mg", 8.7, 14.8], ["Magnesium", "mg", 300, 270], ["Potassium", "mg", 3500, 3500], ["Zinc", "mg", 9.5, 7], ["Vitamin C", "mg", 40, 40], ["Vitamin D", "µg", 10, 10], ["Vitamin B12", "µg", 1.5, 1.5], ["Folate", "µg", 200, 200], ["Iodine", "µg", 140, 140], ["Selenium", "µg", 75, 60]];
 /* With no sex known, the higher of the two. */
 const microNeed = (i, sex, age) => { const [n, , m, f] = MICRO[i], w = n === "Iron" && age > 50 ? 8.7 : f; return sex === "m" ? m : sex === "f" ? w : Math.max(m, w); };
-/* The mean a day. A recipe counts by its foods; a food with no figures (branded, own, hand guess) is unknown, and known says
+/* The mean a day. A recipe counts by its foods, and its share of the pot is its share of the calories, so a cooked weight that is given later
+   does not change a past day; a food with no figures (branded, own, hand guess) is unknown, and known says
    what share of the calories has figures. */
 function micros(rows, days, table, recipeOf) {
   const sum = MICRO.map(() => ({ v: 0, part: false, from: new Map() })); let kcal = 0, known = 0;
   const add = (x, times, name, deep) => {
-    const r = !deep && recipeOf(x.food); if (r && r.items.length) { const pot = r.cooked > 0 ? r.cooked : r.items.reduce((a, i) => a + i.g, 0); for (const i of r.items) add(i, x.g / pot, i.name, true); return; }
-    const t = /^(uk|usda):/.test(x.food) && table[x.food.split(":")[1]]; kcal += (x.kcal || 0) * times; if (t) known += (x.kcal || 0) * times;
+    const r = !deep && recipeOf(x.food); if (r && r.items.length) { const of = k => r.items.reduce((a, i) => a + (i[k] || 0), 0), part = x.kcal > 0 && of("kcal") > 0 ? x.kcal / of("kcal") : x.g / (r.cooked > 0 ? r.cooked : of("g")); for (const i of r.items) add(i, part, i.name, true); return; }
+    const t = /^(uk|usda):/.test(x.food) && table[x.food.split(":")[1]]; const e = Math.max(0, x.kcal || 0) * times; kcal += e; if (t) known += e;
     sum.forEach((s, i) => { const v = t && t[i]; if (typeof v !== "number") { s.part = true; return; } const n = v * x.g * times / 100; s.v += n; s.from.set(name, (s.from.get(name) || 0) + n); });
   };
   for (const x of rows) add(x, 1, x.name, false);
-  return { known: kcal ? known / kcal : 0, list: sum.map(s => ({ v: s.v / days, part: s.part, from: [...s.from].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]) })) };
+  return { known: kcal ? known / kcal : 1, list: sum.map(s => ({ v: s.v / days, part: s.part, from: [...s.from].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]) })) };
 }
 globalThis.Food = { MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, fromRow, iso, addDays, ageOn };
 })();

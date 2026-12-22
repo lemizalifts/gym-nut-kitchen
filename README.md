@@ -11,7 +11,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 | `micro.json` | 11 vitamins and minerals per 100 g, made by `tools/make-foods.py` |
 | `plan.js` | Maths of the calorie plan and the check-in. It must give the same first guess as `nutriPlan()` in gym-log |
 | `app.js` | Screens: Today, Food, Meals, Me |
-| `foods.json` | 8,833 generic foods per 100 g (UK government tables first, then USDA), made by `tools/make-foods.py` |
+| `foods.json` | 8,826 generic foods per 100 g (UK government tables first, then USDA), made by `tools/make-foods.py` |
 | `sw.js` | Offline use. Run `node tools/stamp.js` after a change to an app file. |
 
 ## Run the tests

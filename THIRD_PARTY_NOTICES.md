@@ -1,6 +1,6 @@
 # Third-party notices
 
-- Food data, UK foods: McCance and Widdowson's The Composition of Foods Integrated Dataset 2021 (CoFID), Public Health England. Crown copyright. Contains public sector information licensed under the Open Government Licence v3.0. Changed for this app: carbs are given by weight, some names are shorter. https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid
+- Food data, UK foods: McCance and Widdowson's The Composition of Foods Integrated Dataset 2021 (CoFID), Public Health England. Crown copyright. Contains public sector information licensed under the Open Government Licence v3.0. Changed for this app: carbs are given by weight, alcoholic drinks (given per 100 ml) are used as per 100 g, some names are shorter. https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid
 - Food data, other foods: USDA FoodData Central, SR Legacy (April 2018). Public domain (CC0 1.0). U.S. Department of Agriculture, Agricultural Research Service. https://fdc.nal.usda.gov
 - UK vitamin and mineral recommendations: Government Dietary Recommendations, Public Health England (2016), Open Government Licence v3.0. https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/618167/government_dietary_recommendations.pdf
 - Fonts: Inter, Barlow Condensed and Dela Gothic One (SIL Open Font License 1.1, via Fontsource)

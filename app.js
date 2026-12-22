@@ -22,7 +22,7 @@ const gramsText = x => fmt(x.g) + " g";
 const kcalText = x => numbers() && x.kcal != null ? `<span class="k">${fmt(x.kcal)} kcal</span>` : "";
 
 /* ---- foods ---- */
-const own = () => Store.list("foods").map(x => Object.assign({ own: 1, src: "My food" }, x));
+const own = () => Store.list("foods").map(x => Object.assign({}, x, { own: 1, src: x.src || "My food" }));
 async function loadUsda() { if (usda) return; try { usda = (await (await fetch("foods.json")).json()).map(fromUsda); } catch (_) { return; } if (route === "food") results(); }
 /* The last different foods, newest first. The values per 100 g come from the food itself when it is still there. */
 function recent() {
@@ -35,8 +35,15 @@ function recent() {
   }
   return out;
 }
-const foodRow = f => `<li><button class="item" type="button" data-act="pick" data-id="${esc(f.id)}"><span><b>${esc(f.name)}</b><span>${f.own ? "My food" : "USDA"} · per 100 g</span></span>${kcalText(f)}</button>${f.own ? `<button class="link" type="button" data-act="foodedit" data-id="${esc(f.id)}" aria-label="Edit ${esc(f.name)}">Edit</button>` : ""}</li>`;
-const findFood = id => own().find(f => f.id === id) || (usda || []).find(f => f.id === id);
+const foodRow = f => `<li><button class="item" type="button" data-act="pick" data-id="${esc(f.id)}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · per 100 g</span></span>${kcalText(f)}</button>${f.own ? `<button class="link" type="button" data-act="foodedit" data-id="${esc(f.id)}" aria-label="Edit ${esc(f.name)}">Edit</button>` : ""}</li>`;
+const findFood = id => own().find(f => f.id === id) || (usda || []).find(f => f.id === id) || brands.list.find(f => f.id === id);
+let brands = { q: "", list: [], say: "" };
+async function findBrands() {
+  const text = q.trim(); if (!text || (brands.busy && brands.q === text)) return; const mine = brands = { q: text, list: [], say: "Searching…", busy: 1 }; let next; results();
+  try { const list = (await Brand.byName(text)).map(f => Object.assign(f, { id: "off:" + f.code })); next = { q: text, list, say: list.length ? "" : "No branded food found. Scan its barcode, or add it as your own food." }; }
+  catch (e) { next = { q: text, list: [], say: e.code === "offline" ? "No signal. Branded foods need the internet." : "Open Food Facts is busy. Try again in a minute." }; }
+  if (brands === mine) { brands = next; results(); }   // a newer search wins
+}
 
 /* ---- screens ---- */
 const plus = (t, k) => t.part && t.part.includes(k) ? "+" : "";
@@ -53,7 +60,7 @@ const VIEWS = {
   food() {
     return `<section class="card dots"><label for="q">Search food<input class="in" id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try chicken breast or oats" value="${esc(q)}"></label>
       <div class="chips" role="group" aria-label="Add to">${MEALS.map(m => `<button type="button" data-act="meal" data-meal="${m}" aria-pressed="${m === meal}">${m}</button>`).join("")}</div>
-      <p class="mut">Adding to ${esc(meal)}, ${esc(dayName(day))}.</p></section><section class="card" id="res"></section>`;
+      <p class="mut">Adding to ${esc(meal)}, ${esc(dayName(day))}.</p><button class="btn full" type="button" data-act="scan" style="margin-top:12px">Scan a barcode</button></section><section class="card" id="res"></section>`;
   },
   meals() {
     const ms = Store.list("meals").sort((a, b) => a.name.localeCompare(b.name));
@@ -67,13 +74,15 @@ const VIEWS = {
         <label for="link" style="margin-top:16px">Or paste the link of a sheet from the gym app<input class="in" id="link" type="url" autocomplete="off"></label><p class="err" id="linkErr"></p><button class="btn alt full" type="button" data-act="linksheet" style="margin-top:10px">Use this sheet</button>` : `<button class="btn full" type="button" data-act="signin" style="margin-top:12px">Sign in with Google</button>`}`}</section>
       <section class="card"><h2>Display</h2><label class="tick"><input type="checkbox" id="numbers" ${numbers() ? "checked" : ""}> Show calorie and nutrient numbers</label><p class="mut">When this is off, you can log your meals with no numbers on the screens.</p></section>
       <section class="card"><h2>My data</h2><p>Sign out removes your meals from this device. Your sheet keeps them.</p><button class="btn alt full" type="button" data-act="signout" style="margin-top:12px">Sign out</button></section>
-      <p class="mut">${esc(CFG.name)} ${esc(CFG.version)}. Generic food data: USDA FoodData Central, SR Legacy.</p>`;
+      <p class="mut">${esc(CFG.name)} ${esc(CFG.version)}. Generic food data: USDA FoodData Central, SR Legacy. Branded food searches and barcodes go to <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, which gives its data under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. It gets the words or the number, and nothing about you or your meals.</p>`;
   }
 };
 function results() {
   const el = $("res"); if (!el) return; const had = nameOf(document.activeElement);
   const typed = q.trim(), list = typed ? search(own().concat(usda || []), typed) : recent();
+  const saved = new Set(own().map(f => f.code)), found = brands.q === typed ? brands.list.filter(f => !saved.has(f.code)) : [];
   el.innerHTML = `<h2>${typed ? "Results" : "Recent"}</h2>${list.length ? `<ul class="list">${list.map(foodRow).join("")}</ul>` : `<p>${!usda ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Try one word, or add it as your own food.` : "Foods you log show here."}</p>`}
+    ${typed ? `<h2 style="margin-top:18px">Branded foods</h2>${found.length ? `<ul class="list">${found.map(foodRow).join("")}</ul>` : brands.q === typed ? `<p class="mut">${esc(brands.say || "The branded foods found are already in your foods.")}</p>` : ""}${brands.q === typed && (brands.busy || brands.list.length) ? "" : `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Search branded foods</button>`}` : ""}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
   focusOn(had);
 }
@@ -119,11 +128,11 @@ const open = html => { if (!$("dlg").open) opener = nameOf(document.activeElemen
 const close = () => $("dlg").close();
 const head = t => `<div class="dh"><h2 id="dlgT">${esc(t)}</h2><button class="sq" type="button" data-act="close" aria-label="Close">×</button></div>`;
 /* One window for a new entry and for a change to one. food = values per 100 g. */
-function amount(food, entry) {
-  let g = entry ? entry.g : food.lastG || food.porG || 100, m = entry ? entry.meal : meal;
+function amount(food, entry, back) {
+  let g = back ? back.g : entry ? entry.g : food.lastG || food.porG || 100, m = back ? back.m : entry ? entry.meal : meal;
   const draw = () => { const n = numIn($("amt").value), ok = n > 0 && n <= 5000; $("sum").innerHTML = ok && numbers() ? `<div class="big">${fmt(forGrams(food, n).kcal)} <small>kcal</small></div>${tiles(forGrams(food, n))}` : ""; return ok ? n : null; };
   open(`${head(food.name)}<form id="f" novalidate><label for="amt">Amount in grams</label><div class="step"><button class="sq" type="button" data-s="-10" aria-label="10 grams less">−</button><input class="in" id="amt" inputmode="decimal" autocomplete="off" value="${g}"><button class="sq" type="button" data-s="10" aria-label="10 grams more">+</button></div>
-    ${food.porG ? `<div class="chips"><button type="button" data-g="${food.porG}">${esc(food.por || "1 portion")} (${fmt(food.porG)} g)</button></div>` : ""}<p class="err" id="fErr" role="alert"></p><div id="sum"></div>
+    ${food.porG ? `<div class="chips"><button type="button" data-g="${food.porG}">${esc(food.por || "1 portion")} (${fmt(food.porG)} g)</button></div>` : ""}<p class="err" id="fErr" role="alert"></p><div id="sum"></div>${entry ? "" : brandNote(food)}
     <div class="chips" role="group" aria-label="Meal">${MEALS.map(x => `<button type="button" data-m="${x}" aria-pressed="${x === m}">${x}</button>`).join("")}</div>
     <div class="row">${entry ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">${entry ? "Save" : "Add"}</button></div></form>`);
   draw();
@@ -132,33 +141,57 @@ function amount(food, entry) {
     if (b.dataset.s) { $("amt").value = Math.max(1, Math.round(((numIn($("amt").value) || 0) + +b.dataset.s) * 10) / 10); draw(); }
     if (b.dataset.g) { $("amt").value = b.dataset.g; draw(); }
     if (b.dataset.m) { m = b.dataset.m; for (const x of $("f").querySelectorAll("[data-m]")) x.setAttribute("aria-pressed", x === b); }
+    if (b.id === "fix") return editFood(food, null, { g: draw() || g, m });
     if (b.id === "rm") { close(); Store.put("log", Object.assign({}, entry, { gone: true })); toast("Deleted.", () => Store.put("log", Object.assign({}, entry, { gone: false }))); } };
   $("f").onsubmit = e => { e.preventDefault(); const n = draw(); if (!n) { $("fErr").textContent = "Type an amount from 1 to 5,000 grams."; return; }
     close();
+    // a branded food is kept with the person's own foods, so it is there next time, also with no signal
+    if (!entry && food.src === Brand.SRC && !food.own) food = Object.assign({}, food, { id: Store.put("foods", Object.assign(clean(food), { id: "" }))[0].id });
     Store.put("log", Object.assign({}, entry || { day, name: food.name, src: food.src, food: food.id }, { g: n, meal: m }, entry && entry.g === n ? {} : forGrams(food, n)));
     toast(entry ? "Saved." : `Added to ${m}.`); };
+}
+function brandNote(food) {
+  if (food.src !== Brand.SRC) return ""; const o = numbers() && Brand.odd(food);
+  return `<div class="note">${o ? `<b>${o === "missing" ? "Some numbers are missing." : "These numbers do not fit together."}</b> Compare them with the label. ` : ""}${numbers() ? `<button class="link" type="button" id="fix">Change the numbers</button><br>` : ""}Data from <a href="https://world.openfoodfacts.org/product/${esc(food.code)}" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, made by volunteers (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>).</div>`;
+}
+/* ---- barcode ---- */
+let stopScan = null;
+function scan() {
+  open(`${head("Scan a barcode")}<div class="cam" id="cam"><video id="vid" playsinline muted aria-label="Camera picture"></video></div><p class="mut" id="camSay" role="status" style="margin-top:8px">Hold the barcode in the green box.</p>
+    <form id="f" novalidate><label for="code" style="margin-top:14px">Or type the number under the barcode<input class="in" id="code" inputmode="numeric" autocomplete="off"></label><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn">Find</button></div></form>`);
+  $("f").onsubmit = e => { e.preventDefault(); const c = Brand.codeOf($("code").value); if (c) lookUp(c); else { $("fErr").textContent = "That is not a barcode number. Check each digit."; $("code").focus(); } };
+  stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); lookUp(c); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
+}
+async function lookUp(code) {
+  stopScan?.(); stopScan = null; const mine = own().find(f => f.code === code); if (mine) return amount(mine);
+  open(`${head("Barcode " + code)}<p role="status">Looking for this product…</p>`); const here = $("dlg").firstElementChild;
+  let food = null, why = "This product is not in Open Food Facts yet."; try { food = await Brand.byCode(code); } catch (e) { why = e.code === "offline" ? "No signal, so the app cannot look for this product." : "Open Food Facts is busy."; }
+  if (!here.isConnected || !$("dlg").open) return;   // the person closed the window
+  if (food) return amount(food);
+  open(`${head("Barcode " + code)}<p>${why} Copy the label once, and the app knows it the next time you scan it.</p><div class="row"><button class="btn alt" type="button" data-act="scan">Scan again</button><button class="btn" type="button" id="own">Copy the label</button></div>`);
+  $("own").onclick = () => editFood(null, { code });
 }
 // An entry keeps its own values, so a later change to a food does not change past days. Per 100 g is worked back from them.
 const perHundred = x => Object.assign({ id: x.food, name: x.name, src: x.src }, Object.fromEntries(Food.NUTS.map(k => [k, x[k] == null ? null : x[k] * 100 / x.g])));
 function editEntry(id) { const x = Store.find("log", id); const f = x && findFood(x.food); if (x) amount(f && sameFood(f, x) ? f : perHundred(x), x); }
 const sameFood = (f, x) => Food.NUTS.every(k => forGrams(f, x.g)[k] === x[k]);
 
-function editFood(food) {
+function editFood(food, start, back) {
   const F = [["kcal", "Calories (kcal)", 900], ["p", "Protein (g)", 100], ["c", "Carbs (g)", 100], ["f", "Fat (g)", 100], ["fib", "Fibre (g), if shown", 100], ["porG", "One portion (g), if you want", 2000]].filter(([k]) => k === "porG" || numbers());
-  const v = food || { name: q.trim() };
-  open(`${head(food ? "Change my food" : "Add my own food")}<form id="f" novalidate><label for="fn">Name<input class="in" id="fn" maxlength="80" autocomplete="off" value="${esc(v.name)}"></label>${numbers() ? `<p class="mut" style="margin-top:12px">Copy the numbers from the "per 100 g" part of the label.</p>` : ""}
+  const saved0 = food && food.own, v = food || Object.assign({ name: start ? "" : q.trim() }, start);
+  open(`${head(saved0 ? "Change my food" : food ? "Change the numbers" : "Add my own food")}<form id="f" novalidate><label for="fn">Name<input class="in" id="fn" maxlength="80" autocomplete="off" value="${esc(v.name)}"></label>${numbers() ? `<p class="mut" style="margin-top:12px">Copy the numbers from the "per 100 g" part of the label.</p>` : ""}
     <div class="grid">${F.map(([k, n]) => `<label for="f_${k}">${n}<input class="in" id="f_${k}" inputmode="decimal" autocomplete="off" value="${v[k] ?? ""}"></label>`).join("")}</div><p class="err" id="fErr" role="alert"></p>
-    <div class="row">${food ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">Save</button></div></form>`);
-  if (food) $("rm").onclick = () => { close(); Store.put("foods", Object.assign({}, clean(food), { gone: true })); toast("Deleted. Days you logged keep it.", () => Store.put("foods", Object.assign({}, clean(food), { gone: false }))); };
+    <div class="row">${saved0 ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">Save</button></div></form>`);
+  if (saved0) $("rm").onclick = () => { close(); Store.put("foods", Object.assign({}, clean(food), { gone: true })); toast("Deleted. Days you logged keep it.", () => Store.put("foods", Object.assign({}, clean(food), { gone: false }))); };
   $("f").onsubmit = e => { e.preventDefault(); const bad = (id, t) => { $("fErr").textContent = t; $(id).focus(); };
     const x = { name: $("fn").value.trim() }; if (!x.name) return bad("fn", "Type a name.");
     for (const [k, n, max] of F) { const t = $("f_" + k).value.trim(), opt = k === "fib" || k === "porG"; x[k] = t ? numIn(t) : null; if ((!t && !opt) || (t && x[k] == null)) return bad("f_" + k, n.split(" (")[0] + ": type a number."); if (x[k] > max) return bad("f_" + k, `${n.split(" (")[0]}: the most is ${fmt(max)}.`); }
     if (x.p + x.c + x.f > 101) return bad("f_p", "Protein, carbs and fat add up to more than 100 g. Check the label.");
     x.por = x.porG ? "1 portion" : ""; close();
-    const [saved] = Store.put("foods", Object.assign({}, food && clean(food), x));
-    if (food) toast("Saved."); else amount(own().find(f => f.id === saved.id)); };
+    const [saved] = Store.put("foods", Object.assign({}, food && clean(food), start, x, saved0 ? {} : { id: "" }));
+    if (saved0 && !back) toast("Saved."); else amount(own().find(f => f.id === saved.id), null, back); };
 }
-const clean = f => { const x = Object.assign({}, f); delete x.own; delete x.src; delete x.lastG; return x; };
+const clean = f => { const x = Object.assign({}, f); delete x.own; if (x.src === "My food") delete x.src; delete x.lastG; return x; };
 function saveMeal(m) {
   const items = onDay(day).filter(x => x.meal === m).map(({ name, g, kcal, p, c, f, fib, src, food }) => ({ name, g, kcal, p, c, f, fib, src, food }));
   open(`${head("Save as a meal")}<form id="f" novalidate><label for="mn">Name<input class="in" id="mn" maxlength="60" autocomplete="off" placeholder="My usual ${esc(m.toLowerCase())}"></label><p class="err" id="fErr" role="alert"></p><p class="mut" style="margin-top:10px">${esc(items.map(x => x.name).join("; "))}</p><div class="row"><button class="btn">Save</button></div></form>`);
@@ -181,7 +214,7 @@ const ACT = {
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },
   entry(b) { editEntry(b.dataset.id); }, foodnew() { editFood(); }, foodedit(b) { editFood(findFood(b.dataset.id)); },
   savemeal(b) { saveMeal(b.dataset.meal); }, usemeal(b) { useMeal(b.dataset.id); }, close,
-  signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
+  scan, brands: findBrands, signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   async gymsheet() { if (await Store.useSheet(Store.gymSheet())) toast("Connected."); render(true); },
   async newsheet(b) { b.disabled = true; if (await Store.newSheet()) toast("Your new sheet is ready."); render(true); },
   async linksheet() { const id = Store.sheetIdOf($("link").value); if (!id) { $("linkErr").textContent = "That is not a Google Sheets link."; return; } if (await Store.useSheet(id)) toast("Connected."); render(true); },
@@ -203,12 +236,12 @@ $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) close(); })
 // A phone keeps the app open overnight: come back to the new day, not to yesterday.
 let seen = today();
 function newDay() { if (seen === today()) return false; if (day === seen) day = today(); seen = today(); meal = mealNow(); return true; }
-const go = () => { newDay(); const r = location.hash.slice(1); route = VIEWS[r] ? r : "today"; if (!meal) meal = mealNow(); render(); };
+const go = () => { if ($("dlg").open) close(); newDay(); const r = location.hash.slice(1); route = VIEWS[r] ? r : "today"; if (!meal) meal = mealNow(); render(); };
 addEventListener("hashchange", go);
-document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (newDay() && !$("dlg").open) render(true); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
 Store.onChange = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && document.activeElement?.id !== "link") render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
-$("dlg").addEventListener("close", () => { if (route !== "food") render(true); else results(); focusOn(opener); });
+$("dlg").addEventListener("close", () => { stopScan?.(); stopScan = null; if (route !== "food") render(true); else results(); focusOn(opener); });
 
 Store.start().then(() => { go(); Store.sync(true); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});

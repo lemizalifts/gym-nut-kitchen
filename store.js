@@ -61,7 +61,7 @@ const list = kind => [...data[kind].values()].filter(x => !x.gone);
 let db = null, full = false, saving = 0, started = false;
 const waiting = new Map();   // "kind|id|at" -> { kind, x }
 const keyOf = q => q.kind + "|" + q.x.id + "|" + q.x.at;
-const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 2); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 2); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onblocked = () => say("blocked"); r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); if (state.code === "blocked") say(""); ok(r.result); }; r.onerror = () => no(r.error); });
 const done = tx => new Promise((ok, no) => { tx.oncomplete = () => ok(); tx.onerror = tx.onabort = () => no(tx.error); });
 const all = store => new Promise((ok, no) => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 async function keep(items, changes, sent = []) {
@@ -149,16 +149,18 @@ const ranges = rows => kinds.map(k => "ranges=" + encodeURIComponent(at(k, "A1:"
 const readTabs = async rows => (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ranges(rows)))).valueRanges.map(v => v.values || []);
 /* The gym app's own tabs, only read: the morning weights (Daily, column I) and the calories it asks for (Targets). They are
    not ours, so when they cannot be read the food is still saved. A new training block empties Daily: weights read before stay. */
-let gymTabs = false;
+let gymTabs = false, gymReads = 0;
 async function readGym() {
-  if (!gymTabs) return;
+  if (!gymTabs) return; const id = get("sheet"); gymReads++;
   try {
     const [daily, targets] = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&ranges='Daily'!A1:I400&ranges='Targets'!A1:B30"))).valueRanges.map(v => v.values || []);
+    if (get("sheet") !== id) return;   // another sheet was connected meanwhile
     const top = daily.findIndex(r => r[0] === "Date" && /^BW/.test(r[8])), kg = get("gymkg", {}), from = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
     if (top >= 0) for (const r of daily.slice(top + 1)) { const d = dayOf(r[0]), v = number(r[8] ?? ""); if (/^\d{4}-/.test(d)) { if (v >= 25 && v <= 350) kg[d] = v; else delete kg[d]; } }
     for (const d in kg) if (d < from) delete kg[d];
     set("gymkg", kg); set("gymkcal", number((targets.find(r => /^Calorie target, now/.test(r[0])) || [])[1] ?? ""));
-  } catch (e) { if (!e || !e.code) throw e; }
+    onChange();
+  } catch (e) { if (!e || !e.code) throw e; } finally { gymReads--; }
 }
 let ready = "";   // the sheet id whose tabs were found since the app opened
 async function openTabs() {
@@ -182,7 +184,6 @@ async function load() {
   const tabs = await readTabs(""); checkHeads(tabs);
   const fresh = kinds.flatMap((k, i) => merge(k, tabs[i].slice(1).map(r => fromRow(k, r))).map(x => ({ kind: k, x })));
   if (fresh.length) await keep(fresh, []);
-  await readGym();
 }
 async function send() {
   // another window can have changes too, also one that is closed now
@@ -211,6 +212,7 @@ function sync(read) {
       await send();   // first: a slow read must not hold back a save
       if (read) await load();
       tries = 0; say("");
+      if (read) readGym();   // not waited for: it must not hold back a save
       return true;
     } catch (e) {
       if (!e || !e.code) throw e;
@@ -254,5 +256,5 @@ async function start() {
   readRedirect(); started = true;
 }
 globalThis.Store = { get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, sheetIdOf, gymSheet, useSheet, newSheet, sync,
-  get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
+  get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

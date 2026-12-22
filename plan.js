@@ -10,7 +10,7 @@ const ACTS = { desk: ["Mostly sitting", 1.25], some: ["On my feet some of the da
 const SEXES = { m: 1, f: 0, x: .5 };
 const KG = [25, 350], CM = [100, 250], KCAL_KG = 7700, SPAN = 28, FOOD_DAYS = 23, WEIGH_INS = 12, STEP = 200, EVERY = 14;
 const has = Object.hasOwn, inside = (v, [a, b]) => typeof v === "number" && v >= a && v <= b;
-const ok = p => !!p && has(GOALS, p.goal) && has(SEXES, p.sex) && has(LEVELS, p.level) && has(ACTS, p.act) && inside(p.cm, CM) && inside(p.days, [0, 7]) && inside(p.mins, [0, 300]);
+const ok = p => !!p && has(GOALS, p.goal) && has(SEXES, p.sex) && has(LEVELS, p.level) && has(ACTS, p.act) && inside(p.cm, CM) && inside(p.days, [0, 7]) && inside(p.mins, [0, 300]) && (p.burn == null || inside(p.burn, [800, 10000]));
 const ten = v => Math.round(v / 10) * 10;
 
 /* Resting burn: Ten Haaf 2014 for people who train 3 times a week or more, Mifflin-St Jeor for the rest (Fuel 1.1).
@@ -28,11 +28,11 @@ function aim(p, kg, age, burn) {
   const hold = !cut ? "" : bmi < 18.5 ? "bmi" : age >= 60 && bmi < 25 ? "age60" : "";
   const adj = hold ? 0 : { lose: -.15, "recomp-new": -.15, "recomp-lean": -.05, "recomp-loss": -.1, stay: 0, gain: { new: .1, int: .075, adv: .05 }[p.level] }[kind];
   const floor = Math.max(rmr, { m: 1500, f: 1200, x: 1350 }[p.sex], hold ? burn : age >= 60 && cut ? burn - kg * .0075 * 1100 : 0);
-  const want = grow && burn * -adj > 500 ? burn - 500 : burn * (1 + adj), kcal = ten(Math.max(floor, want));
+  const low = ten(floor), want = grow && burn * -adj > 500 ? burn - 500 : burn * (1 + adj), kcal = Math.max(low, ten(want));
   const per = Math.min(2.4, { new: 1.6, int: 1.8, adv: 2 }[p.level] + (adj < 0 ? .4 : 0)), prot = Math.round(Math.min(kg, 27.5 * (p.cm / 100) ** 2) * per);
   const fat = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), kcal * (adj < 0 ? .25 : .3) / 9));
   const band = hold || kind === "stay" ? [-.15, .15] : kind === "recomp-lean" ? [-.3, 0] : kind === "gain" ? [10 / kg, 25 / kg] : [bmi > 30 ? -1 : -.7, -.5];
-  return { kcal, floor: Math.ceil(floor / 10) * 10, hold, band, prot, fat, carb: Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4)) };
+  return { kcal, floor: low, hold, band, prot, fat, carb: Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4)) };
 }
 
 const dayNo = d => Math.round(Date.parse(d + "T00:00Z") / 864e5);
@@ -49,7 +49,7 @@ function measureOnce(weights, food, today, rmr) {
   let w = Object.entries(weights).map(([d, kg]) => [dayNo(d) - t, kg]).filter(([d, kg]) => d > -SPAN && d <= 0 && inside(kg, KG));
   const mid = w.map(x => x[1]).sort((a, b) => a - b)[w.length >> 1]; w = w.filter(x => Math.abs(x[1] / mid - 1) < .06);   // a typing error
   const weeks = [0, 1, 2, 3].filter(i => w.filter(([d]) => d <= -7 * i && d > -7 * (i + 1)).length < 2).length;
-  const out = { food: eaten.length, weighed: w.length, ready: eaten.length >= FOOD_DAYS && w.length >= WEIGH_INS && !weeks, thin: weeks };
+  const out = { food: eaten.length, weighed: w.length, ready: eaten.length >= FOOD_DAYS && w.length >= WEIGH_INS && !weeks };
   if (!out.ready) return out;
   const n = w.length, mx = w.reduce((a, x) => a + x[0], 0) / n, my = w.reduce((a, x) => a + x[1], 0) / n, sxx = w.reduce((a, x) => a + (x[0] - mx) ** 2, 0);
   const slope = w.reduce((a, x) => a + (x[0] - mx) * (x[1] - my), 0) / sxx, res = Math.max(.3, Math.sqrt(w.reduce((a, x) => a + (x[1] - my - slope * (x[0] - mx)) ** 2, 0) / (n - 2)));
@@ -65,11 +65,12 @@ function measure(weights, food, today, rmr) {
   const b = measureOnce(weights, food, new Date((dayNo(today) - EVERY) * 864e5).toISOString().slice(0, 10), rmr); if (!b.ready || b.odd) return m;
   return Object.assign(m, { burn: ten((m.burn + b.burn) / 2), week: (m.week + b.week) / 2, pct: (m.pct + b.pct) / 2, off: Math.max(100, Math.ceil(Math.hypot(m.off, b.off) / 2 / 50) * 50) });
 }
-/* The number to offer at a check-in. Nothing changes while the weight moves as the goal asks, and one step is at most 200 kcal. */
+/* The number to offer at a check-in. Nothing changes while the weight moves as the goal asks, and one step is at most 200 kcal.
+   A number under the floor goes up to it at once: the floors, also the one from 60, are there for safety. */
 function next(p, now, kg, age, m) {
   const a = aim(p, kg, age, m.burn), fits = m.pct >= a.band[0] - .1 && m.pct <= a.band[1] + .1;
   const kcal = Math.max(a.floor, ten(Math.min(now + STEP, Math.max(now - STEP, a.kcal))));
-  return { hold: a.hold, fits, kcal: now >= a.floor && (fits || Math.abs(kcal - now) < 50) ? now : kcal };
+  return { hold: a.hold, floor: a.floor, kcal: now >= a.floor && (fits || Math.abs(kcal - now) < 50) ? now : kcal };
 }
 
 /* "82,5", "180 lb", "12 st 7": in kilos. "178", "1.78 m", "5'11": in centimetres. */

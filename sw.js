@@ -2,7 +2,7 @@
    versions. A new version is downloaded in the background and shows the next time the app opens.
    BUILD is made from the files (node tools/stamp.js). The download is kept only when it matches, so a Wi-Fi login page or a
    half-finished release is never installed. */
-const BUILD = "8fe9a67fb7f8";
+const BUILD = "b03b32b7bb58";
 const CACHE = "kitchen-" + BUILD;
 const SHELL = ["index.html", "app.css", "config.js", "food.js", "store.js", "brand.js", "plan.js", "app.js", "vendor/zxing.min.js", "foods.json", "manifest.webmanifest",
   "icons/mark.svg", "icons/lockup.svg", "icons/icon-192.png", "icons/favicon-32.png", "icons/apple-touch-icon.png",

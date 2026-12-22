@@ -61,5 +61,13 @@ function ageOn(dob, today) {
   const age = +today.slice(0, 4) - +dob.slice(0, 4) - (today.slice(5) < dob.slice(5) ? 1 : 0);
   return age > 110 ? null : age;
 }
-globalThis.Food = { NUTS, numIn, forGrams, total, share, search, fromUsda, iso, addDays, ageOn };
+/* What to buy for the planned meals. A recipe is cooked as a whole pot, so 3 planned portions of a recipe for 4 need all of
+   it. A plan whose recipe was deleted stays one line with its own name. */
+function shopping(plans, recipeOf) {
+  const pots = new Map(), out = new Map(), add = (i, g) => { const k = i.food || i.name.toLowerCase(), x = out.get(k) || { key: k, name: i.name, g: 0 }; x.g += g; out.set(k, x); };
+  for (const p of plans) { const r = recipeOf(p.food); if (r && r.serves && r.items.length) pots.set(r, (pots.get(r) || 0) + 1); else add(p, p.g); }
+  for (const [r, n] of pots) for (const i of r.items) add(i, i.g * Math.ceil(n / r.serves));
+  return [...out.values()].map(x => Object.assign(x, { g: Math.round(x.g) })).sort((a, b) => a.name.localeCompare(b.name));
+}
+globalThis.Food = { shopping,  NUTS, numIn, forGrams, total, share, search, fromUsda, iso, addDays, ageOn };
 })();

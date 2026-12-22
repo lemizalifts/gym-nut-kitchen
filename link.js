@@ -59,7 +59,7 @@ const EXP = { start: "new", lt1: "new", "1to3": "int", "3plus": "adv" }, SEX = {
 /* s: the training app's settings. Only the answers it really has. */
 function fromGym(s, heightIn) {
   const out = {}, n = v => +v > 0 && isFinite(v) ? +v : null; if (!s || typeof s !== "object") return out;
-  if (Array.isArray(s.goals) && s.goals.length) out.goal = GOAL(s.goals);
+  if (Array.isArray(s.goals)) out.goal = GOAL(s.goals);
   if (typeof s.gender === "string" && s.gender) out.sex = SEX[s.gender] || "x";
   const cm = heightIn(s.height); if (cm) out.cm = cm;
   if (Object.hasOwn(EXP, s.exp)) out.level = EXP[s.exp];

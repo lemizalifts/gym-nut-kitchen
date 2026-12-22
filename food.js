@@ -67,7 +67,17 @@ function shopping(plans, recipeOf) {
   const pots = new Map(), out = new Map(), add = (i, g) => { const k = i.food || i.name.toLowerCase(), x = out.get(k) || { key: k, name: i.name, g: 0 }; x.g += g; out.set(k, x); };
   for (const p of plans) { const r = recipeOf(p.food); if (r && r.serves && r.items.length) pots.set(r, (pots.get(r) || 0) + 1); else add(p, p.g); }
   for (const [r, n] of pots) for (const i of r.items) add(i, i.g * Math.ceil(n / r.serves));
-  return [...out.values()].map(x => Object.assign(x, { g: Math.round(x.g) })).sort((a, b) => a.name.localeCompare(b.name));
+  return [...out.values()].map(x => Object.assign(x, { g: Math.max(1, Math.round(x.g)) })).sort((a, b) => a.name.localeCompare(b.name));
 }
-globalThis.Food = { shopping,  NUTS, numIn, forGrams, total, share, search, fromUsda, iso, addDays, ageOn };
+/* The list with what the person has already. got[key] = { ids, spare, day }: the plans that a tick covered, and the portions of
+   each recipe that were left over in the pot. So a half-eaten pot is not asked for again, and a new pot is. */
+const potsFor = (plans, recipeOf) => { const n = {}; for (const p of plans) { const r = recipeOf(p.food); if (r && r.serves) n[p.food] = (n[p.food] || 0) + 1; } return n; };
+function uncovered(plans, tick) { const spare = Object.assign({}, tick?.spare); return !tick ? plans : plans.filter(p => !tick.ids.includes(p.id) && !(spare[p.food] > 0 && spare[p.food]--)); }
+const toBuy = (plans, recipeOf, got) => shopping(plans, recipeOf).map(x => { const left = got[x.key] && shopping(uncovered(plans, got[x.key]), recipeOf).find(y => y.key === x.key); return left || Object.assign(x, { has: !!got[x.key] }); });
+function tickOff(plans, recipeOf, old, day) {
+  const spare = Object.assign({}, old?.spare), n = potsFor(plans.filter(p => !old?.ids.includes(p.id)), recipeOf);
+  for (const id in n) { const s = recipeOf(id).serves, need = n[id] - (spare[id] || 0); spare[id] = need > 0 ? Math.ceil(need / s) * s - need : -need; }
+  return { ids: [...new Set([...(old?.ids || []), ...plans.map(p => p.id)])], spare, day };
+}
+globalThis.Food = { shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, fromUsda, iso, addDays, ageOn };
 })();

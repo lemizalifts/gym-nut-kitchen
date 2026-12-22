@@ -324,26 +324,29 @@ async function editRecipe(old) {
 }
 
 /* ---- shopping list ----
-   got: what the person has, with the grams it was ticked for: a plan that needs more later brings the food back. A tick ends
-   after 7 days, so next week's plan starts fresh. Ticks and own things stay on this device. */
+   Ticks and own things stay on this device. After 7 days, food left in a pot no longer counts, and a tick on an own thing ends. */
 const week = () => plans().filter(x => x.day >= today() && x.day <= addDays(today(), 6));
+function readBag() {
+  const s = Store.get("shop", {}), got = {}, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d), old = d => addDays(d, 7) <= today();
+  for (const [k, t] of Object.entries(s.got || {})) if (t && isDay(t.day) && Array.isArray(t.ids) && addDays(t.day, 90) > today()) got[k] = { ids: t.ids, day: t.day, spare: old(t.day) ? {} : Object.assign({}, t.spare) };
+  return { got, own: (Array.isArray(s.own) ? s.own : []).filter(x => x && typeof x.name === "string").map(x => ({ name: x.name, day: isDay(x.day) && !old(x.day) ? x.day : "" })) };
+}
 function shop() {
-  const bag = Object.assign({ got: {}, own: [] }, Store.get("shop", {})), save = () => Store.set("shop", bag);
-  for (const k in bag.got) if (addDays(bag.got[k].day, 7) <= today()) delete bag.got[k];
-  const xs = week(), list = Food.shopping(xs, id => { const r = Store.find("meals", id); return r && !r.gone ? r : null; });
-  const has = x => (bag.got[x.key]?.g || 0) >= x.g, grams = g => g >= 1000 ? fmt(Math.round(g / 10) / 100) + " kg" : fmt(g) + " g";
-  const p = plan(), a = p && planKcal() ? aimOf(p) : null, days = new Set(xs.map(x => x.day)).size, prot = total(xs).p;
+  const bag = readBag(), save = () => Store.set("shop", bag), xs = week(), recipeOf = id => { const r = Store.find("meals", id); return r && !r.gone ? r : null; };
+  let list = []; const grams = g => g >= 1000 ? fmt(Math.round(g / 10) / 100) + " kg" : fmt(g) + " g";
+  // today can be half eaten, so the protein is worked out from the days after it
+  const p = plan(), a = p && planKcal() ? aimOf(p) : null, later = xs.filter(x => x.day > today()), days = new Set(later.map(x => x.day)).size, t = total(later);
   open(`${head("Shopping list")}<p class="mut">${xs.length ? "For the meals planned from today to " + esc(dayName(addDays(today(), 6))) + ". Weights are as you typed them in the recipe." : "No meals are planned for the next 7 days."}</p><div id="shopL"></div>
-    <form id="f" novalidate><label for="own" style="margin-top:14px">Add your own<input class="in" id="own" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Milk"></label><div class="row"><button class="btn alt" type="button" id="send">Share</button><button class="btn">Add</button></div></form>
-    ${a && days && prot != null ? `<p class="mut" style="margin-top:12px">These meals give about ${fmt(Math.round(prot / days))} g of protein on each day you planned. Your plan is ${fmt(a.prot)} g a day, from all your meals.</p>` : ""}`);
-  const draw = () => { const had = nameOf(document.activeElement);
-    $("shopL").innerHTML = `<ul class="list">${list.map((x, i) => `<li><label class="tick item"><input type="checkbox" id="b${i}" data-i="${i}" ${has(x) ? "checked" : ""}><span><b>${esc(x.name)}</b></span><span class="k">${grams(x.g)}</span></label></li>`).join("")}${bag.own.map((x, i) => `<li><label class="tick item"><input type="checkbox" id="o${i}" data-o="${i}" ${x.got ? "checked" : ""}><span><b>${esc(x.name)}</b></span></label><button class="sq" type="button" data-rm="${i}" aria-label="Remove ${esc(x.name)}">×</button></li>`).join("")}</ul>`; focusOn(had); };
+    <form id="f" novalidate><label for="own" style="margin-top:14px">Add your own<input class="in" id="own" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Milk"></label><p class="mut" id="shopSay" role="status" style="margin-top:8px"></p><div class="row"><button class="btn alt" type="button" id="send">Share</button><button class="btn">Add</button></div></form>
+    ${a && days && t.p != null ? `<p class="mut" style="margin-top:12px">The meals planned after today give about ${fmt(Math.round(t.p / days))}${plus(t, "p")} g of protein a day on average. Your plan is ${fmt(a.prot)} g a day, from all your meals.</p>` : ""}`);
+  const draw = () => { const had = nameOf(document.activeElement); list = Food.toBuy(xs, recipeOf, bag.got);
+    $("shopL").innerHTML = `<ul class="list">${list.map((x, i) => `<li><label class="tick item"><input type="checkbox" id="b${i}" data-i="${i}" ${x.has ? "checked" : ""}><span><b>${esc(x.name)}</b></span><span class="k">${grams(x.g)}</span></label></li>`).join("")}${bag.own.map((x, i) => `<li><label class="tick item"><input type="checkbox" id="o${i}" data-o="${i}" ${x.day ? "checked" : ""}><span><b>${esc(x.name)}</b></span></label><button class="sq" type="button" data-rm="${i}" aria-label="Remove ${esc(x.name)}">×</button></li>`).join("")}</ul>`; focusOn(had); };
   draw();
-  $("shopL").onchange = e => { const { i, o } = e.target.dataset; if (i != null) { const x = list[i]; if (e.target.checked) bag.got[x.key] = { g: x.g, day: today() }; else delete bag.got[x.key]; } else bag.own[o].got = e.target.checked; save(); };
+  $("shopL").onchange = e => { const { i, o } = e.target.dataset, on = e.target.checked; if (i != null) { const k = list[i].key; if (on) bag.got[k] = Food.tickOff(xs, recipeOf, bag.got[k], today()); else delete bag.got[k]; } else bag.own[o].day = on ? today() : ""; save(); draw(); };
   $("shopL").onclick = e => { const b = e.target.closest("[data-rm]"); if (b) { bag.own.splice(+b.dataset.rm, 1); save(); draw(); $("own").focus(); } };
-  $("f").onsubmit = e => { e.preventDefault(); const name = $("own").value.trim(); if (!name) return $("own").focus(); bag.own.push({ name, got: false }); save(); $("own").value = ""; draw(); };
-  $("send").onclick = async () => { const text = [...list.filter(x => !has(x)).map(x => `${x.name}, ${grams(x.g)}`), ...bag.own.filter(x => !x.got).map(x => x.name)].join("\n"); if (!text) return toast("Nothing left to buy.");
-    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast("List copied."); } } catch (e) { if (e.name !== "AbortError") toast("This browser cannot share the list."); } };
+  $("f").onsubmit = e => { e.preventDefault(); const name = $("own").value.trim(); if (!name) return $("own").focus(); bag.own.push({ name, day: "" }); save(); $("own").value = ""; draw(); };
+  $("send").onclick = async () => { const say = m => { if ($("shopSay")) $("shopSay").textContent = m; }, text = [...list.filter(x => !x.has).map(x => `${x.name}, ${grams(x.g)}`), ...bag.own.filter(x => !x.day).map(x => x.name)].join("\n"); if (!text) return say("Nothing left to buy.");
+    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); say("List copied."); } } catch (e) { if (e.name !== "AbortError") say("This browser cannot share the list."); } };
 }
 
 /* ---- the plan's windows ---- */

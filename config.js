@@ -3,7 +3,14 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.1.0",
+  version: "0.2.0",
+  // What is new, newest first: version, day, what changed for the person.
+  notes: [
+    ["0.2.0", "2026-12-22", ["Both apps share your numbers: type food, weight or water once, and see it in the Training app too. Tap Link both apps on Today.", "Your calorie plan starts from your own logged days when you have them, and corrects itself.", "New on Me: dark mode, text size, weight in kg, lb or stone, an Update button, feedback, export and delete.", "A new phone finds the sheet you already have."]],
+    ["0.1.0", "2026-12-22", ["The first version: food log, barcodes, branded foods, recipes, planned meals, shopping list, vitamins and minerals, cheap protein, calorie plan."]]
+  ],
+  // The gym app's feedback form: when, version, screen, kind, note, name (never filled in).
+  form: { id: "1FAIpQLSfzVc8FYSiKZl-bFrOnYT1WsoNK8iX-BRED4ZkWodRGW04Zew", entries: ["entry.1533243561", "entry.432235491", "entry.1113937583", "entry.866719734", "entry.843062622", "entry.192226022"] },
   // Public by design (not a secret). The same Google client as the gym app, so both apps can open the same sheet.
   clientId: "540297267904-dg1ugvr07lucp8d33gu139k73srqg3tl.apps.googleusercontent.com",
   redirectUri: "https://lemizalifts.github.io/gym-nut-kitchen/"

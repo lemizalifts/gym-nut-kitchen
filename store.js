@@ -25,11 +25,14 @@ const TABS = {
   weights: { title: "Kitchen weights", cols: ["id", "day", "kg", "gone", "at"], head: ["Id", "Date", "Body weight kg", "Deleted", "Saved at"] },
   plans: { title: "Kitchen plan", cols: ["id", "day", "goal", "sex", "cm", "level", "days", "mins", "act", "burn", "kcal", "gone", "at"],
     head: ["Id", "Date", "Goal", "Sex", "Height cm", "Lifting", "Sessions a week", "Minutes", "Daily work", "Measured burn kcal", "Calories a day", "Deleted", "Saved at"] },
-  prices: { title: "Kitchen prices", cols: ["id", "name", "pay", "g", "p", "kcal", "food", "gone", "at"], head: ["Id", "Food", "Price £", "Pack g", "Protein per 100 g", "Calories per 100 g", "Food id", "Deleted", "Saved at"] }
+  prices: { title: "Kitchen prices", cols: ["id", "name", "pay", "g", "p", "kcal", "food", "gone", "at"], head: ["Id", "Food", "Price £", "Pack g", "Protein per 100 g", "Calories per 100 g", "Food id", "Deleted", "Saved at"] },
+  // what the training app's cells held when this app last looked, see link.js
+  days: { title: "Kitchen days", cols: ["id", "day", ...Link.KEYS, "typed", "since", "start", "gone", "at"], head: ["Id", "Date", "Body weight kg", "Calories kcal", "Protein g", "Carbs g", "Fat g", "Fibre g", "Water L", "Typed in the Training app", "Typed at", "First day of the block", "Deleted", "Saved at"] }
 };
-const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code", "steps", "goal", "sex", "level", "act"]);
+const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code", "steps", "goal", "sex", "level", "act", "typed", "start"]);
 const MEAL_ITEM = ["name", "g", "kcal", "p", "c", "f", "fib", "src", "food"];
-const text = v => typeof v === "string" || typeof v === "number" ? String(v) : "";
+// Google refuses a whole save when one cell is too long, so a pasted page or a broken emoji must not get that far.
+const text = (v, max = 300) => { const s = typeof v === "string" || typeof v === "number" ? String(v) : ""; return (s.length > max ? [...s].slice(0, max).join("") : s).replace(/[\ud800-\udfff]/gu, ""); };
 const number = v => v === "" || (typeof v !== "number" && typeof v !== "string") || !isFinite(+v) ? null : +v;
 // A date a person typed in Google Sheets comes back as a day count from 30 Dec 1899.
 const dayOf = v => typeof v === "number" ? !(v > 0 && v < 1e5) ? "" : new Date((Math.floor(v) - 25569) * 864e5).toISOString().slice(0, 10) : text(v).replace(/^(\d\d?)\/(\d\d?)\/(\d{4})$/, (_, d, m, y) => `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`);
@@ -39,8 +42,8 @@ function clean(kind, raw) {
   const x = {};
   for (const c of TABS[kind].cols) {
     const v = raw[c];
-    x[c] = c === "gone" ? v === true || v === "yes" : c === "day" ? dayOf(v) : TEXT.has(c) ? text(v)
-      : c === "items" ? (Array.isArray(v) ? v : []).filter(i => i && typeof i === "object").map(i => Object.fromEntries(MEAL_ITEM.map(k => [k, TEXT.has(k) ? text(i[k]) : number(i[k])]))).filter(i => i.g > 0)
+    x[c] = c === "gone" ? v === true || v === "yes" : c === "day" ? dayOf(v) : TEXT.has(c) ? text(v, c === "steps" ? 2000 : 300)
+      : c === "items" ? (Array.isArray(v) ? v : []).filter(i => i && typeof i === "object").slice(0, 100).map(i => Object.fromEntries(MEAL_ITEM.map(k => [k, TEXT.has(k) ? text(i[k]) : number(i[k])]))).filter(i => i.g > 0)
       : c === "serves" ? Number.isInteger(number(v)) && v >= 1 && v <= 50 ? +v : null : c === "cooked" ? number(v) >= 1 ? +v : null
       : number(v);
   }
@@ -62,7 +65,7 @@ const list = kind => [...data[kind].values()].filter(x => !x.gone);
 let db = null, full = false, saving = 0, started = false;
 const waiting = new Map();   // "kind|id|at" -> { kind, x }
 const keyOf = q => q.kind + "|" + q.x.id + "|" + q.x.at;
-const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 3); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onblocked = () => say("blocked"); r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); if (state.code === "blocked") say(""); ok(r.result); }; r.onerror = () => no(r.error); });
+const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 4); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onblocked = () => say("blocked"); r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); if (state.code === "blocked") say(""); ok(r.result); }; r.onerror = () => no(r.error); });
 const done = tx => new Promise((ok, no) => { tx.oncomplete = () => ok(); tx.onerror = tx.onabort = () => no(tx.error); });
 const all = store => new Promise((ok, no) => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 async function keep(items, changes, sent = []) {
@@ -101,6 +104,7 @@ function put(kind, items) {
   for (const q of changes) { data[kind].set(q.x.id, q.x); waiting.set(keyOf(q), q); }
   onChange();
   keep(changes, changes).then(() => { tell({ changes }); if (full) onChange(); return sync(); });
+  if (linked()) linkSoon();
   return changes.map(q => q.x);
 }
 
@@ -111,9 +115,11 @@ function signIn() {
   const p = new URLSearchParams({ client_id: CFG.clientId, redirect_uri: CFG.redirectUri, response_type: "token", scope: "https://www.googleapis.com/auth/drive.file", state: n });
   location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + p);
 }
+let refused = false;
 function readRedirect() {
   if (!/access_token=|error=/.test(location.hash)) return;
   const p = new URLSearchParams(location.hash.slice(1)), st = get("authstate", {}); del("authstate");
+  refused = !p.get("access_token");
   if (st.n && p.get("state") === st.n && p.get("access_token")) set("auth", { token: p.get("access_token"), exp: Date.now() + (+p.get("expires_in") || 3600) * 1000 });
   history.replaceState(null, "", location.pathname + (st.hash || "#today"));
 }
@@ -124,15 +130,25 @@ async function signOut() {
   tell({ out: true }); location.reload();
 }
 
+/* Removes this app's tabs from the sheet, then everything on this device. The person's other tabs stay. */
+async function wipe() {
+  if (busy) await busy;
+  try {
+    const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)"))).sheets.map(s => s.properties.sheetId), mine = kinds.map(tabNo).filter(n => have.includes(n));
+    if (mine.length) await call("POST", sheetUrl(":batchUpdate"), { requests: [...(mine.length === have.length ? [{ addSheet: { properties: { title: "Sheet1" } } }] : []), ...mine.map(sheetId => ({ deleteSheet: { sheetId } }))] });   // a file must keep one tab
+  } catch (e) { say(e.code || "http", e.msg); return false; }
+  await signOut(); return true;
+}
+
 /* ---- the sheet ---- */
 async function call(method, url, body) {
   const t = token(); if (!t) throw { code: "auth" };
   let r;
   try { r = await fetch(url, { method, headers: { Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(method === "GET" ? 60000 : 20000) }); }
   catch (_) { throw { code: "offline" }; }
+  // a Wi-Fi login page answers with a web page, also with status 401 or 403: that is no signal, and no reason to sign out
+  if (!/json/i.test(r.headers.get("content-type") || "")) throw { code: r.ok || [401, 403].includes(r.status) || r.status >= 500 ? "offline" : "http", msg: "HTTP " + r.status };
   if (r.status === 401) { del("auth"); throw { code: "auth" }; }
-  // a Wi-Fi login page answers with a web page and status 200: that is no signal
-  if (!/json/i.test(r.headers.get("content-type") || "")) throw { code: r.ok || r.status >= 500 ? "offline" : "http", msg: "HTTP " + r.status };
   const j = await r.json().catch(() => null);
   if (!r.ok) throw { code: r.status === 403 || r.status === 404 ? "noaccess" : r.status === 429 || r.status >= 500 ? "busy" : "http", msg: j?.error?.message || "HTTP " + r.status };
   if (!j) throw { code: "offline" };   // the answer was cut off
@@ -150,23 +166,54 @@ const ranges = rows => kinds.map(k => "ranges=" + encodeURIComponent(at(k, "A1:"
 const readTabs = async rows => (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ranges(rows)))).valueRanges.map(v => v.values || []);
 /* The gym app's own tabs, only read: the morning weights (Daily, column I) and the calories it asks for (Targets). They are
    not ours, so when they cannot be read the food is still saved. A new training block empties Daily: weights read before stay. */
-let gymTabs = false, gymReads = 0;
-async function readGym() {
+let gymTabs = false, gymReads = 0, gymIds = {};
+async function readGym(both) {
   if (!gymTabs) return; const id = get("sheet"); gymReads++;
   try {
-    const [daily, targets] = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&ranges='Daily'!A1:I400&ranges='Targets'!A1:B30"))).valueRanges.map(v => v.values || []);
+    const ours = both ? ranges("") + "&" : "", got = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ours + "ranges='Daily'!A1:P400&ranges='Targets'!A1:B30" + (gymIds["App settings"] == null ? "" : "&ranges='App settings'!A1:C300")))).valueRanges.map(v => v.values || []);
     if (get("sheet") !== id) return;   // another sheet was connected meanwhile
+    if (both) await take(got.splice(0, kinds.length));
+    const [daily, targets, answers = []] = got;
     const top = daily.findIndex(r => r[0] === "Date" && /^BW/.test(r[8])), kg = get("gymkg", {}), from = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
     if (top >= 0) for (const r of daily.slice(top + 1)) { const d = dayOf(r[0]), v = number(r[8] ?? ""); if (/^\d{4}-/.test(d)) { if (v >= 25 && v <= 350) kg[d] = v; else delete kg[d]; } }
     for (const d in kg) if (d < from) delete kg[d];
     set("gymkg", kg); set("gymkcal", number((targets.find(r => /^Calorie target, now/.test(r[0])) || [])[1] ?? ""));
-    onChange();
-  } catch (e) { if (!e || !e.code) throw e; } finally { gymReads--; }
+    onChange(); return { daily, answers };
+  } catch (e) { if (both || !e || !e.code) throw e; } finally { gymReads--; }
 }
+/* ---- the link with the training app ----
+   Off until the person turns it on. The cells and our note of them go in one request, so they can never disagree. */
+let hooks = null, linkT = 0;
+const linked = () => !!get("sheet") && (get("link") === get("sheet") || (get("link") !== "no" && data.days.size > 0));
+const linkSoon = (ms = 4000) => { clearTimeout(linkT); linkT = setTimeout(() => { linkT = 0; sync(true); }, ms); };
+const cellOf = v => ({ userEnteredValue: v == null || v === "" ? {} : typeof v === "number" ? { numberValue: v } : { stringValue: String(v) } });
+async function link() {
+  const id = get("sheet"); let p, set3;
+  // Ours is saved first. Then both apps' tabs are read again in one answer, so nothing slow stands between that read and the write.
+  for (let i = 0; ; i++) {
+    const g = await readGym(true), sheet = g && Link.read(g.daily, dayOf); if (!sheet || !hooks) return;
+    p = Link.plan(sheet, d => data.days.get(Link.id(d)), hooks.have, hooks.today(), Date.now());
+    if (p.adopt.length) hooks.adopt(p.adopt);
+    set3 = g.answers.length ? hooks.answers(g.answers) : { rows: [] };
+    if (!p.adopt.length && !waiting.size) break;
+    if (i === 3) return linkSoon();   // the person is still typing
+    await send();
+  }
+  if (get("sheet") !== id) return;
+  const cells = (sheetId, rowIndex, columnIndex, row) => ({ updateCells: { start: { sheetId, rowIndex, columnIndex }, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }), more = (sheetId, rows) => ({ appendCells: { sheetId, fields: "userEnteredValue", rows: rows.map(r => ({ values: r.map(cellOf) })) } });
+  const recs = p.recs.map(r => clean("days", Object.assign({ gone: false, at: Math.max(Date.now(), (data.days.get(r.id)?.at || 0) + 1) }, r))).filter(Boolean);
+  const requests = [...p.writes.map(w => cells(gymIds.Daily, w.row, w.col, [w.v])), ...recs.length ? [more(tabNo("days"), recs.map(r => toRow("days", r)))] : [], ...set3.rows.map(s => s.row == null ? more(gymIds["App settings"], [s.cells]) : cells(gymIds["App settings"], s.row, 0, s.cells))];
+  if (requests.length) await call("POST", sheetUrl(":batchUpdate"), { requests });
+  if (set3.saw) set("gymsaw", set3.saw);
+  if (recs.length) { merge("days", recs); await keep(recs.map(x => ({ kind: "days", x })), []); }
+  set("linked", Date.now()); onChange();
+}
+const setLink = on => { set("link", on ? get("sheet") : "no"); onChange(); return on ? sync(true) : Promise.resolve(true); };
 let ready = "";   // the sheet id whose tabs were found since the app opened
 async function openTabs() {
   const id = get("sheet"); if (ready === id) return;
   const look = async () => { const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)"))).sheets.map(s => s.properties);
+    gymIds = Object.fromEntries(["Daily", "Targets", "App settings"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
     gymTabs = ["Daily", "Targets"].every(t => have.some(s => s.title === t));
     for (const k of kinds) titles[k] = (have.find(s => s.sheetId === tabNo(k)) || {}).title || TABS[k].title;
     return kinds.filter(k => !have.some(s => s.title === titles[k])); };
@@ -181,8 +228,9 @@ async function openTabs() {
 function checkHeads(tabs) {
   kinds.forEach((k, i) => { if (TABS[k].head.some((h, c) => (tabs[i][0] || [])[c] !== h)) throw { code: "http", msg: `The headings of the "${titles[k]}" tab were changed. Put them back with File, Version history in Google Sheets.` }; });
 }
-async function load() {
-  const tabs = await readTabs(""); checkHeads(tabs);
+async function load() { await take(await readTabs("")); }
+async function take(tabs) {
+  checkHeads(tabs);
   const fresh = kinds.flatMap((k, i) => merge(k, tabs[i].slice(1).map(r => fromRow(k, r))).map(x => ({ kind: k, x })));
   if (fresh.length) await keep(fresh, []);
 }
@@ -211,9 +259,11 @@ function sync(read) {
     try {
       await openTabs();
       await send();   // first: a slow read must not hold back a save
-      if (read) await load();
+      if (read && !(linked() && gymTabs && hooks)) await load();
+      if (read) { clearTimeout(linkT); linkT = 0; }
+      if (read && linked() && gymTabs) await link();
+      else if (read) readGym();   // not waited for: it must not hold back a save
       tries = 0; say("");
-      if (read) readGym();   // not waited for: it must not hold back a save
       return true;
     } catch (e) {
       if (!e || !e.code) throw e;
@@ -225,20 +275,27 @@ function sync(read) {
   })().finally(() => { busy = null; const next = again; again = ""; if (next) sync(next === "read"); });
   return busy;
 }
-/* Connect a sheet. When the sheet before it is gone, everything on this device is saved again in the new one. */
+/* The sheets that the two apps made or opened with this Google account. A new phone, or the Home Screen app on an iPhone,
+   does not know which sheet the person has: without this list it makes a second one. */
+async function mySheets() {
+  const q = "mimeType='application/vnd.google-apps.spreadsheet' and trashed=false";
+  const j = await call("GET", "https://www.googleapis.com/drive/v3/files?orderBy=modifiedTime%20desc&pageSize=50&fields=files(id,name)&q=" + encodeURIComponent(q));
+  return (j.files || []).filter(f => sheetIdOf(f.id) && !/backup/i.test(f.name)).slice(0, 6);
+}
+/* Connect a sheet. When the sheet before it is gone, or with take, everything on this device is saved again in the new one. */
 let joining = 0;   // a sheet is being connected
-const join = f => async id => { joining++; try { return await f(id); } finally { joining--; } };
-const useSheet = join(async id => {
-  const was = get("sheet"), lost = state.code === "noaccess"; clearTimeout(timer); if (busy) await busy;
+const join = f => async (...a) => { joining++; try { return await f(...a); } finally { joining--; } };
+const useSheet = join(async (id, take) => {
+  const was = get("sheet"), lost = take || state.code === "noaccess"; clearTimeout(timer); if (busy) await busy;
   if (was && was !== id && !lost && !await sync()) return false;   // changes that wait for the old sheet go there first
   set("sheet", id); ready = "";
   try { await openTabs(); checkHeads(await readTabs("1")); }
   catch (e) {
     if (!e || !e.code) throw e;
-    if (e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
+    if (take || e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
     say(e.code, e.msg); return false;
   }
-  if (was !== id) { del("gymkg"); del("gymkcal"); }
+  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "link"]) del(k); data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
     else { for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
@@ -246,9 +303,12 @@ const useSheet = join(async id => {
   state = { code: "" };
   return sync(true);
 });
-const newSheet = join(async () => {
-  try { const j = await call("POST", API, { properties: { title: CFG.name } }); return await useSheet(j.spreadsheetId); }
+let making = false;   // five quick taps must not make five sheets
+const newSheet = join(async take => {
+  if (making) return false; making = true;
+  try { const j = await call("POST", API, { properties: { title: CFG.name } }); return await useSheet(j.spreadsheetId, take); }
   catch (e) { say(e.code || "http", e.msg); return false; }
+  finally { making = false; }
 });
 addEventListener("online", () => sync(true));
 
@@ -256,6 +316,7 @@ async function start() {
   try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
   readRedirect(); started = true;
 }
-globalThis.Store = { get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, sheetIdOf, gymSheet, useSheet, newSheet, sync,
-  get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
+globalThis.Store = { get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+  link: setLink, linkSoon, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
+  get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

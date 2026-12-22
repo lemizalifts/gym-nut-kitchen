@@ -1,13 +1,13 @@
 /* Screens. Food (maths) and Store (data) hold everything that is not on the screen. */
 (() => {
 "use strict";
-const CFG = KITCHEN, { numIn, forGrams, total, share, search, fromUsda, iso, addDays, ageOn } = Food;
+const CFG = KITCHEN, { numIn, forGrams, total, share, search, fromRow, iso, addDays, ageOn } = Food;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const MEALS = ["Breakfast", "Lunch", "Dinner", "Snacks"], TITLES = { today: "Today", food: "Food", meals: "Meals", me: "Me" };
 const today = () => iso(new Date());
 const fmt = v => typeof v === "number" && isFinite(v) ? v.toLocaleString("en-GB") : "–";
-let day = today(), route = "today", meal = "", q = "", usda = null;
+let day = today(), route = "today", meal = "", q = "", generic = null;
 
 /* Age: nobody under 13, and 13 to 17 with a parent's or guardian's yes, as in the gym app. Under 18, calorie numbers are
    off until the person turns them on. */
@@ -43,25 +43,26 @@ function measured(p) {
   return Plan.measure(weights(), food, today(), Plan.guess(p, kgToday(), age()).rmr);
 }
 const isDue = p => addDays(p.day, Plan.EVERY) <= today() && kgToday() != null;
-const gramsText = x => fmt(x.g) + " g";
+/* Calories typed with no food behind them. The row needs grams, so it has 1, and the screens show the words. */
+const QUICK = "Quick add", gramsText = x => x.src === QUICK ? QUICK : fmt(x.g) + " g";
 const kcalText = x => numbers() && x.kcal != null ? `<span class="k">${fmt(x.kcal)} kcal</span>` : "";
 
 /* ---- foods ---- */
 const own = () => Store.list("foods").map(x => Object.assign({}, x, { own: 1, src: x.src || "My food" }));
-async function loadUsda() { if (usda) return; try { usda = (await (await fetch("foods.json")).json()).map(fromUsda); } catch (_) { return; } if (route === "food") results(); }
+async function loadGeneric() { if (generic) return; try { generic = (await (await fetch("foods.json")).json()).map(fromRow); } catch (_) { return; } if (route === "food") results(); }
 /* The last different foods, newest first. The values per 100 g come from the food itself when it is still there. */
 function recent() {
   const seen = new Set(), all = own(), out = [];
   for (const x of Store.list("log").sort((a, b) => b.at - a.at)) {
     if (seen.has(x.food) || !x.food) continue; seen.add(x.food);
-    const f = all.find(y => y.id === x.food) || (usda || []).find(y => y.id === x.food);
+    const f = all.find(y => y.id === x.food) || (generic || []).find(y => y.id === x.food);
     if (f) out.push(Object.assign({}, f, { lastG: x.g }));
     if (out.length === 20) break;
   }
   return out;
 }
 const foodRow = f => `<li><button class="item" type="button" data-act="pick" data-id="${esc(f.id)}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · per 100 g</span></span>${kcalText(f)}</button>${f.own ? `<button class="link" type="button" data-act="foodedit" data-id="${esc(f.id)}" aria-label="Edit ${esc(f.name)}">Edit</button>` : ""}</li>`;
-const findFood = id => own().find(f => f.id === id) || (usda || []).find(f => f.id === id) || brands.list.find(f => f.id === id);
+const findFood = id => own().find(f => f.id === id) || (generic || []).find(f => f.id === id) || brands.list.find(f => f.id === id);
 let brands = { q: "", list: [], say: "" };
 async function findBrands() {
   const text = q.trim(); if (!text || (brands.busy && brands.q === text)) return; const mine = brands = { q: text, list: [], say: "Searching…", busy: 1 }; let next; results();
@@ -78,7 +79,7 @@ const VIEWS = {
     const items = onDay(day), t = total(items), planned = plans().filter(x => x.day === day), water = glasses(day).length;
     return `<div class="cols"><section class="card dots side"><div class="day"><button class="sq" type="button" data-act="day" data-n="-1" aria-label="Day before">‹</button><h2>${esc(dayName(day))}</h2><button class="sq" type="button" data-act="day" data-n="1" aria-label="Day after" ${day >= today() ? "disabled style=\"opacity:.35\"" : ""}>›</button></div>
       ${!items.length ? `<p class="mut" style="margin-top:12px">No food logged for this day.</p>` : numbers() ? `<div class="big">${fmt(t.kcal)}${plus(t, "kcal")} <small>kcal eaten</small></div>${planKcal() ? `<p class="mut" style="margin-top:4px">Your plan is about ${fmt(planKcal())} kcal a day.</p>` : ""}${tiles(t)}` : `<p style="margin-top:12px">${items.length} food${items.length > 1 ? "s" : ""} logged.</p>`}
-      <button class="btn full" type="button" data-act="add" data-meal="${day === today() ? mealNow() : "Breakfast"}" style="margin-top:14px">Log a meal</button>${!items.length && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-top:12px">Copy the day before</button>` : ""}${planKcal() && items.length ? `<label class="tick" style="margin-top:8px"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}</section>
+      <button class="btn full" type="button" data-act="add" data-meal="${day === today() ? mealNow() : "Breakfast"}" style="margin-top:14px">Log a meal</button>${!items.length && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-top:12px">Copy the day before</button>` : ""}${items.length && age() >= 19 && numbers() ? `<button class="link" type="button" data-act="micro" style="margin-top:8px">Vitamins and minerals</button>` : ""}${planKcal() && items.length ? `<label class="tick" style="margin-top:8px"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}</section>
       <div>${MEALS.map(m => { const xs = items.filter(x => x.meal === m); return `<section class="card" aria-label="${m}"><div class="mh"><h2>${m}</h2>${xs.length && numbers() ? `<span class="k">${fmt(total(xs).kcal)}${plus(total(xs), "kcal")} kcal</span>` : ""}<button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button></div>
         ${xs.length && numbers() ? proteinText(xs) : ""}${xs.length ? `<ul class="list">${xs.map(x => `<li><button class="item" type="button" data-act="entry" data-id="${esc(x.id)}"><span><b>${esc(x.name)}</b><span>${gramsText(x)}</span></span>${kcalText(x)}</button></li>`).join("")}</ul><button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}${planned.filter(x => x.meal === PLAN + m).map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}</section>`; }).join("")}
       <section class="card" aria-label="Water"><div class="mh"><h2>Water</h2><span class="k">${water} glass${water === 1 ? "" : "es"}</span><button class="sq" type="button" data-act="water" data-n="-1" aria-label="One glass less" ${water ? "" : "aria-disabled=\"true\" style=\"opacity:.35\""}>−</button><button class="sq" type="button" data-act="water" data-n="1" aria-label="One glass more">+</button></div><p class="mut" style="margin-top:6px">${water ? fmt(water * GLASS / 1000) + " litres. " : ""}1 glass is ${GLASS} ml. Drink when you are thirsty.</p></section>
@@ -87,7 +88,7 @@ const VIEWS = {
   food() {
     return `<section class="card dots"><label for="q">Search food<input class="in" id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try chicken breast or oats" value="${esc(q)}"></label>
       <div class="chips" role="group" aria-label="Add to">${MEALS.map(m => `<button type="button" data-act="meal" data-meal="${m}" aria-pressed="${m === meal}">${m}</button>`).join("")}</div>
-      <p class="mut">Adding to ${esc(meal)}, ${esc(dayName(day))}.</p><button class="btn full" type="button" data-act="scan" style="margin-top:12px">Scan a barcode</button><button class="btn alt full" type="button" data-act="hand" style="margin-top:10px">Eating out? Use your hand</button></section><section class="card" id="res"></section>`;
+      <p class="mut">Adding to ${esc(meal)}, ${esc(dayName(day))}.</p><button class="btn full" type="button" data-act="scan" style="margin-top:12px">Scan a barcode</button><button class="btn alt full" type="button" data-act="hand" style="margin-top:10px">Eating out? Use your hand</button>${numbers() ? `<button class="btn alt full" type="button" data-act="quick" style="margin-top:10px">Quick add calories</button>` : ""}</section><section class="card" id="res"></section>`;
   },
   meals() {
     const all = Store.list("meals").sort((a, b) => a.name.localeCompare(b.name)), ms = all.filter(m => !m.serves), rs = all.filter(m => m.serves), next = plans().filter(x => x.day >= today());
@@ -105,14 +106,14 @@ const VIEWS = {
       ${age() >= 18 && numbers() ? planCard() : ""}<section class="card"><h2>Display</h2><label class="tick"><input type="checkbox" id="numbers" ${numbers() ? "checked" : ""}> Show calorie and nutrient numbers</label><p class="mut">When this is off, you can log your meals with no numbers on the screens.</p>
         <div id="guide" ${numbers() ? "" : "hidden"}>${age() >= 18 ? `<label for="protein" style="margin-top:14px">Protein guide for each meal (g), if you want one<input class="in" id="protein" inputmode="decimal" autocomplete="off" value="${Store.get("protein", 0) || ""}"></label><p class="err" id="protErr" role="alert"></p><p class="mut" style="margin-top:6px">A meal that reaches it turns green. 25 to 40 g suits most adults. It is only a guide: the total for the day counts more.</p>` : ""}</div></section>
       <section class="card"><h2>My data</h2><p>Sign out removes your meals from this device. Your sheet keeps them.</p><button class="btn alt full" type="button" data-act="signout" style="margin-top:12px">Sign out</button></section>
-      <p class="mut">${esc(CFG.name)} ${esc(CFG.version)}. Generic food data: USDA FoodData Central, SR Legacy. Branded food searches and barcodes go to <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, which gives its data under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. It gets the words or the number, and nothing about you or your meals.</p>`;
+      <p class="mut">${esc(CFG.name)} ${esc(CFG.version)}. Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded food searches and barcodes go to <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, which gives its data under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. It gets the words or the number, and nothing about you or your meals.</p>`;
   }
 };
 function results() {
   const el = $("res"); if (!el) return; const had = nameOf(document.activeElement);
-  const typed = q.trim(), list = typed ? search(own().concat(usda || []), typed) : recent();
+  const typed = q.trim(), list = typed ? search(own().concat(generic || []), typed) : recent();
   const saved = new Set(own().map(f => f.code)), found = brands.q === typed ? brands.list.filter(f => !saved.has(f.code)) : [];
-  el.innerHTML = `<h2>${typed ? "Results" : "Recent"}</h2>${list.length ? `<ul class="list">${list.map(foodRow).join("")}</ul>` : `<p>${!usda ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Try one word, or add it as your own food.` : "Foods you log show here."}</p>`}
+  el.innerHTML = `<h2>${typed ? "Results" : "Recent"}</h2>${list.length ? `<ul class="list">${list.map(foodRow).join("")}</ul>` : `<p>${!generic ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Try one word, or add it as your own food.` : "Foods you log show here."}</p>`}
     ${typed ? `<h2 style="margin-top:18px">Branded foods</h2>${found.length ? `<ul class="list">${found.map(foodRow).join("")}</ul>` : brands.q === typed ? `<p class="mut">${esc(brands.say || "The branded foods found are already in your foods.")}</p>` : ""}${brands.q === typed && (brands.busy || brands.list.length) ? "" : `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Search branded foods</button>`}` : ""}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
   focusOn(had);
@@ -134,7 +135,7 @@ function render(keepFocus) {
   $("top").innerHTML = `<img src="icons/mark.svg" alt=""><div><h1>${TITLES[route]}</h1><p>${esc(CFG.tagline)}</p></div>`;
   for (const a of $("tabs").children) if (a.hash === "#" + route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   $("view").innerHTML = VIEWS[route]();
-  if (route === "food") { results(); loadUsda(); }
+  if (route === "food") { results(); loadGeneric(); }
   banner();
   if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
 }
@@ -207,6 +208,21 @@ function hand() {
 }
 // Adds foods in one go, with one Undo for all of them.
 const addAll = (items, m, d) => { const made = Store.put("log", items.map(i => Object.assign({}, i, { day: d, meal: m }))); toast(`Added to ${m}.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); };
+function quick(x) {
+  const d = day, F = [["p", "Protein (g)", 500], ["c", "Carbs (g)", 1000], ["f", "Fat (g)", 500]]; let m = x ? x.meal : meal;
+  if (!numbers()) { open(`${head(x.name)}<form id="f">${mealChips(m)}<div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn">Save</button></div></form>`); }
+  else open(`${head(QUICK)}<p class="mut">For a meal when you know the calories, such as from a menu.</p><form id="f" novalidate><label for="qk" style="margin-top:10px">Calories (kcal)<input class="in" id="qk" inputmode="decimal" autocomplete="off" value="${x ? x.kcal ?? "" : ""}"></label><label for="qn" style="margin-top:12px">Name, if you want<input class="in" id="qn" maxlength="80" autocomplete="off" value="${x && x.name !== QUICK ? esc(x.name) : ""}"></label>
+    <div class="grid three">${F.map(([k, n]) => `<label for="q_${k}">${n}<input class="in" id="q_${k}" inputmode="decimal" autocomplete="off" value="${x ? x[k] ?? "" : ""}"></label>`).join("")}</div><p class="mut" style="margin-top:6px">Protein, carbs and fat can stay empty.</p>${mealChips(m)}<p class="err" id="fErr" role="alert"></p>
+    <div class="row">${x ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">${x ? "Save" : "Add"}</button></div></form>`);
+  pickMeal($("f"), v => { m = v; });
+  if (x) $("rm").onclick = () => { close(); Store.put("log", Object.assign({}, x, { gone: true })); toast("Deleted.", () => Store.put("log", Object.assign({}, x, { gone: false }))); };
+  $("f").onsubmit = e => { e.preventDefault(); if (!$("qk")) { close(); Store.put("log", Object.assign({}, x, { meal: m })); return toast("Saved."); }
+    const bad = (id, t) => { $("fErr").textContent = t; $(id).focus(); }, kcal = numIn($("qk").value), out = {};
+    if (!(kcal >= 1 && kcal <= 10000)) return bad("qk", "Calories: type a number from 1 to 10,000.");
+    for (const [k, n, max] of F) { const t = $("q_" + k).value.trim(); out[k] = t ? numIn(t) : null; if (t && !(out[k] <= max && out[k] != null)) return bad("q_" + k, `${n.split(" (")[0]}: type a number up to ${fmt(max)}, or leave it empty.`); }
+    const row = Object.assign({}, x, { name: $("qn").value.trim() || QUICK, src: QUICK, food: "", g: 1, kcal: Math.round(kcal), fib: null }, out);
+    close(); if (x) { Store.put("log", Object.assign(row, { meal: m })); toast("Saved."); } else addAll([row], m, d); };
+}
 /* ---- barcode ---- */
 let stopScan = null;
 function scan() {
@@ -226,7 +242,7 @@ async function lookUp(code) {
 }
 // An entry keeps its own values, so a later change to a food does not change past days. Per 100 g is worked back from them.
 const perHundred = x => Object.assign({ id: x.food, name: x.name, src: x.src }, Object.fromEntries(Food.NUTS.map(k => [k, x[k] == null ? null : x[k] * 100 / x.g])));
-function editEntry(id) { const x = Store.find("log", id); const f = x && findFood(x.food); if (x) amount(f && sameFood(f, x) ? f : perHundred(x), x); }
+function editEntry(id) { const x = Store.find("log", id); if (x && x.src === QUICK) return quick(x); const f = x && findFood(x.food); if (x) amount(f && sameFood(f, x) ? f : perHundred(x), x); }
 const sameFood = (f, x) => Food.NUTS.every(k => forGrams(f, x.g)[k] === x[k]);
 
 function editFood(food, start, back) {
@@ -294,7 +310,7 @@ function planAhead(r) {
     const first = from(); close(); const made = Store.put("log", Array.from({ length: n }, (_, i) => Object.assign(portion(r, 1), { day: addDays(first, i), meal: PLAN + m }))); toast(`Planned for ${n} day${n === 1 ? "" : "s"}.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); };
 }
 async function editRecipe(old) {
-  await loadUsda();   // with the food's own values, a new weight is as exact as adding the food again
+  await loadGeneric();   // with the food's own values, a new weight is as exact as adding the food again
   const id = old ? old.id : "new", per = i => { const f = findFood(i.food); return f && sameFood(f, i) ? f : perHundred(i); }, kept = drafts()[id];
   const s = kept || (old ? { name: old.name, serves: String(old.serves), cooked: String(old.cooked || ""), steps: old.steps, items: old.items.map(i => ({ f: per(i), g: String(i.g) })) } : { name: "", serves: "4", cooked: "", steps: "", items: [] });
   open(`${head(old ? "Change my recipe" : "Make a recipe")}<form id="f" novalidate><label for="rn">Name<input class="in" id="rn" maxlength="60" autocomplete="off" value="${esc(s.name)}"></label><label for="rs" style="margin-top:12px">How many portions it makes<input class="in" id="rs" inputmode="numeric" autocomplete="off" value="${esc(s.serves)}"></label>
@@ -308,7 +324,7 @@ async function editRecipe(old) {
   const parts = () => { const n = numIn($("rs").value); return Number.isInteger(n) && n >= 1 && n <= 50 ? n : 0; };
   const sum = () => { const xs = items().filter(Boolean), n = parts(); $("sum").innerHTML = xs.length && n && numbers() ? `<div class="big">${fmt(share(xs, 1 / n).kcal)} <small>kcal in one portion</small></div>${tiles(share(xs, 1 / n))}` : ""; };
   const rows = () => { $("ing").innerHTML = s.items.map((x, i) => `<li><label class="ing" for="g${i}"><span>${esc(x.f.name)}</span><input class="in" id="g${i}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(x.g)}" aria-label="Grams of ${esc(x.f.name)}"><span>g</span></label><button class="sq" type="button" data-x="${i}" aria-label="Take out ${esc(x.f.name)}">×</button></li>`).join(""); sum(); };
-  const find = () => { const t = $("iq")?.value.trim(); if (t == null) return; hits = t ? search(own().concat(usda || []), t).slice(0, 6) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)}</span></span><b aria-hidden="true">+</b></button></li>`).join("") || (t ? `<li><p class="mut">${usda ? "No food found. Add it on the Food screen first; this recipe stays here." : "Loading the food list…"}</p></li>` : ""); };
+  const find = () => { const t = $("iq")?.value.trim(); if (t == null) return; hits = t ? search(own().concat(generic || []), t).slice(0, 6) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)}</span></span><b aria-hidden="true">+</b></button></li>`).join("") || (t ? `<li><p class="mut">${generic ? "No food found. Add it on the Food screen first; this recipe stays here." : "Loading the food list…"}</p></li>` : ""); };
   rows();
   $("f").oninput = e => { if (e.target.dataset.i) s.items[e.target.dataset.i].g = e.target.value; if (e.target.id === "iq") find(); else sum(); keep(); };
   $("f").onclick = e => { const x = e.target.closest("[data-x]"), h = e.target.closest("[data-hit]");
@@ -321,6 +337,22 @@ async function editRecipe(old) {
     if (!name) return bad("rn", "Type a name."); if (!n) return bad("rs", "Portions: type a whole number from 1 to 50."); if (!xs.length) return bad("iq", "Add at least one food."); const w = xs.indexOf(null); if (w >= 0) return bad("g" + w, `${s.items[w].f.name}: type the grams.`);
     const c = $("rc").value.trim(), cooked = c ? numIn(c) : null; if (c && !(cooked >= 10 && cooked <= 50000)) return bad("rc", "Cooked weight: type it in grams (1.2 kg is 1200), or leave it empty.");
     const steps = $("rt").value.trim(); close(); setDraft(id); const [saved] = Store.put("meals", Object.assign({}, old, { name, items: xs, serves: n, cooked, steps })); recipe(saved.id); toast("Saved in Meals."); };
+}
+
+/* ---- vitamins and minerals ----
+   The 7 days before today: one day says little, because the body keeps a store of most of them. */
+let microTable = null;
+async function micro() {
+  open(`${head("Vitamins and minerals")}<p role="status">Loading…</p>`); const here = $("dlg").firstElementChild;
+  if (!microTable) try { microTable = await (await fetch("micro.json")).json(); } catch (_) { if (here.isConnected) $("dlg").querySelector("[role=status]").textContent = "The list did not load. Try again when you are online."; return; }
+  if (!here.isConnected || !$("dlg").open) return;
+  const ds = Array.from({ length: 7 }, (_, i) => addDays(today(), -i - 1)).filter(d => !partOf(d) && onDay(d).length), end = `<div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`;
+  if (!ds.length) return open(`${head("Vitamins and minerals")}<p>This looks at the 7 days before today. Log a full day, and look again tomorrow.</p>${end}`);
+  const m = Food.micros(ds.flatMap(onDay), ds.length, microTable, id => { const r = Store.find("meals", id); return r && r.serves ? r : null; }), sex = plan()?.sex, one = v => fmt(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
+  open(`${head("Vitamins and minerals")}<p class="mut">The average of ${ds.length === 1 ? "1 day" : ds.length + " days"} that you logged in the last week, beside the UK recommendation for adults${sex === "m" ? " (men)" : sex === "f" ? " (women)" : ""}.</p><p style="margin-top:8px">${m.known < .995 ? `The foods with figures are <b>${Math.round(m.known * 100)}%</b> of your calories. + means the real amount is higher.` : ""}</p>
+    <ul class="list">${m.list.map((x, i) => { const [name, unit] = Food.MICRO[i]; return `<li><span class="item"><span><b>${name}</b><span>${x.from.length ? "Most from: " + esc(x.from.join("; ")) : "No food with it was logged"}</span></span><span class="k">${one(x.v)}${x.part ? "+" : ""} of ${fmt(Food.microNeed(i, sex, age()))} ${unit}</span></span></li>`; }).join("")}</ul>
+    <p class="mut" style="margin-top:12px">These are estimates. A low number does not mean that you lack something, and only a blood test can show that. In pregnancy the needs are different.</p><p class="mut" style="margin-top:8px"><b>Vitamin D:</b> food alone seldom gives 10 µg. UK advice is to consider a daily 10 µg supplement in autumn and winter.</p>
+    <p class="mut" style="margin-top:8px">Figures: the UK government's food tables, then USDA. For USDA foods, the vitamins that US makers add are left out. Recommendations: <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/618167/government_dietary_recommendations.pdf" target="_blank" rel="noopener noreferrer">Public Health England, 2016</a>.</p>${end}`);
 }
 
 /* ---- shopping list ----
@@ -430,7 +462,7 @@ const ACT = {
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },
   entry(b) { editEntry(b.dataset.id); }, foodnew() { editFood(); }, foodedit(b) { editFood(findFood(b.dataset.id)); },
   savemeal(b) { saveMeal(b.dataset.meal); }, usemeal(b) { useMeal(b.dataset.id); }, close,
-  scan, hand, brands: findBrands,
+  scan, hand, quick() { quick(); }, brands: findBrands,
   copyday() { const xs = onDay(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   recipe(b) { recipe(b.dataset.id); }, newrecipe() { editRecipe(); },
   ate(b) { const x = Store.find("log", b.dataset.id); if (x && isPlan(x)) { const r = Store.find("meals", x.food), m = x.meal.slice(PLAN.length);   // a recipe that changed after the plan was made counts as it is now
@@ -438,7 +470,7 @@ const ACT = {
   unplan(b) { const x = Store.find("log", b.dataset.id); if (x) { Store.put("log", Object.assign({}, x, { gone: true })); focusOn(route === "today" ? `[data-act="add"][data-meal="${x.meal.slice(PLAN.length)}"]` : "[data-act=newrecipe]"); toast("Plan removed.", () => Store.put("log", Object.assign({}, x, { gone: false }))); } },
   water(b) { newDay(); if (+b.dataset.n > 0) Store.put("log", { day, meal: WATER, name: WATER, g: GLASS, kcal: 0, p: 0, c: 0, f: 0, fib: 0 }); else { const last = glasses(day).at(-1); if (last) Store.put("log", Object.assign({}, last, { gone: true })); }
     const n = glasses(day).length; $("say").textContent = `${n} glass${n === 1 ? "" : "es"} of water`; },
-  shop, weigh, checkin: checkIn, planedit() { editPlan(); },
+  micro, shop, weigh, checkin: checkIn, planedit() { editPlan(); },
   planstop() { const p = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { gone: true })); toast("Plan removed. Your meals stay.", () => Store.put("plans", Object.assign({}, p, { gone: false }))); },
   signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   async gymsheet() { if (await Store.useSheet(Store.gymSheet())) toast("Connected."); render(true); },

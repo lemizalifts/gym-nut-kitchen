@@ -67,7 +67,7 @@ textarea.in{height:auto;padding:10px 12px;font:inherit;font-size:16px}#dlgT:focu
 .pill{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px}.pill.got{background:var(--main)}
 .hand{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--soft)}.hand div{flex:1;min-width:0}.hand b,.hand span{display:block}.hand span{font-size:13px;color:var(--mut)}.hand output{min-width:34px;text-align:center;font:700 24px var(--num)}
 .chips button{max-width:100%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.grid .wide{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.grid.three{grid-template-columns:repeat(3,1fr);align-items:end}.grid .wide{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{min-height:44px;padding:0 14px;border:var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -100,5 +100,5 @@ dialog::backdrop{background:#13241A99}
   dialog{margin:auto;border-radius:14px}
   #toast{bottom:24px}
 }
-@media (hover:hover){.item:hover b{text-decoration:underline}.btn:hover{filter:brightness(1.05)}}
+@media (hover:hover){button.item:hover b{text-decoration:underline}.btn:hover{filter:brightness(1.05)}}
 @media (max-width:360px){.tiles{grid-template-columns:1fr 1fr}}

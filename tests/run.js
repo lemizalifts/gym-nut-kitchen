@@ -1,6 +1,6 @@
 /* node tests/run.js   No Google and no real sheet: the files are served from disk and Google Sheets is a small copy in memory. */
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
-const ROOT = path.resolve(__dirname, ".."), HOST = "http://kitchen.test/", ID = "s".repeat(44);
+const ROOT = path.resolve(__dirname, ".."), HOST = "http://localhost/", ID = "s".repeat(44);
 require("../food.js");
 const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 let bad = 0, made = 0; const check = (name, ok, extra) => { console.log((ok ? "PASS " : "FAIL ") + name + (ok || extra === undefined ? "" : "  " + JSON.stringify(extra))); if (!ok) bad++; };
@@ -30,6 +30,7 @@ async function phone(browser, s, opt = {}) {
   page.on("pageerror", e => errs.push(String(e))); page.on("console", m => { if (m.type() === "error" && !/Failed to load|net::/.test(m.text())) errs.push(m.text()); });
   await ctx.route("**/*", r => { const u = new URL(r.request().url());
     if (u.hostname === "sheets.googleapis.com") { if (s.mode === "off") return r.abort(); const a = google(s, r.request()); return a ? r.fulfill(a) : r.abort(); }
+    if (u.hostname === "world.openfoodfacts.org") { const o = opt.off && opt.off(u); return !o ? r.abort() : r.fulfill(o.status ? o : { status: 200, contentType: "application/json", body: JSON.stringify(o) }); }
     const f = path.join(ROOT, u.pathname === "/" ? "index.html" : u.pathname); if (u.origin + "/" !== HOST || !fs.existsSync(f)) return r.fulfill({ status: 404, body: "" });
     r.fulfill({ status: 200, contentType: TYPE[path.extname(f)], body: fs.readFileSync(f) }); });
   const keys = Object.assign({ "gk.dob": opt.dob === undefined ? "1990-05-01" : opt.dob, "gk.guardian": true }, opt.signed === false ? {} : { "gk.auth": { token: "t", exp: 4102444800000 } }, opt.sheet === false ? {} : { "gk.sheet": ID }, opt.keys);
@@ -47,6 +48,15 @@ async function log(p, food, grams, meal = "Lunch") {
 }
 const rowsOf = (s, t = "Kitchen log") => s.tabs.find(x => x.title === t).rows.slice(1);
 
+/* A camera picture of a barcode, as a video file Chromium plays in place of a camera. */
+function barcodeVideo(code, file) {
+  const L = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"], inv = s => s.replace(/./g, c => 1 - c), P = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"][code[0]];
+  const bits = "101" + [...code.slice(1, 7)].map((d, i) => P[i] === "L" ? L[d] : [...inv(L[d])].reverse().join("")).join("") + "01010" + [...code.slice(7)].map(d => inv(L[d])).join("") + "101";
+  const W = 640, H = 480, y = Buffer.alloc(W * H, 120), x0 = 130, m = 4;
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const cc = c - (r - 240) * .05, i = Math.floor((cc - x0) / m), paper = cc > x0 - 50 && cc < x0 + 95 * m + 50 && r > 130 && r < 350; if (paper) y[r * W + c] = (r > 150 && r < 330 && bits[i] === "1" ? 45 : 205) + (r * 31 + c * 17) % 23; }
+  const frame = Buffer.concat([Buffer.from("FRAME\n"), y, Buffer.alloc(W * H / 2, 128)]); fs.writeFileSync(file, Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420\n`), ...Array(5).fill(frame)]));
+}
+const BEANS = { code: "5000157024671", product_name: "Beanz", brands: "Heinz,Kraft", serving_quantity: 200, serving_quantity_unit: "g", nutriments: { "energy-kcal_100g": 81, proteins_100g: 4.8, carbohydrates_100g: 12.6, fat_100g: .2, fiber_100g: 3.9 } };
 const TESTS = {
   async names() {
     (0, eval)(fs.readFileSync(ROOT + "/config.js", "utf8")); const m = JSON.parse(fs.readFileSync(ROOT + "/manifest.webmanifest")), h = fs.readFileSync(ROOT + "/index.html", "utf8"), K = globalThis.KITCHEN;
@@ -145,6 +155,48 @@ const TESTS = {
     check("a deleted sheet: all meals go to the new one", /cannot open your sheet/.test(t) && await a.queue() === 0 && rowsOf(s).length === 2, [rowsOf(s).length, t.slice(0, 80), await a.queue()]);
   },
   async tabRace(b) { const s = sheet(); s.race = 1; const a = await phone(b, s); await log(a, "banana", 100); check("two devices make the tabs at the same moment: one set of tabs, the food is saved", s.tabs.length === 4 && rowsOf(s).length === 1, s.tabs.map(t => t.title)); },
+  async brandMaths() {
+    global.document = {}; eval(fs.readFileSync(ROOT + "/brand.js", "utf8")); const B = globalThis.Brand; delete global.document;
+    for (const [t, v] of Object.entries({ "5000157024671": "5000157024671", "5000157024672": "", "5000 1570 2467 1": "5000157024671", "036000291452": "0036000291452", "96385074": "96385074", "04252614": "0042100005264", "05000157024671": "5000157024671", "15000157024678": "15000157024678", "abc": "", "": "", "123": "" })) check(`barcode "${t}"`, B.codeOf(t) === v, B.codeOf(t));
+    const f = B.fromOff(BEANS); check("a product is read", f.name === "Heinz Beanz" && f.kcal === 81 && f.fib === 3.9 && f.porG === 200 && B.odd(f) === "", f);
+    const n = x => B.fromOff(Object.assign({}, BEANS, { nutriments: Object.assign({}, BEANS.nutriments, x) }));
+    const w = x => B.fromOff(Object.assign({}, BEANS, x)); check("a company is not a brand, and a filler serving is not used", w({ brands: "H J Heinz Foods UK Ltd" }).name === "Beanz" && w({ brands: "COCA-COLA SERVICES SA/NV, Coke" }).name === "Coke Beanz" && w({ serving_quantity: 100 }).porG === undefined);
+    check("calories from kJ", n({ "energy-kcal_100g": undefined, "energy-kj_100g": 339 }).kcal === 81); check("wrong numbers are noticed", B.odd(n({ "energy-kcal_100g": 738 })) === "odd" && B.odd(n({ fat_100g: undefined })) === "missing" && n({ fat_100g: "" }).f === null && n({ fat_100g: -3 }).f === null);
+    check("half an emoji is never kept", B.fromOff(Object.assign({}, BEANS, { brands: "", product_name: "a".repeat(79) + "😀b" })).name.isWellFormed()); check("no name or no barcode: not used", B.fromOff({ code: "5000157024671" }) === null && B.fromOff({ product_name: "x", code: "1" }) === null);
+  },
+  async barcode() {
+    const file = path.join(require("os").tmpdir(), `code-${process.pid}.y4m`); barcodeVideo("5000157024671", file);
+    const b = await chromium.launch({ args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--use-file-for-fake-video-capture=" + file] });
+    try { const s = sheet(); let asked = 0; const a = await phone(b, s, { hash: "#food", off: u => { asked++; return /5000157024671/.test(u.pathname) ? { status_: 1, product: BEANS } : { status: 404, contentType: "application/json", body: "{}" }; } });
+      await a.page.click("[data-act=scan]"); await a.page.waitForSelector("#amt", { timeout: 15000 }); const t = await a.page.innerText("#dlg"); check("the camera reads a barcode and finds the product", /Heinz Beanz/.test(t) && /162/.test(t) && /Open Food Facts/.test(t), t); check("the camera is off after the read", await a.page.evaluate(() => !document.querySelector("video")));
+      await a.page.click("#f .btn:not(.alt)"); await a.idle(); const row = rowsOf(s, "Kitchen foods")[0]; check("the product is kept with its source and barcode", row[9] === "Open Food Facts" && row[10] === "5000157024671" && rowsOf(s)[0][5] === 162 && rowsOf(s)[0][11] === row[0], [row, rowsOf(s)]);
+      await a.page.click("[data-act=scan]"); await a.page.waitForSelector("#amt", { timeout: 15000 }); check("the second scan needs no internet", asked === 1, asked);
+      await a.page.fill("#amt", "40"); await a.page.click("[data-m=Snacks]"); await a.page.click("#fix"); await a.page.fill("#f_kcal", "90"); await a.page.click("#f .btn:not(.alt)"); await a.page.waitForSelector("#amt"); check("changed numbers come back to the same amount and meal", await a.page.inputValue("#amt") === "40" && await a.page.getAttribute("#f [data-m=Snacks]", "aria-pressed") === "true"); await a.page.click("#f .btn:not(.alt)"); await a.idle(); check("and the food is logged", rowsOf(s).length === 2 && rowsOf(s)[1][5] === 36 && rowsOf(s)[1][2] === "Snacks", rowsOf(s));
+      const on = () => a.page.evaluate(() => !!document.querySelector("dialog[open] video")); await a.page.evaluate(() => { window.BarcodeDetector = class { static async getSupportedFormats() { return ["ean_13"]; } async detect() { throw Error("unavailable"); } }; }); await a.page.click("[data-act=scan]"); await a.page.waitForSelector("#amt", { timeout: 15000 }); check("a phone reader that does not work is replaced", asked === 1); await a.page.click("[data-act=close]");
+      await a.page.evaluate(() => { window.BarcodeDetector = class { static async getSupportedFormats() { return ["ean_13"]; } async detect() { return []; } }; }); await a.page.click("[data-act=scan]"); await a.page.waitForFunction(() => document.querySelector("video")?.srcObject); await a.page.evaluate(() => { window.track = document.querySelector("video").srcObject.getTracks()[0]; Object.defineProperty(document, "hidden", { value: true, configurable: true }); document.dispatchEvent(new Event("visibilitychange")); }); await a.page.waitForTimeout(100); check("the camera goes off when the app is hidden", !await on() && await a.page.evaluate(() => track.readyState) === "ended");
+      await a.page.evaluate(() => { delete document.hidden; delete window.BarcodeDetector; }); await a.page.click("[data-act=scan]"); await a.page.click("[data-act=close]"); await a.page.waitForTimeout(900); check("a closed window does not open again", await a.page.evaluate(() => !document.querySelector("dialog").open)); check("no page errors", !a.errs.length, a.errs);
+    } finally { await b.close(); fs.unlinkSync(file); }
+  },
+  async typedCode(b) {
+    const s = sheet(); let mode = "none"; const a = await phone(b, s, { hash: "#food", off: () => mode === "off" ? null : mode === "odd" ? { product: Object.assign({}, BEANS, { product_name: "<b id=evil>x</b>", nutriments: { "energy-kcal_100g": 738, proteins_100g: 4.8, carbohydrates_100g: 12, fat_100g: .2 } }) } : { status: 404, contentType: "application/json", body: "{}" } }), type = async c => { await a.page.click("[data-act=scan]"); await a.page.fill("#code", c); await a.page.click("#f .btn"); await a.page.waitForTimeout(150); };
+    await type("5000157024672"); check("a slip in the number is caught", /not a barcode/.test(await a.page.innerText("#fErr")) && /No camera/.test(await a.page.innerText("#camSay"))); await a.page.click("[data-act=close]");
+    mode = "off"; await type("5000157024671"); check("no signal is said", /No signal/.test(await a.page.innerText("#dlg"))); await a.page.click("[data-act=close]");
+    mode = "none"; await type("5000157024671"); await a.page.click("#own"); await a.page.fill("#fn", "Market beans"); for (const [k, v] of [["kcal", "80"], ["p", "5"], ["c", "12"], ["f", "1"]]) await a.page.fill("#f_" + k, v); await a.page.click("#f .btn"); await a.page.waitForSelector("#amt"); await a.page.click("[data-act=close]"); await a.idle();
+    await type("5000157024671"); check("a missing product is known after one label", /Market beans/.test(await a.page.innerText("#dlgT")) && rowsOf(s, "Kitchen foods")[0][10] === "5000157024671"); await a.page.click("[data-act=close]");
+    mode = "odd"; await type("96385074"); check("wrong numbers show a warning, and text stays text", /do not fit/.test(await a.page.innerText("#dlg")) && await a.page.evaluate(() => !document.querySelector("#evil"))); await a.page.click("#fix"); await a.page.fill("#f_kcal", "70"); await a.page.click("#f .btn"); await a.page.waitForSelector("#amt"); await a.page.click("#f .btn"); await a.idle();
+    check("changed numbers are used and saved once", rowsOf(s, "Kitchen foods").length === 2 && rowsOf(s, "Kitchen foods")[1][2] === 70 && rowsOf(s).length === 1, rowsOf(s, "Kitchen foods")); check("no page errors", !a.errs.length, a.errs);
+  },
+  async brandSearch(b) {
+    const s = sheet(); let asked = 0; const a = await phone(b, s, { hash: "#food", off: () => ++asked === 1 ? { status: 503, body: "busy" } : { products: [null, { code: "96385074", product_name: { toString: 1 } }, BEANS, BEANS, { code: "1" }] } }); await a.page.fill("#q", "heinz beanz"); await a.page.waitForTimeout(300); check("typing asks nobody", asked === 0);
+    await a.page.click("[data-act=brands]"); await a.page.waitForSelector("[data-id='off:5000157024671']"); check("a busy service is asked again, and a product shows once", asked === 2 && await a.page.locator("[data-id^='off:']").count() === 1); await a.page.click("[data-id='off:5000157024671']"); await a.page.click("#f .btn"); await a.idle(); check("a branded food is logged", rowsOf(s)[0][3] === "Heinz Beanz" && rowsOf(s, "Kitchen foods").length === 1); check("a saved product does not show twice", await a.page.locator("[data-id^='off:']").count() === 0 && /already in your foods/.test(await a.page.innerText("#res")), await a.page.innerText("#res"));
+    const o = await a.page.evaluate(() => document.documentElement.scrollWidth - innerWidth); check("no sideways scroll, no page errors", o <= 0 && !a.errs.length, [o, a.errs]); if (process.env.SHOTS) await a.page.screenshot({ path: process.env.SHOTS + "/brand.png" });
+  },
+  async brandRace(b) {
+    const a = await phone(b, sheet(), { hash: "#food", off: u => /heinz/.test(u.search) ? { products: [BEANS] } : { products: [Object.assign({}, BEANS, { code: "96385074", product_name: "Oreo", brands: "" })] } });
+    await a.page.evaluate(() => { const f = Brand.byName, real = f; window.gate = []; Brand.byName = async t => { const r = await real(t); if (t === "heinz") await new Promise(ok => gate.push(ok)); return r; }; });
+    await a.page.fill("#q", "heinz"); await a.page.click("[data-act=brands]"); await a.page.waitForFunction(() => gate.length); await a.page.fill("#q", "oreo"); await a.page.click("[data-act=brands]"); await a.page.waitForSelector("[data-id='off:96385074']"); await a.page.evaluate(() => gate[0]()); await a.page.waitForTimeout(150); check("a slow old search does not block or replace a new one", await a.page.locator("[data-id='off:96385074']").count() === 1);
+    await a.page.click("[data-act=scan]"); await a.page.evaluate(() => { location.hash = "#today"; }); await a.page.waitForTimeout(150); check("another screen closes the window", await a.page.evaluate(() => !document.querySelector("dialog").open)); check("no page errors", !a.errs.length, a.errs);
+  },
   async slowRead(b) {
     for (const mode of ["slowread", "cut"]) { const s = sheet(), a = await phone(b, s); s.mode = mode; await a.page.evaluate(() => Store.sync(true)); await log(a, "banana", 100); if (mode === "slowread") check("a slow read does not hold back a save", rowsOf(s).length === 1); else { check("a cut-off answer keeps the food waiting", await a.queue() === 1 && /waiting/.test(await a.page.innerText("#banner"))); } }
   },

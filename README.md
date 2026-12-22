@@ -7,6 +7,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 | `config.js` | The app's name, version and Google client. Change the name here, then in `manifest.webmanifest` and `index.html` (a test compares them). |
 | `food.js` | Food maths and search |
 | `store.js` | Saves on the device, then to the sheet. Google sign-in. |
+| `brand.js` | Branded foods from Open Food Facts, and the barcode reader |
 | `app.js` | Screens: Today, Food, Meals, Me |
 | `foods.json` | 6,231 generic foods per 100 g, made by `tools/make-foods.py` |
 | `sw.js` | Offline use. Run `node tools/stamp.js` after a change to an app file. |

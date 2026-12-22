@@ -19,11 +19,11 @@ const del = k => localStorage.removeItem(PRE + k);
 const TABS = {
   log: { title: "Kitchen log", cols: ["id", "day", "meal", "name", "g", "kcal", "p", "c", "f", "fib", "src", "food", "gone", "at"],
     head: ["Id", "Date", "Meal", "Food", "Grams", "Calories kcal", "Protein g", "Carbs g", "Fat g", "Fibre g", "Source", "Food id", "Deleted", "Saved at"] },
-  foods: { title: "Kitchen foods", cols: ["id", "name", "kcal", "p", "c", "f", "fib", "por", "porG", "gone", "at"],
-    head: ["Id", "Food", "Calories per 100 g", "Protein per 100 g", "Carbs per 100 g", "Fat per 100 g", "Fibre per 100 g", "Portion", "Portion g", "Deleted", "Saved at"] },
+  foods: { title: "Kitchen foods", cols: ["id", "name", "kcal", "p", "c", "f", "fib", "por", "porG", "src", "code", "gone", "at"],
+    head: ["Id", "Food", "Calories per 100 g", "Protein per 100 g", "Carbs per 100 g", "Fat per 100 g", "Fibre per 100 g", "Portion", "Portion g", "Source", "Barcode", "Deleted", "Saved at"] },
   meals: { title: "Kitchen meals", cols: ["id", "name", "items", "gone", "at"], head: ["Id", "Meal", "Foods", "Deleted", "Saved at"] }
 };
-const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por"]);
+const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code"]);
 const MEAL_ITEM = ["name", "g", "kcal", "p", "c", "f", "fib", "src", "food"];
 const text = v => typeof v === "string" || typeof v === "number" ? String(v) : "";
 const number = v => v === "" || (typeof v !== "number" && typeof v !== "string") || !isFinite(+v) ? null : +v;

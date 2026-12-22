@@ -8,7 +8,7 @@ const GOALS = { lose: "Lose fat", recomp: "Lose fat and build muscle", stay: "St
 const LEVELS = { new: "Under a year", int: "1 to 3 years", adv: "3 years or more" };
 const ACTS = { desk: ["Mostly sitting", 1.25], some: ["On my feet some of the day", 1.4], most: ["On my feet most of the day", 1.55], hard: ["Hard physical work", 1.75] };
 const SEXES = { m: 1, f: 0, x: .5 };
-const KG = [25, 350], CM = [100, 250], KCAL_KG = 7700, SPAN = 28, FOOD_DAYS = 23, WEIGH_INS = 12, STEP = 200, EVERY = 14;
+const KG = [25, 350], CM = [100, 250], KCAL_KG = 7700, SPAN = 28, FOOD_DAYS = 23, WEIGH_INS = 12, STEP = 200, EVERY = 28, LAG = 14;
 const has = Object.hasOwn, inside = (v, [a, b]) => typeof v === "number" && v >= a && v <= b;
 const ok = p => !!p && has(GOALS, p.goal) && has(SEXES, p.sex) && has(LEVELS, p.level) && has(ACTS, p.act) && inside(p.cm, CM) && inside(p.days, [0, 7]) && inside(p.mins, [0, 300]) && (p.burn == null || inside(p.burn, [800, 10000]));
 const ten = v => Math.round(v / 10) * 10;
@@ -62,8 +62,19 @@ function measureOnce(weights, food, today, rmr) {
    opposite point, so most of it goes away. In simulated people this took a third off the error. */
 function measure(weights, food, today, rmr) {
   const m = measureOnce(weights, food, today, rmr); if (!m.ready) return m;
-  const b = measureOnce(weights, food, new Date((dayNo(today) - EVERY) * 864e5).toISOString().slice(0, 10), rmr); if (!b.ready || b.odd) return m;
+  const b = measureOnce(weights, food, new Date((dayNo(today) - LAG) * 864e5).toISOString().slice(0, 10), rmr); if (!b.ready || b.odd) return m;
   return Object.assign(m, { burn: ten((m.burn + b.burn) / 2), week: (m.week + b.week) / 2, pct: (m.pct + b.pct) / 2, off: Math.max(100, Math.ceil(Math.hypot(m.off, b.off) / 2 / 50) * 50) });
+}
+/* A start from what the person eats now, before the 28 days for a measured burn are there: 14 days with 80% logged (Fuel 1.4,
+   1.8). Not when the weight moves the wrong way for it: down fast, or up while the formula gives less. guess0: the formula's number.
+   People log less than they eat, so a target must be in logged calories (Fuel 1.4). */
+const START_DAYS = 14;
+function eatingNow(weights, food, today, rmr, guess0) {
+  const t = dayNo(today), xs = Object.entries(food).filter(([d, k]) => dayNo(d) >= t - START_DAYS && dayNo(d) < t && k >= rmr / 2).map(x => x[1]); if (xs.length < START_DAYS * .8) return null;
+  const w = Object.entries(weights).map(([d, kg]) => [dayNo(d) - t, kg]).filter(([d, kg]) => d > -SPAN && d <= 0 && inside(kg, KG)); if (w.length < 5) return null;
+  const n = w.length, mx = w.reduce((a, x) => a + x[0], 0) / n, my = w.reduce((a, x) => a + x[1], 0) / n, sxx = w.reduce((a, x) => a + (x[0] - mx) ** 2, 0);
+  const pct = sxx ? w.reduce((a, x) => a + (x[0] - mx) * (x[1] - my), 0) / sxx * 700 / my : null, kcal = ten(xs.reduce((a, k) => a + k, 0) / xs.length);
+  return pct === null || pct < -1 || (pct > .5 && kcal > guess0) ? null : { kcal, days: xs.length };
 }
 /* The number to offer at a check-in. Nothing changes while the weight moves as the goal asks, and one step is at most 200 kcal.
    A number under the floor goes up to it at once: the floors, also the one from 60, are there for safety. */
@@ -77,12 +88,12 @@ function next(p, now, kg, age, m) {
 function weightIn(text) {
   const s = String(text ?? "").toLowerCase().replace(",", ".").trim(), st = /^(\d+(?:\.\d+)?) ?(?:st|stone)\.?(?: ?(\d+(?:\.\d+)?) ?(?:lbs?|pounds?)?)?$/.exec(s), one = /^(\d+(?:\.\d+)?) ?(kgs?|lbs?|pounds?)?$/.exec(s);
   const kg = st ? (st[1] * 14 + +(st[2] || 0)) * .45359237 : one ? one[1] * (/^[lp]/.test(one[2] || "") ? .45359237 : 1) : null;
-  return inside(kg, KG) ? Math.round(kg * 10) / 10 : null;
+  return inside(kg, KG) ? st || /^[lp]/.test(one[2] || "") ? Math.round(kg * 100) / 100 : Math.round(kg * 10) / 10 : null;
 }
 function heightIn(text) {
   const s = String(text ?? "").toLowerCase().replace(",", ".").trim(), ft = /^(\d) ?(?:'|’|ft|foot|feet) ?(?:(\d+(?:\.\d+)?) ?(?:"|”|''|in|ins|inches)?)?$/.exec(s), one = /^(\d+(?:\.\d+)?) ?(cm|m)?$/.exec(s);
   const cm = ft ? (ft[1] * 12 + +(ft[2] || 0)) * 2.54 : one ? one[1] < 3 && one[2] !== "cm" ? one[1] * 100 : +one[1] : null;
   return inside(cm, CM) ? Math.round(cm) : null;
 }
-globalThis.Plan = { GOALS, LEVELS, ACTS, SEXES, KG, SPAN, FOOD_DAYS, WEIGH_INS, EVERY, ok, guess, aim, kgNow, measure, next, weightIn, heightIn };
+globalThis.Plan = { GOALS, LEVELS, ACTS, SEXES, KG, SPAN, FOOD_DAYS, WEIGH_INS, EVERY, ok, guess, aim, kgNow, measure, eatingNow, next, weightIn, heightIn };
 })();

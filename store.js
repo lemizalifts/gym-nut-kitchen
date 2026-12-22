@@ -204,7 +204,9 @@ function sync(read) {
   return busy;
 }
 /* Connect a sheet. When the sheet before it is gone, everything on this device is saved again in the new one. */
-async function useSheet(id) {
+let joining = 0;   // a sheet is being connected
+const join = f => async id => { joining++; try { return await f(id); } finally { joining--; } };
+const useSheet = join(async id => {
   const was = get("sheet"), lost = state.code === "noaccess"; clearTimeout(timer); if (busy) await busy;
   if (was && was !== id && !lost && !await sync()) return false;   // changes that wait for the old sheet go there first
   set("sheet", id); ready = "";
@@ -220,11 +222,11 @@ async function useSheet(id) {
   }
   state = { code: "" };
   return sync(true);
-}
-async function newSheet() {
+});
+const newSheet = join(async () => {
   try { const j = await call("POST", API, { properties: { title: CFG.name } }); return await useSheet(j.spreadsheetId); }
   catch (e) { say(e.code || "http", e.msg); return false; }
-}
+});
 addEventListener("online", () => sync(true));
 
 async function start() {
@@ -232,5 +234,5 @@ async function start() {
   readRedirect(); started = true;
 }
 globalThis.Store = { get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, sheetIdOf, gymSheet, useSheet, newSheet, sync,
-  get full() { return full; }, get working() { return !started || saving > 0 || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
+  get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

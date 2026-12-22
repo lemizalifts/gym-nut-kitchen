@@ -20,7 +20,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 
 ## The sheet
 
-The app adds five tabs to the person's sheet: `Kitchen log`, `Kitchen foods`, `Kitchen meals`, `Kitchen weights` and `Kitchen plan`. In the gym app's sheet it also reads the morning weights (`Daily`) and the calorie target (`Targets`), and never writes there. Each tab is a list that only grows. A change adds a row with the same id, and the newest row wins. This makes a repeated request harmless and lets a person sort the tabs.
+The app adds six tabs to the person's sheet: `Kitchen log`, `Kitchen foods`, `Kitchen meals`, `Kitchen weights`, `Kitchen plan` and `Kitchen prices`. In the gym app's sheet it also reads the morning weights (`Daily`) and the calorie target (`Targets`), and never writes there. Each tab is a list that only grows. A change adds a row with the same id, and the newest row wins. This makes a repeated request harmless and lets a person sort the tabs.
 
 ## Shared address with the gym app
 

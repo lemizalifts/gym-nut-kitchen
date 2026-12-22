@@ -347,10 +347,11 @@ async function editRecipe(old) {
 const FUEL = [["Less than 1 h", "You have eaten. If it was a big meal, it can feel heavy in a hard session, so leave more time if you can."],
   ["1 to 3 h", "This is a good time for a hard or long session. You need nothing more."],
   ["3 to 8 h", "For an easy session of less than 60 minutes, you need nothing more. Before a hard or long one, a snack 30 to 60 minutes before can help: a banana, or toast with honey."],
-  ["8 h or more", "For an easy session of less than 60 minutes, this is fine. For a hard session of more than 45 minutes, have some carbs before or during it: a banana, toast with honey, or a sports drink."]];
-/* When the last food of today was logged. The id starts with the time a row was made. A planned recipe is made earlier, so its save time counts. */
+  ["8 h or more", "For an easy session of less than 60 minutes, this is fine. For a hard session of more than 45 minutes, or any long one, have some carbs before or during it: a banana, toast with honey, or a sports drink."]];
+/* When the last food of today was logged. The id starts with the time a row was made. A planned meal is made
+   earlier, so the time of "I ate it" is kept on this device; on another device its save time counts when it was planned before today. */
 function lastFood() {
-  const now = Date.now(), all = onDay(today()).map(x => { const made = parseInt(x.id.slice(0, 8), 36); return { x, t: x.src === "My recipe" || !(made > now - 864e5 && made <= now) ? x.at : made }; });
+  const now = Date.now(), start = new Date().setHours(0, 0, 0, 0), ate = Store.get("ate", {}), all = onDay(today()).map(x => { const made = ate[x.id] || parseInt(x.id.slice(0, 8), 36); return { x, t: made >= start && made <= now ? made : x.at }; });
   return all.sort((a, b) => b.t - a.t)[0] || null;
 }
 function fuel() {
@@ -366,28 +367,31 @@ function fuel() {
 /* ---- cheap protein: the person's own prices ---- */
 const money = n => n.toLocaleString("en-GB", { style: "currency", currency: "GBP" });
 function prices() {
-  const list = Food.byProtein(Store.list("prices"));
+  // an own food that was corrected later counts with its new values
+  const mine = new Map(own().filter(f => f.p >= 1).map(f => [f.id, f])), now = x => { const f = mine.get(x.food); return f ? Object.assign({}, x, { name: f.name, p: f.p, kcal: f.kcal }) : x; };
+  const list = Food.byProtein(Store.list("prices").map(now));
   open(`${head("Cheap protein")}<p class="mut">${list.length ? "The cost of 30 g of protein, the cheapest first." : "Add a food you buy, its price and the size of the pack."}</p>${list.length ? `<ul class="list">${list.map(({ x, g, cost, kcal }) => `<li><button class="item" type="button" data-price="${esc(x.id)}"><span><b>${esc(x.name)}</b><span>${fmt(Math.round(g))} g of it${kcal == null ? "" : `, ${fmt(Math.round(kcal))} kcal`} · price from ${new Date(x.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span></span><span class="k">${money(cost)}</span></button></li>`).join("")}</ul>` : ""}
     <div class="row"><button class="btn" type="button" id="padd">Add a price</button></div>`);
   $("padd").onclick = () => findPrice();
-  $("dlg").querySelectorAll("[data-price]").forEach(b => { b.onclick = () => editPrice(Store.find("prices", b.dataset.price)); });
+  $("dlg").querySelectorAll("[data-price]").forEach(b => { b.onclick = () => editPrice(now(Store.find("prices", b.dataset.price))); });
 }
 function findPrice() {
   let hits = [];
   open(`${head("Add a price")}<form id="f" novalidate><label for="iq">Which food?<input class="in" id="iq" type="search" autocomplete="off" placeholder="Try chicken breast or lentils"></label><p class="mut" style="margin-top:6px">Choose the food as you buy it: raw chicken, not grilled.</p><ul class="list" id="ires"></ul></form>`);
-  const find = () => { const t = $("iq").value.trim(); hits = t ? search(own().concat(generic || []), t).filter(f => f.p >= 1).slice(0, 8) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.p)} g protein per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${generic ? "No food with protein found. You can add your own on the Food screen." : "Loading the food list…"}</p></li>` : ""); };
+  const find = () => { const t = $("iq").value.trim(); hits = t ? search(own().concat(generic || []).filter(f => f.p >= 1), t).slice(0, 8) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.p)} g protein per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${generic ? "No food with protein found. You can add your own on the Food screen." : "Loading the food list…"}</p></li>` : ""); };
   $("iq").oninput = find; $("f").onsubmit = e => { e.preventDefault(); $("ires").querySelector("[data-hit]")?.click(); };
-  $("ires").onclick = e => { const b = e.target.closest("[data-hit]"); if (b) { const f = hits[+b.dataset.hit]; editPrice(Store.list("prices").find(x => x.food === f.id) || { name: f.name, p: f.p, kcal: f.kcal, food: f.id }); } };
+  $("ires").onclick = e => { const b = e.target.closest("[data-hit]"); if (b) { const f = hits[+b.dataset.hit]; editPrice(Object.assign({}, Store.list("prices").find(x => x.food === f.id), { name: f.name, p: f.p, kcal: f.kcal, food: f.id })); } };
   $("iq").focus(); if (!generic) loadGeneric().then(() => { if ($("iq")) find(); });
 }
 function editPrice(x) {
   if (!x) return prices();
   open(`${head(x.name)}<form id="f" novalidate><div class="grid"><label for="pay">Price (£)<input class="in" id="pay" inputmode="decimal" autocomplete="off" value="${x.pay ?? ""}"></label><label for="pack">Food in the pack (g)<input class="in" id="pack" inputmode="decimal" autocomplete="off" value="${x.g ?? ""}"></label></div><p class="mut" style="margin-top:6px">1 kg is 1000. For a tin, use the drained weight on the label.</p><p class="err" id="fErr" role="alert"></p>
     <div class="row">${x.id ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">Save</button></div></form>`);
-  if (x.id) $("rm").onclick = () => { Store.put("prices", Object.assign({}, x, { gone: true })); prices(); toast("Deleted.", () => Store.put("prices", Object.assign({}, x, { gone: false }))); };
+  if (x.id) $("rm").onclick = () => { close(); Store.put("prices", Object.assign({}, x, { gone: true })); toast("Deleted.", () => Store.put("prices", Object.assign({}, x, { gone: false }))); };
   $("f").onsubmit = e => { e.preventDefault(); const bad = (id, t) => { $("fErr").textContent = t; $(id).focus(); }, pay = numIn($("pay").value.replace("£", "")), g = numIn($("pack").value);
     if (!(pay >= .01 && pay <= 1000)) return bad("pay", "Price: type it in pounds, such as 3.50."); if (!(g >= 10 && g <= 50000)) return bad("pack", "Food in the pack: type the grams, from 10 to 50,000.");
-    Store.put("prices", Object.assign({}, x, { pay, g })); prices(); };
+    // one id for each food, so two devices never make two prices for it
+    Store.put("prices", Object.assign({}, x, { id: x.id || ("p-" + x.food.replace(/[^\w-]/g, "-")).slice(0, 64), pay, g, gone: false })); prices(); };
   $("pay").focus();
 }
 
@@ -517,7 +521,7 @@ const ACT = {
   scan, hand, quick() { quick(); }, brands: findBrands,
   copyday() { const xs = onDay(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   recipe(b) { recipe(b.dataset.id); }, newrecipe() { editRecipe(); },
-  ate(b) { const x = Store.find("log", b.dataset.id); if (x && isPlan(x)) { const r = Store.find("meals", x.food), m = x.meal.slice(PLAN.length);   // a recipe that changed after the plan was made counts as it is now
+  ate(b) { const x = Store.find("log", b.dataset.id); if (x && isPlan(x)) { const t = Date.now(); Store.set("ate", Object.assign(Object.fromEntries(Object.entries(Store.get("ate", {})).filter(e => e[1] > t - 864e5)), { [x.id]: t })); const r = Store.find("meals", x.food), m = x.meal.slice(PLAN.length);   // a recipe that changed after the plan was made counts as it is now
     Store.put("log", Object.assign({}, x, r && !r.gone && r.serves && r.items.length ? portion(r, 1) : {}, { meal: m })); focusOn(`[data-act="add"][data-meal="${m}"]`); toast(`Added to ${x.meal.slice(PLAN.length)}.`, () => Store.put("log", Object.assign({}, x))); } },
   unplan(b) { const x = Store.find("log", b.dataset.id); if (x) { Store.put("log", Object.assign({}, x, { gone: true })); focusOn(route === "today" ? `[data-act="add"][data-meal="${x.meal.slice(PLAN.length)}"]` : "[data-act=newrecipe]"); toast("Plan removed.", () => Store.put("log", Object.assign({}, x, { gone: false }))); } },
   water(b) { newDay(); if (+b.dataset.n > 0) Store.put("log", { day, meal: WATER, name: WATER, g: GLASS, kcal: 0, p: 0, c: 0, f: 0, fib: 0 }); else { const last = glasses(day).at(-1); if (last) Store.put("log", Object.assign({}, last, { gone: true })); }

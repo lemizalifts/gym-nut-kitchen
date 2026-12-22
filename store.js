@@ -21,9 +21,12 @@ const TABS = {
     head: ["Id", "Date", "Meal", "Food", "Grams", "Calories kcal", "Protein g", "Carbs g", "Fat g", "Fibre g", "Source", "Food id", "Deleted", "Saved at"] },
   foods: { title: "Kitchen foods", cols: ["id", "name", "kcal", "p", "c", "f", "fib", "por", "porG", "src", "code", "gone", "at"],
     head: ["Id", "Food", "Calories per 100 g", "Protein per 100 g", "Carbs per 100 g", "Fat per 100 g", "Fibre per 100 g", "Portion", "Portion g", "Source", "Barcode", "Deleted", "Saved at"] },
-  meals: { title: "Kitchen meals", cols: ["id", "name", "items", "serves", "cooked", "steps", "gone", "at"], head: ["Id", "Meal", "Foods", "Portions", "Cooked weight g", "Steps", "Deleted", "Saved at"] }
+  meals: { title: "Kitchen meals", cols: ["id", "name", "items", "serves", "cooked", "steps", "gone", "at"], head: ["Id", "Meal", "Foods", "Portions", "Cooked weight g", "Steps", "Deleted", "Saved at"] },
+  weights: { title: "Kitchen weights", cols: ["id", "day", "kg", "gone", "at"], head: ["Id", "Date", "Body weight kg", "Deleted", "Saved at"] },
+  plans: { title: "Kitchen plan", cols: ["id", "day", "goal", "sex", "cm", "level", "days", "mins", "act", "burn", "kcal", "gone", "at"],
+    head: ["Id", "Date", "Goal", "Sex", "Height cm", "Lifting", "Sessions a week", "Minutes", "Daily work", "Measured burn kcal", "Calories a day", "Deleted", "Saved at"] }
 };
-const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code", "steps"]);
+const kinds = Object.keys(TABS), TEXT = new Set(["id", "day", "meal", "name", "src", "food", "por", "code", "steps", "goal", "sex", "level", "act"]);
 const MEAL_ITEM = ["name", "g", "kcal", "p", "c", "f", "fib", "src", "food"];
 const text = v => typeof v === "string" || typeof v === "number" ? String(v) : "";
 const number = v => v === "" || (typeof v !== "number" && typeof v !== "string") || !isFinite(+v) ? null : +v;
@@ -40,7 +43,7 @@ function clean(kind, raw) {
       : c === "serves" ? Number.isInteger(number(v)) && v >= 1 && v <= 50 ? +v : null : c === "cooked" ? number(v) >= 1 ? +v : null
       : number(v);
   }
-  return /^[\w-]{1,64}$/.test(x.id) && x.at > 0 && (kind !== "log" || (x.g > 0 && /^\d{4}-\d\d-\d\d$/.test(x.day))) ? x : null;
+  return /^[\w-]{1,64}$/.test(x.id) && x.at > 0 && (!("day" in x) || /^\d{4}-\d\d-\d\d$/.test(x.day)) && (kind !== "log" || x.g > 0) && (kind !== "weights" || (x.kg >= 25 && x.kg <= 350)) ? x : null;
 }
 const toRow = (kind, x) => TABS[kind].cols.map(c => c === "items" ? JSON.stringify(x.items) : c === "gone" ? (x.gone ? "yes" : "") : x[c] ?? "");
 function fromRow(kind, r) {
@@ -58,7 +61,7 @@ const list = kind => [...data[kind].values()].filter(x => !x.gone);
 let db = null, full = false, saving = 0, started = false;
 const waiting = new Map();   // "kind|id|at" -> { kind, x }
 const keyOf = q => q.kind + "|" + q.x.id + "|" + q.x.at;
-const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 1); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) r.result.createObjectStore(s); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const openDb = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen", 2); r.onupgradeneeded = () => { for (const s of [...kinds, "queue"]) if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const done = tx => new Promise((ok, no) => { tx.oncomplete = () => ok(); tx.onerror = tx.onabort = () => no(tx.error); });
 const all = store => new Promise((ok, no) => { const r = db.transaction(store).objectStore(store).getAll(); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 async function keep(items, changes, sent = []) {
@@ -144,10 +147,24 @@ const tabNo = k => 710000000 + kinds.indexOf(k), titles = {};
 const at = (kind, cells) => `'${titles[kind].replace(/'/g, "''")}'!${cells}`;
 const ranges = rows => kinds.map(k => "ranges=" + encodeURIComponent(at(k, "A1:" + String.fromCharCode(64 + TABS[k].cols.length) + rows))).join("&");
 const readTabs = async rows => (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ranges(rows)))).valueRanges.map(v => v.values || []);
+/* The gym app's own tabs, only read: the morning weights (Daily, column I) and the calories it asks for (Targets). They are
+   not ours, so when they cannot be read the food is still saved. A new training block empties Daily: weights read before stay. */
+let gymTabs = false;
+async function readGym() {
+  if (!gymTabs) return;
+  try {
+    const [daily, targets] = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&ranges='Daily'!A1:I400&ranges='Targets'!A1:B30"))).valueRanges.map(v => v.values || []);
+    const top = daily.findIndex(r => r[0] === "Date" && /^BW/.test(r[8])), kg = get("gymkg", {}), from = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
+    if (top >= 0) for (const r of daily.slice(top + 1)) { const d = dayOf(r[0]), v = number(r[8] ?? ""); if (/^\d{4}-/.test(d)) { if (v >= 25 && v <= 350) kg[d] = v; else delete kg[d]; } }
+    for (const d in kg) if (d < from) delete kg[d];
+    set("gymkg", kg); set("gymkcal", number((targets.find(r => /^Calorie target, now/.test(r[0])) || [])[1] ?? ""));
+  } catch (e) { if (!e || !e.code) throw e; }
+}
 let ready = "";   // the sheet id whose tabs were found since the app opened
 async function openTabs() {
   const id = get("sheet"); if (ready === id) return;
   const look = async () => { const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)"))).sheets.map(s => s.properties);
+    gymTabs = ["Daily", "Targets"].every(t => have.some(s => s.title === t));
     for (const k of kinds) titles[k] = (have.find(s => s.sheetId === tabNo(k)) || {}).title || TABS[k].title;
     return kinds.filter(k => !have.some(s => s.title === titles[k])); };
   const add = await look();
@@ -165,6 +182,7 @@ async function load() {
   const tabs = await readTabs(""); checkHeads(tabs);
   const fresh = kinds.flatMap((k, i) => merge(k, tabs[i].slice(1).map(r => fromRow(k, r))).map(x => ({ kind: k, x })));
   if (fresh.length) await keep(fresh, []);
+  await readGym();
 }
 async function send() {
   // another window can have changes too, also one that is closed now
@@ -217,6 +235,7 @@ const useSheet = join(async id => {
     if (e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
     say(e.code, e.msg); return false;
   }
+  if (was !== id) { del("gymkg"); del("gymkcal"); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
     else { for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }

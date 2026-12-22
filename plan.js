@@ -1,0 +1,87 @@
+/* The calorie plan: a first guess from body and training, then what the person really burns, worked out from their own food
+   and weight. No screen and no storage code. The idea of the check-in (food eaten, less the change in weight at 7,700 kcal
+   a kilo, with a limit on each step) comes from openCalory, MIT, see THIRD_PARTY_NOTICES.md. The limits are from the Gym Nut
+   books, and the first guess and the goals are those of nutriPlan() in gym-log: the two apps must not give different numbers. */
+(() => {
+"use strict";
+const GOALS = { lose: "Lose fat", recomp: "Lose fat and build muscle", stay: "Stay at my weight", gain: "Build muscle" };
+const LEVELS = { new: "Under a year", int: "1 to 3 years", adv: "3 years or more" };
+const ACTS = { desk: ["Mostly sitting", 1.25], some: ["On my feet some of the day", 1.4], most: ["On my feet most of the day", 1.55], hard: ["Hard physical work", 1.75] };
+const SEXES = { m: 1, f: 0, x: .5 };
+const KG = [25, 350], CM = [100, 250], KCAL_KG = 7700, SPAN = 28, FOOD_DAYS = 23, WEIGH_INS = 12, STEP = 200, EVERY = 14;
+const has = Object.hasOwn, inside = (v, [a, b]) => typeof v === "number" && v >= a && v <= b;
+const ok = p => !!p && has(GOALS, p.goal) && has(SEXES, p.sex) && has(LEVELS, p.level) && has(ACTS, p.act) && inside(p.cm, CM) && inside(p.days, [0, 7]) && inside(p.mins, [0, 300]);
+const ten = v => Math.round(v / 10) * 10;
+
+/* Resting burn: Ten Haaf 2014 for people who train 3 times a week or more, Mifflin-St Jeor for the rest (Fuel 1.1).
+   Each kilo adds 3 kcal for each hour of training; people who train burn at least 1.4 x resting (Fuel 1.2). */
+function guess(p, kg, age) {
+  const s = SEXES[p.sex], rmr = p.days >= 3 ? 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 191.027 * s + 29.279 : 9.99 * kg + 6.25 * p.cm - 4.92 * age + 166 * s - 161;
+  const all = rmr * ACTS[p.act][1] + 3 * kg * p.days * p.mins / 60 / 7;
+  return { rmr, burn: p.days >= 3 ? Math.max(all, 1.4 * rmr) : all };
+}
+/* The calories for a goal, from what the person burns. band: the change in body weight that fits, in % a week.
+   hold: the app sets no deficit (Fuel 2.10: a BMI under 18.5, or from 60 with no extra weight). */
+function aim(p, kg, age, burn) {
+  const bmi = kg / (p.cm / 100) ** 2, cut = p.goal === "lose" || p.goal === "recomp", grow = p.goal === "gain" || p.goal === "recomp", { rmr } = guess(p, kg, age);
+  const kind = p.goal === "recomp" ? p.level === "new" ? bmi >= 25 ? "recomp-new" : "recomp-lean" : bmi >= 30 ? "recomp-loss" : "stay" : p.goal === "gain" && bmi >= 30 ? "stay" : p.goal;
+  const hold = !cut ? "" : bmi < 18.5 ? "bmi" : age >= 60 && bmi < 25 ? "age60" : "";
+  const adj = hold ? 0 : { lose: -.15, "recomp-new": -.15, "recomp-lean": -.05, "recomp-loss": -.1, stay: 0, gain: { new: .1, int: .075, adv: .05 }[p.level] }[kind];
+  const floor = Math.max(rmr, { m: 1500, f: 1200, x: 1350 }[p.sex], hold ? burn : age >= 60 && cut ? burn - kg * .0075 * 1100 : 0);
+  const want = grow && burn * -adj > 500 ? burn - 500 : burn * (1 + adj), kcal = ten(Math.max(floor, want));
+  const per = Math.min(2.4, { new: 1.6, int: 1.8, adv: 2 }[p.level] + (adj < 0 ? .4 : 0)), prot = Math.round(Math.min(kg, 27.5 * (p.cm / 100) ** 2) * per);
+  const fat = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), kcal * (adj < 0 ? .25 : .3) / 9));
+  const band = hold || kind === "stay" ? [-.15, .15] : kind === "recomp-lean" ? [-.3, 0] : kind === "gain" ? [10 / kg, 25 / kg] : [bmi > 30 ? -1 : -.7, -.5];
+  return { kcal, floor: Math.ceil(floor / 10) * 10, hold, band, prot, fat, carb: Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4)) };
+}
+
+const dayNo = d => Math.round(Date.parse(d + "T00:00Z") / 864e5);
+/* weights: { day: kg }. The mean of the 7 days up to the newest one. */
+function kgNow(weights, today) {
+  const t = dayNo(today), w = Object.entries(weights).map(([d, kg]) => [dayNo(d), kg]).filter(([d, kg]) => d <= t && inside(kg, KG)); if (!w.length) return null;
+  const last = Math.max(...w.map(x => x[0])), xs = w.filter(x => x[0] > last - 7); return Math.round(xs.reduce((a, x) => a + x[1], 0) / xs.length * 10) / 10;
+}
+/* What the person burned: mean food of the 28 days before today, less the trend in weight (a straight line, so one odd
+   morning moves it little). food: { day: kcal }, only days the person logged in full. A day far under resting burn was not
+   logged in full. One morning's weight moves by half a kilo from water, so less than 28 days gives a number that is not of use. */
+function measureOnce(weights, food, today, rmr) {
+  const t = dayNo(today), eaten = Object.entries(food).filter(([d, k]) => dayNo(d) >= t - SPAN && dayNo(d) < t && k >= rmr / 2).map(x => x[1]);
+  let w = Object.entries(weights).map(([d, kg]) => [dayNo(d) - t, kg]).filter(([d, kg]) => d > -SPAN && d <= 0 && inside(kg, KG));
+  const mid = w.map(x => x[1]).sort((a, b) => a - b)[w.length >> 1]; w = w.filter(x => Math.abs(x[1] / mid - 1) < .06);   // a typing error
+  const weeks = [0, 1, 2, 3].filter(i => w.filter(([d]) => d <= -7 * i && d > -7 * (i + 1)).length < 2).length;
+  const out = { food: eaten.length, weighed: w.length, ready: eaten.length >= FOOD_DAYS && w.length >= WEIGH_INS && !weeks, thin: weeks };
+  if (!out.ready) return out;
+  const n = w.length, mx = w.reduce((a, x) => a + x[0], 0) / n, my = w.reduce((a, x) => a + x[1], 0) / n, sxx = w.reduce((a, x) => a + (x[0] - mx) ** 2, 0);
+  const slope = w.reduce((a, x) => a + (x[0] - mx) * (x[1] - my), 0) / sxx, res = Math.max(.3, Math.sqrt(w.reduce((a, x) => a + (x[1] - my - slope * (x[0] - mx)) ** 2, 0) / (n - 2)));
+  const m = eaten.length, mean = eaten.reduce((a, k) => a + k, 0) / m, sd = Math.sqrt(eaten.reduce((a, k) => a + (k - mean) ** 2, 0) / (m - 1));
+  const burn = mean - slope * KCAL_KG, off = 2 * Math.hypot(1.6 * KCAL_KG * res / Math.sqrt(sxx),   // 1.6: water stays for some days, so mornings are not independent
+     sd * Math.sqrt((1 - m / SPAN) / m));
+  return Object.assign(out, { mean: ten(mean), week: slope * 7, pct: slope * 700 / my, burn: ten(burn), off: Math.max(100, Math.ceil(off / 50) * 50), odd: burn < .7 * rmr || burn > 3.5 * rmr });
+}
+/* The mean with the 28 days that ended 14 days before, when they are complete too: a monthly water cycle is then at its
+   opposite point, so most of it goes away. In simulated people this took a third off the error. */
+function measure(weights, food, today, rmr) {
+  const m = measureOnce(weights, food, today, rmr); if (!m.ready) return m;
+  const b = measureOnce(weights, food, new Date((dayNo(today) - EVERY) * 864e5).toISOString().slice(0, 10), rmr); if (!b.ready || b.odd) return m;
+  return Object.assign(m, { burn: ten((m.burn + b.burn) / 2), week: (m.week + b.week) / 2, pct: (m.pct + b.pct) / 2, off: Math.max(100, Math.ceil(Math.hypot(m.off, b.off) / 2 / 50) * 50) });
+}
+/* The number to offer at a check-in. Nothing changes while the weight moves as the goal asks, and one step is at most 200 kcal. */
+function next(p, now, kg, age, m) {
+  const a = aim(p, kg, age, m.burn), fits = m.pct >= a.band[0] - .1 && m.pct <= a.band[1] + .1;
+  const kcal = Math.max(a.floor, ten(Math.min(now + STEP, Math.max(now - STEP, a.kcal))));
+  return { hold: a.hold, fits, kcal: now >= a.floor && (fits || Math.abs(kcal - now) < 50) ? now : kcal };
+}
+
+/* "82,5", "180 lb", "12 st 7": in kilos. "178", "1.78 m", "5'11": in centimetres. */
+function weightIn(text) {
+  const s = String(text ?? "").toLowerCase().replace(",", ".").trim(), st = /^(\d+(?:\.\d+)?) ?(?:st|stone)\.?(?: ?(\d+(?:\.\d+)?) ?(?:lbs?|pounds?)?)?$/.exec(s), one = /^(\d+(?:\.\d+)?) ?(kgs?|lbs?|pounds?)?$/.exec(s);
+  const kg = st ? (st[1] * 14 + +(st[2] || 0)) * .45359237 : one ? one[1] * (/^[lp]/.test(one[2] || "") ? .45359237 : 1) : null;
+  return inside(kg, KG) ? Math.round(kg * 10) / 10 : null;
+}
+function heightIn(text) {
+  const s = String(text ?? "").toLowerCase().replace(",", ".").trim(), ft = /^(\d) ?(?:'|’|ft|foot|feet) ?(?:(\d+(?:\.\d+)?) ?(?:"|”|''|in|ins|inches)?)?$/.exec(s), one = /^(\d+(?:\.\d+)?) ?(cm|m)?$/.exec(s);
+  const cm = ft ? (ft[1] * 12 + +(ft[2] || 0)) * 2.54 : one ? one[1] < 3 && one[2] !== "cm" ? one[1] * 100 : +one[1] : null;
+  return inside(cm, CM) ? Math.round(cm) : null;
+}
+globalThis.Plan = { GOALS, LEVELS, ACTS, SEXES, KG, SPAN, FOOD_DAYS, WEIGH_INS, EVERY, ok, guess, aim, kgNow, measure, next, weightIn, heightIn };
+})();

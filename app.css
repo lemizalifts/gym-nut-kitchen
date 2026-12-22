@@ -47,6 +47,7 @@ main{padding:16px 16px calc(var(--tabh) + env(safe-area-inset-bottom) + 24px);ma
 .big{font:700 44px/1 var(--num);margin-top:12px}.big small{font:500 15px Inter,sans-serif;color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .tiles div{background:var(--soft);border-radius:6px;padding:8px 4px;text-align:center}
+.tiles.three{grid-template-columns:repeat(3,1fr)}select.in{appearance:auto}.hand .k{font:600 18px var(--num)}
 .tiles b{display:block;font:700 22px/1.1 var(--num)}.tiles span{font-size:12px;color:var(--mut)}
 .mh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mh .k{font:600 18px var(--num);color:var(--mut);margin-left:auto;white-space:nowrap}

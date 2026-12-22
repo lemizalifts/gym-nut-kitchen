@@ -1,7 +1,7 @@
 /* node tests/run.js   No Google and no real sheet: the files are served from disk and Google Sheets is a small copy in memory. */
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, ".."), HOST = "http://localhost/", ID = "s".repeat(44);
-require("../food.js");
+require("../food.js"); require("../plan.js");
 const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
 let bad = 0, made = 0; const check = (name, ok, extra) => { console.log((ok ? "PASS " : "FAIL ") + name + (ok || extra === undefined ? "" : "  " + JSON.stringify(extra))); if (!ok) bad++; };
 
@@ -57,6 +57,7 @@ function barcodeVideo(code, file) {
   const frame = Buffer.concat([Buffer.from("FRAME\n"), y, Buffer.alloc(W * H / 2, 128)]); fs.writeFileSync(file, Buffer.concat([Buffer.from(`YUV4MPEG2 W${W} H${H} F10:1 Ip A1:1 C420\n`), ...Array(5).fill(frame)]));
 }
 const BEANS = { code: "5000157024671", product_name: "Beanz", brands: "Heinz,Kraft", serving_quantity: 200, serving_quantity_unit: "g", nutriments: { "energy-kcal_100g": 81, proteins_100g: 4.8, carbohydrates_100g: 12.6, fat_100g: .2, fiber_100g: 3.9 } };
+const GYM = [[{"goal":"lose"},90,32,2620,196,73,295],[{"goal":"lose","sex":"f","cm":165,"days":3,"act":"desk"},70,45,1750,154,49,173],[{"goal":"gain","level":"new"},72,22,3150,115,105,436],[{"goal":"gain","level":"adv","days":6,"mins":90,"act":"hard"},85,28,4140,170,138,555],[{"goal":"stay","sex":"x","days":2},65,50,2090,117,70,248],[{"goal":"recomp","level":"new"},95,30,2720,178,76,331],[{"goal":"recomp","level":"adv"},120,40,3190,214,89,383],[{"goal":"recomp","level":"new","sex":"f","cm":168},60,25,2130,120,59,280],[{"goal":"lose","level":"adv"},95,65,2380,214,66,233],[{"goal":"lose","level":"new"},150,35,3530,178,98,484]];
 const TESTS = {
   async names() {
     (0, eval)(fs.readFileSync(ROOT + "/config.js", "utf8")); const m = JSON.parse(fs.readFileSync(ROOT + "/manifest.webmanifest")), h = fs.readFileSync(ROOT + "/index.html", "utf8"), K = globalThis.KITCHEN;
@@ -81,7 +82,7 @@ const TESTS = {
   },
   async roundTrip(b) {
     const s = sheet(), a = await phone(b, s); await log(a, "chicken breast no skin roasted", 150); await log(a, "banana", 118, "Snacks");
-    check("tabs are made and the person's own tab is untouched", s.tabs.map(t => t.title).join() === "Log,Kitchen log,Kitchen foods,Kitchen meals" && s.tabs[0].rows[0][0] === "mine");
+    check("tabs are made and the person's own tab is untouched", s.tabs.map(t => t.title).join() === "Log,Kitchen log,Kitchen foods,Kitchen meals,Kitchen weights,Kitchen plan" && s.tabs[0].rows[0][0] === "mine");
     check("two rows reach the sheet, nothing waits", rowsOf(s).length === 2 && await a.queue() === 0, rowsOf(s));
     await a.page.evaluate(() => { location.hash = "#today"; }); await a.idle(); const t = await a.text();
     check("Today shows the total", /353\s*kcal eaten/i.test(t), t.slice(0, 200));
@@ -106,11 +107,11 @@ const TESTS = {
   async sheets(b) {
     let s = sheet(), a = await phone(b, s, { sheet: false }); await log(a, "banana", 100); check("works with no sheet", await a.queue() === 1);
     await a.page.evaluate(() => { location.hash = "#me"; }); await a.page.click("[data-act=newsheet]"); await a.idle(); check("a new sheet gets what was logged before", rowsOf(s).length === 1 && await a.queue() === 0);
-    s = sheet(); a = await phone(b, s, { sheet: false, hash: "#me", keys: { "gl.settings": { sheetId: ID } } }); await a.page.click("[data-act=gymsheet]"); await a.idle(); check("the gym app's sheet can be used", s.tabs.length === 4);
+    s = sheet(); a = await phone(b, s, { sheet: false, hash: "#me", keys: { "gl.settings": { sheetId: ID } } }); await a.page.click("[data-act=gymsheet]"); await a.idle(); check("the gym app's sheet can be used", s.tabs.length === 6);
     s = sheet(); s.mode = "gone"; a = await phone(b, s, { sheet: false, hash: "#me" }); await a.page.fill("#link", "https://docs.google.com/spreadsheets/d/" + ID + "/edit"); await a.page.click("[data-act=linksheet]"); await a.idle();
     check("a sheet that cannot be opened is not connected", await a.page.evaluate(() => !Store.get("sheet")) && /cannot open/.test(await a.page.innerText("#banner")));
     s = sheet(); a = await phone(b, s); await log(a, "banana", 100); s.tabs[1].title = "Bob's food"; const c = await phone(b, s); await log(c, "banana", 50);
-    check("a renamed tab is still used", s.tabs.length === 4 && rowsOf(s, "Bob's food").length === 2);
+    check("a renamed tab is still used", s.tabs.length === 6 && rowsOf(s, "Bob's food").length === 2);
     s.tabs[1].rows[0][5] = "changed"; const d = await phone(b, s); check("changed headings stop the read with a reason", /headings/.test(await d.page.innerText("#banner")));
   },
   async ownFood(b) {
@@ -154,7 +155,7 @@ const TESTS = {
     s.mode = "gone"; await log(a, "banana", 60); await a.page.evaluate(() => { location.hash = "#me"; }); await a.idle(); const t = await a.text(); Object.assign(s, sheet()); await a.page.click("[data-act=newsheet]").catch(() => {}); await a.idle();
     check("a deleted sheet: all meals go to the new one", /cannot open your sheet/.test(t) && await a.queue() === 0 && rowsOf(s).length === 2, [rowsOf(s).length, t.slice(0, 80), await a.queue()]);
   },
-  async tabRace(b) { const s = sheet(); s.race = 1; const a = await phone(b, s); await log(a, "banana", 100); check("two devices make the tabs at the same moment: one set of tabs, the food is saved", s.tabs.length === 4 && rowsOf(s).length === 1, s.tabs.map(t => t.title)); },
+  async tabRace(b) { const s = sheet(); s.race = 1; const a = await phone(b, s); await log(a, "banana", 100); check("two devices make the tabs at the same moment: one set of tabs, the food is saved", s.tabs.length === 6 && rowsOf(s).length === 1, s.tabs.map(t => t.title)); },
   async brandMaths() {
     global.document = {}; eval(fs.readFileSync(ROOT + "/brand.js", "utf8")); const B = globalThis.Brand; delete global.document;
     for (const [t, v] of Object.entries({ "5000157024671": "5000157024671", "5000157024672": "", "5000 1570 2467 1": "5000157024671", "036000291452": "0036000291452", "96385074": "96385074", "04252614": "0042100005264", "05000157024671": "5000157024671", "15000157024678": "15000157024678", "abc": "", "": "", "123": "" })) check(`barcode "${t}"`, B.codeOf(t) === v, B.codeOf(t));
@@ -234,6 +235,59 @@ const TESTS = {
     await p.evaluate(() => { const d = Food.addDays(Food.iso(new Date()), -3); Store.put("log", ["a", "b"].map(n => ({ day: d, meal: "Lunch", name: n, g: 10, kcal: 5, p: 1, c: 0, f: 0, fib: null }))); location.hash = "#today"; }); for (let i = 0; i < 2; i++) await p.click("[data-act=day][data-n='-1']"); await p.click("[data-act=copyday]"); await a.idle(); check("a day is copied with new rows", await p.evaluate(() => { const xs = Store.list("log").filter(x => x.name === "a"); return xs.length === 2 && new Set(xs.map(x => x.id)).size === 2; }) && await p.locator("[data-act=copyday]").count() === 0); await p.click("#toast button"); await a.idle(); check("and Undo takes it back", await p.evaluate(() => Store.list("log").filter(x => x.name === "a").length) === 1);
     check("names stay text, no sideways scroll, no page errors", await p.evaluate(() => !document.querySelector("#view b b") && document.documentElement.scrollWidth <= innerWidth) && !a.errs.length, a.errs);
     const F = require("../food.js"); void F; const x = globalThis.Food.share([{ g: 100, kcal: 100, p: 1, c: 1, f: 1, fib: null }, { g: 100, kcal: 50, p: 1, c: 1, f: 1, fib: 3 }], .5); check("a fibre figure that is partly unknown stays unknown", x.fib === null && x.kcal === 75 && x.g === 100, x);
+  },
+  async planMaths() {
+    const P = globalThis.Plan, me = { goal: "lose", sex: "m", cm: 180, level: "int", days: 4, mins: 60, act: "some" };
+    // [person, kg, age, kcal, protein, fat, carbs] made with nutriPlan() of gym-log 1.285.0: the two apps give the same numbers
+    for (const [p, kg, age, ...want] of GYM) { const a = P.aim({ ...me, ...p }, kg, age, P.guess({ ...me, ...p }, kg, age).burn); check(`same plan as the gym app: ${JSON.stringify(p)} ${kg} kg, ${age}`, [a.kcal, a.prot, a.fat, a.carb].join() === want.join(), [a.kcal, a.prot, a.fat, a.carb]); }
+    check("no deficit under BMI 18.5, or from 60 with no extra weight", P.aim(me, 58, 30, 2400).hold === "bmi" && P.aim(me, 75, 65, 2400).hold === "age60" && P.aim(me, 75, 65, 2400).kcal === 2400 && P.aim({ ...me, goal: "gain" }, 58, 30, 2400).hold === "");
+    check("never under resting burn or 1,200 / 1,500 kcal", P.aim(me, 90, 40, 1300).kcal >= P.guess(me, 90, 40).rmr - 5 && P.aim({ ...me, sex: "f", cm: 150, days: 1 }, 45, 70, 900).kcal >= 1200);
+    const T = "2026-12-22", D = globalThis.Food.addDays, W = (f, keep = () => 1) => Object.fromEntries([...Array(28).keys()].filter(keep).map(i => [D(T, -i), Math.round(f(i) * 10) / 10])), E = (k, keep = () => 1) => Object.fromEntries([...Array(28).keys()].filter(keep).map(i => [D(T, -i - 1), k]));
+    const m = P.measure(W(i => 80 + i * .05), E(2200), T, 1800); check("0.05 kg a day lost on 2,200 kcal is a burn of about 2,585", m.ready && Math.abs(m.burn - 2585) <= 20 && Math.abs(m.week + .35) < .02, m);
+    check("a typing error in one weight does not count", Math.abs(P.measure({ ...W(i => 80 + i * .05), [D(T, -3)]: 8.1, [D(T, -5)]: 180 }, E(2200), T, 1800).burn - 2585) <= 30);
+    check("a day that is not complete does not count", P.measure(W(() => 80), { ...E(2500), [D(T, -4)]: 300 }, T, 1800).mean === 2500);
+    check("too few days: no number", !P.measure(W(() => 80), E(2500, i => i < 22), T, 1800).ready && !P.measure(W(() => 80, i => i < 14), E(2500), T, 1800).ready && !P.measure({}, {}, T, 1800).ready && P.measure(W(() => 80, i => i % 7 < 3), E(2500, i => i < 23), T, 1800).ready);
+    check("today's food does not count, the day is not over", !P.measure(W(() => 80), { ...E(2500, i => i < 22), [T]: 2500 }, T, 1800).ready);
+    const N = (now, burn, pct) => P.next(me, now, 90, 32, { burn, pct }).kcal;
+    check("one step is at most 200 kcal, up or down", N(2800, 2600, 0) === 2600 && N(1900, 3200, -1.5) === 2100, [N(2800, 2600, 0), N(1900, 3200, -1.5)]); check("no change while the weight moves as asked", N(2400, 2600, -.55) === 2400); check("a plan under the floor goes up at once", N(1200, 2600, -.6) >= 1900, N(1200, 2600, -.6));
+    for (const [t, v] of Object.entries({ "82,5": 82.5, "82.4 kg": 82.4, "180 lb": 81.6, "12 st 7": 79.4, "12st": 76.2, "12 stone 7 lbs": 79.4, "824": null, "8": null, "": null, "abc": null })) check(`weight "${t}"`, P.weightIn(t) === v, P.weightIn(t));
+    for (const [t, v] of Object.entries({ "178": 178, "1.78": 178, "1,78 m": 178, "5'10": 178, "5 ft 10 in": 178, "6'": 183, "5’11”": 180, "510": null, "": null })) check(`height "${t}"`, P.heightIn(t) === v, P.heightIn(t));
+  },
+  async plan(b) {
+    const s = sheet(), a = await phone(b, s, { now: "2026-12-22T09:00:00", hash: "#me" }), pg = a.page, win = () => pg.innerText("#dlg"), last = () => rowsOf(s, "Kitchen plan").at(-1);
+    await pg.click("[data-act=planedit]"); await pg.click("#f .btn"); check("asks for a goal first", /goal/i.test(await pg.innerText("#fErr")));
+    await pg.selectOption("#pg", "lose"); await pg.fill("#ph", "180"); await pg.fill("#pw", "90"); await pg.selectOption("#ps", "m"); await pg.fill("#pd", "4"); await pg.fill("#pm", "60"); await pg.selectOption("#pl", "int"); await pg.selectOption("#pa", "some"); await pg.click("#f .btn");
+    const P = globalThis.Plan, p = { goal: "lose", sex: "m", cm: 180, level: "int", days: 4, mins: 60, act: "some" }, first = P.aim(p, 90, 36, P.guess(p, 90, 36).burn).kcal, say = n => n.toLocaleString("en-GB");
+    check("the first plan is a guess and says so", (await win()).includes(say(first)) && /first guess/.test(await win()), [first, await win()]);
+    await pg.click("#use"); await a.idle(); check("plan and weight are in the sheet", last()[10] === first && rowsOf(s, "Kitchen weights")[0][2] === 90, [last(), rowsOf(s, "Kitchen weights")]);
+    await pg.click("[data-act=checkin]"); check("check-in counts what it needs", /0 of 23/.test(await win()) && /1 of 12/.test(await win()), await win()); await pg.click("#dlg .btn");
+    // four weeks later: eats 2,200 and the weight is steady at 90, so the true burn is 2,200
+    await pg.clock.setSystemTime(new Date("2027-01-20T09:00:00"));
+    await pg.evaluate(() => { const D = i => Food.addDays("2027-01-20", -i), r = [...Array(28).keys()]; Store.put("log", r.map(i => ({ day: D(i + 1), meal: "Lunch", name: "x", g: 100, kcal: 2200, p: 1, c: 1, f: 1, fib: 1 }))); Store.put("weights", r.map(i => ({ id: "w-" + D(i), day: D(i), kg: 90 + (i % 2 ? .2 : -.2) }))); location.hash = "#today"; });
+    await a.idle(); check("Today says when a check-in is ready", /Open my check-in/i.test(await a.text()));
+    await pg.click("[data-act=checkin]"); check("measured burn, and a step of 200 kcal at most", /2,(1[5-9]|2[0-5])0/.test(await win()) && (await win()).toLowerCase().includes("use " + say(first - 200)), await win());
+    if (process.env.SHOTS) await pg.screenshot({ path: `${process.env.SHOTS}/checkin.png` });
+    await pg.click("#use"); await a.idle(); check("the new number is saved", last()[10] === first - 200);
+    await pg.click("#toast button"); await a.idle(); check("undo brings the old plan back", last()[10] === first && last()[1] === "2026-12-22", last());
+    await pg.click("[data-act=checkin]"); await pg.click("#keep"); await a.idle(); check("keep is a choice too, and it is asked again in 14 days", last()[10] === first && last()[1] === "2027-01-20" && !/Open my check-in/i.test(await a.text()));
+    await pg.evaluate(() => { location.hash = "#me"; }); await a.idle(); await pg.click("[data-act=checkin]"); check("a second change waits for 14 days", /less than 14 days ago/.test(await win()), await win()); await pg.click("#keep"); await a.idle();
+    await pg.evaluate(() => { location.hash = "#today"; Store.put("log", { day: "2027-01-20", meal: "Lunch", name: "y", g: 100, kcal: 500, p: 1, c: 1, f: 1, fib: 1 }); }); await a.idle(); await pg.check("#part"); await a.idle();
+    check("a day can be marked as not complete, with no change to its food", rowsOf(s).at(-1)[2] === "Not complete" && /500\s*kcal eaten/i.test(await a.text()) && !/Not complete/.test(await a.text()), rowsOf(s).at(-1)); await pg.uncheck("#part"); await a.idle(); check("and unmarked", rowsOf(s).at(-1)[12] === "yes", rowsOf(s).at(-1));
+    const c = await phone(b, s, { now: "2027-01-20T10:00:00" }); check("a second device has the plan", /Your plan is about/.test(await c.text()));
+    await pg.evaluate(() => { location.hash = "#me"; }); await a.idle(); await pg.click("[data-act=planstop]"); await a.idle(); check("a plan can be stopped", /Make my plan/i.test(await a.text())); await pg.click("#toast button"); await a.idle(); check("and brought back", /kcal a day/.test(await a.text()));
+    await pg.uncheck("#numbers"); await a.idle(); check("numbers off: no plan on the screens", !/calorie plan/i.test(await a.text())); check("no page errors", !a.errs.length && !c.errs.length, [a.errs, c.errs]);
+  },
+  async planLimits(b) {
+    const teen = await phone(b, sheet(), { dob: "2011-01-01", hash: "#me", keys: { "gk.numbers": true } }); check("under 18: no calorie plan", !/calorie plan/i.test(await teen.text()));
+    const a = await phone(b, sheet(), { now: "2026-12-22T09:00:00", hash: "#me" });
+    await a.page.evaluate(() => { Store.put("plans", { id: "plan", day: "2026-12-01", goal: "lose", sex: "f", cm: 170, level: "int", days: 3, mins: 60, act: "desk", kcal: 1700 }); Store.put("weights", { id: "w-2026-12-22", day: "2026-12-22", kg: 52 }); }); await a.idle();
+    check("weight fell under a healthy one: the number goes, help is shown", !/1,700/.test(await a.text()) && /Beat/.test(await a.text()), await a.text()); await a.page.evaluate(() => { location.hash = "#today"; }); await a.idle(); check("also on Today", !/Your plan/.test(await a.text()));
+    // the gym app's sheet: 46378 is 22 Dec 2026 as Google Sheets counts days
+    const s = sheet(); s.tabs.push({ title: "Daily", sheetId: 5, rows: [["Daily tracker"], [], [], [], ["Date", "Day", "Week", "Block", "Phase", "Plan session", "Session done", "Short session (Y)", "BW morning kg"], ...[...Array(28).keys()].map(i => [46378 - i, "", "", "", "", "", "", "", i === 3 ? "oops" : 90])] }, { title: "Targets", sheetId: 6, rows: [["Nutrition"], ["Calorie target, now", 2500]] });
+    const g = await phone(b, s, { now: "2026-12-22T09:00:00", hash: "#me", keys: { "gl.settings": { goals: ["fatloss"], gender: "male", height: "180", exp: "1to3", days: 4, mins: 60, activity: "some" } } }), win = () => g.page.innerText("#dlg"); await g.page.click("[data-act=planedit]");
+    check("the gym app's answers and weight are filled in", (await Promise.all(["#pg", "#ph", "#pw", "#pl"].map(q => g.page.inputValue(q)))).join() === "lose,180,90,int"); await g.page.click("#f .btn");
+    check("the first plan is the gym app's number", /2,500/.test(await win()) && /from your gym app/.test(await win()), await win()); await g.page.click("#use"); await g.idle();
+    check("weights from the gym app count", await g.page.evaluate(() => Object.keys(Store.get("gymkg")).length) === 27 && !rowsOf(s, "Kitchen weights").length); check("the gym app's tabs are only read", !s.calls.some(x => /^POST/.test(x) && /Daily|Targets/.test(x))); check("no page errors", !g.errs.length && !a.errs.length, [g.errs, a.errs]);
   },
   async slowRead(b) {
     for (const mode of ["slowread", "cut"]) { const s = sheet(), a = await phone(b, s); s.mode = mode; await a.page.evaluate(() => Store.sync(true)); await log(a, "banana", 100); if (mode === "slowread") check("a slow read does not hold back a save", rowsOf(s).length === 1); else { check("a cut-off answer keeps the food waiting", await a.queue() === 1 && /waiting/.test(await a.page.innerText("#banner"))); } }

@@ -26,6 +26,11 @@ function total(items) {
   for (const k of NUTS) { const known = items.filter(i => i[k] != null); t[k] = known.length ? round(known.reduce((a, i) => a + i[k], 0), k) : null; if (known.length && known.length < items.length) t.part.push(k); }
   return t;
 }
+/* A share of a pot, as one food. A figure that some ingredients do not have stays unknown, so it never reads too low. */
+function share(items, part) {
+  const t = total(items), g = items.reduce((a, i) => a + i.g, 0) * part;
+  return Object.assign({ g: Math.round(g * 10) / 10 }, Object.fromEntries(NUTS.map(k => [k, t[k] == null || t.part.includes(k) ? null : round(t[k] * part, k)])));
+}
 
 // Both spellings are in the list: UK names for everyday foods, USDA names for the rest.
 const SAME = { courgette: "zucchini", aubergine: "eggplant", coriander: "cilantro", rocket: "arugula", prawn: "shrimp", mince: "ground", porridge: "oatmeal",
@@ -56,5 +61,5 @@ function ageOn(dob, today) {
   const age = +today.slice(0, 4) - +dob.slice(0, 4) - (today.slice(5) < dob.slice(5) ? 1 : 0);
   return age > 110 ? null : age;
 }
-globalThis.Food = { NUTS, numIn, forGrams, total, search, fromUsda, iso, addDays, ageOn };
+globalThis.Food = { NUTS, numIn, forGrams, total, share, search, fromUsda, iso, addDays, ageOn };
 })();

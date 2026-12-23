@@ -136,7 +136,30 @@ function micros(rows, days, table, recipeOf) {
   for (const x of rows) add(x, 1, x.name, false);
   return { known: kcal ? known / kcal : 1, list: sum.map(s => ({ v: s.v / days, part: s.part, from: [...s.from].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]) })) };
 }
+/* ---- things people count: slices, eggs, glasses. Only grams are saved. ----
+   Weights: British Nutrition Foundation, "Get portion wise", 2019 (edible part, cooked where the name says so); fruit and potato: USDA; tsp and tbsp of oil: 5 and 15 ml. The first unit is the usual one. */
+const BREAD = ["medium slice", 40, "thick slice", 47], EGG = ["medium egg", 50, "large egg", 60], COUNTED = [
+  [/^toast,|^bread,.*toasted$/, ["medium slice", 34, "thick slice", 40]], [/^(white|wholemeal) bread$|^bread, (brown|seeded|malted wheat|wheatgerm|white, (?!french|crusty))/, BREAD],
+  [/^bread rolls/, ["roll", 60, "large roll", 90, "small roll", 35]], [/^bread, pitta/, ["pitta", 60, "mini pitta", 45]], [/^bread, naan/, ["naan", 140]], [/^chapatis/, ["chapati", 45, "large chapati", 90]],
+  [/^bagel, plain/, ["bagel", 85, "bagel thin", 50]], [/^tortilla wrap/, ["wrap", 65, "mini wrap", 30]], [/^crumpets/, ["crumpet", 50]], [/^egg, (boiled|fried|poached|raw|scrambled)|^eggs, chicken, whole, fried/, EGG],
+  [/^bacon.* back.*raw$/, ["rasher", 37.5]], [/^bacon.* back/, ["rasher", 25]], [/^sausages, vegetarian/, ["sausage", 40]], [/^sausages.*raw$/, ["sausage", 57]], [/^(pork )?sausages, /, ["sausage", 45]], [/^fish fingers/, ["fish finger", 30]],
+  [/^ham$/, ["slice", 15]], [/^oatcakes, plain/, ["oatcake", 12]], [/^cream crackers/, ["cracker", 8]], [/^weetabix/, ["biscuit", 20]], [/^crisps$/, ["bag", 25]], [/^avocado/, ["avocado", 160]],
+  [/^banana$/, ["medium banana", 118]], [/^apple, with skin/, ["medium apple", 182]], [/^orange$/, ["large orange", 184]], [/^baked potato/, ["medium potato", 173]], [/^sweet potato, baked/, ["medium potato", 114]],
+  [/^(\w+ )?oil$|^oil, /, ["tbsp", 14, "tsp", 4.6]], [/^peanut butter/, ["tbsp", 16]], [/^mayonnaise/, ["tbsp", 14]], [/^honey$/, ["tbsp", 21, "tsp", 7]], [/^sugar, /, ["tsp", 4]], [/^(whole|skimmed|semi-skimmed|soya|almond|oat) milk/, ["glass", 206]]];
+const NOBREAD = /crisp|short|ginger|banana|flat|garlic|pudding|crumb|stick|mix|flour|sauce|pit+a|naan|roll|malt|fruit|cheese|sandwich|soup|thin|bun|butter|crumpet|onion|mozz|pesto|pizza|piadina|mayo| on |with bread/, NOEGG = /scotch|mini|creme|picnic|quail|duck|noodle|mayo|white|yolks?$|cooked|bites|choc|liquid|salad|custard|pot|omelette|hard|boiled|spinach|plant/;
+function units(f) {
+  const name = plain(f.name), out = [], add = l => { for (let i = 0; i < l.length; i += 2) if (!out.some(u => u.g === l[i + 1])) out.push({ one: l[i], g: l[i + 1] }); };
+  const own = f.porG > 0 && /^\s*(\d+(?:\.\d+)?|½|half an?|an?|one)?\s*([^,(\d][^,(]*)/i.exec(f.por || "1 portion"), n = own && (/^(½|half)/i.test(own[1]) ? .5 : parseFloat(own[1]) || 1);
+  const mine = !own ? [] : /^(m?g|mcg|gm|grs?|gs|gram\w*|k?cal|kj|[mcdk]?ls?)\b/i.test(own[2]) || f.porG / n < .05 ? ["serving", f.porG] : [own[2].trim().toLowerCase().replace(...n > 1 ? [/([^s])s$/, "$1"] : ["", ""]), Math.round(f.porG / n * 10) / 10];
+  const row = (f.code ? f.kcal > 170 && f.kcal < 330 && /\b(bread|loaf|toastie|bloomer)\b/.test(name) && !NOBREAD.test(name) ? BREAD : f.kcal > 110 && f.kcal < 160 && f.c < 2.5 && f.p > 10.5 && f.p < 15 && /\beggs?\b/.test(name) && !NOEGG.test(name) ? EGG : [] : (COUNTED.find(u => u[0].test(name)) || [0, []])[1]).slice(), size = /\b(thick|large)\b/.exec(name); if (size && row[2] && row[2].startsWith(size[1])) row.unshift(...row.splice(2, 2));
+  const plainServing = /^(serving|portion)/.test(mine[0] || ""); if ((f.code || f.everyday === 0) && mine.length && !plainServing) { add(mine); return out; }
+  add(row); if (plainServing || !row.length) add(mine);
+  return out;
+}
+const many = (n, one) => n <= 1 || /(\d|\b(medium|large|small|regular|whole|tbsp|tsp))$|s$/.test(one) ? one : one.replace(/(ch|sh|x)$/, "$1e").replace(/([^aeiou])y$/, "$1ie") + "s";
+/* "2 medium slices" when the grams are a whole or a half number of a unit, else "". */
+function count(f, g) { for (const u of units(f)) { const n = Math.round(g / u.g * 2) / 2; if (n && n <= 20 && Math.abs(n * u.g - g) <= Math.max(.5, g * .01)) return `${n % 1 ? (n > 1 ? Math.floor(n) : "") + "½" : n} ${many(n, u.one)}`; } return ""; }
 /* What 30 g of protein costs, the cheapest first. */
 const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
-globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, fromBrand: row1, fromRow, iso, addDays, ageOn };
+globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
 })();

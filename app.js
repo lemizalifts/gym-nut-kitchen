@@ -256,7 +256,7 @@ const VIEWS = {
       <div>${day === today() ? startCard() + ownCard() + linkCard() : ""}${full ? "" : `<div class="led" aria-hidden="true"></div><p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
       ${colHead("Food and serving")}${MEALS.map((m, i) => { const xs = items.filter(x => x.meal === m), sum = total(xs), met = guide && sum.p != null && Math.round(sum.p) >= guide, soon = planned.filter(x => x.meal === PLAN + m);
         return `<section class="nd${xs.length ? " on" : ""}" aria-label="${m}" style="--sc:var(--c${i})"><div class="bx"><div class="r mh4${met ? " met" : ""}"><button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button><h2>${m}</h2>${xs.length ? nums(sum) : ""}${met ? `<span class="say">Protein guide reached</span>` : ""}</div>
-        ${xs.map(x => `<button class="r f4" type="button" data-act="entry" data-id="${esc(x.id)}" aria-label="${esc(x.name)}, ${gramsText(x)}${numsSay(x)}"><span>${esc(x.name)}<small>${gramsText(x)}</small></span>${nums(x)}</button>`).join("")}${soon.map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}${xs.length ? `<button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}</div></section>`; }).join("")}
+        ${i || xs.length || soon.length || day !== today() ? "" : usualRow()}${xs.map(x => `<button class="r f4" type="button" data-act="entry" data-id="${esc(x.id)}" aria-label="${esc(x.name)}, ${gramsText(x)}${numsSay(x)}"><span>${esc(x.name)}<small>${gramsText(x)}</small></span>${nums(x)}</button>`).join("")}${soon.map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}${xs.length ? `<button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}</div></section>`; }).join("")}
       ${notes.length || full || day === today() ? `<div class="notes">${notes.map(n => `<p class="mut">${n}</p>`).join("")}${typed && items.length ? `<button class="link" type="button" data-act="usemine">Use my meals</button>` : ""}${planKcal() && full ? `<label class="tick"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}${age() >= 19 && numbers() ? `<button class="link" type="button" data-act="micro">Vitamins and minerals</button>` : ""}${day === today() ? `<button class="link" type="button" data-act="fuel">Training soon?</button>` : ""}</div>` : ""}
       <section class="card" aria-label="Water"><div class="mh"><h2>Water</h2><span class="k">${water} glass${water === 1 ? "" : "es"}</span><button class="sq" type="button" data-act="water" data-n="-1" aria-label="One glass less" ${water ? "" : "aria-disabled=\"true\" style=\"opacity:.35\""}>−</button><button class="sq" type="button" data-act="water" data-n="1" aria-label="One glass more">+</button></div><p class="mut" style="margin-top:6px">${water ? fmt(water * GLASS / 1000) + " litres. " : ""}1 glass is ${GLASS} ml. Drink when you are thirsty.</p></section>
       ${planKcal() || (Store.linked && age() >= 18 && numbers()) ? `<section class="card" aria-label="Weight"><div class="mh"><h2>Weight</h2>${weights()[day] ? `<span class="k">${kgText(weights()[day])}</span>` : ""}<button class="btn alt" type="button" data-act="weigh">${weights()[day] ? "Change" : "Add"}</button></div>${planKcal() && isDue(plan()) ? `<button class="btn full" type="button" data-act="checkin" style="margin-top:12px">Open my check-in</button>` : ""}</section>` : ""}</div></div>`;
@@ -308,6 +308,16 @@ function weightChart(W, end) {
   for (const x of pts) { const near = pts.filter(y => y.i <= x.i && y.i > x.i - 7); x.m = near.reduce((n, y) => n + y.v, 0) / near.length; }
   const lo = Math.min(...pts.map(x => x.v)) - .2, hi = Math.max(...pts.map(x => x.v)) + .2, X = i => 74 + i * 11.8, Y = v => 10 + (hi - v) / (hi - lo) * 100;
   return `<section class="card" aria-label="Weight"><h2>Weight</h2><p class="big">${esc(kgText(pts.at(-1).m))} <small>7-day average</small></p><svg class="wc" viewBox="0 0 320 132" role="img" aria-label="Weight in the 3 weeks to ${esc(dayName(end))}: from ${esc(kgText(pts[0].m))} to ${esc(kgText(pts.at(-1).m))}">${[hi - .2, (hi + lo) / 2, lo + .2].map(v => `<path class="gl" d="M74 ${Y(v)}H316"/><text x="0" y="${Y(v) + 4}">${esc(kgText(v))}</text>`).join("")}${pts.map(x => `<circle cx="${X(x.i)}" cy="${Y(x.v)}" r="3.6"/>`).join("")}<path class="a" d="M${pts.map(x => X(x.i) + " " + Y(x.m)).join("L")}"/><text x="74" y="130">${esc(dayName(addDays(end, -20)))}</text><text x="316" y="130" text-anchor="end">${esc(dayName(end))}</text></svg></section>`;
+}
+/* The breakfast that comes back: foods on half of the breakfast days of 4 weeks, and on 3 days or more. Newest amounts. */
+function usualBreakfast() {
+  const from = addDays(today(), -28), foods = new Map(), days = new Set();
+  for (const x of Store.list("log")) if (x.meal === MEALS[0] && x.day > from && x.day < today() && x.src !== QUICK) { days.add(x.day); const k = x.food || x.name, y = foods.get(k) || { days: new Set(), x }; y.days.add(x.day); if (x.day > y.x.day || (x.day === y.x.day && x.at > y.x.at)) y.x = x; foods.set(k, y); }
+  return [...foods.values()].filter(y => y.days.size >= Math.max(3, days.size / 2)).map(({ x: { name, g, kcal, p, c, f, fib, src, food } }) => ({ name, g, kcal, p, c, f, fib, src, food }));
+}
+function usualRow() {
+  const xs = usualBreakfast(), t = total(xs); if (!xs.length) return "";
+  return `<div class="swp"><span class="un" aria-hidden="true">Add</span><div class="sw"><span><b>Your usual breakfast</b><small>${xs.map(x => esc(x.name.split(",")[0])).join(", ")}${numbers() ? ` · ${whole(t.kcal)}${plus(t, "kcal")} kcal` : ""}</small></span><button type="button" class="sq" data-act="usualadd" aria-label="Add your usual breakfast">+</button></div></div>`;
 }
 /* The foods eaten most at this meal in the last 60 days. */
 function usual() {
@@ -506,6 +516,7 @@ function banner() {
     : code === "noaccess" ? "The app cannot open that sheet. Sign in with the Google account that made it in the gym app, or make a new sheet." : code ? "Not saved to your sheet: " + msg : "";
   $("banner").innerHTML = text ? `<div class="msg">${esc(text)}${code === "auth" ? ` <button class="link" type="button" data-act="signin">Sign in again</button>` : ""}</div>` : "";
 }
+Fx.swipe($("view"), ".sw", () => ACT.usualadd());
 let toastT;
 function toast(text, undo) {
   clearTimeout(toastT);
@@ -952,6 +963,7 @@ async function connect(f, id) {
 const ACT = {
   day(b) { const d = addDays(day, +b.dataset.n), was = day; day = d > today() ? today() : d; if (day !== was) render(true); },
   weeks(b) { back = Math.max(0, back + +b.dataset.n); render(true); }, mealtab(b) { mealTab = +b.dataset.n; render(true); },
+  usualadd() { const d = today(), xs = usualBreakfast(); if (day === d && xs.length && !onDay(d).some(x => x.meal === MEALS[0])) addAll(xs, MEALS[0], d); },
   addnow(b) { const f = usual().concat(recent()).find(x => x.id === b.dataset.id && (b.dataset.n || !q.trim())) || findFood(b.dataset.id); if (f) { newDay(); logFood(f, startG(f), meal, day, b.getBoundingClientRect()); } },
   add(b) { newDay(); meal = b.dataset.meal; q = ""; location.hash = "#food"; },
   meal(b) { meal = b.dataset.meal; render(true); },

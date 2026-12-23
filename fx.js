@@ -73,6 +73,15 @@ globalThis.Fx = (() => {
     put();
   };
 
+  /* A row that does its work when it is pulled to the right. Up and down still scrolls the page. */
+  Fx.swipe = (host, sel, done) => {
+    let row = null, x0 = 0, y0 = 0, dx = 0, on = false;
+    const end = ok => { const e = row, d = dx, was = on; row = null; dx = 0; on = false; if (!e || !was) return; e.style.transform = ""; if (ok && d > 90) return done(); if (!Fx.calm()) e.animate([{ transform: `translateX(${d}px)` }, { transform: "none" }], { duration: 260, easing: OUT }); };
+    host.addEventListener("pointerdown", e => { row = e.isPrimary && e.button === 0 ? e.target.closest(sel) : null; x0 = e.clientX; y0 = e.clientY; dx = 0; on = false; });
+    host.addEventListener("pointermove", e => { if (!row) return; const x = e.clientX - x0; if (!on) { if (Math.abs(e.clientY - y0) > 10) return void (row = null); if (x < 8) return; on = true; row.setPointerCapture(e.pointerId); } dx = Math.max(0, Math.min(150, x)); row.style.transform = `translateX(${dx}px)`; });
+    host.addEventListener("pointerup", () => end(true)); host.addEventListener("pointercancel", () => end(false));
+  };
+
   /* A deleted food breaks into crumbs. change() makes the real change at once. With back, the crumbs go together again. */
   const spots = () => new Map([...document.querySelectorAll("#view .f4,#view .nd,#view .notes")].map(e => [e.dataset.id || e.getAttribute("aria-label") || e.className, e]));
   Fx.crumbs = (find, change, back) => {

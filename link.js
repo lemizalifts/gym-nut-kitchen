@@ -75,6 +75,13 @@ function rests(s, addDays) {
   if (r && day(r.d) && Array.isArray(s.styles) && s.styles.includes("iron")) out.push([addDays(r.d, 1 - ({ half: 28, mar: 28, hyrox: 14 }[r.dist] || 7)), r.d]);
   return out;
 }
+/* The "Program" tab: the session of each weekday (Monday = 0), such as { 0: "Lower A" }. null when the plan does not name a different weekday for each session. */
+function sessions(rows) {
+  const code = {}, out = {};
+  for (const [c, wd, name] of rows) { if (!/^D[1-6]$/.test(String(c ?? "").trim()) || code[c]) continue; code[c] = 1;
+    const i = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].indexOf(String(wd ?? "").trim().slice(0, 3).toLowerCase()); if (i < 0 || out[i] != null) return null; out[i] = String(name ?? "").split(" - ")[0].trim(); }
+  return Object.keys(out).length ? out : null;
+}
 /* The "Cardio" tab of the last 28 days: [minutes a week, mean MET above rest]. The MET table is that of the training app. */
 const MET = { Run: [6, 7, 9], "Stair climber": [4, 6, 8], "Cross-trainer": [3, 5, 8] };
 function cardio(rows, dayOf, from, today) {
@@ -96,5 +103,5 @@ function answers(p, gym, seen, newer = () => true) {
     if (g !== undefined && (seen ? g !== seen[k] : newer(k))) adopt[k] = g; else if (k !== "days" && k !== "mins") send.push(k); }
   return { adopt, send };
 }
-globalThis.Link = { KEY, rests, cardio, fromGym, toGym, answers, FOOD, KEYS, id, read, dayTotal, plan, typedOf };
+globalThis.Link = { sessions, KEY, rests, cardio, fromGym, toGym, answers, FOOD, KEYS, id, read, dayTotal, plan, typedOf };
 })();

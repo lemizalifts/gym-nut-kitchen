@@ -253,11 +253,11 @@ const VIEWS = {
       typed ? !items.length ? "You typed this in the Training app." : `You typed ${from.has("kcal") ? "this total" : "part of this"} in the Training app. Your meals here come to ${fmt(mine.kcal)} kcal.` : "",
       full && numbers() ? `Fibre: ${got.fib == null ? "not known" : whole(got.fib) + plus(got, "fib") + " g"}.${got.part?.length ? " + means the real amount is higher: some foods have no figure." : ""}` : ""].filter(Boolean);
     return `<div class="cols day">${numbers() ? totals(day, got) : ""}
-      <div>${day === today() ? startCard() + ownCard() + linkCard() : ""}${full ? "" : `<div class="led" aria-hidden="true"></div><p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
+      <div>${day === today() ? startCard() + ownCard() + linkCard() : ""}${full ? "" : `<p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
       ${colHead("Food and serving")}${MEALS.map((m, i) => { const xs = items.filter(x => x.meal === m), sum = total(xs), met = guide && sum.p != null && Math.round(sum.p) >= guide, soon = planned.filter(x => x.meal === PLAN + m);
         return `<section class="nd${xs.length ? " on" : ""}" aria-label="${m}" style="--sc:var(--c${i})"><div class="bx"><div class="r mh4${met ? " met" : ""}"><button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button><h2>${m}</h2>${xs.length ? nums(sum) : ""}${met ? `<span class="say">Protein guide reached</span>` : ""}</div>
         ${i || xs.length || soon.length || day !== today() ? "" : usualRow()}${xs.map(x => `<button class="r f4" type="button" data-act="entry" data-id="${esc(x.id)}" aria-label="${esc(x.name)}, ${gramsText(x)}${numsSay(x)}"><span>${esc(x.name)}<small>${gramsText(x)}</small></span>${nums(x)}</button>`).join("")}${soon.map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}${xs.length ? `<button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}</div></section>`; }).join("")}
-      ${notes.length || full || day === today() ? `<div class="notes">${notes.map(n => `<p class="mut">${n}</p>`).join("")}${typed && items.length ? `<button class="link" type="button" data-act="usemine">Use my meals</button>` : ""}${planKcal() && full ? `<label class="tick"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}${age() >= 19 && numbers() ? `<button class="link" type="button" data-act="micro">Vitamins and minerals</button>` : ""}${day === today() ? `<button class="link" type="button" data-act="fuel">Training soon?</button>` : ""}</div>` : ""}
+      ${notes.length || full || day === today() ? `<div class="notes">${notes.map(n => `<p class="mut">${n}</p>`).join("")}${typed && items.length ? `<button class="link" type="button" data-act="usemine">Use my meals</button>` : ""}${planKcal() && full ? `<label class="tick"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}</div>${helpTiles(day)}` : ""}
       <section class="card" aria-label="Water"><div class="mh"><h2>Water</h2><span class="k">${water} glass${water === 1 ? "" : "es"}</span><button class="sq" type="button" data-act="water" data-n="-1" aria-label="One glass less" ${water ? "" : "aria-disabled=\"true\" style=\"opacity:.35\""}>−</button><button class="sq" type="button" data-act="water" data-n="1" aria-label="One glass more">+</button></div><p class="mut" style="margin-top:6px">${water ? fmt(water * GLASS / 1000) + " litres. " : ""}1 glass is ${GLASS} ml. Drink when you are thirsty.</p></section>
       ${planKcal() || (Store.linked && age() >= 18 && numbers()) ? `<section class="card" aria-label="Weight"><div class="mh"><h2>Weight</h2>${weights()[day] ? `<span class="k">${kgText(weights()[day])}</span>` : ""}<button class="btn alt" type="button" data-act="weigh">${weights()[day] ? "Change" : "Add"}</button></div>${planKcal() && isDue(plan()) ? `<button class="btn full" type="button" data-act="checkin" style="margin-top:12px">Open my check-in</button>` : ""}</section>` : ""}</div></div>`;
   },
@@ -505,7 +505,7 @@ function render(keepFocus) {
   if (route === "food") { if ($("q").value !== q) $("q").value = q; results(); loadGeneric(); loadBrands(); }
   if (route === "me") { meFilter(); findSheets(); }
   if (route === "shop") shopPage();
-  if (route === "today") { const tot = $("view").querySelector(".tot"), led = $("view").querySelector(".led"); if (tot) Fx.totals(tot, day); if (led) Fx.berry(led, day); }
+  if (route === "today") { const tot = $("view").querySelector(".tot"); if (tot) Fx.totals(tot, day); }
   banner();
   if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
 }
@@ -768,8 +768,17 @@ function lastFood() {
   const now = Date.now(), start = new Date().setHours(0, 0, 0, 0), ate = Store.get("ate", {}), all = onDay(today()).map(x => { const made = ate[x.id] || parseInt(x.id.slice(0, 8), 36); return { x, t: made >= start && made <= now ? made : x.at }; });
   return all.sort((a, b) => b.t - a.t)[0] || null;
 }
+/* The session of today comes from the Training app's plan. With no such plan the tile stays, and on a day with no session it is gone. */
+const SOON = ["You ate less than 1 h ago. After a big meal, leave more time.", "A good time for a hard or long session.", "Before a hard or long session, have a snack: a banana, or toast with honey.", "Before a hard session, have some carbs first: a banana, or toast with honey."];
+function fuelTile() {
+  const w = Store.get("gymweek", null), s = w && w[(new Date().getDay() + 6) % 7]; if (w && s == null) return "";
+  const last = lastFood(), h = last && (Date.now() - last.t) / 36e5;
+  return `<button type="button" class="ti" data-act="fuel" style="--sc:var(--c3)"><span class="hd">${s ? "Before " + esc(s) : "Before training"}</span><span class="tn">${last ? `Last food ${new Date(last.t).toTimeString().slice(0, 5)}` : "No food logged today"}<small>${last ? SOON[fuelAt(h)] : "Tap to see what to eat before you train."}</small></span></button>`;
+}
+const helpTiles = d => { const x = microTile() + (d === today() ? fuelTile() : ""); return x && `<div class="gr two">${x}</div>`; };
+const fuelAt = h => h < 1 ? 0 : h < 3 ? 1 : h < 8 ? 2 : 3;
 function fuel() {
-  const last = lastFood(), h = last ? (Date.now() - last.t) / 36e5 : null; let n = h == null ? -1 : h < 1 ? 0 : h < 3 ? 1 : h < 8 ? 2 : 3;
+  const last = lastFood(), h = last ? (Date.now() - last.t) / 36e5 : null; let n = h == null ? -1 : fuelAt(h);
   open(`${head("Training soon?")}<p>${last ? `Your last food was logged at ${new Date(last.t).toTimeString().slice(0, 5)}, in ${esc(last.x.meal)}. If you ate at another time, change it here.` : "No food is logged today. When did you last eat?"}</p>
     <div class="chips" role="group" aria-label="Time since you last ate" id="ago">${FUEL.map(([t], i) => `<button type="button" data-i="${i}">${t}</button>`).join("")}</div><p id="fuelSay" role="status" style="margin-top:12px"></p>
     <p class="mut" style="margin-top:12px">A meal with protein in the 2 to 3 hours before or after training is enough. You do not have to eat straight after. If you use insulin or have diabetes, follow the plan from your own care team.</p><div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`);
@@ -812,14 +821,25 @@ function editPrice(x) {
 
 /* ---- vitamins and minerals ----
    The 7 days before today: one day says little, because the body keeps a store of most of them. */
-let microTable = null;
+let microTable = null, microBusy = false;
+const loadMicro = async () => { microTable ||= await (await fetch("micro.json")).json(); };
+const microDays = () => Array.from({ length: 7 }, (_, i) => addDays(today(), -i - 1)).filter(d => !partOf(d) && onDay(d).length);
+const microOf = ds => Food.micros(ds.flatMap(onDay), ds.length, microTable, id => { const r = Store.find("meals", id); return r && r.serves ? r : null; });
+function microTile() {
+  if (age() < 19 || !numbers()) return "";
+  const ds = microDays(), tile = (big, small, bars = "") => `<button type="button" class="ti" data-act="micro" style="--sc:var(--c1)"><span class="hd">Vitamins, minerals</span><span class="tn">${big}<small>${small}</small></span>${bars}</button>`;
+  if (!ds.length) return tile("Not known yet", "Log one full day, and look again tomorrow.");
+  if (!microTable) { if (!microBusy) { microBusy = true; loadMicro().then(() => { if (route === "today" && !$("dlg").open) render(true); }, () => {}).finally(() => { microBusy = false; }); } return tile("Average of the last week", "Tap to see all 11."); }
+  const m = microOf(ds), part = m.list.map((x, i) => Math.min(1, x.v / Food.microNeed(i, plan()?.sex, age()))), low = part.map((v, i) => [v, Food.MICRO[i][0]]).filter(x => x[0] < 1).sort((a, b) => a[0] - b[0]).slice(0, 2).map(x => x[1]);
+  return tile(`${part.filter(v => v >= 1).length} of ${part.length} reach the UK figure`, m.known < .6 ? `Only ${Math.round(m.known * 100)}% of your food has figures, so the real amounts are higher.` : `${ds.length === 1 ? "1 day" : ds.length + "-day average"}.${low.length ? ` Lowest: ${low.join(", ")}.` : ""}`, `<span class="mb" aria-hidden="true">${part.map(v => `<i class="${v >= 1 ? "" : "lo"}" style="height:${Math.max(8, v * 100)}%"></i>`).join("")}</span>`);
+}
 async function micro() {
   open(`${head("Vitamins and minerals")}<p role="status">Loading…</p>`); const here = $("dlg").firstElementChild;
-  if (!microTable) try { microTable = await (await fetch("micro.json")).json(); } catch (_) { if (here.isConnected) $("dlg").querySelector("[role=status]").textContent = "The list did not load. Try again when you are online."; return; }
+  try { await loadMicro(); } catch (_) { if (here.isConnected) $("dlg").querySelector("[role=status]").textContent = "The list did not load. Try again when you are online."; return; }
   if (!here.isConnected || !$("dlg").open) return;
-  const ds = Array.from({ length: 7 }, (_, i) => addDays(today(), -i - 1)).filter(d => !partOf(d) && onDay(d).length), end = `<div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`;
+  const ds = microDays(), end = `<div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`;
   if (!ds.length) return open(`${head("Vitamins and minerals")}<p>This looks at the 7 days before today. Log a full day, and look again tomorrow.</p>${end}`);
-  const m = Food.micros(ds.flatMap(onDay), ds.length, microTable, id => { const r = Store.find("meals", id); return r && r.serves ? r : null; }), sex = plan()?.sex, one = v => fmt(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
+  const m = microOf(ds), sex = plan()?.sex, one = v => fmt(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
   open(`${head("Vitamins and minerals")}<p class="mut">The average of ${ds.length === 1 ? "1 day" : ds.length + " days"} that you logged in the last week, beside the UK recommendation for adults${sex === "m" ? " (men)" : sex === "f" ? " (women)" : ""}.</p><p style="margin-top:8px">${m.known < .995 ? `The foods with figures are <b>${Math.round(m.known * 100)}%</b> of your calories. ` : ""}${m.list.some(x => x.part) ? "+ means that some foods have no figure, so the real amount can be higher." : ""}</p>
     <ul class="list">${m.list.map((x, i) => { const [name, unit] = Food.MICRO[i]; return `<li><span class="item"><span><b>${name}</b><span>${x.from.length ? "Most from: " + esc(x.from.join("; ")) : x.part ? "Not known for the foods you logged" : "None in the foods you logged"}</span></span><span class="k">${x.part && !x.from.length ? "?" : one(x.v) + (x.part ? "+" : "")} of ${fmt(Food.microNeed(i, sex, age()))} ${unit}</span></span></li>`; }).join("")}</ul>
     <p class="mut" style="margin-top:12px">These are estimates. A low number does not mean that you lack something. A GP can check that. In pregnancy the needs are different.</p><p class="mut" style="margin-top:8px"><b>Vitamin D:</b> food alone seldom gives 10 µg. UK advice is to consider a daily 10 µg supplement in autumn and winter.</p>

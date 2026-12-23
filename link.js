@@ -64,8 +64,24 @@ function fromGym(s, heightIn) {
   const cm = heightIn(s.height); if (cm) out.cm = cm;
   if (Object.hasOwn(EXP, s.exp)) out.level = EXP[s.exp];
   if (ACT.includes(s.activity)) out.act = s.activity;
-  if (n(s.days)) out.days = Math.min(7, n(s.days)); if (n(s.mins)) out.mins = Math.min(300, n(s.mins));
+  if (n(s.days)) out.days = Math.min(7, n(s.days), n(s.planDays) || +(/\d$/.exec(s.split) || [6])[0]);   // the sessions in the plan, not the days the person has free
+  if (n(s.mins)) out.mins = Math.min(300, n(s.mins));
   return out;
+}
+/* The weeks when the training app stops a deficit: [first day, last day] of a maintenance week it offered, and of the days before a race (its raceMaint()). */
+function rests(s, addDays) {
+  const day = d => /^\d{4}-\d\d-\d\d$/.test(d), w = s.maintWk, r = s.ttIron && s.ttIron.race, out = [];
+  if (w && day(w.from) && day(w.to)) out.push([w.from, w.to]);
+  if (r && day(r.d) && Array.isArray(s.styles) && s.styles.includes("iron")) out.push([addDays(r.d, 1 - ({ half: 28, mar: 28, hyrox: 14 }[r.dist] || 7)), r.d]);
+  return out;
+}
+/* The "Cardio" tab of the last 28 days: [minutes a week, mean MET above rest]. The MET table is that of the training app. */
+const MET = { Run: [6, 7, 9], "Stair climber": [4, 6, 8], "Cross-trainer": [3, 5, 8] };
+function cardio(rows, dayOf, from, today) {
+  let min = 0, sum = 0;
+  for (const [d, type, m, effort] of rows) { const day = dayOf(d ?? ""), n = +String(m ?? "").replace(",", "."); if (!(day >= from && day <= today && n > 0 && n <= 1440)) continue;
+    min += n; sum += n * (Object.hasOwn(MET, type) ? MET[type] : [3, 5, 7])[Math.max(0, ["easy", "mod", "hard"].indexOf(effort))]; }
+  return min ? [Math.round(min / 4), Math.round(sum / min * 10) / 10] : null;
 }
 /* One answer of the Kitchen, as the training app writes it. Its other goals stay. */
 function toGym(k, v, now) {
@@ -80,5 +96,5 @@ function answers(p, gym, seen, newer = () => true) {
     if (g !== undefined && (seen ? g !== seen[k] : newer(k))) adopt[k] = g; else if (k !== "days" && k !== "mins") send.push(k); }
   return { adopt, send };
 }
-globalThis.Link = { KEY, fromGym, toGym, answers, FOOD, KEYS, id, read, dayTotal, plan, typedOf };
+globalThis.Link = { KEY, rests, cardio, fromGym, toGym, answers, FOOD, KEYS, id, read, dayTotal, plan, typedOf };
 })();

@@ -24,11 +24,11 @@ const haaf = (p, kg, age) => 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 
 const EFFORTS = { easy: ["Easy, I can talk", 3], mod: ["Medium, short sentences", 5], hard: ["Hard, a few words", 7] }, STEPS = { desk: 4, some: 8, most: 12, hard: 12 };
 const MORE = { steps: [0, 60000], cardio: [0, 2000], fat: [3, 65], hold: [1000, 8000] };
 const NO_MUSCLE = { new: 1, int: .5, adv: 0 }, muscle = (p, kg) => 1 - NO_MUSCLE[p.level] * Math.max(0, Math.min(1, (kg / (p.cm / 100) ** 2 - 25) / 5));
-/* p.lean: kilos without fat, from a scan: then Cunningham. */
+/* p.lean: kilos without fat, from a scan: then Cunningham. p.log: [minutes a week, MET above rest] of the cardio logged in the training app, for a person who typed no cardio here. */
 function guess(p, kg, age) {
-  const lift = p.days * p.mins / 60, cardio = (p.cardio || 0) / 60, low = mifflin(p, kg, age);
+  const [min, met] = p.cardio == null && p.log || [p.cardio || 0, EFFORTS[p.effort || "mod"][1]], lift = p.days * p.mins / 60, cardio = min / 60, low = mifflin(p, kg, age);
   const rmr = p.lean ? 500 + 22 * p.lean : low + muscle(p, kg) * Math.min(1, (lift + cardio) / 9.1) * (haaf(p, kg, age) - low);
-  return { rmr, burn: rmr * ACTS[p.act][1] + .75 * kg * ((2.5 * lift + EFFORTS[p.effort || "mod"][1] * cardio) / 7 + (p.steps == null ? 0 : .35 * (p.steps / 1000 - STEPS[p.act]))) };
+  return { rmr, burn: rmr * ACTS[p.act][1] + .75 * kg * ((2.5 * lift + met * cardio) / 7 + (p.steps == null ? 0 : .35 * (p.steps / 1000 - STEPS[p.act]))) };
 }
 // The guesses of version 0.2.1, and of 0.2.0 and before. They were too high.
 const guess1 = (p, kg, age) => { const h = p.days * p.mins / 60, m = mifflin(p, kg, age); return (m + Math.min(1, h / 9.1) * (haaf(p, kg, age) - m)) * ACTS[p.act][1] + .75 * 2.5 * kg * h / 7; };
@@ -99,11 +99,12 @@ function eatingNow(weights, food, today, rmr, guess0) {
   return pct === null || pct < -1 || (pct > .5 && kcal > guess0) ? null : { kcal, days: xs.length };
 }
 /* The number to offer at a check-in. Nothing changes while the weight moves as the goal asks, and one step is at most 200 kcal.
+   More only when the weight goes down too fast, less only when it goes up too fast: a person who eats over the plan and does not lose got a higher plan.
    A number under the floor goes up to it at once: the floors, also the one from 60, are there for safety. */
 function next(p, now, kg, age, m) {
-  const a = aim(p, kg, age, m.burn), fits = m.pct >= a.band[0] - .1 && m.pct <= a.band[1] + .1;
-  const kcal = Math.max(a.floor, ten(Math.min(now + STEP, Math.max(now - STEP, a.kcal))));
-  return { hold: a.hold, floor: a.floor, kcal: now >= a.floor && (fits || Math.abs(kcal - now) < 50) ? now : kcal };
+  const a = aim(p, kg, age, m.burn), up = m.pct < a.band[0] - .1, down = m.pct > a.band[1] + .1;
+  const kcal = Math.max(a.floor, ten(Math.min(up ? now + STEP : now, Math.max(down ? now - STEP : now, a.kcal))));
+  return { hold: a.hold, floor: a.floor, fits: !up && !down, kcal: now >= a.floor && Math.abs(kcal - now) < 50 ? now : kcal };
 }
 
 /* "82,5", "180 lb", "12 st 7": in kilos. "178", "1.78 m", "5'11": in centimetres. */

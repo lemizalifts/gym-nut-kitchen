@@ -15,7 +15,7 @@ const ten = v => Math.round(v / 10) * 10;
 
 /* Resting burn: Mifflin-St Jeor with no training, Ten Haaf 2014 at the 9.1 hours a week that its athletes trained, and in between
    in step with the hours (our own line between two studies). A jump at the third session gave one short session 220 kcal a day.
-   Those athletes had more muscle for their weight. A heavy beginner does not have it yet, so from BMI 25 to 30 the extra goes away in
+   Cardio hours do not count for this, so the training app and this one agree. Those athletes had more muscle for their weight. A heavy beginner does not have it yet, so from BMI 25 to 30 the extra goes away in
    the first year of lifting, and half of it in the first three (also our own line).
    Normal lifting burns 2.5 kcal more than rest for each kilo and hour (2024 Compendium, code 02054), and 75% of it counts (Fuel 3.5). */
 const haaf = (p, kg, age) => 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 191.027 * SEXES[p.sex] + 29.279, mifflin = (p, kg, age) => 9.99 * kg + 6.25 * p.cm - 4.92 * age + 166 * SEXES[p.sex] - 161;
@@ -27,7 +27,7 @@ const NO_MUSCLE = { new: 1, int: .5, adv: 0 }, muscle = (p, kg) => 1 - NO_MUSCLE
 /* p.lean: kilos without fat, from a scan: then Cunningham. p.log: [minutes a week, MET above rest] of the cardio logged in the training app, for a person who typed no cardio here. */
 function guess(p, kg, age) {
   const [min, met] = p.cardio == null && p.log || [p.cardio || 0, EFFORTS[p.effort || "mod"][1]], lift = p.days * p.mins / 60, cardio = min / 60, low = mifflin(p, kg, age);
-  const rmr = p.lean ? 500 + 22 * p.lean : low + muscle(p, kg) * Math.min(1, (lift + cardio) / 9.1) * (haaf(p, kg, age) - low);
+  const rmr = p.lean ? 500 + 22 * p.lean : low + muscle(p, kg) * Math.min(1, lift / 9.1) * (haaf(p, kg, age) - low);
   return { rmr, burn: rmr * ACTS[p.act][1] + .75 * kg * ((2.5 * lift + met * cardio) / 7 + (p.steps == null ? 0 : .35 * (p.steps / 1000 - STEPS[p.act]))) };
 }
 // The guesses of version 0.2.1, and of 0.2.0 and before. They were too high.

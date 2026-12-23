@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.11.1",
+  version: "0.11.2",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person.
   notes: [
+    ["0.11.2", "2026-12-23", ["Fibre has its own tile on Today: how much of the UK figure you have, and a tap shows the foods it came from."]],
     ["0.11.1", "2026-12-23", ["The rolling blueberry on an empty day is gone, so your meals start higher on the page.", "Vitamins and Before training are now tiles on Today that show your result before you tap. With the Training app linked, Before training shows only on a day with a session."]],
     ["0.11.0", "2026-12-23", ["Your usual breakfast is on Today: swipe the row to the right, or tap its plus, to add all of it."]],
     ["0.10.0", "2026-12-23", ["Pull the scale to set the grams of a food.", "A food goes into its meal, a saved meal goes to the Meals tab, and a deleted food breaks into crumbs. Undo works at once.", "The bar at the bottom of Today shows how much of your energy came from protein, carbs and fat."]],

@@ -13,22 +13,26 @@ const has = Object.hasOwn, inside = (v, [a, b]) => typeof v === "number" && v >=
 const ok = p => !!p && has(GOALS, p.goal) && has(SEXES, p.sex) && has(LEVELS, p.level) && has(ACTS, p.act) && inside(p.cm, CM) && inside(p.days, [0, 7]) && inside(p.mins, [0, 300]) && (p.burn == null || inside(p.burn, [800, 10000]));
 const ten = v => Math.round(v / 10) * 10;
 
-/* Resting burn: Ten Haaf 2014 for people who train 3 times a week or more, Mifflin-St Jeor for the rest (Fuel 1.1).
-   Each kilo adds 3 kcal for each hour of training; people who train burn at least 1.4 x resting (Fuel 1.2). */
+/* Resting burn: Mifflin-St Jeor with no training, Ten Haaf 2014 at the 9.1 hours a week that its athletes trained, and in between
+   in step with the hours (our own line between two studies). A jump at the third session gave one short session 220 kcal a day.
+   Normal lifting burns 2.5 kcal more than rest for each kilo and hour (2024 Compendium, code 02054), and 75% of it counts (Fuel 3.5). */
+const haaf = (p, kg, age) => 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 191.027 * SEXES[p.sex] + 29.279, mifflin = (p, kg, age) => 9.99 * kg + 6.25 * p.cm - 4.92 * age + 166 * SEXES[p.sex] - 161;
 function guess(p, kg, age) {
-  const s = SEXES[p.sex], rmr = p.days >= 3 ? 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 191.027 * s + 29.279 : 9.99 * kg + 6.25 * p.cm - 4.92 * age + 166 * s - 161;
-  const all = rmr * ACTS[p.act][1] + 3 * kg * p.days * p.mins / 60 / 7;
-  return { rmr, burn: p.days >= 3 ? Math.max(all, 1.4 * rmr) : all };
+  const hours = p.days * p.mins / 60, low = mifflin(p, kg, age), rmr = low + Math.min(1, hours / 9.1) * (haaf(p, kg, age) - low);
+  return { rmr, burn: rmr * ACTS[p.act][1] + .75 * 2.5 * kg * hours / 7 };
 }
-/* The calories for a goal, from what the person burns. band: the change in body weight that fits, in % a week.
+// The guess of version 0.2.0 and before. It was too high.
+const guess0 = (p, kg, age) => { const rmr = (p.days >= 3 ? haaf : mifflin)(p, kg, age), all = rmr * ACTS[p.act][1] + 3 * kg * p.days * p.mins / 60 / 7; return p.days >= 3 ? Math.max(all, 1.4 * rmr) : all; };
+/* The calories for a goal, from what the person burns. first: the burn is only the formula's. It can be 10% too high (Fuel Part 1),
+   so a goal with fat loss then starts at least 10% under it: a start that is too high makes the person gain. band: the change in body weight that fits, in % a week.
    hold: the app sets no deficit (Fuel 2.10: a BMI under 18.5, or from 60 with no extra weight). */
-function aim(p, kg, age, burn) {
+function aim(p, kg, age, burn, first) {
   const bmi = kg / (p.cm / 100) ** 2, cut = p.goal === "lose" || p.goal === "recomp", grow = p.goal === "gain" || p.goal === "recomp", { rmr } = guess(p, kg, age);
   const kind = p.goal === "recomp" ? p.level === "new" ? bmi >= 25 ? "recomp-new" : "recomp-lean" : bmi >= 30 ? "recomp-loss" : "stay" : p.goal === "gain" && bmi >= 30 ? "stay" : p.goal;
   const hold = !cut ? "" : bmi < 18.5 ? "bmi" : age >= 60 && bmi < 25 ? "age60" : "";
   const adj = hold ? 0 : { lose: -.15, "recomp-new": -.15, "recomp-lean": -.05, "recomp-loss": -.1, stay: 0, gain: { new: .1, int: .075, adv: .05 }[p.level] }[kind];
   const floor = Math.max(rmr, { m: 1500, f: 1200, x: 1350 }[p.sex], hold ? burn : age >= 60 && cut ? burn - kg * .0075 * 1100 : 0);
-  const low = ten(floor), want = grow && burn * -adj > 500 ? burn - 500 : burn * (1 + adj), kcal = Math.max(low, ten(want));
+  const low = ten(floor), cutBy = first && cut && !hold ? Math.max(.1, -adj) : -adj, want = grow && burn * cutBy > 500 ? burn - 500 : burn * (1 - cutBy), kcal = Math.max(low, ten(want));
   const per = Math.min(2.4, { new: 1.6, int: 1.8, adv: 2 }[p.level] + (adj < 0 ? .4 : 0)), prot = Math.round(Math.min(kg, 27.5 * (p.cm / 100) ** 2) * per);
   const fat = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), kcal * (adj < 0 ? .25 : .3) / 9));
   const band = hold || kind === "stay" ? [-.15, .15] : kind === "recomp-lean" ? [-.3, 0] : kind === "gain" ? [10 / kg, 25 / kg] : [bmi > 30 ? -1 : -.7, -.5];
@@ -95,5 +99,5 @@ function heightIn(text) {
   const cm = ft ? (ft[1] * 12 + +(ft[2] || 0)) * 2.54 : one ? one[1] < 3 && one[2] !== "cm" ? one[1] * 100 : +one[1] : null;
   return inside(cm, CM) ? Math.round(cm) : null;
 }
-globalThis.Plan = { GOALS, LEVELS, ACTS, SEXES, KG, SPAN, FOOD_DAYS, WEIGH_INS, EVERY, ok, guess, aim, kgNow, measure, eatingNow, next, weightIn, heightIn };
+globalThis.Plan = { guess0, GOALS, LEVELS, ACTS, SEXES, KG, SPAN, FOOD_DAYS, WEIGH_INS, EVERY, ok, guess, aim, kgNow, measure, eatingNow, next, weightIn, heightIn };
 })();

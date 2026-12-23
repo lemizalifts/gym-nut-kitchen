@@ -43,12 +43,13 @@ function aim(p, kg, age, burn, first) {
   const kind = p.goal === "recomp" ? p.level === "new" ? high(25) ? "recomp-new" : "recomp-lean" : high(30) ? "recomp-loss" : "stay" : p.goal === "gain" && high(30) ? "stay" : p.goal;
   const hold = !cut ? "" : bmi < 18.5 ? "bmi" : age >= 60 && bmi < 25 ? "age60" : "";
   const adj = hold ? 0 : { lose: -.15, "recomp-new": -.15, "recomp-lean": -.05, "recomp-loss": -.1, stay: 0, gain: { new: .1, int: .075, adv: .05 }[p.level] }[kind];
-  const floor = Math.max(rmr, { m: 1500, f: 1200, x: 1350 }[p.sex], hold ? burn : age >= 60 && cut ? burn - kg * .0075 * 1100 : 0);
+  // 1500 for everyone: Kyle's rule, 23 Dec. For a small body it can be near the burn or over it, and then `little` says so.
+  const floor = Math.max(rmr, 1500, hold ? burn : age >= 60 && cut ? burn - kg * .0075 * 1100 : 0);
   const low = ten(floor), cutBy = first && cut && !hold ? Math.max(.1, -adj) : -adj, want = grow && burn * cutBy > 500 ? burn - 500 : burn * (1 - cutBy), kcal = Math.max(low, ten(want));
-  const per = Math.min(2.4, { new: 1.6, int: 1.8, adv: 2 }[p.level] + (adj < 0 ? .4 : 0)), prot = Math.round((fat != null && !high() ? kg : Math.min(kg, 27.5 * (p.cm / 100) ** 2)) * per);
+  const per = { new: 1.6, int: 1.8, adv: 2 }[p.level], prot = Math.round((fat != null && !high() ? kg : Math.min(kg, 27.5 * (p.cm / 100) ** 2)) * per);
   const fatG = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), kcal * (p.fatPct ? p.fatPct / 100 : adj < 0 ? .25 : .3) / 9));
   const band = hold || kind === "stay" ? [-.15, .15] : kind === "recomp-lean" ? [-.3, 0] : kind === "gain" ? [10 / kg, 25 / kg] : [high(30) ? -1 : -.7, -.5];
-  return { kcal, floor: low, hold, band, prot, fat: fatG, carb: Math.max(0, Math.round((kcal - prot * 4 - fatG * 9) / 4)) };
+  return { kcal, floor: low, little: cut && !hold && low > want && kcal > burn * .95, hold, band, prot, fat: fatG, carb: Math.max(0, Math.round((kcal - prot * 4 - fatG * 9) / 4)) };
 }
 
 const dayNo = d => Math.round(Date.parse(d + "T00:00Z") / 864e5);

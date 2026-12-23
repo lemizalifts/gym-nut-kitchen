@@ -7,7 +7,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const MEALS = ["Breakfast", "Lunch", "Dinner", "Snacks"], TITLES = { today: "Today", food: "Food", meals: "Meals", me: "Me" };
 const today = () => iso(new Date());
 const fmt = v => typeof v === "number" && isFinite(v) ? v.toLocaleString("en-GB") : "–";
-let day = today(), route = "today", meal = "", q = "", generic = null;
+let day = today(), route = "today", sub = "", meQ = "", meal = "", q = "", generic = null;
 
 /* Age: nobody under 13, and 13 to 17 with a parent's or guardian's yes, as in the gym app. Under 18, calorie numbers are
    off until the person turns them on. */
@@ -142,7 +142,7 @@ const findFood = id => own().find(f => f.id === id) || (generic || []).find(f =>
 /* The first steps, until they are done or put away. With no sheet, the part about the sheet comes back after a week. */
 function startCard() {
   const sheet = !!Store.get("sheet"), away = Store.get("later", 0) > Date.now() - 7 * 864e5, food = Store.list("log").some(x => x.meal !== WATER);
-  const steps = [["Connect your Google Sheet. Without it, your meals are only on this device.", sheet, "#me"], ...age() >= 18 && numbers() ? [["Make a calorie plan, if you want one.", !!plan(), "#me"]] : [], ["Log your first food.", food, "#food"]];
+  const steps = [["Connect your Google Sheet. Without it, your meals are only on this device.", sheet, "#me/sheet"], ...age() >= 18 && numbers() ? [["Make a calorie plan, if you want one.", !!plan(), "#me/plan"]] : [], ["Log your first food.", food, "#food"]];
   if (away || (sheet && (food || Store.get("later", 0)))) return "";
   const left = food ? steps.filter(x => !x[1]).slice(0, 1) : steps;
   return `<section class="card" aria-label="First steps"><h2>${food ? "Keep your meals safe" : "Start here"}</h2><ul class="list">${left.map(([t, ok, to]) => `<li>${ok ? `<span class="item"><span>✓ ${t}</span></span>` : `<a class="item" href="${to}"><span>${t}</span><b aria-hidden="true">›</b></a>`}</li>`).join("")}</ul><button class="link" type="button" data-act="later">Not now</button></section>`;
@@ -252,18 +252,10 @@ const VIEWS = {
       ${numbers() ? `<section class="card"><h2>Cheap protein</h2><p>Type what you pay for a food, and see which one gives 30 g of protein for the least money.</p><button class="btn full" type="button" data-act="prices" style="margin-top:12px">Compare prices</button></section>` : ""}`;
   },
   me() {
-    const id = Store.get("sheet", ""), wait = Store.queue().length, gym = Store.gymSheet(), lost = Store.state.code === "noaccess";
-    return `<section class="card dots"><h2>My sheet</h2>${id && !lost && !swap ? `<p>Your meals are saved in <a href="https://docs.google.com/spreadsheets/d/${esc(id)}" target="_blank" rel="noopener">your Google Sheet</a>.</p><p class="mut" style="margin-top:6px">${wait ? wait + " change" + (wait > 1 ? "s" : "") + " waiting." : Store.state.code ? "" : "Everything is saved."}</p>
-        <div class="row">${Store.token() ? `<button class="btn alt" type="button" data-act="sync">Sync now</button>` : `<button class="btn" type="button" data-act="signin">Sign in to sync</button>`}</div><button class="link" type="button" data-act="swap" style="margin-top:6px">Use another sheet</button>`
-      : `<p>${lost ? "The app cannot open your sheet. Your meals are still on this device. Choose a sheet, and the app saves all of them there." : swap ? "Choose the sheet to use from now on." : "Your meals are only on this device now. Connect a Google Sheet to keep them safe and see them on your other devices. Use the sheet of your Training app, so you have one sheet for both apps."}</p>${swap ? `<label class="tick"><input type="checkbox" id="take" checked> Take my meals to that sheet</label>` : ""}${Store.token() ? `${gym ? `<button class="btn full" type="button" data-act="gymsheet" style="margin-top:12px">Use my Gym Nut sheet</button>` : ""}<div id="found"></div><button class="btn ${gym ? "alt" : ""} full" type="button" data-act="newsheet" style="margin-top:12px">Make a new sheet</button>
-        <label for="link" style="margin-top:16px">Or paste the link of a sheet from the gym app<input class="in" id="link" type="url" autocomplete="off"></label><p class="err" id="linkErr"></p><button class="btn alt full" type="button" data-act="linksheet" style="margin-top:10px">Use this sheet</button>${swap ? `<button class="link" type="button" data-act="swap" style="margin-top:6px">Keep my present sheet</button>` : ""}` : `<button class="btn full" type="button" data-act="signin" style="margin-top:12px">Sign in with Google</button>`}`}</section>
-      ${linkCard()}${Store.linked ? `<section class="card"><h2>Training app</h2><p>Linked. What you type in one app shows in the other.</p><button class="link" type="button" data-act="linkno">Stop the link on this device</button></section>` : Store.gym && !Store.canLink ? `<section class="card"><h2>Training app</h2><p>Not linked.</p><button class="btn alt full" type="button" data-act="linkyes" style="margin-top:12px">Link both apps</button></section>` : ""}
-      ${age() >= 18 && numbers() ? planCard() : ""}<section class="card"><h2>Display</h2><label class="tick"><input type="checkbox" id="numbers" ${numbers() ? "checked" : ""}> Show calorie and nutrient numbers</label><p class="mut">When this is off, you can log your meals with no numbers on the screens.</p>
-        <div id="guide" ${numbers() ? "" : "hidden"}>${age() >= 18 ? `<label for="protein" style="margin-top:14px">Protein guide for each meal (g), if you want one<input class="in" id="protein" inputmode="decimal" autocomplete="off" value="${Store.get("protein", 0) || ""}"></label><p class="err" id="protErr" role="alert"></p><p class="mut" style="margin-top:6px">A meal that reaches it turns green. 25 to 40 g suits most adults. It is only a guide: the total for the day counts more.</p>` : ""}</div></section>
-      ${rows("Settings", [["look", "Look and text size", lookText()], ...(numbers() ? [["units", "Weight unit", UNITS[unit()]]] : [])])}
-      ${rows("Help and news", [["news", "What is new", CFG.notes[0][0] === Store.get("news") ? "Version " + CFG.version : "New"], ["tell", "Send feedback", "A fault, an idea, a question"], ["invite", "Share the app", "Send a friend the link"], ["credits", "Where the food data comes from", ""]])}
-      ${rows("My data", [["birth", "Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })], ["saveout", "Export", "Your food, weights and meals as files"], ["signout", "Sign out", "Clears this device. Your sheet keeps your meals"], ["erase", "Delete my data", "From your sheet and this device"]])}
-      ${rows("App", [["getbrands", "Branded foods", worldPart === 1 ? "All 1.5 million are on this device" : worldPart ? `${Math.floor(worldPart * 100)}% of 1.5 million on this device` : "Tap to keep all 1.5 million on this device"], ["update", "Update", "Version " + CFG.version]])}`;
+    const all = mePages(), page = sub || (!Store.get("sheet") || Store.state.code === "noaccess" || !all.plan ? "sheet" : planKcal() ? "" : "plan");
+    if (sub === "news") Store.set("news", CFG.notes[0][0]);
+    return `<div class="cols mecols${sub ? " pg" : ""}"><div class="mebody">${page ? all[page][1]() : `<a class="card dots mecard" href="#me/plan"><h2>My calorie plan</h2>${planTop(plan())}</a>`}</div>
+      <nav class="memenu side" id="memenu" aria-label="Settings">${ME_GROUPS.map(([g, ids]) => `<section><h2 class="megh">${g}</h2><div class="megrp">${ids.filter(k => all[k]).map(k => { const t = `data-k="${ME[k][1]}"><b>${ME[k][0]}</b><span>${esc(all[k][0])}</span><i aria-hidden="true">›</i>`; return all[k][1] ? `<a class="merow" href="#me/${k}" ${k === sub ? `aria-current="page" ` : ""}${t}</a>` : `<button class="merow" type="button" data-act="${k}" ${t}</button>`; }).join("")}</div></section>`).join("")}<p class="mut" id="meNone" role="status"></p></nav></div>`;
   }
 };
 function results() {
@@ -278,7 +270,43 @@ function results() {
   focusOn(had);
 }
 /* ---- Me: settings and help ---- */
-const rows = (title, xs) => `<section class="card"><h2>${title}</h2><ul class="list">${xs.map(([act, name, sub]) => `<li><button class="item" type="button" data-act="${act}"><span><b>${name}</b><span>${esc(sub)}</span></span><span aria-hidden="true">›</span></button></li>`).join("")}</ul></section>`;
+const ME = {
+  plan: ["My calorie plan", "goal target burn check-in weight lose gain steps cardio macros fat"], numbers: ["Numbers and protein", "display hide show calories nutrients guide meal"], you: ["About you", "birth date birthday age weight unit kg lb pounds stone"],
+  look: ["Look and text size", "dark light mode theme font bigger larger contrast colour"], getbrands: ["Branded foods", "brands download offline barcode products world list"],
+  news: ["What is new", "version update patch notes"], tell: ["Send feedback", "bug fault idea question note"], invite: ["Share the app", "friend link"], credits: ["Food data", "where source open food facts licence credit"],
+  sheet: ["My Google Sheet", "connect sync save spreadsheet another"], link: ["Training app", "link gym stop both apps"], data: ["Export and delete", "download csv backup file remove erase account"], app: ["App and account", "update version sign out log out logout google"]
+};
+const ME_GROUPS = [["Your food", ["plan", "numbers", "you"]], ["App", ["look", "getbrands"]], ["Help and news", ["news", "tell", "invite", "credits"]], ["Data and account", ["sheet", "link", "data", "app"]]];
+const meCard = (k, body) => `<section class="card"><h2>${ME[k][0]}</h2>${body}</section>`;
+const meRow = (name, text, act, label) => `<div class="f"><div><b>${name}</b><p class="mut">${text}</p></div><button class="btn alt" type="button" data-act="${act}">${label}</button></div>`;
+const mePages = () => ({
+  ...age() >= 18 && numbers() ? { plan: [planKcal() ? Plan.GOALS[plan().goal] : plan() ? kgToday() ? "On hold" : "Add your weight" : "Not made yet", planCard] } : {},
+  numbers: [numbers() ? "Shown" : "Hidden", numbersCard],
+  you: [`Age ${age()}`, () => meCard("you", meRow("Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "birth", "Change") + (numbers() ? pickRow("Weight unit", "unit", UNITS, unit()) : ""))],
+  look: [lookText(), () => meCard("look", LOOK.map(x => pickRow(x[1], "look-" + x[0], x[2], lookOf(x))).join(""))],
+  getbrands: [worldPart === 1 ? "All on this device" : worldPart ? `${Math.floor(worldPart * 100)}% on this device` : "Tap to download"],
+  news: [CFG.notes[0][0] === Store.get("news") ? "" : "New", newsCard], tell: [""], invite: [""], credits: ["", creditsCard],
+  sheet: [!Store.get("sheet") ? "Not connected" : Store.state.code === "noaccess" ? "Cannot open" : Store.queue().length ? Store.queue().length + " waiting" : Store.state.code ? "" : "All saved", sheetCard],
+  ...Store.linked || Store.canLink || Store.gym ? { link: [Store.linked ? "Linked" : "Not linked", linkPage] } : {},
+  data: ["", () => meCard("data", meRow("Export", "Your food, weights and meals as files.", "saveout", "Export") + meRow("Delete my data", "From your sheet and this device.", "erase", "Delete"))],
+  app: ["Version " + CFG.version, () => meCard("app", meRow("Update", "You have version " + CFG.version + ".", "update", "Update") + meRow("Sign out", "Clears this device. Your sheet keeps your meals.", "signout", "Sign out"))]
+});
+function sheetCard() {
+  const id = Store.get("sheet", ""), wait = Store.queue().length, gym = Store.gymSheet(), lost = Store.state.code === "noaccess";
+  return `<section class="card dots"><h2>My Google Sheet</h2>${id && !lost && !swap ? `<p>Your meals are saved in <a href="https://docs.google.com/spreadsheets/d/${esc(id)}" target="_blank" rel="noopener">your Google Sheet</a>.</p><p class="mut" style="margin-top:6px">${wait ? wait + " change" + (wait > 1 ? "s" : "") + " waiting." : Store.state.code ? "" : "Everything is saved."}</p>
+        <div class="row">${Store.token() ? `<button class="btn alt" type="button" data-act="sync">Sync now</button>` : `<button class="btn" type="button" data-act="signin">Sign in to sync</button>`}</div><button class="link" type="button" data-act="swap" style="margin-top:6px">Use another sheet</button>`
+      : `<p>${lost ? "The app cannot open your sheet. Your meals are still on this device. Choose a sheet, and the app saves all of them there." : swap ? "Choose the sheet to use from now on." : "Your meals are only on this device now. Connect a Google Sheet to keep them safe and see them on your other devices. Use the sheet of your Training app, so you have one sheet for both apps."}</p>${swap ? `<label class="tick"><input type="checkbox" id="take" checked> Take my meals to that sheet</label>` : ""}${Store.token() ? `${gym ? `<button class="btn full" type="button" data-act="gymsheet" style="margin-top:12px">Use my Gym Nut sheet</button>` : ""}<div id="found"></div><button class="btn ${gym ? "alt" : ""} full" type="button" data-act="newsheet" style="margin-top:12px">Make a new sheet</button>
+        <label for="link" style="margin-top:16px">Or paste the link of a sheet from the gym app<input class="in" id="link" type="url" autocomplete="off"></label><p class="err" id="linkErr"></p><button class="btn alt full" type="button" data-act="linksheet" style="margin-top:10px">Use this sheet</button>${swap ? `<button class="link" type="button" data-act="swap" style="margin-top:6px">Keep my present sheet</button>` : ""}` : `<button class="btn full" type="button" data-act="signin" style="margin-top:12px">Sign in with Google</button>`}`}</section>`;
+}
+const linkPage = () => Store.canLink ? linkCard() : Store.linked ? `<section class="card"><h2>Training app</h2><p>Linked. What you type in one app shows in the other.</p><button class="link" type="button" data-act="linkno">Stop the link on this device</button></section>` : `<section class="card"><h2>Training app</h2><p>Not linked.</p><button class="btn alt full" type="button" data-act="linkyes" style="margin-top:12px">Link both apps</button></section>`;
+const numbersCard = () => `<section class="card"><h2>Numbers and protein</h2><label class="tick"><input type="checkbox" id="numbers" ${numbers() ? "checked" : ""}> Show calorie and nutrient numbers</label><p class="mut">When this is off, you can log your meals with no numbers on the screens.</p>
+        <div id="guide" ${numbers() ? "" : "hidden"}>${age() >= 18 ? `<label for="protein" style="margin-top:14px">Protein guide for each meal (g), if you want one<input class="in" id="protein" inputmode="decimal" autocomplete="off" value="${Store.get("protein", 0) || ""}"></label><p class="err" id="protErr" role="alert"></p><p class="mut" style="margin-top:6px">A meal that reaches it turns green. 25 to 40 g suits most adults. It is only a guide: the total for the day counts more.</p>` : ""}</div></section>`;
+const ME_STOP = /^(how|do|does|did|i|i'm|im|my|me|the|a|an|to|can|could|where|what|which|is|it|its|in|of|for|on|at|please|change|set|find|want|wanna|need|make|get|go|be|are|you|your|this|that|with|and|all|from|edit|see|show|use|turn|put|there|here|way|should|would|will|like|just|some)$/;
+function meFilter() {
+  const all = meQ.toLowerCase().replace(/[?!.,;:]+/g, " ").split(/\s+/).filter(Boolean), keep = all.filter(w => !ME_STOP.test(w)), words = keep.length ? keep : all; let any = false;
+  for (const g of $("memenu").querySelectorAll("section")) { let hit = false; for (const r of g.querySelectorAll(".merow")) { const t = (r.textContent + " " + r.dataset.k).toLowerCase(); r.hidden = !words.every(w => t.includes(w)); if (!r.hidden) hit = any = true; } g.hidden = !hit; }
+  $("memenu").parentNode.classList.toggle("finding", words.length > 0); $("meNone").textContent = any ? "" : `No setting matches "${meQ.trim()}".`;
+}
 const gymSet = k => { try { return JSON.parse(localStorage.getItem("gl.settings"))[k]; } catch (_) { return null; } };   // the first choice is the one of the gym app
 const LOOK = [["theme", "Light or dark", { auto: "Auto", light: "Light", dark: "Dark" }, "auto"], ["ts", "Text size", { s: "Standard", l: "Large", xl: "Larger" }, "s"], ["contrast", "Contrast", { std: "Standard", more: "More" }, "std"]];
 const lookOf = ([k, , names, first]) => [Store.get("look." + k), gymSet(k), first].find(v => v && Object.hasOwn(names, v)), lookText = () => LOOK.map(x => x[2][lookOf(x)]).filter((n, i) => !i || n !== "Standard").join(", ");
@@ -289,14 +317,12 @@ function dress() {
 }
 night.addEventListener("change", dress); dress();
 const pickRow = (label, act, names, cur) => `<h3 style="font-size:15px;margin-top:14px">${label}</h3><div class="chips" role="group" aria-label="${label}">${Object.entries(names).map(([v, n]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${v === cur}">${n}</button>`).join("")}</div>`;
-const look = () => open(head("Look and text size") + LOOK.map(x => pickRow(x[1], "look-" + x[0], x[2], lookOf(x))).join(""));
 /* Weights are kept in kilos. The unit is only for the screens, and for a number typed with no unit. */
 const UNITS = { kg: "kg", lb: "lb", st: "st and lb" }, unit = () => { const u = Store.get("unit") || gymSet("units")?.kg || "kg"; return Object.hasOwn(UNITS, u) ? u : "kg"; };
 const inUnit = kg => { if (unit() === "kg") return String(Math.round(kg * 10) / 10); const lb = Math.round(kg / .045359237) / 10; return unit() === "lb" ? lb + " lb" : `${Math.floor(lb / 14)} st ${Math.round(lb % 14 * 10) / 10}`; };
 const kgText = kg => unit() === "kg" ? fmt(Math.round(kg * 10) / 10) + " kg" : inUnit(kg), readKg = t => Plan.weightIn(/^\s*\d+([.,]\d+)?\s*$/.test(t) && unit() !== "kg" ? t + " " + unit() : t);
-const units = () => open(head("Weight unit") + pickRow("Show my weight in", "unit", UNITS, unit()));
-const news = () => { Store.set("news", CFG.notes[0][0]); open(head("What is new") + CFG.notes.map(([v, d, xs]) => `<h3 style="font-size:15px;margin-top:14px">Version ${v}, ${new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}</h3><ul>${xs.map(x => `<li style="margin-top:6px">${esc(x)}</li>`).join("")}</ul>`).join("")); };
-const credits = () => open(`${head("Where the food data comes from")}<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded foods: contains information from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. <a href="https://github.com/lemizalifts/gym-nut-kitchen/tree/main/off" target="_blank" rel="noopener noreferrer">The list</a> is free to copy. A barcode that is not in the list, or the words when you tap Look online, go to Open Food Facts. It gets nothing about you or your meals.</p>`);
+const newsCard = () => meCard("news", CFG.notes.map(([v, d, xs]) => `<h3 style="font-size:15px;margin-top:14px">Version ${v}, ${new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}</h3><ul>${xs.map(x => `<li style="margin-top:6px">${esc(x)}</li>`).join("")}</ul>`).join(""));
+const creditsCard = () => meCard("credits", `<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded foods: contains information from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. <a href="https://github.com/lemizalifts/gym-nut-kitchen/tree/main/off" target="_blank" rel="noopener noreferrer">The list</a> is free to copy. A barcode that is not in the list, or the words when you tap Look online, go to Open Food Facts. It gets nothing about you or your meals.</p>`);
 /* A note goes to the maker's form, with the version and nothing else about the person. It waits here when there is no signal. */
 let posting = null;
 const postNotes = () => posting || (posting = (async () => { for (let q; (q = Store.get("notes", [])).length;) { if (q[0].length < 6 && await Store.ownNote(q[0])) { q[0].push("Owner"); Store.set("notes", q); } const body = new URLSearchParams(); q[0].forEach((v, i) => body.append(CFG.form.entries[i], v)); try { await fetch(`https://docs.google.com/forms/d/e/${CFG.form.id}/formResponse`, { method: "POST", mode: "no-cors", credentials: "omit", body }); } catch (_) { return false; } Store.set("notes", Store.get("notes", []).slice(1)); } return true; })().finally(() => { posting = null; }));
@@ -379,12 +405,15 @@ function render(keepFocus) {
   if (!allowed()) return welcome();
   const had = keepFocus && nameOf(document.activeElement);
   $("app").classList.remove("solo"); $("tabs").hidden = false; $("top").hidden = false;
-  document.title = TITLES[route] + " · " + CFG.name;
-  if (route !== "food" || !$("q")) $("top").innerHTML = route === "food" ? `<h1 class="say">Food</h1><button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search food and brands" value="${esc(q)}">${FB}` : `<img src="icons/mark.svg" alt=""><div><h1>${TITLES[route]}</h1><p>${esc(CFG.tagline)}</p></div>${FB}`;
+  document.title = (sub ? ME[sub][0] : TITLES[route]) + " · " + CFG.name;
+  if (route === "me" && sub && !mePages()[sub]?.[1]) return location.replace("#me");
+  const at = route + sub, SEARCH = `<input class="in" id="meQ" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-label="Search settings" placeholder="Search settings">`;
+  if ($("top").dataset.at !== at) $("top").innerHTML = route === "food" ? `<h1 class="say">Food</h1><button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search food and brands" value="${esc(q)}">${FB}` : `${sub ? `<a class="sq meup" href="#me" aria-label="Back to settings">‹</a>` : `<img src="icons/mark.svg" alt="">`}<div class="ttl"><h1>${sub ? ME[sub][0] : TITLES[route]}</h1><p>${sub ? "Settings" : esc(CFG.tagline)}</p></div>${FB}${route === "me" ? SEARCH : ""}`;
+  $("top").dataset.at = at;
   for (const a of $("tabs").children) if (a.hash === "#" + route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   $("view").innerHTML = VIEWS[route]();
   if (route === "food") { if ($("q").value !== q) $("q").value = q; results(); loadGeneric(); loadBrands(); }
-  if (route === "me") findSheets();
+  if (route === "me") { meFilter(); findSheets(); }
   banner();
   if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
 }
@@ -700,10 +729,11 @@ const HOLD = {
 const RESTS = "This week it holds your weight, because of the maintenance week or the race in your Training app.";
 const macros = a => `<div class="tiles three">${[["prot", "Protein"], ["carb", "Carbs"], ["fat", "Fat"]].map(([k, n]) => `<div><b>${fmt(a[k])} g</b><span>${n}</span></div>`).join("")}</div>`;
 const kcalSplit = (p, kcal) => { const a = aimOf(p); return Object.assign({}, a, { carb: Math.max(0, Math.round((kcal - a.prot * 4 - a.fat * 9) / 4)) }); };
+const planTop = p => { const kcal = dayKcal(today()); return `<div class="big">${fmt(kcal)} <small>kcal a day</small></div>${macros(kcalSplit(p, kcal))}${kcal > planKcal() ? `<p style="margin-top:12px">${RESTS} After that it is ${fmt(planKcal())} kcal again.</p>` : ""}`; };
 function planCard() {
   const p = plan(), a = p && aimOf(p);
   if (!p) return `<section class="card"><h2>My calorie plan</h2><p>Give the app your goal. It starts with a first guess, then learns what you really burn from your meals and your weight.</p><button class="btn full" type="button" data-act="planedit" style="margin-top:12px">Make my plan</button></section>`;
-  return `<section class="card"><h2>My calorie plan</h2>${!a ? `<p>Add your weight to see your plan.</p>` : a.hold === "bmi" ? HOLD.bmi : `<div class="big">${fmt(dayKcal(today()))} <small>kcal a day</small></div>${macros(kcalSplit(p, dayKcal(today())))}${dayKcal(today()) > planKcal() ? `<p style="margin-top:12px">${RESTS} After that it is ${fmt(planKcal())} kcal again.</p>` : ""}
+  return `<section class="card"><h2>My calorie plan</h2>${!a ? `<p>Add your weight to see your plan.</p>` : a.hold === "bmi" ? HOLD.bmi : `${planTop(p)}
     <p style="margin-top:12px"><b>${Plan.GOALS[p.goal]}.</b> ${p.burn && p.burn === p.hold ? `You typed that ${fmt(p.burn)} kcal a day hold your weight.` : p.burn ? `You burn about ${fmt(p.burn)} kcal a day, measured from your meals and weight.` : !onFormula(p) ? "This is your own number." : `This is a first guess. It can be 10% too high or too low.${p.cardio == null && p.log ? ` It counts the cardio in your Training app: ${fmt(p.log[0])} minutes a week.` : ""}`}</p>${p.fat && !p.lean ? `<p class="mut" style="margin-top:6px">Your body fat scan is out of date. Tap Change my plan.</p>` : ""}${a.hold ? `<p class="mut" style="margin-top:6px">${HOLD.age60}</p>` : ""}`}
     <div class="row">${a && a.hold !== "bmi" ? `<button class="btn" type="button" data-act="checkin">Check-in</button>` : `<button class="btn" type="button" data-act="weigh">Add weight</button>`}<button class="btn alt" type="button" data-act="planedit">Change my plan</button></div><button class="link" type="button" data-act="planstop" style="margin-top:6px">Stop using a plan</button></section>`;
 }
@@ -811,15 +841,15 @@ const ACT = {
   signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   linkyes() { Store.link(true).then(ok => { if (ok) { ownPlan(); toast("Both apps are linked."); } }); }, ownok() { Store.set("ownplan", { old: 1 }); render(true); }, ownundo() { const o = Store.get("ownplan"), p = Store.find("plans", "plan"); Store.set("ownplan", { old: 1 }); if (p && !p.gone) Store.put("plans", Object.assign({}, p, { kcal: o.old })); render(true); }, linkno() { Store.link(false); render(true); },
   usemine() { const r = linkDay(day), on = r && r.typed; if (!r) return; Store.put("days", Object.assign({}, r, { typed: on.split(",").filter(k => !Link.FOOD.includes(k)).join() })); toast("Your meals count for this day.", () => Store.put("days", Object.assign({}, r, { typed: on, since: Date.now() }))); Store.linkSoon(7000); },   // after the Undo is gone, the sheet gets the new total
-  look, units, news, credits, tell, invite, saveout, erase, update, csv() { give("gym-nut-kitchen-food.csv", "text/csv", foodCsv()); }, json() { give("gym-nut-kitchen.json", "application/json", allJson()); },
-  ...Object.fromEntries(LOOK.map(([k]) => ["look-" + k, b => { Store.set("look." + k, b.dataset.v); dress(); look(); focusOn(`[data-act="look-${k}"][data-v="${b.dataset.v}"]`); }])), unit(b) { Store.set("unit", b.dataset.v); units(); focusOn(`[data-act=unit][data-v=${b.dataset.v}]`); },
+  tell, invite, saveout, erase, update, csv() { give("gym-nut-kitchen-food.csv", "text/csv", foodCsv()); }, json() { give("gym-nut-kitchen.json", "application/json", allJson()); },
+  ...Object.fromEntries(LOOK.map(([k]) => ["look-" + k, b => { Store.set("look." + k, b.dataset.v); dress(); render(true); focusOn(`[data-act="look-${k}"][data-v="${b.dataset.v}"]`); }])), unit(b) { Store.set("unit", b.dataset.v); render(true); focusOn(`[data-act=unit][data-v=${b.dataset.v}]`); },
   birth, later() { Store.set("later", Date.now()); render(true); }, swap() { swap = !swap; render(true); },
   gymsheet() { return connect(Store.useSheet, Store.gymSheet()); }, usefound(b) { return connect(Store.useSheet, b.dataset.id); }, newsheet() { return connect(Store.newSheet); },
   async linksheet() { const id = Store.sheetIdOf($("link").value); if (!id) { $("linkErr").textContent = "That is not a Google Sheets link."; return; } return connect(Store.useSheet, id); },
   signout() { const n = Store.queue().length; if (confirm(n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?")) Store.signOut(); }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) ACT[b.dataset.act](b); });
-document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } });
+document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } if (e.target.id === "meQ") { meQ = e.target.value; meFilter(); scrollTo(0, 0); } });
 document.addEventListener("change", e => {
   if (e.target.id === "numbers") { Store.set("numbers", e.target.checked); render(true); }
   if (e.target.id === "part") Store.put("log", { id: "part-" + day, day, meal: PART, name: PART, g: 1, gone: !e.target.checked });
@@ -833,7 +863,7 @@ $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) close(); })
 // A phone keeps the app open overnight: come back to the new day, not to yesterday.
 let seen = today();
 function newDay() { if (seen === today()) return false; if (day === seen) day = today(); seen = today(); meal = mealNow(); return true; }
-const go = () => { if ($("dlg").open) close(); newDay(); const r = location.hash.slice(1); route = VIEWS[r] ? r : "today"; if (!meal) meal = mealNow(); render(); };
+const go = () => { if ($("dlg").open) close(); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; if (!meal) meal = mealNow(); render(); };
 addEventListener("hashchange", go);
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.

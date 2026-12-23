@@ -30,13 +30,25 @@ const mealNow = () => { const h = new Date().getHours(); return h < 11 ? "Breakf
 const proteinGuide = () => age() >= 18 && numbers() ? Store.get("protein", 0) : 0;
 const proteinText = xs => { const t = total(xs), g = proteinGuide(), got = g && Math.round(t.p) >= g; return t.p == null ? "" : `<span class="pill${got ? " got" : ""}">${got ? "✓ " : ""}${fmt(Math.round(t.p))}${plus(t, "p")} g protein</span>`; };
 /* ---- the calorie plan: adults with numbers on ---- */
-const plan = () => { const p = age() >= 18 && numbers() && Store.list("plans").find(x => x.id === "plan"); return Plan.ok(p) && p.kcal >= 1000 && p.kcal <= 8000 ? p : null; };
+// The fat share: 25, 30 or 35% of the calories, 0 = the app chooses, null = never picked. The training app keeps "25" or "".
+const FATS = [25, 30, 35], fatIn = v => v == null ? null : FATS.includes(+v) ? +v : v === "" || v === 0 ? 0 : null;
+/* The optional answers of the plan: { steps, cardio, effort, fat, fatKg, fatDay, hold, fatPct, own (1 = the person chose the calories) }. They are one text in "Goal" of the row "more": a new column would stop
+   saving on the sheets that exist. A scan counts for 12 weeks and while the weight is within 3% (Rulebook F1). */
+function more() {
+  let x = null; try { x = JSON.parse(Store.list("plans").find(r => r.id === "more")?.goal); } catch (_) {} const out = {}; if (!x || typeof x !== "object") return out;
+  for (const [k, [a, b]] of Object.entries(Plan.MORE)) if (typeof x[k] === "number" && x[k] >= a && x[k] <= b) out[k] = x[k];
+  if (Object.hasOwn(Plan.EFFORTS, x.effort)) out.effort = x.effort; if (out.fat && x.fatKg > 0 && /^\d{4}-\d\d-\d\d$/.test(x.fatDay)) Object.assign(out, { fatKg: x.fatKg, fatDay: x.fatDay }); else delete out.fat;
+  if (fatIn(x.fatPct) != null) out.fatPct = x.fatPct; if (x.own === 1) out.own = 1;
+  return out;
+}
+const withMore = (p, m = more(), kg = kgToday()) => Object.assign({}, p, m, { lean: m.fat && kg && addDays(m.fatDay, 84) >= today() && Math.abs(kg / m.fatKg - 1) < .03 ? m.fatKg * (1 - m.fat / 100) : null });
+const plan = () => { const p = age() >= 18 && numbers() && Store.list("plans").find(x => x.id === "plan"); return Plan.ok(p) && p.kcal >= 1000 && p.kcal <= 8000 ? now(withMore(p)) : null; };
 const weights = () => Object.assign({}, Store.get("gymkg", {}), Object.fromEntries(Store.list("weights").map(x => [x.day, x.kg])));
 const kgToday = () => Plan.kgNow(weights(), today());
 const aimOf = p => { const kg = kgToday(); return kg && Plan.aim(p, kg, age(), p.burn || Plan.guess(p, kg, age()).burn, !p.burn); };
 /* The number for the screens, never under the floor. None with no weight, or when the person must not lose more. */
 const planKcal = () => { const p = plan(), a = p && aimOf(p); return a && a.hold !== "bmi" ? Math.max(p.kcal, a.floor) : null; };
-const measured = p => Plan.measure(weights(), eatenDays(), today(), Plan.guess(p, kgToday(), age()).rmr);
+const measured = p => { const g = Plan.guess(p, kgToday(), age()); return Plan.measure(weights(), eatenDays(), today(), g.rmr, p.burn || p.hold || g.burn); };
 function eatenDays() {
   const food = {}, bad = new Set();
   for (const x of Store.list("log")) if (x.meal === PART) bad.add(x.day); else if (x.meal !== WATER && !isPlan(x)) { if (x.kcal == null) bad.add(x.day); food[x.day] = (food[x.day] || 0) + x.kcal; }
@@ -64,16 +76,20 @@ Store.hooks = { today, have: haveOf,
   /* rows: the training app's "App settings" tab: name, value, time of the change. Gives back the rows to change there. */
   answers(rows) {
     const at = {}, s = {}; rows.forEach((r, i) => { if (i && r[0]) { at[r[0]] = { row: i, t: +r[2] || 0 }; try { s[r[0]] = JSON.parse(r[1]); } catch (_) {} } });
-    const gym = Link.fromGym(s, Plan.heightIn), seen = Store.get("gymsaw", null), kcal = Store.get("gymkcal", null), p = plan(), out = [];
+    const gym = Object.assign(Link.fromGym(s, Plan.heightIn), fatIn(s.fatPct) ? { fatPct: fatIn(s.fatPct) } : {}), seen = Store.get("gymsaw", null), kcal = Store.get("gymkcal", null), p = plan(), out = [];
     Store.set("gymans", gym); const saw = Object.assign({}, gym, { kcal });
     if (!p && !(s.kitchenPlan && Store.find("plans", "plan")?.gone)) return { rows: [], saw: gym };
     // one number for both apps lives in "kitchenPlan". A training app that reads it answers with "kitchenLink". Only then the other answers go there: a new goal alone would move its calories.
     const both = !!s.kitchenLink, key = s.kitchenPlan && s.kitchenPlan.kcal >= 1000 && s.kitchenPlan.kcal <= 8000 ? s.kitchenPlan.kcal : null, row = (k, v) => { if (JSON.stringify(s[k]) === JSON.stringify(v)) return; out.push({ row: at[k]?.row ?? null, cells: [k, JSON.stringify(v), String(Math.max(Date.now(), (at[k]?.t || 0) + 1))] }); };
     if (!p) { row("kitchenPlan", null); return { rows: out, saw: gym }; }
     saw.key = key;
+    const f = fatIn(s.fatPct), m = more(), newer = (at.fatPct?.t || 0) > (Store.find("plans", "more")?.at || 0); saw.fat = f;
+    // a pick saved here can be newer than the training app's cell, on this phone or another one: so not only what was seen counts, also the time
+    let add = null; if (f !== (m.fatPct ?? null)) { if (f != null && (m.fatPct == null || (seen && seen.fat !== undefined ? f !== seen.fat && (m.fatPct === seen.fat || newer) : newer))) add = { fatPct: f }; else { row("fatPct", String(m.fatPct || "")); saw.fat = m.fatPct; } }
     const { adopt, send } = Link.answers(p, gym, seen, k => (at[Link.KEY[k]]?.t || 0) > p.at), q = Object.assign({}, p, adopt), a = Object.keys(adopt).length ? aimOf(q) : null; if (a && (adopt.goal || onFormula(p))) q.kcal = a.kcal;
-    if (key && [undefined, q.goal].includes(s.kitchenPlan.goal) && key !== p.kcal && (seen?.key ? key !== seen.key : at.kitchenPlan.t > p.at)) { q.kcal = key; Store.set("ownplan", { old: 1 }); }   // changed there with the + and - buttons
-    if (a || q.kcal !== p.kcal) { Store.put("plans", q); if (seen) Store.set("gymsaw", Object.assign({}, seen, adopt, { key })); }
+    if (key && [undefined, q.goal].includes(s.kitchenPlan.goal) && key !== p.kcal && (seen?.key ? key !== seen.key : at.kitchenPlan.t > p.at && !near(key, p, planKg(p)))) { q.kcal = key; Store.set("ownplan", { old: 1 }); if (seen?.key) add = Object.assign({}, add, { own: 1 }); }   // changed there with the + and - buttons
+    if (add) Store.put("plans", { id: "more", day: today(), goal: JSON.stringify(Object.assign(m, add)), gone: false });
+    if (a || q.kcal !== p.kcal) { Store.put("plans", q); if (seen) Store.set("gymsaw", Object.assign({}, seen, adopt, { key, fat: f })); }
     if (both) for (const k of send) { row(Link.KEY[k], Link.toGym(k, q[k], s[Link.KEY[k]])); saw[k] = q[k]; }
     row("kitchenPlan", { kcal: q.kcal, burn: q.burn, day: q.day, goal: q.goal }); saw.key = q.kcal;
     return { rows: out, saw };
@@ -84,10 +100,11 @@ const eatNow = (p, a, kg) => { const x = a.hold || a.band[0] < -.3 || !["recomp"
    shortcut: Undo is remembered on this device only, a mark in the sheet when somebody uses Undo and two devices. */
 const onFormula = p => { const a = aimOf(p); return !!a && !p.burn && Math.abs(p.kcal / a.kcal - 1) < .01; };
 const near = (k, p, kg) => [Plan.guess0, Plan.guess1].some(f => Math.abs(k / Plan.aim(p, kg, age(), f(p, kg, age()), f === Plan.guess1).kcal - 1) < .01);
-/* A plan that still has the older, higher first guess goes to the new one. */
-function refit() { const p = plan(), kg = p && kgToday(), a = kg && aimOf(p); if (a && !p.burn && !onFormula(p) && near(p.kcal, p, kg)) Store.put("plans", Object.assign({}, p, { kcal: a.kcal, day: today() })); }
+const planKg = p => Plan.kgNow(weights(), p.day) || kgToday();
+/* A plan that still has the older, higher first guess shows the new one. Not a save: that would need a read of the sheet first, and with no sign-in the old number stayed. */
+function now(p) { const kg = kgToday(), a = !p.burn && !p.own && kg && aimOf(p); return a && !onFormula(p) && near(p.kcal, p, planKg(p)) ? Object.assign(p, { kcal: a.kcal }) : p; }
 function ownPlan() {
-  refit(); const p = plan(), kg = p && kgToday(), a = kg && aimOf(p); if (!a || Store.get("ownplan") || !onFormula(p)) return;
+  const p = plan(), kg = p && kgToday(), a = kg && aimOf(p); if (!a || p.own || Store.get("ownplan") || !onFormula(p)) return;
   const x = eatNow(p, a, kg); if (!x || Math.abs(x.kcal - p.kcal) < 50) return;
   Store.set("ownplan", { old: p.kcal, days: x.days, show: 1 }); Store.put("plans", Object.assign({}, p, { kcal: x.kcal, day: today() }));
 }
@@ -210,7 +227,7 @@ const news = () => { Store.set("news", CFG.notes[0][0]); open(head("What is new"
 const credits = () => open(`${head("Where the food data comes from")}<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded food searches and barcodes go to <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, which gives its data under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. It gets the words or the number, and nothing about you or your meals.</p>`);
 /* A note goes to the maker's form, with the version and nothing else about the person. It waits here when there is no signal. */
 let posting = null;
-const postNotes = () => posting || (posting = (async () => { for (let q; (q = Store.get("notes", [])).length;) { const body = new URLSearchParams(); q[0].forEach((v, i) => body.append(CFG.form.entries[i], v)); try { await fetch(`https://docs.google.com/forms/d/e/${CFG.form.id}/formResponse`, { method: "POST", mode: "no-cors", credentials: "omit", body }); } catch (_) { return false; } Store.set("notes", Store.get("notes", []).slice(1)); } return true; })().finally(() => { posting = null; }));
+const postNotes = () => posting || (posting = (async () => { for (let q; (q = Store.get("notes", [])).length;) { if (q[0].length < 6 && await Store.ownNote(q[0])) { q[0].push("Owner"); Store.set("notes", q); } const body = new URLSearchParams(); q[0].forEach((v, i) => body.append(CFG.form.entries[i], v)); try { await fetch(`https://docs.google.com/forms/d/e/${CFG.form.id}/formResponse`, { method: "POST", mode: "no-cors", credentials: "omit", body }); } catch (_) { return false; } Store.set("notes", Store.get("notes", []).slice(1)); } return true; })().finally(() => { posting = null; }));
 addEventListener("online", () => postNotes());
 /* The box, the kinds and the microphone are those of the gym app's feedback button. */
 const FBKINDS = [["Bug", "Broken, crashed, wrong data"], ["Visual / layout", "Text spills, alignment, dead space"], ["Confusing / UX", "Unclear or hard to find"], ["Missing food / barcode", "Food list, brands, scanner"], ["Calorie plan", "Numbers, goal, check-in"], ["Saving / sync", "Did not save, slow, offline"], ["Feature idea", "Something new"], ["Works well", "Keep this, do not change it"], ["Other", "Anything else"]];
@@ -606,46 +623,57 @@ function planCard() {
   const p = plan(), a = p && aimOf(p);
   if (!p) return `<section class="card"><h2>My calorie plan</h2><p>Give the app your goal. It starts with a first guess, then learns what you really burn from your meals and your weight.</p><button class="btn full" type="button" data-act="planedit" style="margin-top:12px">Make my plan</button></section>`;
   return `<section class="card"><h2>My calorie plan</h2>${!a ? `<p>Add your weight to see your plan.</p>` : a.hold === "bmi" ? HOLD.bmi : `<div class="big">${fmt(planKcal())} <small>kcal a day</small></div>${macros(kcalSplit(p, planKcal()))}
-    <p style="margin-top:12px"><b>${Plan.GOALS[p.goal]}.</b> ${p.burn ? `You burn about ${fmt(p.burn)} kcal a day, measured from your meals and weight.` : !onFormula(p) ? "This is your own number." : "This is a first guess. It can be 10% too high or too low."}</p>${a.hold ? `<p class="mut" style="margin-top:6px">${HOLD.age60}</p>` : ""}`}
+    <p style="margin-top:12px"><b>${Plan.GOALS[p.goal]}.</b> ${p.burn && p.burn === p.hold ? `You typed that ${fmt(p.burn)} kcal a day hold your weight.` : p.burn ? `You burn about ${fmt(p.burn)} kcal a day, measured from your meals and weight.` : !onFormula(p) ? "This is your own number." : "This is a first guess. It can be 10% too high or too low."}</p>${p.fat && !p.lean ? `<p class="mut" style="margin-top:6px">Your body fat scan is out of date. Tap Change my plan.</p>` : ""}${a.hold ? `<p class="mut" style="margin-top:6px">${HOLD.age60}</p>` : ""}`}
     <div class="row">${a && a.hold !== "bmi" ? `<button class="btn" type="button" data-act="checkin">Check-in</button>` : `<button class="btn" type="button" data-act="weigh">Add weight</button>`}<button class="btn alt" type="button" data-act="planedit">Change my plan</button></div><button class="link" type="button" data-act="planstop" style="margin-top:6px">Stop using a plan</button></section>`;
 }
 /* What the gym app knows already, when it is used in this browser. */
 function fromGym() {
   let s = null; try { s = JSON.parse(localStorage.getItem("gl.settings")); } catch (_) {} if (!s || typeof s !== "object") return Store.get("gymans", {});
   const g = Array.isArray(s.goals) ? s.goals : [], cm = Plan.heightIn(s.height);
-  return { goal: g.includes("fatloss") ? g.includes("muscle") ? "recomp" : "lose" : g.includes("muscle") ? "gain" : "", sex: { male: "m", female: "f" }[s.gender] || "", cm, level: { start: "new", lt1: "new", "1to3": "int", "3plus": "adv" }[s.exp] || "", days: +s.days || null, mins: +s.mins || null, act: Object.hasOwn(Plan.ACTS, s.activity) ? s.activity : "" };
+  return { goal: g.includes("fatloss") ? g.includes("muscle") ? "recomp" : "lose" : g.includes("muscle") ? "gain" : "", sex: { male: "m", female: "f" }[s.gender] || "", cm, level: { start: "new", lt1: "new", "1to3": "int", "3plus": "adv" }[s.exp] || "", days: +s.days || null, mins: +s.mins || null, act: Object.hasOwn(Plan.ACTS, s.activity) ? s.activity : "", fatPct: fatIn(s.fatPct) };
 }
 const ANSWERS = ["goal", "sex", "cm", "level", "days", "mins", "act"];
 function editPlan(typed) {
-  const old = Store.find("plans", "plan"), v = typed || (Plan.ok(old) ? old : fromGym()), kg = kgToday();
+  const old = Store.find("plans", "plan"), had = more(), v = typed || Object.assign({}, Plan.ok(old) ? old : fromGym(), had), kg = kgToday(); if (!withMore({}, v).lean) delete v.fat;
   const pick = (id, label, list, now) => `<label for="${id}" class="wide">${label}<select class="in" id="${id}"><option value="">Choose</option>${list.map(([k, n]) => `<option value="${k}" ${k === now ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>`;
   open(`${head("My calorie plan")}<p class="mut">For adults. Not for pregnancy or breastfeeding: follow your midwife or doctor then.</p><form id="f" novalidate><div class="grid">${pick("pg", "Goal", Object.entries(Plan.GOALS), v.goal)}
     <label for="ph">Height<input class="in" id="ph" autocomplete="off" placeholder="178 or 5'10" value="${v.cm || ""}"></label><label for="pw">Weight now<input class="in" id="pw" autocomplete="off" placeholder="82 or 12 st 7" value="${kg ? inUnit(kg) : ""}"></label>
     ${pick("ps", "Body for the calorie formula", [["m", "Male"], ["f", "Female"], ["x", "Between the two"]], v.sex)}
     <label for="pd">Gym sessions a week<input class="in" id="pd" inputmode="numeric" autocomplete="off" value="${v.days ?? ""}"></label><label for="pm">Minutes for each<input class="in" id="pm" inputmode="numeric" autocomplete="off" value="${v.mins ?? ""}"></label>
-    ${pick("pl", "Time you have lifted weights", Object.entries(Plan.LEVELS), v.level)}${pick("pa", "The rest of your day", Object.entries(Plan.ACTS).map(([k, x]) => [k, x[0]]), v.act)}</div><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn">See my plan</button></div></form>`);
-  $("f").onsubmit = e => { e.preventDefault(); const bad = (id, t) => { $("fErr").textContent = t; $(id).focus(); };
+    ${pick("pl", "Time you have lifted weights", Object.entries(Plan.LEVELS), v.level)}${pick("pa", "The rest of your day", Object.entries(Plan.ACTS).map(([k, x]) => [k, x[0]]), v.act)}
+    <label for="pf" class="wide">Fat, part of your calories<select class="in" id="pf"><option value="">The app chooses</option>${FATS.map(n => `<option ${n === v.fatPct ? "selected" : ""} value="${n}">${n}%${n === 25 ? ", more carbs" : ""}</option>`).join("")}</select></label></div>
+    <details id="more" ${Object.keys(Plan.MORE).some(k => v[k] != null) ? "open" : ""}><summary>For a closer number, if you know these</summary><div class="grid"><label for="ms">Steps on a normal day, without cardio<input class="in" id="ms" inputmode="numeric" autocomplete="off" placeholder="7000" value="${v.steps ?? ""}"></label><label for="mc">Cardio, minutes a week<input class="in" id="mc" inputmode="numeric" autocomplete="off" placeholder="60" value="${v.cardio ?? ""}"></label>
+    ${pick("me", "How hard the cardio is", Object.entries(Plan.EFFORTS).map(([k, x]) => [k, x[0]]), v.effort)}<label for="mf" class="wide">Body fat %, only from a DXA or Bod Pod scan of the last 12 weeks<input class="in" id="mf" inputmode="decimal" autocomplete="off" value="${v.fat ?? ""}"></label>
+    <label for="mh" class="wide">Calories a day that hold your weight<input class="in" id="mh" inputmode="numeric" autocomplete="off" value="${v.hold ?? ""}"><small class="mut">From your own tracking. The app then uses this in place of a formula.</small></label></div></details><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn">See my plan</button></div></form>`);
+  $("f").onsubmit = e => { e.preventDefault(); const bad = (id, t) => { $("fErr").textContent = t; if ($(id).closest("details")) $("more").open = true; $(id).focus(); };
     if (!$("pg").value) return bad("pg", "Choose a goal.");
     const cm = Plan.heightIn($("ph").value); if (!cm) return bad("ph", "Height: type it as 178 (cm) or 5'10.");
     const w = kg && $("pw").value.trim() === inUnit(kg) ? kg : readKg($("pw").value); if (!w) return bad("pw", "Weight: type it as 82 (kg), 180 lb or 12 st 7.");
     if (!$("ps").value) return bad("ps", "Choose which body the formula uses.");
     const days = numIn($("pd").value), mins = days === 0 ? 0 : numIn($("pm").value); if (days == null || days > 7) return bad("pd", "Sessions: type a number from 0 to 7."); if (mins == null || mins > 300) return bad("pm", "Minutes: type a number from 0 to 300.");
     if (!$("pl").value) return bad("pl", "Choose how long you have lifted."); if (!$("pa").value) return bad("pa", "Choose what the rest of your day is like.");
-    const p = { goal: $("pg").value, sex: $("ps").value, cm, level: $("pl").value, days, mins, act: $("pa").value };
-    if (w !== kg) saveWeight(today(), w);
-    const m = measured(p), kgs = w === kg ? kg : kgToday(), burn = m.ready && !m.odd ? m.burn : Plan.ok(old) && old.burn || null, a = Plan.aim(p, kgs, age(), burn || Plan.guess(p, kgs, age()).burn, !burn);
+    const m2 = {}; for (const [k, id, t] of [["steps", "ms", "Steps: type a number from 0 to 60,000."], ["cardio", "mc", "Cardio: type the minutes a week, from 0 to 2,000."], ["fat", "mf", "Body fat: type a number from 3 to 65."], ["hold", "mh", "Calories that hold your weight: type a number from 1,000 to 8,000."]]) { if (!$(id).value.trim()) continue; const n = numIn($(id).value.replace("%", "")), [a, b] = Plan.MORE[k]; if (n == null || n < a || n > b) return bad(id, t); m2[k] = n; }
+    if (m2.cardio) { if (!$("me").value) return bad("me", "Choose how hard the cardio is."); m2.effort = $("me").value; }
+    const fat = +$("pf").value || (had.fatPct == null && !v.fatPct ? null : 0);
+    if (m2.fat) Object.assign(m2, m2.fat === v.fat ? { fatKg: v.fatKg, fatDay: v.fatDay } : { fatKg: null, fatDay: today() });
+    const p = withMore({ goal: $("pg").value, sex: $("ps").value, cm, level: $("pl").value, days, mins, act: $("pa").value }, {});
+    if (w !== kg) saveWeight(today(), w); if (m2.fatKg === null) m2.fatKg = kgToday(); if (fat != null) m2.fatPct = fat; Object.assign(p, withMore({}, m2));
+    if (p.hold > 3.5 * Plan.guess(p, kgToday(), age()).rmr) return bad("mh", "Calories that hold your weight: this is more than a body of your size can burn. Look for a typing error.");
+    const typedNow = p.hold && p.hold !== had.hold, m = measured(Object.assign({}, p, { burn: !typedNow && Plan.ok(old) && old.burn !== had.hold && old.burn })), kgs = w === kg ? kg : kgToday(), real = m.ready && !m.odd ? m.burn : !typedNow && Plan.ok(old) && old.burn !== had.hold && old.burn || null, burn = real || p.hold || null, a = Plan.aim(p, kgs, age(), burn || Plan.guess(p, kgs, age()).burn, !burn);
     if (a.hold === "bmi") return open(`${head("My calorie plan")}${HOLD.bmi}<div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`);
     // the gym app's number wins when it is for the same goal: it also knows the cardio
-    const goalSame = plan() && old.goal === p.goal, now = burn ? null : eatNow(p, a, kgs), gym = Store.get("gymkcal", 0), same = !now && !burn && !a.hold && gym >= a.floor && Math.abs(gym / a.kcal - 1) < .15 && !near(gym, p, kgs), was = goalSame ? planKcal() : null, kcal = was && ANSWERS.every(k => old[k] === p[k]) ? was : was && burn ? Math.max(a.floor, Math.min(was + 200, Math.max(was - 200, a.kcal))) : now ? now.kcal : same ? Math.round(gym) : a.kcal;
-    open(`${head("My calorie plan")}<div class="big">${fmt(kcal)} <small>kcal a day</small></div><div id="mac"></div><p style="margin-top:12px">${was && kcal === was ? "This is your plan now." : now ? `This is your own number: the average of your last ${now.days} logged days.` : burn ? `From what you really burn: about ${fmt(burn)} kcal a day.` : same ? "This is the number from your Training app." : "This is a first guess. It can be 10% too high or too low."}</p>${a.hold ? `<p style="margin-top:8px">${HOLD.age60}</p>` : ""}
+    const bare = x => JSON.stringify(Object.assign({}, x, { fatPct: undefined, own: undefined })), sameAnswers = ANSWERS.every(k => old?.[k] === p[k]) && bare(m2) === bare(withMore({}, had).lean ? had : Object.assign({}, had, { fat: undefined, fatKg: undefined, fatDay: undefined })), goalSame = plan() && old.goal === p.goal, now = burn ? null : eatNow(p, a, kgs), gym = Store.get("gymkcal", 0), same = !now && !burn && !a.hold && gym >= a.floor && Math.abs(gym / a.kcal - 1) < .15 && !near(gym, p, kgs), was = goalSame ? planKcal() : null, kcal = was && sameAnswers ? was : was && real ? Math.max(a.floor, Math.min(was + 200, Math.max(was - 200, a.kcal))) : now ? now.kcal : same ? Math.round(gym) : a.kcal;
+    open(`${head("My calorie plan")}<div class="big">${fmt(kcal)} <small>kcal a day</small></div><div id="mac"></div><p style="margin-top:12px">${was && kcal === was ? "This is your plan now." : now ? `This is your own number: the average of your last ${now.days} logged days.` : real ? `From what you really burn: about ${fmt(burn)} kcal a day.` : burn ? `From the ${fmt(burn)} kcal that hold your weight.` : same ? "This is the number from your Training app." : "This is a first guess. It can be 10% too high or too low."}</p>${a.hold ? `<p style="margin-top:8px">${HOLD.age60}</p>` : ""}
       <p class="mut" style="margin-top:8px">${burn ? "" : `Log your meals and weigh yourself some mornings. After ${Plan.SPAN} days, the check-in shows what you really burn. `}It is an average for the week. No single day has to match it.</p>
       <label for="kc" style="margin-top:12px">Your own number, if you have a better one (kcal)<input class="in" id="kc" inputmode="numeric" autocomplete="off" placeholder="${kcal}"></label><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn alt" type="button" id="back">Back</button><button class="btn" type="button" id="use">Use this plan</button></div>`);
     $("back").onclick = () => editPlan(p);
     const own = () => { const t = $("kc").value.trim(), n = t ? numIn(t) : kcal; return n >= Math.max(1000, a.floor) && n <= 8000 ? Math.round(n) : null; }, mac = () => { const n = own() || kcal; $("dlg").querySelector(".big").innerHTML = `${fmt(n)} <small>kcal a day</small>`; $("mac").innerHTML = macros(Object.assign({}, a, { carb: Math.max(0, Math.round((n - a.prot * 4 - a.fat * 9) / 4)) })); };
     mac(); $("kc").oninput = () => { $("fErr").textContent = ""; mac(); };
-    $("use").onclick = () => { const n = own(); if (!n) { $("fErr").textContent = `Type a number from ${fmt(Math.max(1000, a.floor))}, the lowest for your body, to 8,000.`; return $("kc").focus(); } close(); if ($("kc").value.trim()) Store.set("ownplan", { old: 1 }); if (was && n === was && ANSWERS.every(k => old[k] === p[k])) return toast("Your plan stays the same. The check-in can change it."); putPlan(Object.assign(p, { burn, kcal: n }), "Your plan is ready."); }; };
+    $("use").onclick = () => { const n = own(); if (!n) { $("fErr").textContent = `Type a number from ${fmt(Math.max(1000, a.floor))}, the lowest for your body, to 8,000.`; return $("kc").focus(); } close(); if ($("kc").value.trim()) Store.set("ownplan", { old: 1 }); if ($("kc").value.trim() || (had.own && n === was)) m2.own = 1; if (was && n === was && sameAnswers) { if (fat === (had.fatPct ?? null)) return toast("Your plan stays the same. The check-in can change it."); const put = x => Store.put("plans", { id: "more", day: today(), goal: JSON.stringify(x), gone: false }); put(m2); return toast("Your fat share is changed.", () => put(Object.assign({}, had, { fatPct: had.fatPct || 0 }))); } putPlan(Object.assign(p, { burn, kcal: n }), "Your plan is ready.", m2); }; };
 }
-function putPlan(p, text) { const old = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { id: "plan", day: today(), gone: false })); toast(text, () => Store.put("plans", Object.assign({}, old || Store.find("plans", "plan"), { gone: old ? old.gone : true }))); }
+function putPlan(p, text, extra) { const old = Store.find("plans", "plan"), was = Store.find("plans", "more"), back = [Object.assign({}, old || p, { id: "plan", day: old ? old.day : today(), gone: old ? old.gone : true })], now = [Object.assign({}, p, { id: "plan", day: today(), gone: false })];
+  if (extra && (was || Object.keys(extra).length)) { now.push({ id: "more", day: today(), goal: JSON.stringify(extra), gone: false }); back.push(extra.fatPct ? { id: "more", day: today(), goal: JSON.stringify(Object.assign(more(), { fatPct: more().fatPct || 0 })), gone: false } : was || { id: "more", day: today(), goal: "{}", gone: true }); }
+  Store.put("plans", now); toast(text, () => Store.put("plans", back)); }
 const saveWeight = (d, kg) => Store.put("weights", { id: "w-" + d, day: d, kg, gone: false });
 function weigh() {
   const d = route === "today" ? day : today(), mine = Store.list("weights").find(x => x.day === d), now = weights()[d]; let sure = 0;

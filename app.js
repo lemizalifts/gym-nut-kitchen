@@ -250,14 +250,13 @@ const VIEWS = {
     const items = onDay(day), { t, from, mine } = dayTotals(day), typed = numbers() && from.size, planned = plans().filter(x => x.day === day), water = Math.round(glasses(day).reduce((a, x) => a + x.g, 0) / GLASS * 10) / 10;
     const got = t || NONE, guide = proteinGuide(), full = items.length || typed, notes = [
       planKcal() && dayKcal(day) > planKcal() ? RESTS : "",
-      typed ? !items.length ? "You typed this in the Training app." : `You typed ${from.has("kcal") ? "this total" : "part of this"} in the Training app. Your meals here come to ${fmt(mine.kcal)} kcal.` : "",
-      full && numbers() ? `Fibre: ${got.fib == null ? "not known" : whole(got.fib) + plus(got, "fib") + " g"}.${got.part?.length ? " + means the real amount is higher: some foods have no figure." : ""}` : ""].filter(Boolean);
+      typed ? !items.length ? "You typed this in the Training app." : `You typed ${from.has("kcal") ? "this total" : "part of this"} in the Training app. Your meals here come to ${fmt(mine.kcal)} kcal.` : ""].filter(Boolean).map(n => `<p class="mut">${n}</p>`).join("") + (typed && items.length ? `<button class="link" type="button" data-act="usemine">Use my meals</button>` : "") + (planKcal() && full ? `<label class="tick"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : "");
     return `<div class="cols day">${numbers() ? totals(day, got) : ""}
       <div>${day === today() ? startCard() + ownCard() + linkCard() : ""}${full ? "" : `<p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
       ${colHead("Food and serving")}${MEALS.map((m, i) => { const xs = items.filter(x => x.meal === m), sum = total(xs), met = guide && sum.p != null && Math.round(sum.p) >= guide, soon = planned.filter(x => x.meal === PLAN + m);
         return `<section class="nd${xs.length ? " on" : ""}" aria-label="${m}" style="--sc:var(--c${i})"><div class="bx"><div class="r mh4${met ? " met" : ""}"><button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button><h2>${m}</h2>${xs.length ? nums(sum) : ""}${met ? `<span class="say">Protein guide reached</span>` : ""}</div>
         ${i || xs.length || soon.length || day !== today() ? "" : usualRow()}${xs.map(x => `<button class="r f4" type="button" data-act="entry" data-id="${esc(x.id)}" aria-label="${esc(x.name)}, ${gramsText(x)}${numsSay(x)}"><span>${esc(x.name)}<small>${gramsText(x)}</small></span>${nums(x)}</button>`).join("")}${soon.map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}${xs.length ? `<button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}</div></section>`; }).join("")}
-      ${notes.length || full || day === today() ? `<div class="notes">${notes.map(n => `<p class="mut">${n}</p>`).join("")}${typed && items.length ? `<button class="link" type="button" data-act="usemine">Use my meals</button>` : ""}${planKcal() && full ? `<label class="tick"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : ""}</div>${helpTiles(day)}` : ""}
+      ${notes ? `<section class="card notes" aria-label="About this day">${notes}</section>` : ""}${full || day === today() ? helpTiles(day, full && got) : ""}
       <section class="card" aria-label="Water"><div class="mh"><h2>Water</h2><span class="k">${water} glass${water === 1 ? "" : "es"}</span><button class="sq" type="button" data-act="water" data-n="-1" aria-label="One glass less" ${water ? "" : "aria-disabled=\"true\" style=\"opacity:.35\""}>−</button><button class="sq" type="button" data-act="water" data-n="1" aria-label="One glass more">+</button></div><p class="mut" style="margin-top:6px">${water ? fmt(water * GLASS / 1000) + " litres. " : ""}1 glass is ${GLASS} ml. Drink when you are thirsty.</p></section>
       ${planKcal() || (Store.linked && age() >= 18 && numbers()) ? `<section class="card" aria-label="Weight"><div class="mh"><h2>Weight</h2>${weights()[day] ? `<span class="k">${kgText(weights()[day])}</span>` : ""}<button class="btn alt" type="button" data-act="weigh">${weights()[day] ? "Change" : "Add"}</button></div>${planKcal() && isDue(plan()) ? `<button class="btn full" type="button" data-act="checkin" style="margin-top:12px">Open my check-in</button>` : ""}</section>` : ""}</div></div>`;
   },
@@ -775,7 +774,18 @@ function fuelTile() {
   const last = lastFood(), h = last && (Date.now() - last.t) / 36e5;
   return `<button type="button" class="ti" data-act="fuel" style="--sc:var(--c3)"><span class="hd">${s ? "Before " + esc(s) : "Before training"}</span><span class="tn">${last ? `Last food ${new Date(last.t).toTimeString().slice(0, 5)}` : "No food logged today"}<small>${last ? SOON[fuelAt(h)] : "Tap to see what to eat before you train."}</small></span></button>`;
 }
-const helpTiles = d => { const x = microTile() + (d === today() ? fuelTile() : ""); return x && `<div class="gr two">${x}</div>`; };
+const fibreAim = () => age() < 16 ? 25 : 30;   // UK government advice, g a day
+function fibreTile(t) {
+  if (!t || !numbers()) return "";
+  const none = t.fib == null;
+  return `<button type="button" class="ti wide" data-act="fibre" style="--sc:var(--c0)"><span class="hd">Fibre</span><span class="tn">${none ? "Not known" : `${whole(t.fib)}${plus(t, "fib")} g of ${fibreAim()} g`}<small>${none ? "Your foods have no fibre figure." : t.part?.length ? "+ means the real amount is higher: some foods have no figure." : "Tap to see where it comes from."}</small></span>${none ? "" : `<span class="pgr" aria-hidden="true"><i style="width:${Math.min(100, t.fib / fibreAim() * 100)}%"></i></span>`}</button>`;
+}
+function fibre() {
+  const xs = onDay(day).filter(x => x.fib >= .5).sort((a, b) => b.fib - a.fib).slice(0, 5);
+  open(`${head("Fibre")}<p>UK advice is ${fibreAim()} g a day${age() < 16 ? " at your age" : " for adults"}. ${xs.length ? "Most of it on this day came from:" : "No food on this day has a fibre figure of 0.5 g or more."}</p>${xs.length ? `<ul class="list">${xs.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${gramsText(x)}</span></span><span class="k">${fmt(Math.round(x.fib * 10) / 10)} g</span></span></li>`).join("")}</ul>` : ""}
+    <p class="mut" style="margin-top:12px">Beans, lentils, wholemeal bread, oats, nuts, fruit and vegetables have a lot. Add more a little at a time, and drink enough with it.</p><div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`);
+}
+const helpTiles = (d, t) => { const x = fibreTile(t) + microTile() + (d === today() ? fuelTile() : ""); return x && `<div class="gr two">${x}</div>`; };
 const fuelAt = h => h < 1 ? 0 : h < 3 ? 1 : h < 8 ? 2 : 3;
 function fuel() {
   const last = lastFood(), h = last ? (Date.now() - last.t) / 36e5 : null; let n = h == null ? -1 : fuelAt(h);
@@ -1002,7 +1012,7 @@ const ACT = {
   unplan(b) { const x = Store.find("log", b.dataset.id); if (x) { Store.put("log", Object.assign({}, x, { gone: true })); focusOn(route === "today" ? `[data-act="add"][data-meal="${x.meal.slice(PLAN.length)}"]` : "[data-act=newrecipe]"); toast("Plan removed.", () => Store.put("log", Object.assign({}, x, { gone: false }))); } },
   water(b) { newDay(); if (+b.dataset.n > 0) Store.put("log", { day, meal: WATER, name: WATER, g: GLASS, kcal: 0, p: 0, c: 0, f: 0, fib: 0 }); else { const last = glasses(day).at(-1); if (last) Store.put("log", Object.assign({}, last, last.g > GLASS ? { g: last.g - GLASS } : { gone: true })); }
     const n = Math.round(glasses(day).reduce((a, x) => a + x.g, 0) / GLASS * 10) / 10; $("say").textContent = `${n} glass${n === 1 ? "" : "es"} of water`; },
-  micro, fuel, prices, weigh, checkin: checkIn, planedit() { editPlan(); },
+  micro, fuel, fibre, prices, weigh, checkin: checkIn, planedit() { editPlan(); },
   planstop() { const p = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { gone: true })); toast("Plan removed. Your meals stay.", () => Store.put("plans", Object.assign({}, p, { gone: false }))); },
   signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   linkyes() { Store.link(true).then(ok => { if (ok) { ownPlan(); toast("Both apps are linked."); } }); }, ownok() { Store.set("ownplan", { old: 1 }); render(true); }, ownundo() { const o = Store.get("ownplan"), p = Store.find("plans", "plan"); Store.set("ownplan", { old: 1 }); if (p && !p.gone) Store.put("plans", Object.assign({}, p, { kcal: o.old })); render(true); }, linkno() { Store.link(false); render(true); },

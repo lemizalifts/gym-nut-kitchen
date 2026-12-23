@@ -9,6 +9,7 @@ globalThis.KITCHEN = {
   // What is new, newest first: version, day, what changed for the person.
   notes: [
     ["0.6.0", "2026-12-23", ["Me is now a short list, as in the Training app. Each row opens its own page, and you can search all settings."]],
+    ["0.5.0", "2026-12-23", ["Cardio that you log in the Training app now counts in your first calorie guess. A maintenance week or race week there shows here too, and the guess uses the sessions in your plan.", "The check-in no longer gives you more food while your weight is not going down, or less while it is not going up. The app no longer raises your first guess by itself."]],
     ["0.4.0", "2026-12-23", ["Search is one list and shows results as you type: your foods, plain foods and 149,000 UK branded foods. The search box stays at the top, so your keyboard does not cover the results."]],
     ["0.3.0", "2026-12-23", ["Your calorie plan can now use your steps, your cardio, a body fat scan, or the calories that you know hold your weight. All of them are optional.", "An old first guess now changes to the new one by itself, also when Google has signed you out.", "New: pick how much of your calories comes from fat. The pick is the same in both apps, also when you made it in the Training app first.", "The check-in is steadier: one odd month moves your calories less."]],
     ["0.2.2", "2026-12-23", ["A lower first calorie guess when you are new to lifting and have a higher body weight. Your own logged days still replace it."]],

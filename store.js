@@ -170,15 +170,15 @@ let gymTabs = false, gymReads = 0, gymIds = {};
 async function readGym(both) {
   if (!gymTabs) return; const id = get("sheet"); gymReads++;
   try {
-    const ours = both ? ranges("") + "&" : "", got = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ours + "ranges='Daily'!A1:P400&ranges='Targets'!A1:B30" + (gymIds["App settings"] == null ? "" : "&ranges='App settings'!A1:C300")))).valueRanges.map(v => v.values || []);
+    const ours = both ? ranges("") + "&" : "", got = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ours + "ranges='Daily'!A1:P400&ranges='Targets'!A1:B30" + (gymIds["App settings"] == null ? "" : "&ranges='App settings'!A1:C300") + (gymIds.Cardio == null ? "" : "&ranges='Cardio'!A1:D")))).valueRanges.map(v => v.values || []);
     if (get("sheet") !== id) return;   // another sheet was connected meanwhile
     if (both) await take(got.splice(0, kinds.length));
-    const [daily, targets, answers = []] = got;
+    const [daily, targets] = got, answers = gymIds["App settings"] == null ? [] : got[2], cardio = gymIds.Cardio == null ? [] : got.at(-1);
     const top = daily.findIndex(r => r[0] === "Date" && /^BW/.test(r[8])), kg = get("gymkg", {}), from = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
     if (top >= 0) for (const r of daily.slice(top + 1)) { const d = dayOf(r[0]), v = number(r[8] ?? ""); if (/^\d{4}-/.test(d)) { if (v >= 25 && v <= 350) kg[d] = v; else delete kg[d]; } }
     for (const d in kg) if (d < from) delete kg[d];
     set("gymkg", kg); set("gymkcal", number((targets.find(r => /^Calorie target, now/.test(r[0])) || [])[1] ?? ""));
-    onChange(); return { daily, answers };
+    onChange(); return { daily, answers, cardio };
   } catch (e) { if (both || !e || !e.code) throw e; } finally { gymReads--; }
 }
 /* ---- the link with the training app ----
@@ -194,7 +194,7 @@ async function link() {
     const g = await readGym(true), sheet = g && Link.read(g.daily, dayOf); if (!sheet || !hooks) return;
     p = Link.plan(sheet, d => data.days.get(Link.id(d)), hooks.have, hooks.today(), Date.now());
     if (p.adopt.length) hooks.adopt(p.adopt);
-    set3 = g.answers.length ? hooks.answers(g.answers) : { rows: [] };
+    set3 = g.answers.length ? hooks.answers(g.answers, g.cardio, dayOf) : { rows: [] };
     if (!p.adopt.length && !waiting.size) break;
     if (i === 3) return linkSoon();   // the person is still typing
     await send();
@@ -213,7 +213,7 @@ let ready = "";   // the sheet id whose tabs were found since the app opened
 async function openTabs() {
   const id = get("sheet"); if (ready === id) return;
   const look = async () => { const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)"))).sheets.map(s => s.properties);
-    gymIds = Object.fromEntries(["Daily", "Targets", "App settings", "Feedback", "Form Responses 1"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
+    gymIds = Object.fromEntries(["Daily", "Targets", "App settings", "Cardio", "Feedback", "Form Responses 1"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
     gymTabs = ["Daily", "Targets"].every(t => have.some(s => s.title === t));
     for (const k of kinds) titles[k] = (have.find(s => s.sheetId === tabNo(k)) || {}).title || TABS[k].title;
     return kinds.filter(k => !have.some(s => s.title === titles[k])); };
@@ -295,7 +295,7 @@ const useSheet = join(async (id, take) => {
     if (take || e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
     say(e.code, e.msg); return false;
   }
-  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "link"]) del(k); data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
+  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "link"]) del(k); data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
     else { for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }

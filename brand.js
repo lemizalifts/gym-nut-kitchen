@@ -44,7 +44,7 @@ async function ask(path, tries = 1) {
 }
 const byCode = async code => { const j = await ask(`/api/v2/product/${code}.json?fields=${FIELDS}`, 2); return j.product ? fromOff(Object.assign({}, j.product, { code })) : null; };
 // Open Food Facts allows 10 searches a minute, so this runs on a tap and never while a person types.
-const byName = async text => { const j = await ask("/cgi/search.pl?" + new URLSearchParams({ search_terms: text, search_simple: 1, action: "process", json: 1, page_size: 24, tagtype_0: "countries", tag_contains_0: "contains", tag_0: "united-kingdom", fields: FIELDS }), 3);
+const byName = async text => { const j = await ask("/cgi/search.pl?" + new URLSearchParams({ search_terms: text, search_simple: 1, action: "process", json: 1, page_size: 24, fields: FIELDS }), 3);
   const seen = new Set(); return (Array.isArray(j.products) ? j.products : []).slice(0, 24).map(p => { try { return fromOff(p); } catch (_) { return null; } }).filter(f => f && f.kcal != null && !seen.has(f.code) && seen.add(f.code)); };
 
 /* ---- camera ---- */

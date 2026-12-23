@@ -2,7 +2,7 @@
    versions. A new version is downloaded in the background and shows the next time the app opens.
    BUILD is made from the files (node tools/stamp.js). The download is kept only when it matches, so a Wi-Fi login page or a
    half-finished release is never installed. */
-const BUILD = "3c8fca601e70";
+const BUILD = "63ba8d53717c";
 const CACHE = "kitchen-" + BUILD;
 const SHELL = ["index.html", "app.css", "config.js", "food.js", "link.js", "store.js", "brand.js", "plan.js", "app.js", "vendor/zxing.min.js", "foods.json", "micro.json", "manifest.webmanifest",
   "icons/mark.svg", "icons/lockup.svg", "icons/icon-192.png", "icons/favicon-32.png", "icons/apple-touch-icon.png",
@@ -21,7 +21,7 @@ async function fill() {
 self.addEventListener("install", e => e.waitUntil(fill().then(() => self.skipWaiting())));
 // The gym app is on the same address and keeps its own copies: only old copies of this app are removed.
 self.addEventListener("activate", e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith("kitchen-") && k !== CACHE && k !== "kitchen-uk-brands") await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith("kitchen-") && k !== CACHE) await caches.delete(k);
   await self.clients.claim();
 })()));
 self.addEventListener("fetch", e => {

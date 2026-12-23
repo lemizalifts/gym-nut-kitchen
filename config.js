@@ -9,6 +9,7 @@ globalThis.KITCHEN = {
   // What is new, newest first: version, day, what changed for the person.
   notes: [
     ["0.8.0", "2026-12-23", ["A new bar at the top of every page: tap the date to choose a day, scan or search from anywhere, and find Me at the top right.", "A new bar at the bottom: the plus adds food, and Shop and Progress have their own pages.", "Pages, tabs, buttons and windows move as in the Training app. To stop it, set Motion to Less on Me, under Look and text size."]],
+    ["0.7.1", "2026-12-23", ["When your plan is at the lowest number for your body and your weight does not go down, the check-in now says so. Before, it said that the plan fits your goal."]],
     ["0.7.0", "2026-12-23", ["Me is now a short list, as in the Training app. Each row opens its own page, and you can search all settings."]],
     ["0.6.1", "2026-12-23", ["Bread by the slice, eggs by the egg, oil by the spoon: type how many, or the grams as before."]],
     ["0.6.0", "2026-12-23", ["Brands from every country: 1.5 million foods. Those of the country you are in come first. The list downloads one time in the background, about 50 MB, and then works with no signal, also for barcodes."]],

@@ -129,7 +129,7 @@ function recent() {
   return out;
 }
 const foodRow = f => `<li><button class="item" type="button" data-act="pick" data-id="${esc(f.id)}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · per 100 g</span></span>${kcalText(f)}</button>${f.own ? `<button class="link" type="button" data-act="foodedit" data-id="${esc(f.id)}" aria-label="Edit ${esc(f.name)}">Edit</button>` : ""}</li>`;
-const findFood = id => own().find(f => f.id === id) || (generic || []).find(f => f.id === id) || brands.list.find(f => f.id === id);
+const findFood = id => own().find(f => f.id === id) || (generic || []).find(f => f.id === id) || ukShown.concat(brands.list).find(f => f.id === id);
 /* The first steps, until they are done or put away. With no sheet, the part about the sheet comes back after a week. */
 function startCard() {
   const sheet = !!Store.get("sheet"), away = Store.get("later", 0) > Date.now() - 7 * 864e5, food = Store.list("log").some(x => x.meal !== WATER);
@@ -145,6 +145,38 @@ async function findSheets() {
   const show = () => { const el = $("found"), now = [Store.get("sheet"), Store.gymSheet()]; if (el) el.innerHTML = sheets.list.filter(f => !now.includes(f.id)).map(f => `<button class="btn alt full" type="button" data-act="usefound" data-id="${esc(f.id)}" style="margin-top:12px">Use “${esc(f.name)}”</button>`).join(""); };
   show(); if (Date.now() - sheets.at < 60000) return; sheets.at = Date.now();
   try { sheets.list = await Store.mySheets(); show(); } catch (e) { if (!e || !e.code) throw e; }   // the other ways to connect stay
+}
+/* The UK brand list is 4 MB on the network, so it comes only when somebody opens Food, once for each BRANDS date. Each part is searchable as soon as it is in.
+   A part is cut in small pieces with a pause between them, so typing stays smooth on a slow phone. */
+let ukParts = [], ukState = "", ukTried = 0, ukNext = 0, ukShown = [];
+async function loadBrands() {
+  if (ukState === "loading" || ukState === "all" || Date.now() - ukTried < 20000) return; ukState = "loading";
+  const url = i => `off/${i}.tsv?v=${CFG.brands}`;
+  try {
+    const box = await globalThis.caches?.open("kitchen-uk-brands").catch(() => null);
+    try { if (box) for (const k of await box.keys()) if (!k.url.endsWith("?v=" + CFG.brands)) await box.delete(k); } catch (_) {}
+    for (; ukNext < 8; ukNext++) {
+      let res = await box?.match(url(ukNext)).catch(() => null); const kept = !!res; if (!kept) { res = await fetch(url(ukNext), { signal: AbortSignal.timeout(30000) }); if (!res.ok) throw 0; }
+      const text = await res.text(); if (!/^\d{8,14}\t/.test(text)) { await box?.delete(url(ukNext)); throw 0; }   // a Wi-Fi login page
+      if (box && !kept) await box.put(url(ukNext), new Response(text)).catch(() => {});
+      const more = []; for (let from = 0; from < text.length;) { let end = text.indexOf("\n", from + 130000); if (end < 0) end = text.length; more.push(Food.pack(text.slice(from, end))); from = end + 1; await new Promise(ok => setTimeout(ok)); }
+      ukParts.push(...more); ukNews();
+    }
+    ukState = "all";
+  } catch (_) { ukState = "failed"; ukTried = Date.now(); }
+  ukNews();
+}
+/* New brands show in the search that is open. Not while a finger is down: the food under it would be replaced and the tap lost. */
+let down = false, ukWait = false;
+function ukNews() { if (down) { ukWait = true; return; } ukWait = false; if ($("dlg").open) { if ($("iq")?.value.trim() && document.activeElement === $("iq")) $("iq").dispatchEvent(new Event("input", { bubbles: true })); } else if (route === "food" && q.trim()) results(); }
+document.addEventListener("pointerdown", () => { down = true; }, true);
+for (const e of ["pointerup", "pointercancel"]) document.addEventListener(e, () => { down = false; if (ukWait) setTimeout(ukNews, 60); }, true);
+const ukByCode = code => { for (const p of ukParts) { const r = p.rows.find(x => x.startsWith(code + "\t")); if (r) return Food.fromBrand(r); } return null; };
+/* One list: the person's own foods, then the best plain foods, then brands, then the other plain foods. */
+function findAll(text, max = 60) {
+  const mine = own(), plain = search(mine.concat(generic || []), text), saved = new Map(mine.map(f => [f.code, f])), uk = Food.branded(ukParts, text), top = plain.filter((f, i) => f.own || i < 6);
+  ukShown = uk.list.filter(f => !saved.has(f.code)); const had = new Set(top.map(f => f.id)), brand = uk.list.map(f => saved.get(f.code) || f).filter(f => !had.has(f.id));
+  return { list: top.concat(brand, plain.filter(f => !had.has(f.id))).slice(0, max), sure: uk.list.length > 0 && !uk.near };
 }
 let brands = { q: "", list: [], say: "" };
 async function findBrands() {
@@ -169,9 +201,8 @@ const VIEWS = {
       ${planKcal() || (Store.linked && age() >= 18 && numbers()) ? `<section class="card" aria-label="Weight"><div class="mh"><h2>Weight</h2>${weights()[day] ? `<span class="k">${kgText(weights()[day])}</span>` : ""}<button class="btn alt" type="button" data-act="weigh">${weights()[day] ? "Change" : "Add"}</button></div>${planKcal() && isDue(plan()) ? `<button class="btn full" type="button" data-act="checkin" style="margin-top:12px">Open my check-in</button>` : ""}</section>` : ""}</div></div>`;
   },
   food() {
-    return `<section class="card dots"><label for="q">Search food<input class="in" id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try chicken breast or oats" value="${esc(q)}"></label>
-      <div class="chips" role="group" aria-label="Add to">${MEALS.map(m => `<button type="button" data-act="meal" data-meal="${m}" aria-pressed="${m === meal}">${m}</button>`).join("")}</div>
-      <p class="mut">Adding to ${esc(meal)}, ${esc(dayName(day))}.</p><button class="btn full" type="button" data-act="scan" style="margin-top:12px">Scan a barcode</button><button class="btn alt full" type="button" data-act="hand" style="margin-top:10px">Eating out? Use your hand</button>${numbers() ? `<button class="btn alt full" type="button" data-act="quick" style="margin-top:10px">Quick add calories</button>` : ""}</section><section class="card" id="res"></section>`;
+    return `<div class="chips four" role="group" aria-label="Add to">${MEALS.map(m => `<button type="button" data-act="meal" data-meal="${m}" aria-pressed="${m === meal}">${m}</button>`).join("")}</div>${day === today() ? "" : `<p class="mut" style="margin:-2px 0 8px">Adding to ${esc(dayName(day))}.</p>`}
+      <div id="tools" class="row" style="margin:0 0 16px"><button class="btn alt" type="button" data-act="hand">Use your hand</button>${numbers() ? `<button class="btn alt" type="button" data-act="quick">Quick add</button>` : ""}</div><section class="card" id="res"></section>`;
   },
   meals() {
     const all = Store.list("meals").sort((a, b) => a.name.localeCompare(b.name)), ms = all.filter(m => !m.serves), rs = all.filter(m => m.serves), next = plans().filter(x => x.day >= today());
@@ -197,11 +228,12 @@ const VIEWS = {
   }
 };
 function results() {
-  const el = $("res"); if (!el) return; const had = nameOf(document.activeElement);
-  const typed = q.trim(), list = typed ? search(own().concat(generic || []), typed) : recent();
-  const saved = new Set(own().map(f => f.code)), found = brands.q === typed ? brands.list.filter(f => !saved.has(f.code)) : [];
-  el.innerHTML = `<h2>${typed ? "Results" : "Recent"}</h2>${list.length ? `<ul class="list">${list.map(foodRow).join("")}</ul>` : `<p>${!generic ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Try one word, or add it as your own food.` : "Foods you log show here."}</p>`}
-    ${typed ? `<h2 style="margin-top:18px">Branded foods</h2>${found.length ? `<ul class="list">${found.map(foodRow).join("")}</ul>` : brands.q === typed ? `<p class="mut">${esc(brands.say || "The branded foods found are already in your foods.")}</p>` : ""}${brands.q === typed && (brands.busy || brands.list.length) ? "" : `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Search branded foods</button>`}` : ""}
+  const el = $("res"); if (!el) return; const had = nameOf(document.activeElement), typed = q.trim();
+  $("tools").hidden = !!typed; if (typed && ukState === "failed") loadBrands();
+  const { list, sure } = typed ? findAll(typed) : { list: recent() }, ids = new Set(list.map(f => f.code)), online = brands.q === typed ? brands.list.filter(f => !own().some(o => o.code === f.code) && !ids.has(f.code)) : [];
+  const more = typed && (ukState === "loading" ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
+  el.innerHTML = `${typed ? "" : "<h2>Recent</h2>"}${list.length + online.length ? `<ul class="list${typed ? " first" : ""}">${list.concat(online).map(foodRow).join("")}</ul>` : `<p>${!generic ? "Loading the food list…" : typed ? ukState === "loading" ? "" : `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
+    ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && !sure && ukState !== "loading" && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
   focusOn(had);
 }
@@ -224,7 +256,7 @@ const inUnit = kg => { if (unit() === "kg") return String(Math.round(kg * 10) / 
 const kgText = kg => unit() === "kg" ? fmt(Math.round(kg * 10) / 10) + " kg" : inUnit(kg), readKg = t => Plan.weightIn(/^\s*\d+([.,]\d+)?\s*$/.test(t) && unit() !== "kg" ? t + " " + unit() : t);
 const units = () => open(head("Weight unit") + pickRow("Show my weight in", "unit", UNITS, unit()));
 const news = () => { Store.set("news", CFG.notes[0][0]); open(head("What is new") + CFG.notes.map(([v, d, xs]) => `<h3 style="font-size:15px;margin-top:14px">Version ${v}, ${new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}</h3><ul>${xs.map(x => `<li style="margin-top:6px">${esc(x)}</li>`).join("")}</ul>`).join("")); };
-const credits = () => open(`${head("Where the food data comes from")}<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded food searches and barcodes go to <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, which gives its data under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. It gets the words or the number, and nothing about you or your meals.</p>`);
+const credits = () => open(`${head("Where the food data comes from")}<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded foods: contains information from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. <a href="https://github.com/lemizalifts/gym-nut-kitchen/tree/main/off" target="_blank" rel="noopener noreferrer">The UK list</a> is free to copy. A barcode that is not in the list, or the words when you tap Look online, go to Open Food Facts. It gets nothing about you or your meals.</p>`);
 /* A note goes to the maker's form, with the version and nothing else about the person. It waits here when there is no signal. */
 let posting = null;
 const postNotes = () => posting || (posting = (async () => { for (let q; (q = Store.get("notes", [])).length;) { if (q[0].length < 6 && await Store.ownNote(q[0])) { q[0].push("Owner"); Store.set("notes", q); } const body = new URLSearchParams(); q[0].forEach((v, i) => body.append(CFG.form.entries[i], v)); try { await fetch(`https://docs.google.com/forms/d/e/${CFG.form.id}/formResponse`, { method: "POST", mode: "no-cors", credentials: "omit", body }); } catch (_) { return false; } Store.set("notes", Store.get("notes", []).slice(1)); } return true; })().finally(() => { posting = null; }));
@@ -302,15 +334,16 @@ function welcome() {
 /* A drawn screen has new buttons. The one that had the focus is found again, so a keyboard or screen reader keeps its place. */
 const nameOf = el => !el || el === document.body ? "" : el.id ? "#" + CSS.escape(el.id) : el.dataset.act ? `[data-act="${el.dataset.act}"]` + ["id", "meal", "n"].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("") : "";
 const focusOn = name => { const el = name && document.querySelector(name); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); };
+const FB = `<button type="button" class="fbbtn" data-act="tell" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
 function render(keepFocus) {
   if (!allowed()) return welcome();
   const had = keepFocus && nameOf(document.activeElement);
   $("app").classList.remove("solo"); $("tabs").hidden = false; $("top").hidden = false;
   document.title = TITLES[route] + " · " + CFG.name;
-  $("top").innerHTML = `<img src="icons/mark.svg" alt=""><div><h1>${TITLES[route]}</h1><p>${esc(CFG.tagline)}</p></div><button type="button" class="fbbtn" data-act="tell" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
+  if (route !== "food" || !$("q")) $("top").innerHTML = route === "food" ? `<h1 class="say">Food</h1><button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search food and brands" value="${esc(q)}">${FB}` : `<img src="icons/mark.svg" alt=""><div><h1>${TITLES[route]}</h1><p>${esc(CFG.tagline)}</p></div>${FB}`;
   for (const a of $("tabs").children) if (a.hash === "#" + route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   $("view").innerHTML = VIEWS[route]();
-  if (route === "food") { results(); loadGeneric(); }
+  if (route === "food") { if ($("q").value !== q) $("q").value = q; results(); loadGeneric(); loadBrands(); }
   if (route === "me") findSheets();
   banner();
   if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
@@ -408,7 +441,7 @@ function scan() {
   stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); lookUp(c); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
 }
 async function lookUp(code) {
-  stopScan?.(); stopScan = null; const mine = own().find(f => f.code === code); if (mine) return amount(mine);
+  stopScan?.(); stopScan = null; const mine = own().find(f => f.code === code) || ukByCode(code); if (mine) return amount(mine);
   open(`${head("Barcode " + code)}<p role="status">Looking for this product…</p>`); const here = $("dlg").firstElementChild;
   let food = null, why = "This product is not in Open Food Facts yet."; try { food = await Brand.byCode(code); } catch (e) { why = e.code === "offline" ? "No signal, so the app cannot look for this product." : "Open Food Facts is busy."; }
   if (!here.isConnected || !$("dlg").open) return;   // the person closed the window
@@ -486,6 +519,7 @@ function planAhead(r) {
     const first = from(); close(); const made = Store.put("log", Array.from({ length: n }, (_, i) => Object.assign(portion(r, 1), { day: addDays(first, i), meal: PLAN + m }))); toast(`Planned for ${n} day${n === 1 ? "" : "s"}.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); };
 }
 async function editRecipe(old) {
+  loadBrands();
   await loadGeneric();   // with the food's own values, a new weight is as exact as adding the food again
   const id = old ? old.id : "new", per = i => { const f = findFood(i.food); return f && sameFood(f, i) ? f : perHundred(i); }, kept = drafts()[id];
   const s = kept || (old ? { name: old.name, serves: String(old.serves), cooked: String(old.cooked || ""), steps: old.steps, items: old.items.map(i => ({ f: per(i), g: String(i.g) })) } : { name: "", serves: "4", cooked: "", steps: "", items: [] });
@@ -500,7 +534,7 @@ async function editRecipe(old) {
   const parts = () => { const n = numIn($("rs").value); return Number.isInteger(n) && n >= 1 && n <= 50 ? n : 0; };
   const sum = () => { const xs = items().filter(Boolean), n = parts(); $("sum").innerHTML = xs.length && n && numbers() ? `<div class="big">${fmt(share(xs, 1 / n).kcal)} <small>kcal in one portion</small></div>${tiles(share(xs, 1 / n))}` : ""; };
   const rows = () => { $("ing").innerHTML = s.items.map((x, i) => `<li><label class="ing" for="g${i}"><span>${esc(x.f.name)}</span><input class="in" id="g${i}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(x.g)}" aria-label="Grams of ${esc(x.f.name)}"><span>g</span></label><button class="sq" type="button" data-x="${i}" aria-label="Take out ${esc(x.f.name)}">×</button></li>`).join(""); sum(); };
-  const find = () => { const t = $("iq")?.value.trim(); if (t == null) return; hits = t ? search(own().concat(generic || []), t).slice(0, 6) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)}</span></span><b aria-hidden="true">+</b></button></li>`).join("") || (t ? `<li><p class="mut">${generic ? "No food found. Add it on the Food screen first; this recipe stays here." : "Loading the food list…"}</p></li>` : ""); };
+  const find = () => { const t = $("iq")?.value.trim(); if (t == null) return; hits = t ? findAll(t, 12).list : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)}</span></span><b aria-hidden="true">+</b></button></li>`).join("") || (t ? `<li><p class="mut">${ukState === "loading" ? "Getting more brands…" : generic ? "No food found. Add it on the Food screen first; this recipe stays here." : "Loading the food list…"}</p></li>` : ""); };
   rows();
   $("f").oninput = e => { if (e.target.dataset.i) s.items[e.target.dataset.i].g = e.target.value; if (e.target.id === "iq") find(); else sum(); keep(); };
   $("f").onclick = e => { const x = e.target.closest("[data-x]"), h = e.target.closest("[data-hit]");
@@ -551,9 +585,10 @@ function prices() {
   $("dlg").querySelectorAll("[data-price]").forEach(b => { b.onclick = () => editPrice(now(Store.find("prices", b.dataset.price))); });
 }
 function findPrice() {
+  loadBrands();
   let hits = [];
   open(`${head("Add a price")}<form id="f" novalidate><label for="iq">Which food?<input class="in" id="iq" type="search" autocomplete="off" placeholder="Try chicken breast or lentils"></label><p class="mut" style="margin-top:6px">Choose the food as you buy it: raw chicken, not grilled.</p><ul class="list" id="ires"></ul></form>`);
-  const find = () => { const t = $("iq").value.trim(); hits = t ? search(own().concat(generic || []).filter(f => f.p >= 1), t).slice(0, 8) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.p)} g protein per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${generic ? "No food with protein found. You can add your own on the Food screen." : "Loading the food list…"}</p></li>` : ""); };
+  const find = () => { const t = $("iq").value.trim(); hits = t ? findAll(t).list.filter(f => f.p >= 1).slice(0, 12) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.p)} g protein per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${ukState === "loading" ? "Getting more brands…" : generic ? "No food with protein found. You can add your own on the Food screen." : "Loading the food list…"}</p></li>` : ""); };
   $("iq").oninput = find; $("f").onsubmit = e => { e.preventDefault(); $("ires").querySelector("[data-hit]")?.click(); };
   $("ires").onclick = e => { const b = e.target.closest("[data-hit]"); if (b) { const f = hits[+b.dataset.hit]; editPrice(Object.assign({}, Store.list("prices").find(x => x.food === f.id), { name: f.name, p: f.p, kcal: f.kcal, food: f.id })); } };
   $("iq").focus(); if (!generic) loadGeneric().then(() => { if ($("iq")) find(); });
@@ -735,7 +770,7 @@ const ACT = {
   signout() { const n = Store.queue().length; if (confirm(n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?")) Store.signOut(); }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) ACT[b.dataset.act](b); });
-document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; results(); } });
+document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } });
 document.addEventListener("change", e => {
   if (e.target.id === "numbers") { Store.set("numbers", e.target.checked); render(true); }
   if (e.target.id === "part") Store.put("log", { id: "part-" + day, day, meal: PART, name: PART, g: 1, gone: !e.target.checked });

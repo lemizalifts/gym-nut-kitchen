@@ -2,7 +2,7 @@
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, ".."), HOST = "http://localhost/", ID = "s".repeat(44);
 require("../food.js"); require("../plan.js"); require("../link.js");
-const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".webmanifest": "application/manifest+json" };
+const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".tsv": "text/tab-separated-values", ".webmanifest": "application/manifest+json" };
 let bad = 0, made = 0; const check = (name, ok, extra) => { console.log((ok ? "PASS " : "FAIL ") + name + (ok || extra === undefined ? "" : "  " + JSON.stringify(extra))); if (!ok) bad++; };
 
 const sheet = () => ({ tabs: [{ title: "Log", sheetId: 1, rows: [["mine"]] }], mode: "ok", calls: [] });
@@ -35,6 +35,7 @@ async function phone(browser, s, opt = {}) {
     if (u.pathname.startsWith("/drive/v3/files")) return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: s.files || [] }) });
     if (u.hostname === "sheets.googleapis.com") { if (s.mode === "off") return r.abort(); const a = google(s, r.request()); return a ? r.fulfill(a) : r.abort(); }
     if (u.hostname === "world.openfoodfacts.org") { const o = opt.off && opt.off(u); return !o ? r.abort() : r.fulfill(o.status ? o : { status: 200, contentType: "application/json", body: JSON.stringify(o) }); }
+    if (u.pathname.startsWith("/off/") && !opt.brands) return r.fulfill({ status: 404, body: "" });
     const f = path.join(ROOT, u.pathname === "/" ? "index.html" : u.pathname); if (u.origin + "/" !== HOST || !fs.existsSync(f)) return r.fulfill({ status: 404, body: "" });
     r.fulfill({ status: 200, contentType: TYPE[path.extname(f)], body: fs.readFileSync(f) }); });
   const keys = Object.assign({ "gk.dob": opt.dob === undefined ? "1990-05-01" : opt.dob, "gk.guardian": true }, opt.signed === false ? {} : { "gk.auth": { token: "t", exp: 4102444800000 } }, opt.sheet === false ? {} : { "gk.sheet": ID }, opt.keys);
@@ -190,6 +191,23 @@ const TESTS = {
     await type("5000157024671"); check("a missing product is known after one label", /Market beans/.test(await a.page.innerText("#dlgT")) && rowsOf(s, "Kitchen foods")[0][10] === "5000157024671"); await a.page.click("[data-act=close]");
     mode = "odd"; await type("96385074"); check("wrong numbers show a warning, and text stays text", /do not fit/.test(await a.page.innerText("#dlg")) && await a.page.evaluate(() => !document.querySelector("#evil"))); await a.page.click("#fix"); await a.page.fill("#f_kcal", "70"); await a.page.click("#f .btn"); await a.page.waitForSelector("#amt"); await a.page.click("#f .btn"); await a.idle();
     check("changed numbers are used and saved once", rowsOf(s, "Kitchen foods").length === 2 && rowsOf(s, "Kitchen foods")[1][2] === 70 && rowsOf(s).length === 1, rowsOf(s, "Kitchen foods")); check("no page errors", !a.errs.length, a.errs);
+  },
+  async ukBrands(b) {
+    const parts = [0, 1].map(i => Food.pack(fs.readFileSync(`${ROOT}/off/${i}.tsv`, "utf8"))), names = q => Food.branded(parts, q).list.map(f => f.name);
+    check("all typed words count, in any order, with or without the mark", names("beanz heinz").every((n, i) => i > 5 || /heinz/i.test(n) && /beanz/i.test(n)) && names("mcvities digestives")[0] === names("McVitie's digestives")[0], names("beanz heinz").slice(0, 6));
+    const near = Food.branded(parts, "heinz beanz qqqq"); check("one word that fits nothing still gives the near ones", near.near && near.list.length > 0); check("no words, no foods", Food.branded(parts, " ' ").list.length === 0);
+    check("every row is a food with numbers that fit", [0, 1, 2, 3, 4, 5, 6, 7].every(i => fs.readFileSync(`${ROOT}/off/${i}.tsv`, "utf8").split("\n").every(r => { const f = Food.fromBrand(r); return /^\d{8,14}$/.test(f.code) && f.name && [f.kcal, f.p, f.c, f.f].every(v => v >= 0) && f.kcal <= 900; })));
+    const s = sheet(); let asked = 0; const a = await phone(b, s, { hash: "#food", brands: true, off: () => { asked++; return null; } }), p = a.page;
+    await p.fill("#q", "sainsburys all day breakfast"); await p.waitForFunction(() => /sainsbury/i.test(document.querySelector("#res .item b")?.textContent) && !document.querySelector("#res [role=status]"), null, { timeout: 20000 }); check("a brand shows as you type, and nobody is asked", asked === 0 && await p.locator("[data-act=brands]").count() === 0);
+    await p.fill("#q", "chicken"); const list = await p.locator("#res .item b").allInnerTexts(); check("plain foods first, brands in the same list", /^Chicken breast/.test(list[0]) && await p.locator("#res [data-id^='off:']").count() > 5, list.slice(0, 8));
+    await p.setViewportSize({ width: 390, height: 460 }); check("with a keyboard up, the box and three results are on the screen", await p.evaluate(() => document.querySelector("#q").getBoundingClientRect().top >= 0 && document.querySelectorAll("#res .item")[2].getBoundingClientRect().bottom < innerHeight - 64)); await p.setViewportSize({ width: 390, height: 844 });
+    await p.fill("#q", "heinz beanz"); const id = await p.getAttribute("#res [data-id^='off:']", "data-id"); await p.click(`[data-id='${id}']`); await p.fill("#amt", "200"); await p.click("#f .btn"); await a.idle(); check("it is logged, and kept with the own foods", rowsOf(s)[0][4] === 200 && rowsOf(s, "Kitchen foods")[0][10] === id.slice(4), rowsOf(s)[0]);
+    await p.click("[data-act=scan]"); await p.fill("#code", "5000157024671"); await p.click("#f .btn"); await p.waitForSelector("#amt"); check("a barcode in the list needs no signal", asked === 0); await p.click("[data-act=close]");
+    check("typing keeps the box", await p.evaluate(() => { const q = document.querySelector("#q"); q.focus(); location.hash = "#food"; return document.activeElement === q; })); check("no page errors", !a.errs.length, a.errs);
+    await p.evaluate(() => { const f = Store.list("foods")[0]; Store.put("foods", Object.assign({}, f, { name: "My tin" })); }); await p.fill("#q", ""); await p.fill("#q", "heinz beanz"); check("a saved brand with a new name still shows for the old words", (await p.locator("#res .item b").allInnerTexts()).includes("My tin"));
+    await p.fill("#q", "tesco zzzqqq"); check("only near ones: the online search is there too", await p.locator("[data-act=brands]").count() === 1 && await p.locator("#res .item").count() > 0);
+    const d = await phone(b, sheet(), { hash: "#meals", brands: true }); await d.page.click("[data-act=newrecipe]"); await d.page.fill("#iq", "mcvities digestives"); await d.page.waitForFunction(() => /mcvitie/i.test(document.querySelector("#ires b")?.textContent), null, { timeout: 20000 }); check("a recipe finds brands as they arrive", !d.errs.length, d.errs);
+    const c = await phone(b, sheet(), { hash: "#food" }); await c.page.fill("#q", "zzqq"); await c.page.waitForTimeout(400); check("with no list, the search still works and offers the online one", await c.page.locator("[data-act=brands]").count() === 1 && !c.errs.length, c.errs);
   },
   async brandSearch(b) {
     const s = sheet(); let asked = 0; const a = await phone(b, s, { hash: "#food", off: () => ++asked === 1 ? { status: 503, body: "busy" } : { products: [null, { code: "96385074", product_name: { toString: 1 } }, BEANS, BEANS, { code: "1" }] } }); await a.page.fill("#q", "heinz beanz"); await a.page.waitForTimeout(300); check("typing asks nobody", asked === 0);

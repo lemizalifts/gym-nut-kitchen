@@ -54,25 +54,6 @@ globalThis.Fx = (() => {
     bars.forEach((e, i) => { if (old.s[i] !== now.s[i]) e.animate([{ transform: old.s[i] || "scaleX(0)" }, { transform: now.s[i] }], { duration: 420, easing: "cubic-bezier(.3,1.15,.4,1)" }); });
   };
 
-  /* A blueberry on a day with no food: roll it, lift it, throw it. */
-  let rest = null;
-  Fx.berry = (led, day) => {
-    led.innerHTML = `<svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17.5" fill="#4257B2" stroke="#13241A" stroke-width="2.5"/><path d="M8 24a12 12 0 0 0 14 8" fill="none" stroke="#2C3C86" stroke-width="4" stroke-linecap="round"/><path d="m19 6 2.6 4.3 4.9-1-1.2 4.8 4 3-4.6 2-.4 5-4.3-2.8-4.7 1.8.9-4.9-3.7-3.3 4.9-.9z" fill="#2C3C86"/><circle cx="12" cy="13" r="2.5" fill="#A9B6EE"/></svg><div class="hit"></div>`;
-    const [b, hit] = led.children, W = () => led.clientWidth - 38, R = 19, calm = Fx.calm(), here = rest && rest.day === day; let x = here ? rest.x : calm ? W() / 2 : -60, y = 0, vx = calm ? 0 : here ? rest.vx : 5.6, vy = 0, a = here ? rest.a : 0, held = null, raf = 0, last = 0;
-    const put = () => { b.style.transform = `translate(${x}px,${y}px) rotate(${a}deg)`; hit.style.transform = `translate(${x}px,${y}px)`; rest = { day, x, a, vx }; };
-    const tick = t => { raf = 0; if (!led.isConnected) return; const d = Math.min(3, last ? (t - last) / 16.67 : 1); last = t;
-      if (!held) { const x0 = x; vy += .55 * d; y += vy * d; x += vx * d; if (y > 0) { y = 0; vy = vy > 1.6 ? -vy * .45 : 0; } if (y === 0) vx *= Math.pow(.985, d); if (x > W()) { x = W(); vx = -Math.abs(vx) * .55; } if (x < 0 && vx < 0) { x = 0; vx = -vx * .55; } a += (x - x0) / R * 57.3; }
-      put(); if (held || Math.abs(vx) > .04 || Math.abs(vy) > .6 || y < 0) go(); else last = 0; };
-    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    if (!calm) {
-      hit.onpointerdown = e => { hit.setPointerCapture(e.pointerId); held = { dx: e.clientX - x, dy: e.clientY - y, x: e.clientX, y: e.clientY, t: e.timeStamp }; vx = vy = 0; go(); };
-      hit.onpointermove = e => { if (!held) return; const dt = Math.max(4, e.timeStamp - held.t) / 16.67, nx = Math.max(0, Math.min(W(), e.clientX - held.dx)); a += (nx - x) / R * 57.3; vx = vx * .5 + (e.clientX - held.x) / dt * .5; vy = vy * .5 + (e.clientY - held.y) / dt * .5; x = nx; y = Math.max(-170, Math.min(0, e.clientY - held.dy)); Object.assign(held, { x: e.clientX, y: e.clientY, t: e.timeStamp }); };
-      hit.onpointerup = hit.onpointercancel = () => { held = null; go(); };
-      go();
-    }
-    put();
-  };
-
   /* A row that does its work when it is pulled to the right. Up and down still scrolls the page. */
   Fx.swipe = (host, sel, done) => {
     let row = null, x0 = 0, y0 = 0, dx = 0, on = false;

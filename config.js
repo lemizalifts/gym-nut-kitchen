@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.7.0",
+  version: "0.8.0",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person.
   notes: [
+    ["0.8.0", "2026-12-23", ["A new bar at the top of every page: tap the date to choose a day, scan or search from anywhere, and find Me at the top right.", "A new bar at the bottom: the plus adds food, and Shop and Progress have their own pages.", "Pages, tabs, buttons and windows move as in the Training app. To stop it, set Motion to Less on Me, under Look and text size."]],
     ["0.7.0", "2026-12-23", ["Me is now a short list, as in the Training app. Each row opens its own page, and you can search all settings."]],
     ["0.6.1", "2026-12-23", ["Bread by the slice, eggs by the egg, oil by the spoon: type how many, or the grams as before."]],
     ["0.6.0", "2026-12-23", ["Brands from every country: 1.5 million foods. Those of the country you are in come first. The list downloads one time in the background, about 50 MB, and then works with no signal, also for barcodes."]],

@@ -4,7 +4,9 @@
 const CFG = KITCHEN, { numIn, forGrams, total, share, search, fromRow, iso, addDays, ageOn } = Food;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const MEALS = ["Breakfast", "Lunch", "Dinner", "Snacks"], TITLES = { today: "Today", food: "Food", meals: "Meals", me: "Me" };
+const MEALS = ["Breakfast", "Lunch", "Dinner", "Snacks"], TITLES = { today: "Today", food: "Food", meals: "Meals", shop: "Shop", progress: "Progress", me: "Me" };
+const MOTTO = { today: "See what you stashed", food: "Go on, have a forage", meals: "Your stash for busy days", shop: "Gather before winter", progress: "Follow the trail", me: "Your tree, your rules" };
+const DN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], dateOf = d => new Date(d + "T12:00");
 const today = () => iso(new Date());
 const fmt = v => typeof v === "number" && isFinite(v) ? v.toLocaleString("en-GB") : "–";
 let day = today(), route = "today", sub = "", meQ = "", meal = "", q = "", generic = null;
@@ -247,9 +249,17 @@ const VIEWS = {
     const all = Store.list("meals").sort((a, b) => a.name.localeCompare(b.name)), ms = all.filter(m => !m.serves), rs = all.filter(m => m.serves), next = plans().filter(x => x.day >= today());
     return `<section class="card dots"><h2>My meals</h2>${ms.length ? `<ul class="list">${ms.map(m => `<li><button class="item" type="button" data-act="usemeal" data-id="${esc(m.id)}"><span><b>${esc(m.name)}</b><span>${m.items.length} food${m.items.length === 1 ? "" : "s"}</span></span>${kcalText(total(m.items))}</button></li>`).join("")}</ul>` : `<p>Eat the same breakfast often? Log it once on Today, then tap <b>Save as a meal</b>. Next time you add all of it with one tap.</p>`}</section>
       <section class="card"><h2>My recipes</h2>${rs.length ? `<ul class="list">${rs.map(r => `<li><button class="item" type="button" data-act="recipe" data-id="${esc(r.id)}"><span><b>${esc(r.name)}</b><span>${r.serves} portion${r.serves === 1 ? "" : "s"}</span></span>${kcalText(share(r.items, 1 / r.serves))}</button></li>`).join("")}</ul>` : `<p>Cook one pot, eat it on more than one day. Add what goes in, and the app works out one portion.</p>`}<button class="btn full" type="button" data-act="newrecipe" style="margin-top:14px">${drafts().new ? "Finish my recipe" : "Make a recipe"}</button></section>
-      ${next.length ? `<section class="card"><h2>Coming up</h2><ul class="list">${next.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${esc(dayName(x.day))}, ${esc(x.meal.slice(PLAN.length))}</span></span></span><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}, ${esc(dayName(x.day))}">×</button></li>`).join("")}</ul></section>` : ""}
-      <section class="card"><h2>Shopping list</h2><p>${next.length ? "What to buy for the meals you planned." : "Plan a recipe, and the app adds up what to buy. You can also add your own things."}</p><button class="btn full" type="button" data-act="shop" style="margin-top:12px">Open the list</button></section>
+      ${next.length ? `<section class="card"><h2>Coming up</h2><ul class="list">${next.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${esc(dayName(x.day))}, ${esc(x.meal.slice(PLAN.length))}</span></span></span><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}, ${esc(dayName(x.day))}">×</button></li>`).join("")}</ul></section>` : ""}`;
+  },
+  shop() {
+    const next = plans().some(x => x.day >= today());
+    return `<section class="card"><h2>Shopping list</h2><p>${next ? "What to buy for the meals you planned." : "Plan a recipe, and the app adds up what to buy. You can also add your own things."}</p><button class="btn full" type="button" data-act="shop" style="margin-top:12px">Open the list</button></section>
       ${numbers() ? `<section class="card"><h2>Cheap protein</h2><p>Type what you pay for a food, and see which one gives 30 g of protein for the least money.</p><button class="btn full" type="button" data-act="prices" style="margin-top:12px">Compare prices</button></section>` : ""}`;
+  },
+  progress() {
+    const days = [0, 1, 2, 3, 4, 5, 6].map(n => addDays(today(), -n)), ws = Object.entries(weights()).sort((a, b) => a[0] < b[0] ? 1 : -1).slice(0, 7);
+    return `<section class="card dots"><h2>Last 7 days</h2><ul class="list">${days.map(d => { const n = onDay(d).length, t = dayTotals(d).t; return `<li><button class="item" type="button" data-act="goday" data-d="${d}"><span><b>${esc(dayName(d))}</b><span>${n ? `${n} food${n === 1 ? "" : "s"}` : "Nothing logged"}</span></span>${numbers() && t && t.kcal != null && (n || dayTotals(d).from.size) ? `<span class="k">${fmt(t.kcal)}${plus(t, "kcal")} kcal</span>` : ""}</button></li>`; }).join("")}</ul></section>
+      ${ws.length && (planKcal() || (Store.linked && age() >= 18 && numbers())) ? `<section class="card"><h2>Weight</h2><ul class="list">${ws.map(([d, kg]) => `<li><span class="item"><b>${esc(dayName(d))}</b><span class="k">${kgText(kg)}</span></span></li>`).join("")}</ul></section>` : ""}`;
   },
   me() {
     const all = mePages(), page = sub || (!Store.get("sheet") || Store.state.code === "noaccess" || !all.plan ? "sheet" : planKcal() ? "" : "plan");
@@ -260,7 +270,7 @@ const VIEWS = {
 };
 function results() {
   const el = $("res"); if (!el) return; const had = nameOf(document.activeElement), typed = q.trim();
-  $("tools").hidden = !!typed; if (typed && ukState === "failed") loadBrands();
+  $("tools").hidden = !!typed; $("top").classList.toggle("typing", !!typed); if (typed && ukState === "failed") loadBrands();
   if (!typed) world = { q: "", list: [] };
   const { list, sure } = typed ? findAll(typed) : { list: recent() }, ids = new Set(list.map(f => f.code)), online = brands.q === typed ? brands.list.filter(f => !own().some(o => o.code === f.code) && !ids.has(f.code)) : [];
   const wait = ukState === "loading" || world.busy, more = typed && (ukState === "loading" || world.busy && !sure ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
@@ -308,12 +318,12 @@ function meFilter() {
   $("memenu").parentNode.classList.toggle("finding", words.length > 0); $("meNone").textContent = any ? "" : `No setting matches "${meQ.trim()}".`;
 }
 const gymSet = k => { try { return JSON.parse(localStorage.getItem("gl.settings"))[k]; } catch (_) { return null; } };   // the first choice is the one of the gym app
-const LOOK = [["theme", "Light or dark", { auto: "Auto", light: "Light", dark: "Dark" }, "auto"], ["ts", "Text size", { s: "Standard", l: "Large", xl: "Larger" }, "s"], ["contrast", "Contrast", { std: "Standard", more: "More" }, "std"]];
-const lookOf = ([k, , names, first]) => [Store.get("look." + k), gymSet(k), first].find(v => v && Object.hasOwn(names, v)), lookText = () => LOOK.map(x => x[2][lookOf(x)]).filter((n, i) => !i || n !== "Standard").join(", ");
+const LOOK = [["theme", "Light or dark", { auto: "Auto", light: "Light", dark: "Dark" }, "auto"], ["ts", "Text size", { s: "Standard", l: "Large", xl: "Larger" }, "s"], ["contrast", "Contrast", { std: "Standard", more: "More" }, "std"], ["motion", "Motion", { auto: "Auto", less: "Less" }, "auto"]];
+const lookOf = ([k, , names, first]) => [Store.get("look." + k), gymSet(k), first].find(v => v && Object.hasOwn(names, v)), lookText = () => LOOK.map(x => x[2][lookOf(x)]).filter((n, i) => !i || !["Standard", "Auto"].includes(n)).join(", ");
 const night = matchMedia("(prefers-color-scheme: dark)");
 function dress() {
-  const [theme, size, contrast] = LOOK.map(lookOf), dark = theme === "dark" || (theme === "auto" && night.matches);
-  Object.assign(document.documentElement.dataset, { theme: dark ? "dark" : "light", size, contrast }); document.querySelector("meta[name=theme-color]").content = dark ? "#0E1A13" : "#E4EEDF";
+  const [theme, size, contrast, motion] = LOOK.map(lookOf), dark = theme === "dark" || (theme === "auto" && night.matches);
+  Object.assign(document.documentElement.dataset, { theme: dark ? "dark" : "light", size, contrast, motion }); document.querySelector("meta[name=theme-color]").content = dark ? "#0E1A13" : "#E4EEDF";
 }
 night.addEventListener("change", dress); dress();
 const pickRow = (label, act, names, cur) => `<h3 style="font-size:15px;margin-top:14px">${label}</h3><div class="chips" role="group" aria-label="${label}">${Object.entries(names).map(([v, n]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${v === cur}">${n}</button>`).join("")}</div>`;
@@ -398,20 +408,38 @@ function welcome() {
     <label class="tick" id="guardRow" ${isTeen(ageOn(gymDob(), today())) ? "" : "hidden"}><input type="checkbox" id="guard"> A parent or guardian says I can use this app</label><p class="err" id="ageErr" role="alert"></p><button class="btn full" style="margin-top:14px">Start</button></form></div>`;
 }
 /* A drawn screen has new buttons. The one that had the focus is found again, so a keyboard or screen reader keeps its place. */
-const nameOf = el => !el || el === document.body ? "" : el.id ? "#" + CSS.escape(el.id) : el.dataset.act ? `[data-act="${el.dataset.act}"]` + ["id", "meal", "n"].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("") : "";
+const nameOf = el => !el || el === document.body ? "" : el.id ? "#" + CSS.escape(el.id) : el.dataset.act ? `[data-act="${el.dataset.act}"]` + ["id", "meal", "n", "d"].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("") : "";
 const focusOn = name => { const el = name && document.querySelector(name); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); };
 const FB = `<button type="button" class="fbbtn" data-act="tell" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
+const COG = `<span class="avcog" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" fill-rule="evenodd" d="M20.4 12.8L23.1 14.3L21.4 18.2L18.5 17.4L17.4 18.5L18.2 21.4L14.3 23.1L12.8 20.4L11.2 20.4L9.7 23.1L5.8 21.4L6.6 18.5L5.5 17.4L2.6 18.2L0.9 14.3L3.6 12.8L3.6 11.2L0.9 9.7L2.6 5.8L5.5 6.6L6.6 5.5L5.8 2.6L9.7 0.9L11.2 3.6L12.8 3.6L14.3 0.9L18.2 2.6L17.4 5.5L18.5 6.6L21.4 5.8L23.1 9.7L20.4 11.2ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></span>`;
+const ME_BTN = `<a class="av" href="#me" aria-label="Me and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>${COG}</a>`;
+const SCAN = `<button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const LINE = {
+  food: SCAN + `<input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search food and brands">`,
+  me: `<input class="in" id="meQ" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-label="Search settings" placeholder="Search settings">`
+};
+const FIND = SCAN + `<button type="button" class="in sr" data-act="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>Search food</button>`;
+let topNow = "", weekOpen = false;
+function topBar() {
+  const on = route === "today", d = dateOf(day), wd = DN[d.getDay()], date = `${day === today() ? wd + " " : ""}${d.getDate()} ${MN[d.getMonth()]}`, mon = addDays(day, -((d.getDay() + 6) % 7));
+  return `<div class="tr">${sub ? `<a class="sq meup" href="#me" aria-label="Back to settings">‹</a>` : ""}<div class="ttl"><div class="l1"><h1>${sub ? ME[sub][0] : on && day !== today() ? wd : TITLES[route]}</h1>${on ? `<button type="button" class="dt" data-act="week" aria-expanded="${weekOpen}" aria-label="Choose a day, ${date}">${date}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : ""}</div><p>${sub ? "Settings" : MOTTO[route]}</p></div>${FB}${ME_BTN}</div>${on && weekOpen ? `<div class="wk" role="group" aria-label="Day">${[0, 1, 2, 3, 4, 5, 6].map(n => { const k = addDays(mon, n), x = dateOf(k), got = onDay(k).length > 0; return `<button type="button" class="${got ? "got" : ""}" data-act="goday" data-d="${k}" aria-pressed="${k === day}" aria-label="${DN[x.getDay()]} ${x.getDate()} ${MN[x.getMonth()]}${got ? ", has food" : ""}" ${k > today() ? "disabled" : ""}>${DN[x.getDay()]}<b>${x.getDate()}</b><i></i></button>`; }).join("")}</div>` : ""}<div class="r2">${LINE[route] || FIND}</div>`;
+}
+function fan(on) {
+  const was = !$("fan").hidden; if (on === was) return; $("fan").hidden = !on; $("plus").setAttribute("aria-expanded", on); for (const id of ["view", "top", "banner"]) $(id).inert = on;
+  if (on) { $("fan").querySelector("[data-go=quick]").hidden = !numbers(); $("fan").querySelector(".fan button").focus(); } else if ($("fan").contains(document.activeElement) || document.activeElement === document.body) $("plus").focus();
+}
+/* A food that is added from another page goes to today, not to the day that was open before. */
+const aimToday = () => { newDay(); if (route !== "today" && route !== "food") day = today(); if (route !== "food") meal = mealNow(); };
 function render(keepFocus) {
   if (!allowed()) return welcome();
   const had = keepFocus && nameOf(document.activeElement);
   $("app").classList.remove("solo"); $("tabs").hidden = false; $("top").hidden = false;
   document.title = (sub ? ME[sub][0] : TITLES[route]) + " · " + CFG.name;
   if (route === "me" && sub && !mePages()[sub]?.[1]) return location.replace("#me");
-  const at = route + sub, SEARCH = `<input class="in" id="meQ" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-label="Search settings" placeholder="Search settings">`;
-  if ($("top").dataset.at !== at) $("top").innerHTML = route === "food" ? `<h1 class="say">Food</h1><button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search food and brands" value="${esc(q)}">${FB}` : `${sub ? `<a class="sq meup" href="#me" aria-label="Back to settings">‹</a>` : `<img src="icons/mark.svg" alt="">`}<div class="ttl"><h1>${sub ? ME[sub][0] : TITLES[route]}</h1><p>${sub ? "Settings" : esc(CFG.tagline)}</p></div>${FB}${route === "me" ? SEARCH : ""}`;
-  $("top").dataset.at = at;
-  for (const a of $("tabs").children) if (a.hash === "#" + route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  const html = topBar(); if (html !== topNow) $("top").innerHTML = topNow = html;
+  for (const a of $("tabs").querySelectorAll("a")) if (a.hash === "#" + route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   $("view").innerHTML = VIEWS[route]();
+  $("top").classList.toggle("typing", route === "food" && !!q.trim());
   if (route === "food") { if ($("q").value !== q) $("q").value = q; results(); loadGeneric(); loadBrands(); }
   if (route === "me") { meFilter(); findSheets(); }
   banner();
@@ -432,9 +460,41 @@ function toast(text, undo) {
   toastT = setTimeout(() => { $("toast").innerHTML = ""; }, 6000);
 }
 
+/* ---- motion, from the gym app ---- */
+const still = matchMedia("(prefers-reduced-motion: reduce)"), reduceMotion = () => still.matches || document.documentElement.dataset.motion === "less";
+let lastTab = -1, lastPage = -1;
+const PAGES = ["today", "food", "meals", "shop", "progress", "me"], TABS = ["today", "meals", "", "shop", "progress"];
+function animateIn(dir) {
+  if (reduceMotion()) return;
+  for (const el of [$("view"), $("top")]) { el.classList.remove("in-left", "in-right", "in-fade"); void el.offsetWidth; el.classList.add("in-" + dir); }
+  [...$("view").querySelectorAll(".card,.megrp")].slice(0, 10).forEach((c, k) => { c.style.setProperty("--i", k); c.classList.add("rise"); });
+}
+function tabFx(from, to) {
+  const nav = $("tabs"), w = 100 / TABS.length; nav.classList.toggle("none", to < 0); if (to < 0) return; nav.style.setProperty("--ti", to); if (from < 0 || from === to || reduceMotion()) return;
+  const KS = [{ left: from * w + "%", width: w + "%" }, { left: Math.min(from, to) * w + "%", width: (Math.abs(to - from) + 1) * w + "%", offset: .45 }, { left: to * w + "%", width: w + "%" }];
+  nav.querySelector(".tind").animate(KS, { duration: 460, easing: "cubic-bezier(.4,0,.2,1)" });
+  nav.querySelector(".tpill").animate(KS, { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)" });
+  const K = [[{ transform: "rotate(-90deg) scale(.8)" }, { transform: "none" }],
+    [{ transform: "rotate(0)" }, { transform: "rotate(-28deg) translateY(-4px)", offset: .4 }, { transform: "rotate(10deg)", offset: .75 }, { transform: "none" }], [],
+    [{ transform: "perspective(60px) rotateX(80deg) translateY(-3px)" }, { transform: "none" }],
+    [{ transform: "translateY(3px) scaleY(.6)" }, { transform: "translateY(-3px) scaleY(1.1)", offset: .6 }, { transform: "none" }]][to];
+  nav.querySelectorAll("a,button")[to].querySelector("svg").animate(K, { duration: 520, easing: "cubic-bezier(.3,1.3,.5,1)" });
+}
+function sheetFx() {
+  if (reduceMotion()) return;
+  $("dlg").animate([{ transform: "translateY(100%)" }, { transform: "translateY(-12px)", offset: .62 }, { transform: "none" }], { duration: 480, easing: "cubic-bezier(.2,.8,.3,1)" });
+  [...$("dlg").children].slice(0, 8).forEach((c, k) => c.animate([{ transform: "translateY(16px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 340, delay: 170 + k * 55, easing: "cubic-bezier(.3,1.2,.5,1)", fill: "backwards" }));
+}
+document.addEventListener("pointerdown", ev => {
+  const b = ev.target.closest(".btn"); if (!b || b.disabled || reduceMotion()) return;
+  const r = b.getBoundingClientRect(); b.style.setProperty("--tx", (ev.clientX - r.left) + "px"); b.style.setProperty("--ty", (ev.clientY - r.top) + "px");
+  b.classList.remove("tapfill"); void b.offsetWidth; b.classList.add("tapfill"); setTimeout(() => b.classList.remove("tapfill"), 520);
+}, { passive: true });
+document.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) setTimeout(() => { if (reduceMotion()) return; const on = b.isConnected ? b : document.activeElement; if (on.matches(".chips [aria-pressed=true]")) on.animate([{ transform: "scale(.9)" }, { transform: "scale(1.06)", offset: .6 }, { transform: "scale(1)" }], { duration: 220, easing: "cubic-bezier(.22,1,.36,1)" }); }); });
+
 /* ---- windows ---- */
 let opener = "";
-const open = html => { const on = $("dlg").open; if (!on) opener = nameOf(document.activeElement); $("dlg").innerHTML = html; if (on) $("dlgT").focus(); else $("dlg").showModal(); };
+const open = html => { const on = $("dlg").open; if (!on) opener = nameOf(document.activeElement); $("dlg").innerHTML = html; if (on) $("dlgT").focus(); else { $("dlg").showModal(); sheetFx(); } };
 const close = () => $("dlg").close();
 const head = t => `<div class="dh"><h2 id="dlgT" tabindex="-1">${esc(t)}</h2><button class="sq" type="button" data-act="close" aria-label="Close">×</button></div>`;
 /* One window for a new entry and for a change to one. food = values per 100 g. */
@@ -827,8 +887,11 @@ const ACT = {
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },
   entry(b) { editEntry(b.dataset.id); }, foodnew() { editFood(); }, foodedit(b) { editFood(findFood(b.dataset.id)); },
   savemeal(b) { saveMeal(b.dataset.meal); }, usemeal(b) { useMeal(b.dataset.id); }, close,
+  scan() { aimToday(); fan(false); scan(); }, hand, quick() { quick(); }, plus() { fan($("fan").hidden); }, unfan() { fan(false); },
+  find() { aimToday(); fan(false); if (route !== "food") { q = ""; history.pushState(null, "", "#food"); go(); } $("q").focus(); },
+  fanGo(b) { fan(false); if (b.dataset.go === "quick") { aimToday(); quick(); } else location.hash = "#meals"; },
+  week() { weekOpen = !weekOpen; render(true); }, goday(b) { if (b.dataset.d > today()) return; day = b.dataset.d; if (route === "today") render(true); else location.hash = "#today"; }, brands: findBrands,
   getbrands() { ukTried = 0; loadBrands(); keepWorld(true); toast(worldPart === 1 ? "All branded foods are on this device." : "The download goes on while the app is open. It is about 50 MB, one time."); },
-  scan, hand, quick() { quick(); }, brands: findBrands,
   copyday() { const xs = onDay(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   recipe(b) { recipe(b.dataset.id); }, newrecipe() { editRecipe(); },
   ate(b) { const x = Store.find("log", b.dataset.id); if (x && isPlan(x)) { const t = Date.now(); Store.set("ate", Object.assign(Object.fromEntries(Object.entries(Store.get("ate", {})).filter(e => e[1] > t - 864e5)), { [x.id]: t })); const r = Store.find("meals", x.food), m = x.meal.slice(PLAN.length);   // a recipe that changed after the plan was made counts as it is now
@@ -857,13 +920,15 @@ document.addEventListener("change", e => {
   if (e.target.id === "dob") { const a = ageOn(e.target.value, today()); $("guardRow").hidden = !isTeen(a); }
 });
 document.addEventListener("submit", e => { if (e.target.id !== "ageForm") return; e.preventDefault();
-  if (saveAge()) { keepSafe(); render(); } });
+  if (saveAge()) { keepSafe(); go(); } });
 const keepSafe = () => navigator.storage?.persist?.().catch(() => {});   // asks the browser not to clear the meals when space is low
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("fan").hidden) fan(false); });
 $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) close(); });
 // A phone keeps the app open overnight: come back to the new day, not to yesterday.
 let seen = today();
 function newDay() { if (seen === today()) return false; if (day === seen) day = today(); seen = today(); meal = mealNow(); return true; }
-const go = () => { if ($("dlg").open) close(); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; if (!meal) meal = mealNow(); render(); };
+const go = () => { if ($("dlg").open) close(); fan(false); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; if (!meal) meal = mealNow(); render(); if (!allowed()) return;
+  const page = PAGES.indexOf(route), tab = TABS.indexOf(route); animateIn(lastPage < 0 || page === lastPage ? "fade" : page > lastPage ? "left" : "right"); tabFx(lastTab, tab); lastPage = page; lastTab = tab; };
 addEventListener("hashchange", go);
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.

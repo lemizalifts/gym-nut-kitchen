@@ -662,7 +662,7 @@ const fat = () => P.evaluate(() => JSON.parse(Store.find("plans", "more")?.goal 
     s.tabs.push({ title: "Form Responses 1", sheetId: 92, rows: [] }); await P.reload(); await a.idle(); const sent = await note("maker note"), r = fb.rows[1] || []; check("the maker's note is in the sheet first, then goes with the same time and text", /192226022=Owner/.test(sent) && r[4] === "maker note" && new URLSearchParams(sent).get("entry.1533243561") === r[0], [sent, r]); s.tabs = s.tabs.filter(t => ![91, 92].includes(t.sheetId));
     await P.evaluate(() => Store.put("log", { day: "2026-12-21", meal: "Lunch", name: '=HYPERLINK("x"), "beans"', g: 100, kcal: 80, p: 1, c: 1, f: 1, fib: 1 })); await P.evaluate(() => { location.hash = "#me/data"; }); await P.click("[data-act=saveout]"); const file = async act => { const [d] = await Promise.all([P.waitForEvent("download"), P.click(`[data-act=${act}]`)]); return fs.readFileSync(await d.path(), "utf8"); }, csv = await file("csv"), json = JSON.parse(await file("json"));
     check("the food log is a safe spreadsheet file", csv.split("\r\n").length === 2 && csv.includes(`"'=HYPERLINK(""x""), ""beans"""`), csv); check("everything is in one file", json.log.length === 1 && json.weights.length === 2 && json.plans.length === 1); await P.click("#dlg [data-act=close]"); await a.idle();
-    s.mode = "off"; await P.click("[data-act=erase]"); await P.click("#wipe"); await P.waitForTimeout(200); check("delete with no signal deletes nothing", /could not finish/.test(await win()) && s.tabs.length === 9); s.mode = "ok"; await P.click("#wipe"); await P.waitForTimeout(500);
+    s.mode = "off"; await P.click("[data-act=erase]"); await P.click("#wipe"); await P.waitForTimeout(200); check("delete with no signal deletes nothing", /could not finish/.test(await win()) && s.tabs.length === 9); s.mode = "ok"; await P.click("#wipe"); for (let i = 0; i < 100 && s.tabs.length > 2; i++) await P.waitForTimeout(50); await P.waitForTimeout(500);
     check("delete removes only the Kitchen tabs, and this device's copy", s.tabs.map(t => t.title).join() === "Log,Diary" && await P.evaluate(() => Object.keys(localStorage).every(k => !k.startsWith("gk.")) && !!localStorage.getItem("gl.settings")), s.tabs.map(t => t.title)); check("no page errors", !a.errs.length, a.errs);
     const o = sheet(); o.tabs = []; const c = await phone(b, o, { hash: "#me/data" }); await c.page.click("[data-act=erase]"); await c.page.click("#wipe"); await c.page.waitForTimeout(400); check("a sheet with only Kitchen tabs keeps one empty tab", o.tabs.map(t => t.title).join() === "Sheet1", o.tabs.map(t => t.title));
   },
@@ -734,7 +734,8 @@ const fat = () => P.evaluate(() => JSON.parse(Store.find("plans", "more")?.goal 
 (async () => {
   const only = process.argv.slice(2), b = await chromium.launch();
   const run = ([n, f]) => f(b).catch(e => check(n + " stopped: " + e.message.split("\n")[0], false)), todo = Object.entries(TESTS).filter(([n]) => !only.length || only.includes(n));
-  await Promise.all(todo.filter(([n]) => n !== "twoYears").map(run));
+  // 8 at a time: with all of them at once, a slow CI machine is too busy for the short waits in the tests.
+  const rest = todo.filter(([n]) => n !== "twoYears"); await Promise.all(Array.from({ length: 8 }, async () => { while (rest.length) await run(rest.shift()); }));
   for (const t of todo.filter(([n]) => n === "twoYears")) await run(t);   // measures time, so nothing else runs beside it
   await b.close(); console.log(bad ? bad + " failed" : "All passed"); process.exit(bad ? 1 : 0);
 })();

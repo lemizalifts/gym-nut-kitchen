@@ -47,9 +47,10 @@ function aim(p, kg, age, burn, first) {
   const floor = Math.max(rmr, 1500, hold ? burn : age >= 60 && cut ? burn - kg * .0075 * 1100 : 0);
   const low = ten(floor), cutBy = first && cut && !hold ? Math.max(.1, -adj) : -adj, want = grow && burn * cutBy > 500 ? burn - 500 : burn * (1 - cutBy), kcal = Math.max(low, ten(want));
   const per = { new: 1.6, int: 1.8, adv: 2 }[p.level], prot = Math.round((fat != null && !high() ? kg : Math.min(kg, 27.5 * (p.cm / 100) ** 2)) * per);
-  const fatG = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), kcal * (p.fatPct ? p.fatPct / 100 : adj < 0 ? .25 : .3) / 9));
+  // split: fat and carbs for the calories that the plan really has. A person's own number can be far from kcal here.
+  const split = k => { const f = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), k * (p.fatPct ? p.fatPct / 100 : adj < 0 ? .25 : .3) / 9)); return { fat: f, carb: Math.max(0, Math.round((k - prot * 4 - f * 9) / 4)) }; };
   const band = hold || kind === "stay" ? [-.15, .15] : kind === "recomp-lean" ? [-.3, 0] : kind === "gain" ? [10 / kg, 25 / kg] : [high(30) ? -1 : -.7, -.5];
-  return { kcal, floor: low, little: cut && !hold && low > want && kcal > burn * .95, hold, band, prot, fat: fatG, carb: Math.max(0, Math.round((kcal - prot * 4 - fatG * 9) / 4)) };
+  return { kcal, floor: low, little: cut && !hold && low > want && kcal > burn * .95, hold, band, prot, ...split(kcal), split };
 }
 
 const dayNo = d => Math.round(Date.parse(d + "T00:00Z") / 864e5);

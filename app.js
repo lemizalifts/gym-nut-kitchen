@@ -898,7 +898,7 @@ const HOLD = {
 };
 const RESTS = "This week it holds your weight, because of the maintenance week or the race in your Training app.";
 const macros = a => `<div class="tiles three">${[["prot", "Protein"], ["carb", "Carbs"], ["fat", "Fat"]].map(([k, n]) => `<div><b>${fmt(a[k])} g</b><span>${n}</span></div>`).join("")}</div>`;
-const kcalSplit = (p, kcal) => { const a = aimOf(p); return Object.assign({}, a, { carb: Math.max(0, Math.round((kcal - a.prot * 4 - a.fat * 9) / 4)) }); };
+const kcalSplit = (p, kcal) => { const a = aimOf(p); return Object.assign({}, a, a.split(kcal)); };
 const planTop = p => { const kcal = dayKcal(today()); return `<div class="big">${fmt(kcal)} <small>kcal a day</small></div>${macros(kcalSplit(p, kcal))}${kcal > planKcal() ? `<p style="margin-top:12px">${RESTS} After that it is ${fmt(planKcal())} kcal again.</p>` : ""}`; };
 function planCard() {
   const p = plan(), a = p && aimOf(p);
@@ -952,7 +952,7 @@ function editPlan(typed) {
       <p class="mut" style="margin-top:8px">${burn ? "" : `Log your meals and weigh yourself some mornings. After ${Plan.SPAN} days, the check-in shows what you really burn. `}It is an average for the week. No single day has to match it.</p>
       <label for="kc" style="margin-top:12px">Your own number, if you have a better one (kcal)<input class="in" id="kc" inputmode="numeric" autocomplete="off" placeholder="${kcal}"></label><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn alt" type="button" id="back">Back</button><button class="btn" type="button" id="use">Use this plan</button></div>`);
     $("back").onclick = () => editPlan(p);
-    const own = () => { const t = $("kc").value.trim(), n = t ? numIn(t) : kcal; return n >= Math.max(1000, a.floor) && n <= 8000 ? Math.round(n) : null; }, mac = () => { const n = own() || kcal; $("dlg").querySelector(".big").innerHTML = `${fmt(n)} <small>kcal a day</small>`; $("mac").innerHTML = macros(Object.assign({}, a, { carb: Math.max(0, Math.round((n - a.prot * 4 - a.fat * 9) / 4)) })); };
+    const own = () => { const t = $("kc").value.trim(), n = t ? numIn(t) : kcal; return n >= Math.max(1000, a.floor) && n <= 8000 ? Math.round(n) : null; }, mac = () => { const n = own() || kcal; $("dlg").querySelector(".big").innerHTML = `${fmt(n)} <small>kcal a day</small>`; $("mac").innerHTML = macros(Object.assign({}, a, a.split(n))); };
     mac(); $("kc").oninput = () => { $("fErr").textContent = ""; mac(); };
     $("use").onclick = () => { const n = own(); if (!n) { $("fErr").textContent = `Type a number from ${fmt(Math.max(1000, a.floor))}, the lowest the app allows for you, to 8,000.`; return $("kc").focus(); } close(); if ($("kc").value.trim()) Store.set("ownplan", { old: 1 }); if ($("kc").value.trim() || (had.own && n === was)) m2.own = 1; if (was && n === was && sameAnswers) { if (fat === (had.fatPct ?? null)) return toast("Your plan stays the same. The check-in can change it."); const put = x => Store.put("plans", { id: "more", day: today(), goal: JSON.stringify(x), gone: false }); put(m2); return toast("Your fat share is changed.", () => put(Object.assign({}, had, { fatPct: had.fatPct || 0 }))); } putPlan(Object.assign(p, { burn, kcal: n }), "Your plan is ready.", m2); }; };
 }

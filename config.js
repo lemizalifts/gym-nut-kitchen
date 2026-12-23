@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.11.4",
+  version: "0.11.5",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person.
   notes: [
+    ["0.11.5", "2026-12-23", ["Fat and carbs now follow the calories of your plan. With your own number, the fat was worked out from the app's guess."]],
     ["0.11.4", "2026-12-23", ["The goals of the calorie plan are four buttons, all in view, and the app shows your goal again before you save."]],
     ["0.11.3", "2026-12-23", ["The app never suggests less than 1,500 kcal a day, for anyone. If that is close to what you burn, your plan says so.", "Your protein target no longer changes when you change your goal."]],
     ["0.11.2", "2026-12-23", ["Fibre has its own tile on Today: how much of the UK figure you have, and a tap shows the foods it came from."]],

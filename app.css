@@ -195,3 +195,6 @@ button,.btn{transition:transform .16s var(--ease),background-color .2s,color .2s
 :root[data-motion=less] :is(*,*::before,*::after){animation:none!important;transition:none!important}
 @media (hover:hover){button.item:hover b{text-decoration:underline}.btn:hover{filter:brightness(1.05)}}
 @media (max-width:360px){.tiles{grid-template-columns:1fr 1fr}}
+.goals{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.goals legend{padding:0;margin-bottom:6px;font-weight:600}
+.goals label{position:relative;display:block;min-height:76px;margin:0;padding:10px 12px;border:var(--line);border-radius:8px;background:var(--card);cursor:pointer}.goals b,.goals small{display:block}.goals small{margin-top:4px;font-weight:400}
+.goals input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.goals label:has(:checked){background:var(--ink);color:var(--card)}.goals label:has(:focus-visible){outline:3px solid var(--teal);outline-offset:2px}

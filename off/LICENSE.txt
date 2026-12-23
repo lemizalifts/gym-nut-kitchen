@@ -1,0 +1,9 @@
+UK branded foods (0.tsv to 7.tsv)
+
+Contains information from Open Food Facts (https://world.openfoodfacts.org), which is made available here under the
+Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). Individual contents are under the
+Database Contents License 1.0 (https://opendatacommons.org/licenses/dbcl/1-0/). (c) Open Food Facts contributors.
+
+This list was made from the file of 22 December 2026 with tools/make-brands.js: UK products only, products with missing
+or impossible numbers left out, 9 columns kept. This list is under the same Open Database License: you may copy, change
+and share it under that license.

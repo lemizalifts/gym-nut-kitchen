@@ -56,6 +56,7 @@ main{padding:16px 16px calc(var(--tabh) + env(safe-area-inset-bottom) + 24px);ma
 .mh .k{font:600 18px var(--num);color:var(--mut);margin-left:auto;white-space:nowrap}
 .list{list-style:none;margin:8px 0 0;padding:0}
 .list>li{display:flex;align-items:center;gap:8px;border-top:1px solid var(--rule)}
+.list.first{margin-top:-8px}.list.first>li:first-child{border-top:0}
 .item{flex:1;display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:52px;padding:8px 0;border:0;background:none;text-align:left}
 .item b{display:block;font-weight:600;overflow-wrap:anywhere}.item span span{display:block;font-size:13px;color:var(--mut)}
 .list .link{flex:none}
@@ -79,6 +80,7 @@ textarea.in{height:auto;padding:10px 12px;font:inherit;font-size:16px}#dlgT:focu
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{min-height:44px;padding:0 14px;border:var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.chips.four{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin:0 0 10px}.chips.four button{padding:0 4px;font-size:14px}@media (max-width:360px){:root:not([data-size=s]) .chips.four{grid-template-columns:1fr 1fr}}.top .in{margin:0;flex:1;height:44px}.top .sq svg{display:block}
 .step{display:flex;gap:8px;margin-top:6px}.step .in{margin:0;flex:1;text-align:center;font:700 26px var(--num)}.step .sq{width:48px;height:48px}
 .err{color:var(--bad);font-weight:600;font-size:14px;margin-top:8px}.err:empty{display:none}
 .row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1}

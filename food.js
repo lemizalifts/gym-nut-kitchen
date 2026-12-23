@@ -35,7 +35,7 @@ function share(items, part) {
 // Both spellings are in the list: UK names for everyday foods, USDA names for the rest.
 const SAME = { courgette: "zucchini", aubergine: "eggplant", coriander: "cilantro", rocket: "arugula", prawn: "shrimp", mince: "ground", porridge: "oatmeal",
   crisps: "potato chips", chips: "french fried", beetroot: "beets", swede: "rutabagas", sultana: "raisins", sweetcorn: "corn sweet", gammon: "ham", rapeseed: "canola", wholemeal: "whole wheat", jacket: "baked", marmite: "yeast extract", coke: "cola" };
-const plain = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const plain = s => String(s).toLowerCase().replace(/['’‘]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /* Two UK spellings of one word are one word. */
 const words = s => plain(s).replace(/yoghurt/g, "yogurt").replace(/houmous/g, "hummus").replace(/\bchick pea/g, "chickpea").replace(/\bcous cous\b/g, "couscous").split(/[^\p{L}\p{N}%]+/u).filter(Boolean);
 const stem = w => w.length > 3 ? w.replace(/(?:ies|y)$/, "i").replace(/(?:oes|o)$/, "o").replace(/s$/, "") : w;
@@ -52,6 +52,27 @@ function search(list, query, max = 30) {
     out.push([(food.own ? 100 : 0) + (food.everyday ? 40 : 0) + (food.uk ? 8 : 0) + (at ? 0 : 60) + (q.includes(n[0]) ? 30 : q.some(w => n[0].startsWith(w)) ? 15 : 0) + exact * 8 + (/\b(raw|cooked|boiled|roasted|plain|whole)\b/i.test(food.name) ? 6 : 0) - n.length, food]);
   }
   return out.sort((a, b) => b[0] - a[0]).slice(0, max).map(x => x[1]);
+}
+/* The UK branded foods: 149,000 rows, so they stay text. keys holds the words of each row on one line, the same line number as rows. */
+const row1 = r => { const [code, name, kcal, p, c, f, fib, por, porG] = r.split("\t"); return { id: "off:" + code, code, name, src: "Open Food Facts", kcal: +kcal, p: +p, c: +c, f: +f, fib: fib === "" ? null : +fib, ...porG ? { por: por || "1 serving", porG: +porG } : {} }; };
+const pack = text => { const rows = text.split("\n"); return { rows, keys: "\n" + rows.map(r => " " + words(r.split("\t", 2)[1]).map(stem).join(" ")).join("\n") + "\n" }; };
+function hits(part, ws, max) {
+  const [first, ...rest] = ws.slice().sort((a, b) => b.length - a.length).map(w => " " + w), k = part.keys, out = []; let line = -1, from = 0;
+  for (let at = k.indexOf(first); at > -1 && out.length < max;) {
+    for (let n = k.indexOf("\n", from); n > -1 && n < at; n = k.indexOf("\n", from)) { line++; from = n + 1; }
+    const end = k.indexOf("\n", at), key = k.slice(from - 1, end);
+    if (rest.every(w => key.includes(w))) out.push([part.rows[line], key]);
+    at = k.indexOf(first, end);
+  }
+  return out;
+}
+/* The most scanned products come first in the parts. A name that is all of the words typed goes up. With few full matches, one typed word may be missing. */
+function branded(parts, query, max = 40) {
+  const ws = [...new Set(words(query).map(stem))]; if (!ws.length) return { list: [], near: false };
+  const look = q => { const seen = new Set(), out = []; let n = 0; for (const part of parts) for (const [r, key] of hits(part, q, 150)) { const f = row1(r), same = key + f.kcal; n++; if (seen.has(same)) continue; seen.add(same); const own = key.trim().split(" "); out.push([n + (own.length - q.length) * 12 - q.filter(w => own.includes(w)).length * 60, f]); } return out; };
+  let got = look(ws), near = false;
+  if (got.length < 6 && ws.length > 1) { near = !got.length; const best = new Map(got.map(x => [x[1].code, x])); for (const w of ws) for (const [s, f] of look(ws.filter(x => x !== w))) if (!best.has(f.code)) best.set(f.code, [s + 1e6, f]); got = [...best.values()]; }
+  return { list: got.sort((a, b) => a[0] - b[0]).slice(0, max).map(x => x[1]), near };
 }
 /* A UK id is text ("12-596"), a USDA id is a number. */
 const fromRow = r => ({ id: (typeof r[0] === "string" ? "uk:" : "usda:") + r[0], name: r[1], kcal: r[2], p: r[3], c: r[4], f: r[5], fib: r[6], por: r[7], porG: r[8], everyday: r[9], uk: typeof r[0] === "string", src: typeof r[0] === "string" ? "UK" : "USDA" });
@@ -101,5 +122,5 @@ function micros(rows, days, table, recipeOf) {
 }
 /* What 30 g of protein costs, the cheapest first. */
 const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
-globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, fromRow, iso, addDays, ageOn };
+globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, pack, branded, fromBrand: row1, fromRow, iso, addDays, ageOn };
 })();

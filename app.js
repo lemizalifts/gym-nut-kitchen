@@ -155,25 +155,52 @@ async function findSheets() {
   show(); if (Date.now() - sheets.at < 60000) return; sheets.at = Date.now();
   try { sheets.list = await Store.mySheets(); show(); } catch (e) { if (!e || !e.code) throw e; }   // the other ways to connect stay
 }
-/* The UK brand list is 4 MB on the network, so it comes only when somebody opens Food, once for each BRANDS date. Each part is searchable as soon as it is in.
-   A part is cut in small pieces with a pause between them, so typing stays smooth on a slow phone. */
+/* The brand files, once for each CFG.brands date, in their own database: a release of the gym app removes every cache on this address, but no database. */
+const brandBox = (() => {
+  let db = null;
+  const ask = (mode, f) => db.then(d => new Promise((ok, no) => { const t = d.transaction("files", mode), r = f(t.objectStore("files")); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }));
+  const open = () => db || (db = new Promise((ok, no) => { const r = indexedDB.open("kitchen-brands", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })
+    .then(async d => { db = Promise.resolve(d); if (await ask("readonly", s => s.get("date")) !== CFG.brands) await ask("readwrite", s => { s.clear(); s.put(CFG.brands, "date"); }); return d; }));
+  const get = k => open().then(() => ask("readonly", s => s.get(k))).catch(() => null), put = (k, v) => open().then(() => ask("readwrite", s => s.put(v, k)));
+  return { get, put, keys: () => open().then(() => ask("readonly", s => s.getAllKeys())), async read(k, must) {
+    const kept = await get(k); if (typeof kept === "string") return kept;
+    const res = await fetch(`off/${k}?v=${CFG.brands}`, { signal: AbortSignal.timeout(30000) }); if (!res.ok) throw 0; const text = await res.text(); if (/^\s*</.test(text)) throw 0;   // a Wi-Fi login page
+    if (must || k[0] !== "w" || Store.get("nobrands") !== CFG.brands) await put(k, text).catch(e => { if (must) throw e; }); return text;
+  }, dropWorld: () => ask("readwrite", s => s.delete(IDBKeyRange.bound("w/", "w0"))).catch(() => {}) };
+})();
+/* The UK brands are in memory, so they show at once. A part is cut in small pieces with a pause between them, so typing stays smooth on a slow phone. */
 let ukParts = [], ukState = "", ukTried = 0, ukNext = 0, ukShown = [];
 async function loadBrands() {
   if (ukState === "loading" || ukState === "all" || Date.now() - ukTried < 20000) return; ukState = "loading";
-  const url = i => `off/${i}.tsv?v=${CFG.brands}`;
   try {
-    const box = await globalThis.caches?.open("kitchen-uk-brands").catch(() => null);
-    try { if (box) for (const k of await box.keys()) if (!k.url.endsWith("?v=" + CFG.brands)) await box.delete(k); } catch (_) {}
     for (; ukNext < 8; ukNext++) {
-      let res = await box?.match(url(ukNext)).catch(() => null); const kept = !!res; if (!kept) { res = await fetch(url(ukNext), { signal: AbortSignal.timeout(30000) }); if (!res.ok) throw 0; }
-      const text = await res.text(); if (!/^\d{8,14}\t/.test(text)) { await box?.delete(url(ukNext)); throw 0; }   // a Wi-Fi login page
-      if (box && !kept) await box.put(url(ukNext), new Response(text)).catch(() => {});
-      const more = []; for (let from = 0; from < text.length;) { let end = text.indexOf("\n", from + 130000); if (end < 0) end = text.length; more.push(Food.pack(text.slice(from, end))); from = end + 1; await new Promise(ok => setTimeout(ok)); }
+      const text = await brandBox.read(ukNext + ".tsv"), more = [];
+      for (let from = 0; from < text.length;) { let end = text.indexOf("\n", from + 130000); if (end < 0) end = text.length; more.push(Food.pack(text.slice(from, end))); from = end + 1; await new Promise(ok => setTimeout(ok)); }
       ukParts.push(...more); ukNews();
     }
     ukState = "all";
   } catch (_) { ukState = "failed"; ukTried = Date.now(); }
-  ukNews();
+  ukNews(); if (ukState === "all") keepWorld();
+}
+/* The other countries: 50 MB on the network, one time, four files at once. A stop goes on from there the next time. */
+let world = { q: "", list: [], busy: false }, worldPart = null, worldT;
+const worldFiles = () => [...Array.from({ length: Food.SHARDS }, (_, i) => `w/i/${i}.txt`), ...Array.from({ length: CFG.brandBlocks }, (_, i) => `w/p/${i}.tsv`)];
+async function keepWorld(asked) {
+  if (worldPart !== null) return; worldPart = 0;
+  try {
+    const all = worldFiles(), have = new Set(await brandBox.keys()), left = all.filter(k => !have.has(k)); let done = all.length - left.length; worldPart = done / all.length;
+    if (left.length && !asked && (navigator.connection?.saveData || Store.get("nobrands") === CFG.brands)) { worldPart = null; return; }
+    const one = async () => { for (let k; (k = left.shift());) { await brandBox.read(k, true); worldPart = ++done / all.length; } };
+    const bad = (await Promise.allSettled([one(), one(), one(), one()])).find(x => x.reason !== undefined); if (bad) throw bad.reason; worldPart = 1;
+  } catch (e) { worldPart = null; if (e && e.name === "QuotaExceededError") { Store.set("nobrands", CFG.brands); await brandBox.dropWorld(); } }   // no room: meals need the space more, and the search then asks for single files
+}
+addEventListener("online", () => { if (ukState === "all") keepWorld(); });
+/* The country of the clock: no permission, and it follows the person on a trip. */
+let zones = null;
+async function landNow() { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; try { zones = zones || JSON.parse(await brandBox.read("zones.json")); } catch (_) {} return zones?.[tz] || (/-([A-Z]{2})\b/.exec(navigator.language) || [])[1]?.toLowerCase() || "gb"; }
+function askWorld(text) {
+  clearTimeout(worldT); world = { q: text, list: [], busy: true }; const mine = world;
+  worldT = setTimeout(async () => { try { const land = await landNow(); mine.list = await Food.worldwide(k => brandBox.read("w/" + k), text, land === "gb" ? "" : land); } catch (_) {} mine.busy = false; if (world === mine) ukNews(); }, worldPart === 1 ? 60 : 250);
 }
 /* New brands show in the search that is open. Not while a finger is down: the food under it would be replaced and the tap lost. */
 let down = false, ukWait = false;
@@ -181,11 +208,14 @@ function ukNews() { if (down) { ukWait = true; return; } ukWait = false; if ($("
 document.addEventListener("pointerdown", () => { down = true; }, true);
 for (const e of ["pointerup", "pointercancel"]) document.addEventListener(e, () => { down = false; if (ukWait) setTimeout(ukNews, 60); }, true);
 const ukByCode = code => { for (const p of ukParts) { const r = p.rows.find(x => x.startsWith(code + "\t")); if (r) return Food.fromBrand(r); } return null; };
+async function worldByCode(code) { if (worldPart === 1) for (let i = 0; i < CFG.brandBlocks; i++) { const t = "\n" + await brandBox.get(`w/p/${i}.tsv`), at = t.indexOf(`\n${code}\t`); if (at > -1) return Food.fromBrand(t.slice(at + 1).split("\n", 1)[0]); } return null; }
 /* One list: the person's own foods, then the best plain foods, then brands, then the other plain foods. */
 function findAll(text, max = 60) {
+  if (world.q !== text) askWorld(text);
   const mine = own(), plain = search(mine.concat(generic || []), text), saved = new Map(mine.map(f => [f.code, f])), uk = Food.branded(ukParts, text), top = plain.filter((f, i) => f.own || i < 6);
-  ukShown = uk.list.filter(f => !saved.has(f.code)); const had = new Set(top.map(f => f.id)), brand = uk.list.map(f => saved.get(f.code) || f).filter(f => !had.has(f.id));
-  return { list: top.concat(brand, plain.filter(f => !had.has(f.id))).slice(0, max), sure: uk.list.length > 0 && !uk.near };
+  ukShown = uk.list.filter(f => !saved.has(f.code)); const had = new Set(top.map(f => f.id)), other = world.q === text ? world.list : [], brand = [...other.filter(f => f.near), ...uk.list.slice(0, uk.exact), ...other, ...uk.list.slice(uk.exact)].map(f => saved.get(f.code) || f).filter(f => !had.has(f.id) && had.add(f.id));
+  ukShown = ukShown.concat(other);
+  return { list: top.concat(brand, plain.filter(f => !had.has(f.id))).slice(0, max), sure: uk.exact + other.length > 0 };
 }
 let brands = { q: "", list: [], say: "" };
 async function findBrands() {
@@ -231,21 +261,22 @@ const VIEWS = {
 function results() {
   const el = $("res"); if (!el) return; const had = nameOf(document.activeElement), typed = q.trim();
   $("tools").hidden = !!typed; if (typed && ukState === "failed") loadBrands();
+  if (!typed) world = { q: "", list: [] };
   const { list, sure } = typed ? findAll(typed) : { list: recent() }, ids = new Set(list.map(f => f.code)), online = brands.q === typed ? brands.list.filter(f => !own().some(o => o.code === f.code) && !ids.has(f.code)) : [];
-  const more = typed && (ukState === "loading" ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
-  el.innerHTML = `${typed ? "" : "<h2>Recent</h2>"}${list.length + online.length ? `<ul class="list${typed ? " first" : ""}">${list.concat(online).map(foodRow).join("")}</ul>` : `<p>${!generic ? "Loading the food list…" : typed ? ukState === "loading" ? "" : `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
-    ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && !sure && ukState !== "loading" && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
+  const wait = ukState === "loading" || world.busy, more = typed && (ukState === "loading" || world.busy && !sure ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
+  el.innerHTML = `${typed ? "" : "<h2>Recent</h2>"}${list.length + online.length ? `<ul class="list${typed ? " first" : ""}">${list.concat(online).map(foodRow).join("")}</ul>` : `<p>${!generic ? "Loading the food list…" : typed ? wait ? "" : `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
+    ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && !sure && !wait && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
   focusOn(had);
 }
 /* ---- Me: settings and help ---- */
 const ME = {
   plan: ["My calorie plan", "goal target burn check-in weight lose gain steps cardio macros fat"], numbers: ["Numbers and protein", "display hide show calories nutrients guide meal"], you: ["About you", "birth date birthday age weight unit kg lb pounds stone"],
-  look: ["Look and text size", "dark light mode theme font bigger larger contrast colour"],
+  look: ["Look and text size", "dark light mode theme font bigger larger contrast colour"], getbrands: ["Branded foods", "brands download offline barcode products world list"],
   news: ["What is new", "version update patch notes"], tell: ["Send feedback", "bug fault idea question note"], invite: ["Share the app", "friend link"], credits: ["Food data", "where source open food facts licence credit"],
   sheet: ["My Google Sheet", "connect sync save spreadsheet another"], link: ["Training app", "link gym stop both apps"], data: ["Export and delete", "download csv backup file remove erase account"], app: ["App and account", "update version sign out log out logout google"]
 };
-const ME_GROUPS = [["Your food", ["plan", "numbers", "you"]], ["App", ["look"]], ["Help and news", ["news", "tell", "invite", "credits"]], ["Data and account", ["sheet", "link", "data", "app"]]];
+const ME_GROUPS = [["Your food", ["plan", "numbers", "you"]], ["App", ["look", "getbrands"]], ["Help and news", ["news", "tell", "invite", "credits"]], ["Data and account", ["sheet", "link", "data", "app"]]];
 const meCard = (k, body) => `<section class="card"><h2>${ME[k][0]}</h2>${body}</section>`;
 const meRow = (name, text, act, label) => `<div class="f"><div><b>${name}</b><p class="mut">${text}</p></div><button class="btn alt" type="button" data-act="${act}">${label}</button></div>`;
 const mePages = () => ({
@@ -253,6 +284,7 @@ const mePages = () => ({
   numbers: [numbers() ? "Shown" : "Hidden", numbersCard],
   you: [`Age ${age()}`, () => meCard("you", meRow("Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "birth", "Change") + (numbers() ? pickRow("Weight unit", "unit", UNITS, unit()) : ""))],
   look: [lookText(), () => meCard("look", LOOK.map(x => pickRow(x[1], "look-" + x[0], x[2], lookOf(x))).join(""))],
+  getbrands: [worldPart === 1 ? "All on this device" : worldPart ? `${Math.floor(worldPart * 100)}% on this device` : "Tap to download"],
   news: [CFG.notes[0][0] === Store.get("news") ? "" : "New", newsCard], tell: [""], invite: [""], credits: ["", creditsCard],
   sheet: [!Store.get("sheet") ? "Not connected" : Store.state.code === "noaccess" ? "Cannot open" : Store.queue().length ? Store.queue().length + " waiting" : Store.state.code ? "" : "All saved", sheetCard],
   ...Store.linked || Store.canLink || Store.gym ? { link: [Store.linked ? "Linked" : "Not linked", linkPage] } : {},
@@ -290,7 +322,7 @@ const UNITS = { kg: "kg", lb: "lb", st: "st and lb" }, unit = () => { const u = 
 const inUnit = kg => { if (unit() === "kg") return String(Math.round(kg * 10) / 10); const lb = Math.round(kg / .045359237) / 10; return unit() === "lb" ? lb + " lb" : `${Math.floor(lb / 14)} st ${Math.round(lb % 14 * 10) / 10}`; };
 const kgText = kg => unit() === "kg" ? fmt(Math.round(kg * 10) / 10) + " kg" : inUnit(kg), readKg = t => Plan.weightIn(/^\s*\d+([.,]\d+)?\s*$/.test(t) && unit() !== "kg" ? t + " " + unit() : t);
 const newsCard = () => meCard("news", CFG.notes.map(([v, d, xs]) => `<h3 style="font-size:15px;margin-top:14px">Version ${v}, ${new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}</h3><ul>${xs.map(x => `<li style="margin-top:6px">${esc(x)}</li>`).join("")}</ul>`).join(""));
-const creditsCard = () => meCard("credits", `<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded foods: contains information from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. <a href="https://github.com/lemizalifts/gym-nut-kitchen/tree/main/off" target="_blank" rel="noopener noreferrer">The UK list</a> is free to copy. A barcode that is not in the list, or the words when you tap Look online, go to Open Food Facts. It gets nothing about you or your meals.</p>`);
+const creditsCard = () => meCard("credits", `<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded foods: contains information from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. <a href="https://github.com/lemizalifts/gym-nut-kitchen/tree/main/off" target="_blank" rel="noopener noreferrer">The list</a> is free to copy. A barcode that is not in the list, or the words when you tap Look online, go to Open Food Facts. It gets nothing about you or your meals.</p>`);
 /* A note goes to the maker's form, with the version and nothing else about the person. It waits here when there is no signal. */
 let posting = null;
 const postNotes = () => posting || (posting = (async () => { for (let q; (q = Store.get("notes", [])).length;) { if (q[0].length < 6 && await Store.ownNote(q[0])) { q[0].push("Owner"); Store.set("notes", q); } const body = new URLSearchParams(); q[0].forEach((v, i) => body.append(CFG.form.entries[i], v)); try { await fetch(`https://docs.google.com/forms/d/e/${CFG.form.id}/formResponse`, { method: "POST", mode: "no-cors", credentials: "omit", body }); } catch (_) { return false; } Store.set("notes", Store.get("notes", []).slice(1)); } return true; })().finally(() => { posting = null; }));
@@ -480,7 +512,7 @@ function scan() {
 async function lookUp(code) {
   stopScan?.(); stopScan = null; const mine = own().find(f => f.code === code) || ukByCode(code); if (mine) return amount(mine);
   open(`${head("Barcode " + code)}<p role="status">Looking for this product…</p>`); const here = $("dlg").firstElementChild;
-  let food = null, why = "This product is not in Open Food Facts yet."; try { food = await Brand.byCode(code); } catch (e) { why = e.code === "offline" ? "No signal, so the app cannot look for this product." : "Open Food Facts is busy."; }
+  let food = null, why = "This product is not in Open Food Facts yet."; try { food = await Brand.byCode(code); } catch (e) { food = await worldByCode(code); why = e.code === "offline" ? "No signal, so the app cannot look for this product." : "Open Food Facts is busy."; }
   if (!here.isConnected || !$("dlg").open) return;   // the person closed the window
   if (food) return amount(food);
   open(`${head("Barcode " + code)}<p>${why} Copy the label once, and the app knows it the next time you scan it.</p><div class="row"><button class="btn alt" type="button" data-act="scan">Scan again</button><button class="btn" type="button" id="own">Copy the label</button></div>`);
@@ -571,7 +603,7 @@ async function editRecipe(old) {
   const parts = () => { const n = numIn($("rs").value); return Number.isInteger(n) && n >= 1 && n <= 50 ? n : 0; };
   const sum = () => { const xs = items().filter(Boolean), n = parts(); $("sum").innerHTML = xs.length && n && numbers() ? `<div class="big">${fmt(share(xs, 1 / n).kcal)} <small>kcal in one portion</small></div>${tiles(share(xs, 1 / n))}` : ""; };
   const rows = () => { $("ing").innerHTML = s.items.map((x, i) => `<li><label class="ing" for="g${i}"><span>${esc(x.f.name)}</span><input class="in" id="g${i}" data-i="${i}" inputmode="decimal" autocomplete="off" value="${esc(x.g)}" aria-label="Grams of ${esc(x.f.name)}"><span>g</span></label><button class="sq" type="button" data-x="${i}" aria-label="Take out ${esc(x.f.name)}">×</button></li>`).join(""); sum(); };
-  const find = () => { const t = $("iq")?.value.trim(); if (t == null) return; hits = t ? findAll(t, 12).list : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)}</span></span><b aria-hidden="true">+</b></button></li>`).join("") || (t ? `<li><p class="mut">${ukState === "loading" ? "Getting more brands…" : generic ? "No food found. Add it on the Food screen first; this recipe stays here." : "Loading the food list…"}</p></li>` : ""); };
+  const find = () => { const t = $("iq")?.value.trim(); if (t == null) return; hits = t ? findAll(t, 12).list : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)}</span></span><b aria-hidden="true">+</b></button></li>`).join("") || (t ? `<li><p class="mut">${ukState === "loading" || world.busy ? "Getting more brands…" : generic ? "No food found. Add it on the Food screen first; this recipe stays here." : "Loading the food list…"}</p></li>` : ""); };
   rows();
   $("f").oninput = e => { if (e.target.dataset.i) s.items[e.target.dataset.i].g = e.target.value; if (e.target.id === "iq") find(); else sum(); keep(); };
   $("f").onclick = e => { const x = e.target.closest("[data-x]"), h = e.target.closest("[data-hit]");
@@ -625,7 +657,7 @@ function findPrice() {
   loadBrands();
   let hits = [];
   open(`${head("Add a price")}<form id="f" novalidate><label for="iq">Which food?<input class="in" id="iq" type="search" autocomplete="off" placeholder="Try chicken breast or lentils"></label><p class="mut" style="margin-top:6px">Choose the food as you buy it: raw chicken, not grilled.</p><ul class="list" id="ires"></ul></form>`);
-  const find = () => { const t = $("iq").value.trim(); hits = t ? findAll(t).list.filter(f => f.p >= 1).slice(0, 12) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.p)} g protein per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${ukState === "loading" ? "Getting more brands…" : generic ? "No food with protein found. You can add your own on the Food screen." : "Loading the food list…"}</p></li>` : ""); };
+  const find = () => { const t = $("iq").value.trim(); hits = t ? findAll(t).list.filter(f => f.p >= 1).slice(0, 12) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.p)} g protein per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${ukState === "loading" || world.busy ? "Getting more brands…" : generic ? "No food with protein found. You can add your own on the Food screen." : "Loading the food list…"}</p></li>` : ""); };
   $("iq").oninput = find; $("f").onsubmit = e => { e.preventDefault(); $("ires").querySelector("[data-hit]")?.click(); };
   $("ires").onclick = e => { const b = e.target.closest("[data-hit]"); if (b) { const f = hits[+b.dataset.hit]; editPrice(Object.assign({}, Store.list("prices").find(x => x.food === f.id), { name: f.name, p: f.p, kcal: f.kcal, food: f.id })); } };
   $("iq").focus(); if (!generic) loadGeneric().then(() => { if ($("iq")) find(); });
@@ -790,6 +822,7 @@ const ACT = {
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },
   entry(b) { editEntry(b.dataset.id); }, foodnew() { editFood(); }, foodedit(b) { editFood(findFood(b.dataset.id)); },
   savemeal(b) { saveMeal(b.dataset.meal); }, usemeal(b) { useMeal(b.dataset.id); }, close,
+  getbrands() { ukTried = 0; loadBrands(); keepWorld(true); toast(worldPart === 1 ? "All branded foods are on this device." : "The download goes on while the app is open. It is about 50 MB, one time."); },
   scan, hand, quick() { quick(); }, brands: findBrands,
   copyday() { const xs = onDay(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   recipe(b) { recipe(b.dataset.id); }, newrecipe() { editRecipe(); },
@@ -832,7 +865,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) { Sto
 Store.onChange = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
 $("dlg").addEventListener("close", () => { fbStop(); stopScan?.(); stopScan = null; if (route !== "food") render(true); else results(); focusOn(opener); });
 
-Store.start().then(() => { go(); if (Store.refused) toast("Google did not give access, so your meals stay on this device. You can sign in again in Me."); if (allowed()) keepSafe(); postNotes(); Store.sync(true).then(ok => { if (ok || !Store.get("sheet")) ownPlan(); }); });
+Store.start().then(() => { go(); if (Store.refused) toast("Google did not give access, so your meals stay on this device. You can sign in again in Me."); if (allowed()) { keepSafe(); if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) setTimeout(loadBrands, 3000); } postNotes(); Store.sync(true).then(ok => { if (ok || !Store.get("sheet")) ownPlan(); }); });
 // A phone can keep the app open for weeks. The new version shows when the person comes back to it.
 let fresh = false; if (navigator.serviceWorker) { let had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { fresh = had; had = true; }); }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});

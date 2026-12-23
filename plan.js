@@ -8,7 +8,7 @@ const GOALS = { lose: "Lose fat", recomp: "Lose fat and build muscle", stay: "St
 const LEVELS = { new: "Under a year", int: "1 to 3 years", adv: "3 years or more" };
 const ACTS = { desk: ["Mostly sitting", 1.25], some: ["On my feet some of the day", 1.4], most: ["On my feet most of the day", 1.55], hard: ["Hard physical work", 1.75] };
 const SEXES = { m: 1, f: 0, x: .5 };
-const KG = [25, 350], CM = [100, 250], KCAL_KG = 7700, SPAN = 28, FOOD_DAYS = 23, WEIGH_INS = 12, STEP = 200, EVERY = 28, LAG = 14;
+const KG = [25, 350], CM = [100, 250], KCAL_KG = 7700, SPAN = 28, FOOD_DAYS = 23, WEIGH_INS = 12, STEP = 200, EVERY = 28, LAG = 14, PRIOR = .06;
 const has = Object.hasOwn, inside = (v, [a, b]) => typeof v === "number" && v >= a && v <= b;
 const ok = p => !!p && has(GOALS, p.goal) && has(SEXES, p.sex) && has(LEVELS, p.level) && has(ACTS, p.act) && inside(p.cm, CM) && inside(p.days, [0, 7]) && inside(p.mins, [0, 300]) && (p.burn == null || inside(p.burn, [800, 10000]));
 const ten = v => Math.round(v / 10) * 10;
@@ -19,28 +19,36 @@ const ten = v => Math.round(v / 10) * 10;
    the first year of lifting, and half of it in the first three (also our own line).
    Normal lifting burns 2.5 kcal more than rest for each kilo and hour (2024 Compendium, code 02054), and 75% of it counts (Fuel 3.5). */
 const haaf = (p, kg, age) => 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 191.027 * SEXES[p.sex] + 29.279, mifflin = (p, kg, age) => 9.99 * kg + 6.25 * p.cm - 4.92 * age + 166 * SEXES[p.sex] - 161;
-const NO_MUSCLE = { new: 1, int: .5, adv: 0 }, heavy = (p, kg) => Math.max(0, Math.min(1, (kg / (p.cm / 100) ** 2 - 25) / 5));
-function guess(p, kg, age, part = 1 - NO_MUSCLE[p.level] * heavy(p, kg)) {
-  const hours = p.days * p.mins / 60, low = mifflin(p, kg, age), rmr = low + part * Math.min(1, hours / 9.1) * (haaf(p, kg, age) - low);
-  return { rmr, burn: rmr * ACTS[p.act][1] + .75 * 2.5 * kg * hours / 7 };
+/* EFFORTS: MET above rest, 75% counts (Conditioning 11). STEPS: thousands a day that the answer about the day holds already, our own guess;
+   1,000 steps are 0.35 kcal a kilo, 75% counts (Conditioning 12.6). */
+const EFFORTS = { easy: ["Easy, I can talk", 3], mod: ["Medium, short sentences", 5], hard: ["Hard, a few words", 7] }, STEPS = { desk: 4, some: 8, most: 12, hard: 12 };
+const MORE = { steps: [0, 60000], cardio: [0, 2000], fat: [3, 65], hold: [1000, 8000] };
+const NO_MUSCLE = { new: 1, int: .5, adv: 0 }, muscle = (p, kg) => 1 - NO_MUSCLE[p.level] * Math.max(0, Math.min(1, (kg / (p.cm / 100) ** 2 - 25) / 5));
+/* p.lean: kilos without fat, from a scan: then Cunningham. */
+function guess(p, kg, age) {
+  const lift = p.days * p.mins / 60, cardio = (p.cardio || 0) / 60, low = mifflin(p, kg, age);
+  const rmr = p.lean ? 500 + 22 * p.lean : low + muscle(p, kg) * Math.min(1, (lift + cardio) / 9.1) * (haaf(p, kg, age) - low);
+  return { rmr, burn: rmr * ACTS[p.act][1] + .75 * kg * ((2.5 * lift + EFFORTS[p.effort || "mod"][1] * cardio) / 7 + (p.steps == null ? 0 : .35 * (p.steps / 1000 - STEPS[p.act]))) };
 }
 // The guesses of version 0.2.1, and of 0.2.0 and before. They were too high.
-const guess1 = (p, kg, age) => guess(p, kg, age, 1).burn;
+const guess1 = (p, kg, age) => { const h = p.days * p.mins / 60, m = mifflin(p, kg, age); return (m + Math.min(1, h / 9.1) * (haaf(p, kg, age) - m)) * ACTS[p.act][1] + .75 * 2.5 * kg * h / 7; };
 const guess0 = (p, kg, age) => { const rmr = (p.days >= 3 ? haaf : mifflin)(p, kg, age), all = rmr * ACTS[p.act][1] + 3 * kg * p.days * p.mins / 60 / 7; return p.days >= 3 ? Math.max(all, 1.4 * rmr) : all; };
 /* The calories for a goal, from what the person burns. first: the burn is only the formula's. It can be 10% too high (Fuel Part 1),
    so a goal with fat loss then starts at least 10% under it: a start that is too high makes the person gain. band: the change in body weight that fits, in % a week.
    hold: the app sets no deficit (Fuel 2.10: a BMI under 18.5, or from 60 with no extra weight). */
 function aim(p, kg, age, burn, first) {
   const bmi = kg / (p.cm / 100) ** 2, cut = p.goal === "lose" || p.goal === "recomp", grow = p.goal === "gain" || p.goal === "recomp", { rmr } = guess(p, kg, age);
-  const kind = p.goal === "recomp" ? p.level === "new" ? bmi >= 25 ? "recomp-new" : "recomp-lean" : bmi >= 30 ? "recomp-loss" : "stay" : p.goal === "gain" && bmi >= 30 ? "stay" : p.goal;
+  // over 20% / 30% body fat (Fuel 2.2). Without a scan, BMI stands in for it.
+  const fat = p.lean ? 100 - 100 * p.lean / kg : null, high = from => fat == null ? bmi >= from : fat > 30 - 10 * SEXES[p.sex];
+  const kind = p.goal === "recomp" ? p.level === "new" ? high(25) ? "recomp-new" : "recomp-lean" : high(30) ? "recomp-loss" : "stay" : p.goal === "gain" && high(30) ? "stay" : p.goal;
   const hold = !cut ? "" : bmi < 18.5 ? "bmi" : age >= 60 && bmi < 25 ? "age60" : "";
   const adj = hold ? 0 : { lose: -.15, "recomp-new": -.15, "recomp-lean": -.05, "recomp-loss": -.1, stay: 0, gain: { new: .1, int: .075, adv: .05 }[p.level] }[kind];
   const floor = Math.max(rmr, { m: 1500, f: 1200, x: 1350 }[p.sex], hold ? burn : age >= 60 && cut ? burn - kg * .0075 * 1100 : 0);
   const low = ten(floor), cutBy = first && cut && !hold ? Math.max(.1, -adj) : -adj, want = grow && burn * cutBy > 500 ? burn - 500 : burn * (1 - cutBy), kcal = Math.max(low, ten(want));
-  const per = Math.min(2.4, { new: 1.6, int: 1.8, adv: 2 }[p.level] + (adj < 0 ? .4 : 0)), prot = Math.round(Math.min(kg, 27.5 * (p.cm / 100) ** 2) * per);
-  const fat = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), kcal * (adj < 0 ? .25 : .3) / 9));
-  const band = hold || kind === "stay" ? [-.15, .15] : kind === "recomp-lean" ? [-.3, 0] : kind === "gain" ? [10 / kg, 25 / kg] : [bmi > 30 ? -1 : -.7, -.5];
-  return { kcal, floor: low, hold, band, prot, fat, carb: Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4)) };
+  const per = Math.min(2.4, { new: 1.6, int: 1.8, adv: 2 }[p.level] + (adj < 0 ? .4 : 0)), prot = Math.round((fat != null && !high() ? kg : Math.min(kg, 27.5 * (p.cm / 100) ** 2)) * per);
+  const fatG = Math.round(Math.max(kg * (adj < 0 ? .5 : .6), kcal * (p.fatPct ? p.fatPct / 100 : adj < 0 ? .25 : .3) / 9));
+  const band = hold || kind === "stay" ? [-.15, .15] : kind === "recomp-lean" ? [-.3, 0] : kind === "gain" ? [10 / kg, 25 / kg] : [high(30) ? -1 : -.7, -.5];
+  return { kcal, floor: low, hold, band, prot, fat: fatG, carb: Math.max(0, Math.round((kcal - prot * 4 - fatG * 9) / 4)) };
 }
 
 const dayNo = d => Math.round(Date.parse(d + "T00:00Z") / 864e5);
@@ -67,8 +75,14 @@ function measureOnce(weights, food, today, rmr) {
   return Object.assign(out, { mean: ten(mean), week: slope * 7, pct: slope * 700 / my, burn: ten(burn), off: Math.max(100, Math.ceil(off / 50) * 50), odd: burn < .7 * rmr || burn > 3.5 * rmr });
 }
 /* The mean with the 28 days that ended 14 days before, when they are complete too: a monthly water cycle is then at its
-   opposite point, so most of it goes away. In simulated people this took a third off the error. */
-function measure(weights, food, today, rmr) {
+   opposite point, so most of it goes away. In simulated people this took a third off the error.
+   prior: the burn known until now. A noisy month moves it only a part of the way: in simulated people that halves the changes the wrong way. */
+function measure(weights, food, today, rmr, prior) {
+  const m = measureTwice(weights, food, today, rmr); if (!m.ready || m.odd || !prior) return m;
+  const a = (PRIOR * prior) ** 2, b = (m.off / 2) ** 2;
+  return Object.assign(m, { burn: ten((m.burn * a + prior * b) / (a + b)), off: Math.max(100, Math.ceil(2 * Math.sqrt(a * b / (a + b)) / 50) * 50) });
+}
+function measureTwice(weights, food, today, rmr) {
   const m = measureOnce(weights, food, today, rmr); if (!m.ready) return m;
   const b = measureOnce(weights, food, new Date((dayNo(today) - LAG) * 864e5).toISOString().slice(0, 10), rmr); if (!b.ready || b.odd) return m;
   return Object.assign(m, { burn: ten((m.burn + b.burn) / 2), week: (m.week + b.week) / 2, pct: (m.pct + b.pct) / 2, off: Math.max(100, Math.ceil(Math.hypot(m.off, b.off) / 2 / 50) * 50) });
@@ -103,5 +117,5 @@ function heightIn(text) {
   const cm = ft ? (ft[1] * 12 + +(ft[2] || 0)) * 2.54 : one ? one[1] < 3 && one[2] !== "cm" ? one[1] * 100 : +one[1] : null;
   return inside(cm, CM) ? Math.round(cm) : null;
 }
-globalThis.Plan = { guess0, guess1, GOALS, LEVELS, ACTS, SEXES, KG, SPAN, FOOD_DAYS, WEIGH_INS, EVERY, ok, guess, aim, kgNow, measure, eatingNow, next, weightIn, heightIn };
+globalThis.Plan = { guess0, guess1, EFFORTS, MORE, GOALS, LEVELS, ACTS, SEXES, KG, SPAN, FOOD_DAYS, WEIGH_INS, EVERY, ok, guess, aim, kgNow, measure, eatingNow, next, weightIn, heightIn };
 })();

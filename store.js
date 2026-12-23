@@ -213,7 +213,7 @@ let ready = "";   // the sheet id whose tabs were found since the app opened
 async function openTabs() {
   const id = get("sheet"); if (ready === id) return;
   const look = async () => { const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)"))).sheets.map(s => s.properties);
-    gymIds = Object.fromEntries(["Daily", "Targets", "App settings"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
+    gymIds = Object.fromEntries(["Daily", "Targets", "App settings", "Feedback", "Form Responses 1"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
     gymTabs = ["Daily", "Targets"].every(t => have.some(s => s.title === t));
     for (const k of kinds) titles[k] = (have.find(s => s.sheetId === tabNo(k)) || {}).title || TABS[k].title;
     return kinds.filter(k => !have.some(s => s.title === titles[k])); };
@@ -316,7 +316,13 @@ async function start() {
   try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
   readRedirect(); started = true;
 }
-globalThis.Store = { get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+/* The maker's own note goes to the Feedback tab first: the form's script trusts the name "Owner" only when that row is there.
+   Only the maker's sheet also holds the form's answers. */
+async function ownNote(row) {
+  try { if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
+    await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
+}
+globalThis.Store = { ownNote, get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
   link: setLink, linkSoon, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
   get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

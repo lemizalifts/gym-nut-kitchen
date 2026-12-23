@@ -13,14 +13,16 @@ const has = Object.hasOwn, inside = (v, [a, b]) => typeof v === "number" && v >=
 const ok = p => !!p && has(GOALS, p.goal) && has(SEXES, p.sex) && has(LEVELS, p.level) && has(ACTS, p.act) && inside(p.cm, CM) && inside(p.days, [0, 7]) && inside(p.mins, [0, 300]) && (p.burn == null || inside(p.burn, [800, 10000]));
 const ten = v => Math.round(v / 10) * 10;
 
-/* Resting burn: Ten Haaf 2014 for people who train 3 times a week or more, Mifflin-St Jeor for the rest (Fuel 1.1).
+/* Resting burn: Mifflin-St Jeor with no training, Ten Haaf 2014 at the 9.1 hours a week that its athletes trained, and in between
+   in step with the hours (our own line between two studies). A jump at the third session gave one short session 220 kcal a day.
    Normal lifting burns 2.5 kcal more than rest for each kilo and hour (2024 Compendium, code 02054), and 75% of it counts (Fuel 3.5). */
+const haaf = (p, kg, age) => 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 191.027 * SEXES[p.sex] + 29.279, mifflin = (p, kg, age) => 9.99 * kg + 6.25 * p.cm - 4.92 * age + 166 * SEXES[p.sex] - 161;
 function guess(p, kg, age) {
-  const s = SEXES[p.sex], rmr = p.days >= 3 ? 11.936 * kg + 587.728 * p.cm / 100 - 8.129 * age + 191.027 * s + 29.279 : 9.99 * kg + 6.25 * p.cm - 4.92 * age + 166 * s - 161;
-  return { rmr, burn: rmr * ACTS[p.act][1] + .75 * 2.5 * kg * p.days * p.mins / 60 / 7 };
+  const hours = p.days * p.mins / 60, low = mifflin(p, kg, age), rmr = low + Math.min(1, hours / 9.1) * (haaf(p, kg, age) - low);
+  return { rmr, burn: rmr * ACTS[p.act][1] + .75 * 2.5 * kg * hours / 7 };
 }
 // The guess of version 0.2.0 and before. It was too high.
-const guess0 = (p, kg, age) => { const { rmr } = guess(p, kg, age), all = rmr * ACTS[p.act][1] + 3 * kg * p.days * p.mins / 60 / 7; return p.days >= 3 ? Math.max(all, 1.4 * rmr) : all; };
+const guess0 = (p, kg, age) => { const rmr = (p.days >= 3 ? haaf : mifflin)(p, kg, age), all = rmr * ACTS[p.act][1] + 3 * kg * p.days * p.mins / 60 / 7; return p.days >= 3 ? Math.max(all, 1.4 * rmr) : all; };
 /* The calories for a goal, from what the person burns. first: the burn is only the formula's. It can be 10% too high (Fuel Part 1),
    so a goal with fat loss then starts at least 10% under it: a start that is too high makes the person gain. band: the change in body weight that fits, in % a week.
    hold: the app sets no deficit (Fuel 2.10: a BMI under 18.5, or from 60 with no extra weight). */

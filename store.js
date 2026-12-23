@@ -295,7 +295,7 @@ const useSheet = join(async (id, take) => {
     if (take || e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
     say(e.code, e.msg); return false;
   }
-  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "link"]) del(k); data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
+  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "link"]) del(k); data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
     else { for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }

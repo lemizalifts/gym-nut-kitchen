@@ -235,9 +235,14 @@ const numsSay = t => numbers() ? COLS.map(([k, , u]) => t[k] == null ? "" : `, $
 const colHead = (t, end = "") => numbers() ? `<div class="r h" aria-hidden="true"><span>${t}</span>${COLS.map(c => `<u>${c[1]}</u>`).join("")}${end}</div>` : "";
 const seg = (act, names, on) => `<div class="sg" role="group" style="--n:${names.length};--g:${on}">${names.map((n, i) => `<button type="button" data-act="${act}" data-n="${i}" aria-pressed="${i === on}">${n}</button>`).join("")}</div>`;
 let mealTab = 0, back = 0, shopOwn = "";
+/* The bar is as long as the day so far, in the colours of where the energy came from. */
+function mix(t, w) {
+  const P = t.p * 4, C = t.c * 4, F = t.f * 9, A = P + C + F; if (!t.kcal) w = 0;
+  return `<span class="pgr mix">${(A && !["p", "c", "f"].some(k => t[k] == null || plus(t, k)) ? [["kf", 1], ["kc", (P + C) / A], ["kp", P / A]] : [["kx", 1]]).map(([k, s]) => `<i class="${k}" style="transform:scaleX(${(w * s).toFixed(4)})"></i>`).join("")}</span>`;
+}
 function totals(d, t) {
   const p = plan(), kcal = dayKcal(d), a = kcal && kcalSplit(p, kcal), aim = a && { kcal, p: a.prot, f: a.fat, c: a.carb };
-  return `<section class="tot side" aria-label="Eaten"><p class="say">${whole(t.kcal)}${plus(t, "kcal")} kcal eaten</p><div class="r"><span>Eaten</span>${nums(t)}</div>${aim ? `<span class="pgr"><i style="width:${Math.min(100, t.kcal / kcal * 100)}%"></i></span><div class="r left"><span>To eat</span>${nums(Object.fromEntries(Object.entries(aim).map(([k, v]) => [k, Math.max(0, v - Math.round(t[k] || 0))])))}</div>` : ""}</section>`;
+  return `<section class="tot side" aria-label="Eaten"><p class="say">${whole(t.kcal)}${plus(t, "kcal")} kcal eaten</p><div class="r"><span>Eaten</span>${nums(t)}</div>${mix(t, aim ? Math.min(1, t.kcal / kcal) : 1)}${aim ? `<div class="r left"><span>To eat</span>${nums(Object.fromEntries(Object.entries(aim).map(([k, v]) => [k, Math.max(0, v - Math.round(t[k] || 0))])))}</div>` : ""}</section>`;
 }
 const NONE = { kcal: 0, p: 0, c: 0, f: 0, fib: 0, part: [] };
 const VIEWS = {
@@ -248,7 +253,7 @@ const VIEWS = {
       typed ? !items.length ? "You typed this in the Training app." : `You typed ${from.has("kcal") ? "this total" : "part of this"} in the Training app. Your meals here come to ${fmt(mine.kcal)} kcal.` : "",
       full && numbers() ? `Fibre: ${got.fib == null ? "not known" : whole(got.fib) + plus(got, "fib") + " g"}.${got.part?.length ? " + means the real amount is higher: some foods have no figure." : ""}` : ""].filter(Boolean);
     return `<div class="cols day">${numbers() ? totals(day, got) : ""}
-      <div>${day === today() ? startCard() + ownCard() + linkCard() : ""}${full ? "" : `<p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
+      <div>${day === today() ? startCard() + ownCard() + linkCard() : ""}${full ? "" : `<div class="led" aria-hidden="true"></div><p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && onDay(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
       ${colHead("Food and serving")}${MEALS.map((m, i) => { const xs = items.filter(x => x.meal === m), sum = total(xs), met = guide && sum.p != null && Math.round(sum.p) >= guide, soon = planned.filter(x => x.meal === PLAN + m);
         return `<section class="nd${xs.length ? " on" : ""}" aria-label="${m}" style="--sc:var(--c${i})"><div class="bx"><div class="r mh4${met ? " met" : ""}"><button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button><h2>${m}</h2>${xs.length ? nums(sum) : ""}${met ? `<span class="say">Protein guide reached</span>` : ""}</div>
         ${xs.map(x => `<button class="r f4" type="button" data-act="entry" data-id="${esc(x.id)}" aria-label="${esc(x.name)}, ${gramsText(x)}${numsSay(x)}"><span>${esc(x.name)}<small>${gramsText(x)}</small></span>${nums(x)}</button>`).join("")}${soon.map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}${xs.length ? `<button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : ""}</div></section>`; }).join("")}
@@ -490,6 +495,7 @@ function render(keepFocus) {
   if (route === "food") { if ($("q").value !== q) $("q").value = q; results(); loadGeneric(); loadBrands(); }
   if (route === "me") { meFilter(); findSheets(); }
   if (route === "shop") shopPage();
+  if (route === "today") { const tot = $("view").querySelector(".tot"), led = $("view").querySelector(".led"); if (tot) Fx.totals(tot, day); if (led) Fx.berry(led, day); }
   banner();
   if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
 }
@@ -509,7 +515,7 @@ function toast(text, undo) {
 }
 
 /* ---- motion, from the gym app ---- */
-const still = matchMedia("(prefers-reduced-motion: reduce)"), reduceMotion = () => still.matches || document.documentElement.dataset.motion === "less";
+const still = matchMedia("(prefers-reduced-motion: reduce)"), reduceMotion = () => still.matches || document.documentElement.dataset.motion === "less"; Fx.calm = reduceMotion;
 let lastTab = -1, lastPage = -1;
 const PAGES = ["today", "food", "meals", "shop", "progress", "me"], TABS = ["today", "meals", "", "shop", "progress"];
 function animateIn(dir) {
@@ -551,32 +557,34 @@ function amount(food, entry, back) {
   const us = Food.units(food); let g = back ? back.g : entry ? entry.g : food.lastG || food.porG || us[0]?.g || 100, m = back ? back.m : entry ? entry.meal : meal;
   let u = us.find(x => Food.count({ name: "", porG: x.g }, g)) || us[0];
   const many = () => { if (!u) return; const n = numIn($("amt").value); $("n").value = n > 0 ? Math.round(n / u.g * 100) / 100 : ""; for (const x of $("f").querySelectorAll("[data-u]")) x.setAttribute("aria-pressed", us[x.dataset.u] === u); };
-  const setN = n => { $("amt").value = n > 0 ? Math.round(n * u.g * 10) / 10 : ""; draw(); };
+  const setN = n => { $("amt").value = n > 0 ? Math.round(n * u.g * 10) / 10 : ""; draw(); scale(n * u.g); };
   const draw = () => { const n = numIn($("amt").value), ok = n > 0 && n <= 5000; $("sum").innerHTML = ok && numbers() ? `<div class="big">${fmt(forGrams(food, n).kcal)} <small>kcal</small></div>${tiles(forGrams(food, n))}` : ""; return ok ? n : null; };
   const from = entry && entry.src === "My recipe" && Store.find("meals", entry.food), raw = from && !from.cooked;
   open(`${head(food.name)}<form id="f" novalidate>${u ? `<label for="n">How many</label><div class="step"><button class="sq" type="button" data-n="-1" aria-label="One less">−</button><input class="in" id="n" inputmode="decimal" autocomplete="off"><button class="sq" type="button" data-n="1" aria-label="One more">+</button></div>
-    <div class="chips" role="group" aria-label="Counted in">${us.map((x, i) => `<button type="button" data-u="${i}">${esc(x.one)} (${fmt(x.g)} g)</button>`).join("")}</div>` : ""}<label for="amt">${u ? "Or in grams" : "Amount in grams"}${raw ? ", raw weight" : ""}</label><div class="step"><button class="sq" type="button" data-s="-10" aria-label="10 grams less">−</button><input class="in" id="amt" inputmode="decimal" autocomplete="off" value="${g}"><button class="sq" type="button" data-s="10" aria-label="10 grams more">+</button></div>
+    <div class="chips" role="group" aria-label="Counted in">${us.map((x, i) => `<button type="button" data-u="${i}">${esc(x.one)} (${fmt(x.g)} g)</button>`).join("")}</div>` : ""}<label for="amt">${u ? "Or in grams" : "Amount in grams"}${raw ? ", raw weight" : ""}</label><div class="step"><button class="sq" type="button" data-s="-10" aria-label="10 grams less">−</button><input class="in" id="amt" inputmode="decimal" autocomplete="off" value="${g}"><button class="sq" type="button" data-s="10" aria-label="10 grams more">+</button></div><div class="rule" id="rule" aria-hidden="true"></div>
     <p class="err" id="fErr" role="alert"></p><div id="sum"></div>${entry ? "" : brandNote(food) + (food.own ? `<button class="link" type="button" data-act="foodedit" data-id="${esc(food.id)}">Edit this food</button>` : "")}
     <div class="chips four" role="group" aria-label="Meal">${MEALS.map(x => `<button type="button" data-m="${x}" aria-pressed="${x === m}">${x}</button>`).join("")}</div>
     <div class="row">${entry ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">${entry ? "Save" : "Add"}</button></div></form>`);
-  draw(); many();
-  $("amt").oninput = () => { draw(); many(); }; if (u) $("n").oninput = () => setN(numIn($("n").value));
+  const scale = Fx.ruler($("rule"), g > 1000 ? 5000 : g > 400 ? 1000 : 500, us[0] && us[0].g <= 500 && { g: us[0].g, one: us[0].one, text: esc(us[0].one) }, v => { $("amt").value = v; draw(); many(); });
+  draw(); many(); scale(g);
+  $("amt").oninput = () => { draw(); many(); scale(numIn($("amt").value)); }; if (u) $("n").oninput = () => setN(numIn($("n").value));
   $("f").onclick = e => { const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.s) { $("amt").value = Math.max(1, Math.round(((numIn($("amt").value) || 0) + +b.dataset.s) * 10) / 10); draw(); many(); }
+    if (b.dataset.s) { $("amt").value = Math.max(1, Math.round(((numIn($("amt").value) || 0) + +b.dataset.s) * 10) / 10); draw(); many(); scale(numIn($("amt").value)); }
     if (b.dataset.n) { const n = numIn($("n").value) || 0; setN(b.dataset.n > 0 ? n < 1 ? n < .5 ? .5 : 1 : n + 1 : n > 1 ? Math.max(1, n - 1) : Math.min(n || .5, .5)); many(); }
     if (b.dataset.u) { const n = numIn($("n").value) || 1; u = us[b.dataset.u]; setN(n); many(); }
     if (b.dataset.m) { m = b.dataset.m; for (const x of $("f").querySelectorAll("[data-m]")) x.setAttribute("aria-pressed", x === b); }
     if (b.id === "fix") return editFood(food, null, { g: draw() || g, m });
-    if (b.id === "rm") { close(); Store.put("log", Object.assign({}, entry, { gone: true })); toast("Deleted.", () => Store.put("log", Object.assign({}, entry, { gone: false }))); } };
+    if (b.id === "rm") { close(); const row = () => [...$("view").querySelectorAll(".f4")].find(x => x.dataset.id === entry.id), put = gone => () => Store.put("log", Object.assign({}, entry, { gone })); Fx.crumbs(row, put(true)); toast("Deleted.", () => Fx.crumbs(row, put(false), true)); } };
   $("f").onsubmit = e => { e.preventDefault(); const n = draw(); if (!n) { $("fErr").textContent = "Type an amount from 1 to 5,000 grams."; return; }
-    close();
-    if (!entry) return logFood(food, n, m, d);
+    const from = $("dlgT").getBoundingClientRect(); close();
+    if (!entry) return logFood(food, n, m, d, from);
     Store.put("log", Object.assign({}, entry, { g: n, meal: m }, entry.g === n ? {} : forGrams(food, n))); toast("Saved."); };
 }
-function logFood(food, g, m, d) {
+function logFood(food, g, m, d, from) {
   // a branded food is kept with the person's own foods, so it is there next time, also with no signal
   if (food.src === Brand.SRC && !food.own) food = Object.assign({}, food, { id: Store.put("foods", Object.assign(clean(food), { id: "" }))[0].id });
   const [x] = Store.put("log", { day: d, name: food.name, src: food.src, food: food.id, g, meal: m, ...forGrams(food, g) }); toast(`Added to ${m}.`, () => Store.put("log", Object.assign({}, x, { gone: true })));
+  if (from) Fx.fly(food.name, from, [$("view").querySelector(`[data-act=meal][data-meal=${m}]`), $("view").querySelector(`section[aria-label=${m}] .mh4 h2`)].find(e => e && e.getBoundingClientRect().top > $("top").offsetHeight - 20 && e.getBoundingClientRect().bottom < innerHeight) || $("tabs").querySelector("[href='#today'] svg"));
 }
 function brandNote(food) {
   if (food.src !== Brand.SRC) return ""; const o = numbers() && Brand.odd(food);
@@ -623,14 +631,15 @@ function scan() {
   open(`${head("Scan a barcode")}<div class="cam" id="cam"><video id="vid" playsinline muted aria-label="Camera picture"></video></div><p class="mut" id="camSay" role="status" style="margin-top:8px">Hold the barcode in the green box.</p>
     <form id="f" novalidate><label for="code" style="margin-top:14px">Or type the number under the barcode<input class="in" id="code" inputmode="numeric" autocomplete="off"></label><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn">Find</button></div></form>`);
   $("f").onsubmit = e => { e.preventDefault(); const c = Brand.codeOf($("code").value); if (c) lookUp(c); else { $("fErr").textContent = "That is not a barcode number. Check each digit."; $("code").focus(); } };
-  stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); lookUp(c); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
+  stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); lookUp(c, { at: $("cam").getBoundingClientRect(), t: Date.now() }); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
 }
-async function lookUp(code) {
-  stopScan?.(); stopScan = null; const mine = own().find(f => f.code === code) || ukByCode(code); if (mine) return amount(mine);
+async function lookUp(code, cam) {
+  const show = f => { amount(f); if (cam && Date.now() - cam.t < 2500) Fx.bars(cam.at, $("dlg")); };
+  stopScan?.(); stopScan = null; const mine = own().find(f => f.code === code) || ukByCode(code); if (mine) return show(mine);
   open(`${head("Barcode " + code)}<p role="status">Looking for this product…</p>`); const here = $("dlg").firstElementChild;
   let food = null, why = "This product is not in Open Food Facts yet."; try { food = await Brand.byCode(code); } catch (e) { food = await worldByCode(code); why = e.code === "offline" ? "No signal, so the app cannot look for this product." : "Open Food Facts is busy."; }
   if (!here.isConnected || !$("dlg").open) return;   // the person closed the window
-  if (food) return amount(food);
+  if (food) return show(food);
   open(`${head("Barcode " + code)}<p>${why} Copy the label once, and the app knows it the next time you scan it.</p><div class="row"><button class="btn alt" type="button" data-act="scan">Scan again</button><button class="btn" type="button" id="own">Copy the label</button></div>`);
   $("own").onclick = () => editFood(null, { code });
 }
@@ -658,7 +667,7 @@ const clean = f => { const x = Object.assign({}, f); delete x.own; if (x.src ===
 function saveMeal(m) {
   const items = onDay(day).filter(x => x.meal === m).map(({ name, g, kcal, p, c, f, fib, src, food }) => ({ name, g, kcal, p, c, f, fib, src, food }));
   open(`${head("Save as a meal")}<form id="f" novalidate><label for="mn">Name<input class="in" id="mn" maxlength="60" autocomplete="off" placeholder="My usual ${esc(m.toLowerCase())}"></label><p class="err" id="fErr" role="alert"></p><p class="mut" style="margin-top:10px">${esc(items.map(x => x.name).join("; "))}</p><div class="row"><button class="btn">Save</button></div></form>`);
-  $("f").onsubmit = e => { e.preventDefault(); const name = $("mn").value.trim(); if (!name) { $("fErr").textContent = "Type a name."; return; } close(); Store.put("meals", { name, items }); toast("Saved in Meals."); };
+  $("f").onsubmit = e => { e.preventDefault(); const name = $("mn").value.trim(); if (!name) { $("fErr").textContent = "Type a name."; return; } close(); Store.put("meals", { name, items }); toast("Saved in Meals."); Fx.pack([...$("view").querySelectorAll(`section[aria-label=${m}] .f4`)], $("tabs").querySelector("[href='#meals'] svg")); };
 }
 function useMeal(id) {
   const x = Store.find("meals", id), d = day; if (!x) return; let m = meal || mealNow();
@@ -943,7 +952,7 @@ async function connect(f, id) {
 const ACT = {
   day(b) { const d = addDays(day, +b.dataset.n), was = day; day = d > today() ? today() : d; if (day !== was) render(true); },
   weeks(b) { back = Math.max(0, back + +b.dataset.n); render(true); }, mealtab(b) { mealTab = +b.dataset.n; render(true); },
-  addnow(b) { const f = usual().concat(recent()).find(x => x.id === b.dataset.id && (b.dataset.n || !q.trim())) || findFood(b.dataset.id); if (f) { newDay(); logFood(f, startG(f), meal, day); } },
+  addnow(b) { const f = usual().concat(recent()).find(x => x.id === b.dataset.id && (b.dataset.n || !q.trim())) || findFood(b.dataset.id); if (f) { newDay(); logFood(f, startG(f), meal, day, b.getBoundingClientRect()); } },
   add(b) { newDay(); meal = b.dataset.meal; q = ""; location.hash = "#food"; },
   meal(b) { meal = b.dataset.meal; render(true); },
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },

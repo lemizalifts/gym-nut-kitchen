@@ -3,9 +3,10 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.2.1",
+  version: "0.2.2",
   // What is new, newest first: version, day, what changed for the person.
   notes: [
+    ["0.2.2", "2026-12-23", ["A lower first calorie guess when you are new to lifting and have a higher body weight. Your own logged days still replace it."]],
     ["0.2.1", "2026-12-23", ["The first calorie guess is lower and fits you better: only your real training time counts. With fat loss in your goal it starts at least 10% lower. Your own logged days still replace it."]],
     ["0.2.0", "2026-12-22", ["Both apps share your numbers: type food, weight or water once, and see it in the Training app too. Tap Link both apps on Today.", "Your calorie plan starts from your own logged days when you have them, and corrects itself.", "New on Me: dark mode, text size, weight in kg, lb or stone, an Update button, feedback, export and delete.", "A new phone finds the sheet you already have."]],
     ["0.1.0", "2026-12-22", ["The first version: food log, barcodes, branded foods, recipes, planned meals, shopping list, vitamins and minerals, cheap protein, calorie plan."]]

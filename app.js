@@ -83,7 +83,7 @@ const eatNow = (p, a, kg) => { const x = a.hold || a.band[0] < -.3 || !["recomp"
 /* A plan that still has the formula's number goes to the person's own number, once, when the logs are there. A number the person chose stays.
    shortcut: Undo is remembered on this device only, a mark in the sheet when somebody uses Undo and two devices. */
 const onFormula = p => { const a = aimOf(p); return !!a && !p.burn && Math.abs(p.kcal / a.kcal - 1) < .01; };
-const near = (k, p, kg) => Math.abs(k / Plan.aim(p, kg, age(), Plan.guess0(p, kg, age())).kcal - 1) < .01;
+const near = (k, p, kg) => [Plan.guess0, Plan.guess1].some(f => Math.abs(k / Plan.aim(p, kg, age(), f(p, kg, age()), f === Plan.guess1).kcal - 1) < .01);
 /* A plan that still has the older, higher first guess goes to the new one. */
 function refit() { const p = plan(), kg = p && kgToday(), a = kg && aimOf(p); if (a && !p.burn && !onFormula(p) && near(p.kcal, p, kg)) Store.put("plans", Object.assign({}, p, { kcal: a.kcal, day: today() })); }
 function ownPlan() {

@@ -9,6 +9,7 @@ globalThis.KITCHEN = {
   // What is new, newest first: version, day, what changed for the person.
   notes: [
     ["0.7.0", "2026-12-23", ["Me is now a short list, as in the Training app. Each row opens its own page, and you can search all settings."]],
+    ["0.6.1", "2026-12-23", ["Bread by the slice, eggs by the egg, oil by the spoon: type how many, or the grams as before."]],
     ["0.6.0", "2026-12-23", ["Brands from every country: 1.5 million foods. Those of the country you are in come first. The list downloads one time in the background, about 50 MB, and then works with no signal, also for barcodes."]],
     ["0.5.0", "2026-12-23", ["Cardio that you log in the Training app now counts in your first calorie guess. A maintenance week or race week there shows here too, and the guess uses the sessions in your plan.", "The check-in no longer gives you more food while your weight is not going down, or less while it is not going up. The app no longer raises your first guess by itself."]],
     ["0.4.0", "2026-12-23", ["Search is one list and shows results as you type: your foods, plain foods and 149,000 UK branded foods. The search box stays at the top, so your keyboard does not cover the results."]],

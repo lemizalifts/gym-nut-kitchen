@@ -35,7 +35,7 @@ function share(items, part) {
 // Both spellings are in the list: UK names for everyday foods, USDA names for the rest.
 const SAME = { courgette: "zucchini", aubergine: "eggplant", coriander: "cilantro", rocket: "arugula", prawn: "shrimp", mince: "ground", porridge: "oatmeal",
   crisps: "potato chips", chips: "french fried", beetroot: "beets", swede: "rutabagas", sultana: "raisins", sweetcorn: "corn sweet", gammon: "ham", rapeseed: "canola", wholemeal: "whole wheat", jacket: "baked", marmite: "yeast extract", coke: "cola" };
-const plain = s => String(s).toLowerCase().replace(/['’‘]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const plain = s => String(s).toLowerCase().replace(/['’‘]/g, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
 /* Two UK spellings of one word are one word. */
 const words = s => plain(s).replace(/yoghurt/g, "yogurt").replace(/houmous/g, "hummus").replace(/\bchick pea/g, "chickpea").replace(/\bcous cous\b/g, "couscous").split(/[^\p{L}\p{N}%]+/u).filter(Boolean);
 const stem = w => w.length > 3 ? w.replace(/(?:ies|y)$/, "i").replace(/(?:oes|o)$/, "o").replace(/s$/, "") : w;
@@ -68,11 +68,27 @@ function hits(part, ws, max) {
 }
 /* The most scanned products come first in the parts. A name that is all of the words typed goes up. With few full matches, one typed word may be missing. */
 function branded(parts, query, max = 40) {
-  const ws = [...new Set(words(query).map(stem))]; if (!ws.length) return { list: [], near: false };
+  const ws = [...new Set(words(query).map(stem))]; if (!ws.length) return { list: [], near: false, exact: 0 };
   const look = q => { const seen = new Set(), out = []; let n = 0; for (const part of parts) for (const [r, key] of hits(part, q, 150)) { const f = row1(r), same = key + f.kcal; n++; if (seen.has(same)) continue; seen.add(same); const own = key.trim().split(" "); out.push([n + (own.length - q.length) * 12 - q.filter(w => own.includes(w)).length * 60, f]); } return out; };
-  let got = look(ws), near = false;
+  let got = look(ws), near = false; const exact = got.length;
   if (got.length < 6 && ws.length > 1) { near = !got.length; const best = new Map(got.map(x => [x[1].code, x])); for (const w of ws) for (const [s, f] of look(ws.filter(x => x !== w))) if (!best.has(f.code)) best.set(f.code, [s + 1e6, f]); got = [...best.values()]; }
-  return { list: got.sort((a, b) => a[0] - b[0]).slice(0, max).map(x => x[1]), near };
+  return { list: got.sort((a, b) => a[0] - b[0]).slice(0, max).map(x => x[1]), near, exact };
+}
+/* The world list is far too long for the memory of a phone: it stays in files. A word gives a file of off/w/i with row numbers, and a row number gives a file of off/w/p. */
+const SHARDS = 512, BLOCK = 2048, keys = name => words(name).map(stem), CJK = /[\u3040-\u9fff\uac00-\ud7af]/, shard = w => { let h = 7; for (const c of w.slice(0, CJK.test(w[0]) ? 1 : 3)) h = (h * 31 + c.codePointAt(0)) % 1000003; return h % SHARDS; };
+const steps = (text, out) => { let at = 0; for (const x of text.split(" ")) out.add(at += parseInt(x, 36)); };
+/* read(path) gives the text of a file. Rows come in the order of most scanned, and those of the country `land` first. Words of one or two letters are only checked on the rows. */
+async function worldwide(read, query, land = "", max = 20) {
+  const ws = [...new Set(keys(query))], long = ws.filter(w => w.length > 2 || CJK.test(w)); if (!long.length) return [];
+  const lists = await Promise.all(long.map(async w => { const out = new Set(); for (const line of (await read(`i/${shard(w)}.txt`)).split("\n")) if (line.startsWith(w)) steps(line.slice(line.indexOf("\t") + 1), out); return out; }));
+  const near = new Set(); if (land) try { steps(await read(`c/${land}.txt`), near); } catch (_) {}   // a country with no list
+  lists.sort((a, b) => a.size - b.size); const ids = [...lists[0]].filter(i => lists.every(l => l.has(i))).sort((a, b) => near.has(b) - near.has(a) || a - b), out = [];
+  for (let i = 0; i < ids.length && i < 200 && out.length < max; i += max) {
+    const some = ids.slice(i, i + max), files = new Map(await Promise.all([...new Set(some.map(x => Math.floor(x / BLOCK)))].map(async n => [n, (await read(`p/${n}.tsv`)).split("\n")])));
+    for (const x of some) { const f = row1(files.get(Math.floor(x / BLOCK))[x % BLOCK]), k = keys(f.name); if (ws.every(w => k.some(y => y.startsWith(w)))) { if (near.has(x)) f.near = 1; out.push(f); } }
+    if (long.length === ws.length) break;
+  }
+  return out;
 }
 /* A UK id is text ("12-596"), a USDA id is a number. */
 const fromRow = r => ({ id: (typeof r[0] === "string" ? "uk:" : "usda:") + r[0], name: r[1], kcal: r[2], p: r[3], c: r[4], f: r[5], fib: r[6], por: r[7], porG: r[8], everyday: r[9], uk: typeof r[0] === "string", src: typeof r[0] === "string" ? "UK" : "USDA" });
@@ -122,5 +138,5 @@ function micros(rows, days, table, recipeOf) {
 }
 /* What 30 g of protein costs, the cheapest first. */
 const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
-globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, pack, branded, fromBrand: row1, fromRow, iso, addDays, ageOn };
+globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, fromBrand: row1, fromRow, iso, addDays, ageOn };
 })();

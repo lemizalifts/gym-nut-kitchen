@@ -104,7 +104,7 @@ function eatingNow(weights, food, today, rmr, guess0) {
 function next(p, now, kg, age, m) {
   const a = aim(p, kg, age, m.burn), up = m.pct < a.band[0] - .1, down = m.pct > a.band[1] + .1;
   const kcal = Math.max(a.floor, ten(Math.min(up ? now + STEP : now, Math.max(down ? now - STEP : now, a.kcal))));
-  return { hold: a.hold, floor: a.floor, fits: !up && !down, kcal: now >= a.floor && Math.abs(kcal - now) < 50 ? now : kcal };
+  return { hold: a.hold, floor: a.floor, fits: !up && !down, lowest: down && now < a.floor + 50, kcal: now >= a.floor && Math.abs(kcal - now) < 50 ? now : kcal };
 }
 
 /* "82,5", "180 lb", "12 st 7": in kilos. "178", "1.78 m", "5'11": in centimetres. */

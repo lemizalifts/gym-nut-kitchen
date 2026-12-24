@@ -1076,7 +1076,7 @@ const HOLD = {
   bmi: `<p>From your height and weight, the app sets no calorie plan for losing fat. You can still log your meals.</p><p style="margin-top:10px">If food or body weight worries you, <a href="https://www.beateatingdisorders.org.uk" target="_blank" rel="noopener noreferrer">Beat</a> can help.</p>`,
   age60: "From 60, eating less than you burn can cost muscle and bone. From your height and weight, the plan keeps you at your present weight."
 };
-const RESTS = "This week it holds your weight, because of the maintenance week or the race in your Training app.";
+const RESTS = "For now it holds your weight, because of Hold progress, a maintenance week or a race in your Training app.";
 const macros = a => `<div class="tiles three">${[["prot", "Protein"], ["carb", "Carbs"], ["fat", "Fat"]].map(([k, n]) => `<div><b>${fmt(a[k])} g</b><span>${n}</span></div>`).join("")}</div>`;
 const kcalSplit = (p, kcal) => { const a = aimOf(p); return Object.assign({}, a, a.split(kcal)); };
 const planTop = p => { const kcal = dayKcal(today()); return `<div class="big">${fmt(kcal)} <small>kcal a day</small></div>${macros(kcalSplit(p, kcal))}${kcal > planKcal() ? `<p style="margin-top:12px">${RESTS} After that it is ${fmt(planKcal())} kcal again.</p>` : ""}`; };

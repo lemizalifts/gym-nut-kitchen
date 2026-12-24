@@ -284,7 +284,8 @@ const VIEWS = {
     const xs = week(), p = plan(), a = p && planKcal() ? aimOf(p) : null, later = xs.filter(x => x.day > today()), days = new Set(later.map(x => x.day)).size, t = total(later);   // today can be half eaten, so the protein is worked out from the days after it
     return `${xs.length ? "" : `<p class="card">No meals are planned for the next 7 days. Plan a recipe, and the app adds up what to buy.</p>`}<div id="shopL"></div>
       <form class="card" id="shopF" novalidate><label for="own">Add your own<input class="in" id="own" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Milk" value="${esc(shopOwn)}"></label><p class="mut" id="shopSay" role="status" style="margin-top:8px"></p><div class="row"><button class="btn alt" type="button" id="send">Share</button><button class="btn">Add</button></div></form>
-      ${numbers() ? `<section class="card"><h2>Cheap protein</h2><p>Type what you pay for a food, and see which one gives 30 g of protein for the least money.</p>${a && days && t.p != null ? `<p class="mut" style="margin-top:8px">The meals planned after today give about ${fmt(Math.round(t.p / days))}${plus(t, "p")} g of protein a day. Your plan is ${fmt(a.prot)} g a day.</p>` : ""}<button class="btn full" type="button" data-act="prices" style="margin-top:12px">Compare prices</button></section>` : ""}`;
+      ${numbers() ? `<section class="card"><h2>Cheap protein</h2><p>Type what you pay for a food, and see which one gives 30 g of protein for the least money.</p>${a && days && t.p != null ? `<p class="mut" style="margin-top:8px">The meals planned after today give about ${fmt(Math.round(t.p / days))}${plus(t, "p")} g of protein a day. Your plan is ${fmt(a.prot)} g a day.</p>` : ""}<button class="btn full" type="button" data-act="prices" style="margin-top:12px">Compare prices</button></section>` : ""}
+      ${shopEnd()}`;
   },
   progress() {
     const end = addDays(today(), -7 * back), days = [6, 5, 4, 3, 2, 1, 0].map(n => addDays(end, -n)), full = eatenDays(), W = weights(), p = plan(), a = p && planKcal() ? aimOf(p) : null, D = days.map(d => ({ d, t: dayTotals(d).t, now: d === today(), full: d !== today() && full[d] != null }));
@@ -353,8 +354,8 @@ function results() {
   const wait = ukState === "loading" || world.busy, more = typed && !many && (ukState === "loading" || world.busy && !sure ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
   const us = usual(); $("usual").innerHTML = us.length ? `<h2 class="cap">Your usual ${us[0].wd ? dateOf(day).toLocaleDateString("en-GB", { weekday: "long" }) + " " : ""}${meal.toLowerCase()}</h2><div class="chp">${us.map((f, i) => { const n = inMeal(f); return `<button type="button" data-act="addnow" data-id="${esc(f.id)}" data-n="u" style="--sc:var(--c${i % 4})" aria-label="Add ${esc(f.name)}${n ? `, ${n} in ${meal}` : ""}"><i>${n || "+"}</i><span>${esc(f.name)}</span>${numbers() ? `<small>${whole(forGrams(f, startG(f)).kcal)} kcal</small>` : ""}</button>`; }).join("")}</div>` : "";
   $("usual").parentNode.classList.toggle("find", !!typed);
-  el.innerHTML = `${typed ? askCard(ask, ask?.list.length) : `<h2 class="cap">Eaten lately</h2>`}${list.length + online.length ? `<div class="bx foodl">${colHead("Food and serving", "<u></u>")}${list.concat(online).map(foodRow).join("")}${list.concat(online).some(f => f.src === Brand.SRC) ? `<p class="mut cr">Brand data: ${Brand.SRC}</p>` : ""}</div>` : many ? "" : `<p>${!generic ? "Loading the food list…" : typed ? wait ? "" : `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
-    ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && !many && !sure && !wait && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
+  el.innerHTML = `${typed ? askCard(ask, ask?.list.length) : `<h2 class="cap">Eaten lately</h2>`}${list.length + online.length ? `<div class="bx foodl">${colHead("Food and serving", "<u></u>")}${list.concat(online).map(foodRow).join("")}${list.concat(online).some(f => f.src === Brand.SRC) ? `<p class="mut cr">Brand data: ${Brand.SRC}</p>` : ""}</div>` : many || typed && generic && (wait || line.q !== typed) ? "" : `<p class="card">${!generic ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
+    ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && line.q === typed && !many && !sure && !wait && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
   focusOn(had);
 }
@@ -678,21 +679,21 @@ function quick(x) {
 }
 /* ---- barcode ---- */
 let stopScan = null;
-function scan() {
+function scan(done) {
   open(`${head("Scan a barcode")}<div class="cam" id="cam"><video id="vid" playsinline muted aria-label="Camera picture"></video></div><p class="mut" id="camSay" role="status" style="margin-top:8px">Hold the barcode in the green box.</p>
     <form id="f" novalidate><label for="code" style="margin-top:14px">Or type the number under the barcode<input class="in" id="code" inputmode="numeric" autocomplete="off"></label><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn">Find</button></div></form>`);
-  $("f").onsubmit = e => { e.preventDefault(); const c = Brand.codeOf($("code").value); if (c) lookUp(c); else { $("fErr").textContent = "That is not a barcode number. Check each digit."; $("code").focus(); } };
-  stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); lookUp(c, { at: $("cam").getBoundingClientRect(), t: Date.now() }); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
+  $("f").onsubmit = e => { e.preventDefault(); const c = Brand.codeOf($("code").value); if (c) lookUp(c, null, done); else { $("fErr").textContent = "That is not a barcode number. Check each digit."; $("code").focus(); } };
+  stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); lookUp(c, { at: $("cam").getBoundingClientRect(), t: Date.now() }, done); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
 }
-async function lookUp(code, cam) {
-  const show = f => { amount(f); if (cam && Date.now() - cam.t < 2500) Fx.bars(cam.at, $("dlg")); };
+async function lookUp(code, cam, done) {
+  const show = f => { if (done) return done(f); amount(f); if (cam && Date.now() - cam.t < 2500) Fx.bars(cam.at, $("dlg")); };
   stopScan?.(); stopScan = null; const mine = own().find(f => f.code === code) || ukByCode(code); if (mine) return show(mine);
   open(`${head("Barcode " + code)}<p role="status">Looking for this product…</p>`); const here = $("dlg").firstElementChild;
   let food = null, why = "This product is not in Open Food Facts yet."; try { food = await Brand.byCode(code); } catch (e) { food = await worldByCode(code); why = e.code === "offline" ? "No signal, so the app cannot look for this product." : "Open Food Facts is busy."; }
   if (!here.isConnected || !$("dlg").open) return;   // the person closed the window
   if (food) return show(food);
-  open(`${head("Barcode " + code)}<p>${why} Copy the label once, and the app knows it the next time you scan it.</p><div class="row"><button class="btn alt" type="button" data-act="scan">Scan again</button><button class="btn" type="button" id="own">Copy the label</button></div>`);
-  $("own").onclick = () => editFood(null, { code });
+  open(`${head("Barcode " + code)}<p>${why} Copy the label once, and the app knows it the next time you scan it.</p><div class="row"><button class="btn alt" type="button" id="again">Scan again</button>${done ? "" : `<button class="btn" type="button" id="own">Copy the label</button>`}</div>`);
+  $("again").onclick = () => scan(done); if (!done) $("own").onclick = () => editFood(null, { code });
 }
 // An entry keeps its own values, so a later change to a food does not change past days. Per 100 g is worked back from them.
 const perHundred = x => Object.assign({ id: x.food, name: x.name, src: x.src }, Object.fromEntries(Food.NUTS.map(k => [k, x[k] == null ? null : x[k] * 100 / x.g])));
@@ -1070,14 +1071,31 @@ function areaOf({ key, name }) {
   if (has("apple|banana|orange|lemon|lime|blueberr|strawberr|raspberr|grape|pear|peach|plum|mango|melon|kiwi|avocado|tomato|onion|garlic|carrot|potato|pepper|broccoli|spinach|kale|lettuce|salad|cucumber|courgette|aubergine|mushroom|cabbage|cauliflower|celery|leek|parsnip|pea|sweetcorn|green bean|asparagus|beetroot|ginger|herb|basil|coriander|parsley")) return 0;
   return 3;
 }
+/* What British farms have in each month, from the seasonal guide of the British Dietetic Association. Other countries need their own list, so they see none. */
+const SEASON = ["Leeks,Parsnips,Kale,Pears,Brussels sprouts,Swede,Celeriac,Cabbage", "Purple sprouting broccoli,Leeks,Kale,Pears,Parsnips,Brussels sprouts,Cabbage,Swede", "Purple sprouting broccoli,Rhubarb,Leeks,Spring greens,Spring onions,Radishes,Watercress,Carrots", "Rhubarb,Spinach,New potatoes,Spring greens,Radishes,Rocket,Watercress,Kale", "Asparagus,Strawberries,New potatoes,Peas,Spinach,Lettuce,Radishes,Rhubarb", "Strawberries,Asparagus,Broad beans,Cherries,Peas,Courgettes,Raspberries,Cucumber", "Raspberries,Blueberries,Courgettes,Tomatoes,Broad beans,French beans,Cherries,New potatoes", "Tomatoes,Sweetcorn,Plums,Runner beans,Blackberries,Courgettes,Aubergine,Peppers", "Blackberries,Plums,Sweetcorn,Butternut squash,Pears,Runner beans,Tomatoes,Leeks", "Apples,Pumpkin,Pears,Butternut squash,Beetroot,Sweetcorn,Kale,Leeks", "Parsnips,Apples,Brussels sprouts,Pumpkin,Cranberries,Leeks,Celeriac,Kale", "Leeks,Parsnips,Kale,Pears,Brussels sprouts,Red cabbage,Swede,Cranberries"].map(x => x.split(",")), IN_SEASON = new Set(SEASON.flat());
+const british = () => /^(Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)|GB|UTC|Etc\/.*)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+const shopEnd = () => (british() ? `<section aria-label="In season now"><h2 class="cap">In season now <small>British ${dateOf(today()).toLocaleDateString("en-GB", { month: "long" })}</small></h2><div class="chp" id="sea">${SEASON[dateOf(today()).getMonth()].map((x, i) => `<button type="button" data-sea="${x}" aria-pressed="false" style="--sc:var(--c${i % 4})"><i></i><span>${x}</span></button>`).join("")}</div></section>` : "") + (numbers() ? `<button class="btn alt full" type="button" data-act="compare" style="margin-top:18px">Compare two foods</button>` : "");
+/* Two foods side by side, per 100 g. The app names no winner. */
+const LINES = [["kcal", "Calories", ""], ["p", "Protein", " g"], ["c", "Carbs", " g"], ["f", "Fat", " g"], ["fib", "Fibre", " g"]];
+const alike = (a, b, k) => a == null || b == null ? a == b : Math.abs(a - b) < (k === "kcal" ? Math.max(5, Math.max(a, b) * .03) : .5);
+async function compare(F = [null, null], all = false) {
+  const at = F.findIndex(x => !x), put = f => compare(F.map((x, i) => i === at ? f : x));
+  if (at > -1) { await pickFood(at || F[1] ? "Now the other food" : "Compare two foods", at || F[1] ? "Next to " + esc((F[0] || F[1]).name) : "Hold two packets in the shop and scan both, or search.", t => t ? findAll(t, 12).list : recent().slice(0, 6), put, `<div class="row"><button class="btn" type="button" id="cmpScan">Scan the barcode</button></div>`); $("cmpScan").onclick = () => scan(put); return; }
+  const same = LINES.filter(([k]) => alike(F[0][k], F[1][k], k)), show = all ? LINES : LINES.filter(x => !same.includes(x)), cell = (f, k, u) => `<b>${f[k] == null ? "–" : fmt(Math.round(f[k] * 10) / 10) + u}</b>`;
+  open(`${head("Two foods")}<p class="mut">Per 100 g. Tap a name to change that food.</p><div class="bx cp"><div class="cph"><span></span>${F.map((f, i) => `<button type="button" data-side="${i}">${esc(f.name)}</button>`).join("")}</div>${show.map(([k, n, u]) => `<div class="${same.some(x => x[0] === k) ? "same" : ""}"><span>${n}</span>${cell(F[0], k, u)}${cell(F[1], k, u)}</div>`).join("") || `<p>These two are nearly the same in each line.</p>`}</div>${same.length ? `<button class="btn alt full" type="button" id="cmpAll" style="margin-top:14px">${all ? "Only the differences" : "Show all lines"}</button>` : ""}`);
+  if ($("cmpAll")) $("cmpAll").onclick = () => compare(F, !all);
+  $("dlg").querySelectorAll("[data-side]").forEach(b => { b.onclick = () => compare(F.map((x, i) => i === +b.dataset.side ? null : x)); });
+}
 function shopPage() {
   const bag = readBag(), save = () => Store.set("shop", bag), xs = week(), recipeOf = id => { const r = Store.find("meals", id); return r && !r.gone ? r : null; };
   let list = []; const grams = g => g >= 1000 ? fmt(Math.round(g / 10) / 100) + " kg" : fmt(g) + " g";
   const draw = () => { const had = nameOf(document.activeElement), was = Object.fromEntries([...$("shopL").querySelectorAll("label")].map(x => [x.dataset.k, x.getBoundingClientRect().top])); list = Food.toBuy(xs, recipeOf, bag.got);
-    const all = [...list.map((x, i) => ({ k: x.key, id: "b" + i, at: `data-i="${i}"`, name: x.name, w: grams(x.g), has: x.has, area: areaOf(x) })), ...bag.own.map((x, i) => ({ k: "o" + x.name, id: "o" + i, at: `data-o="${i}"`, name: x.name, w: "", has: !!x.day, area: 4, rm: i }))], got = all.filter(x => x.has).length;
+    const all = [...list.map((x, i) => ({ k: x.key, id: "b" + i, at: `data-i="${i}"`, name: x.name, w: grams(x.g), has: x.has, area: areaOf(x) })), ...bag.own.map((x, i) => ({ k: "o" + x.name, id: "o" + i, at: `data-o="${i}"`, name: x.name, w: "", has: !!x.day, area: IN_SEASON.has(x.name) ? 0 : 4, rm: i }))], got = all.filter(x => x.has).length;
     $("shopL").innerHTML = `${all.length ? `<section class="card" aria-label="In the bag"><div class="bag"><span>${got} of ${all.length} in the bag</span><span class="pgr"><i style="width:${got / all.length * 100}%"></i></span></div>${xs.length ? `<p class="mut">For planned meals to ${esc(dayName(addDays(today(), 6)))}. Weights as in the recipe.</p>` : ""}</section>` : ""}${AREAS.map((name, j) => { const ys = all.filter(x => x.area === j).sort((x, y) => x.has - y.has), left = ys.filter(x => !x.has).length; return ys.length ? `<section class="gp" style="--sc:var(--c${AREA_C[j]})"><h2 class="hd">${name}<small>${left ? left + " to buy" : "Done"}</small></h2>${ys.map(x => `<div class="tk"><label class="tick" data-k="${esc(x.k)}"><input type="checkbox" id="${x.id}" ${x.at} ${x.has ? "checked" : ""}><span>${esc(x.name)}</span><b>${x.w}</b></label>${x.rm == null ? "" : `<button class="sq" type="button" data-rm="${x.rm}" aria-label="Remove ${esc(x.name)}">×</button>`}</div>`).join("")}</section>` : ""; }).join("")}`; focusOn(had);
-    if (!reduceMotion()) for (const x of $("shopL").querySelectorAll("label")) { const d = was[x.dataset.k] - x.getBoundingClientRect().top; if (d) x.parentNode.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }); } };
+    if (!reduceMotion()) for (const x of $("shopL").querySelectorAll("label")) { const d = was[x.dataset.k] - x.getBoundingClientRect().top; if (d) x.parentNode.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+    for (const b of $("sea")?.children || []) { const on = bag.own.some(x => x.name === b.dataset.sea && !x.day); b.setAttribute("aria-pressed", on); b.firstElementChild.textContent = on ? "✓" : "+"; } };
   draw();
+  if ($("sea")) $("sea").onclick = e => { const name = e.target.closest("[data-sea]")?.dataset.sea; if (!name) return; const i = bag.own.findIndex(x => x.name === name); if (i > -1 && !bag.own[i].day) bag.own.splice(i, 1); else if (i > -1) bag.own[i].day = ""; else bag.own.push({ name, day: "" }); save(); draw(); };
   $("shopL").onchange = e => { const { i, o } = e.target.dataset, on = e.target.checked; if (i != null) { const k = list[i].key; if (on) bag.got[k] = Food.tickOff(xs, recipeOf, bag.got[k], today()); else delete bag.got[k]; } else bag.own[o].day = on ? today() : ""; save(); draw(); };
   $("shopL").onclick = e => { const b = e.target.closest("[data-rm]"); if (b) { bag.own.splice(+b.dataset.rm, 1); save(); draw(); $("own").focus(); } };
   $("own").oninput = () => { shopOwn = $("own").value; };
@@ -1202,6 +1220,7 @@ const ACT = {
     q = $("q").value = line.rows.filter(r => !rowOk(r)).map(r => r.text).join(", "); line = { q: "", rows: [] };
     addAll(ok.map(r => { const f = keepFood(r.food); return { name: f.name, src: f.src, food: f.id, g: r.g, ...forGrams(f, r.g) }; }), meal, day); results();
   },
+  compare() { compare(); },
   add(b) { newDay(); meal = b.dataset.meal; q = ""; location.hash = "#food"; },
   meal(b) { meal = b.dataset.meal; render(true); },
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },

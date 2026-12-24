@@ -9,6 +9,7 @@ globalThis.KITCHEN = {
   // What is new, newest first: version, day, what changed for the person.
   notes: [
     ["0.16.0", "2026-12-24", ["In season now, at the end of Shop: tap a food and it goes on your list.", "Compare two foods: scan or search both, and see only the lines that differ, per 100 g."]],
+    ["0.15.1", "2026-12-24", ["With larger text, food names have their own line and no number covers them.", "No text is smaller than 12 px, and boxes and buttons line up on all screens.", "On a computer, the plus menu no longer breaks the page behind it.", "The Open Food Facts credit is one line under the food list."]],
     ["0.15.0", "2026-12-24", ["Type a whole meal in the search box, such as 2 eggs, toast, coffee with milk. Check the rows, then add all of them with one tap.", "A wide search asks one question back. For chicken: which part, then raw or cooked."]],
     ["0.14.1", "2026-12-24", ["When Hold progress is on in the Training app, the plan here also stays at the calories that hold your weight."]],
     ["0.14.0", "2026-12-24", ["Fridge, on Meals: open a recipe and tap I cooked this. You see how many portions are left and until when to eat them.", "Build a meal from a main, a side and an extra. The foods are your own from the last 60 days.", "Change the amounts of a meal with sliders: one food goes up, the others go down, and the calories stay the same."]],

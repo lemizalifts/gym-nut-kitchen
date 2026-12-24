@@ -213,12 +213,12 @@ for (const e of ["pointerup", "pointercancel"]) document.addEventListener(e, () 
 const ukByCode = code => { for (const p of ukParts) { const r = p.rows.find(x => x.startsWith(code + "\t")); if (r) return Food.fromBrand(r); } return null; };
 async function worldByCode(code) { if (worldPart === 1) for (let i = 0; i < CFG.brandBlocks; i++) { const t = "\n" + await brandBox.get(`w/p/${i}.tsv`), at = t.indexOf(`\n${code}\t`); if (at > -1) return Food.fromBrand(t.slice(at + 1).split("\n", 1)[0]); } return null; }
 /* One list: the person's own foods, then the best plain foods, then brands, then the other plain foods. */
-function findAll(text, max = 60) {
-  if (world.q !== text) askWorld(text);
-  const mine = own(), plain = search(mine.concat(generic || []), text), saved = new Map(mine.map(f => [f.code, f])), uk = Food.branded(ukParts, text), top = plain.filter((f, i) => f.own || i < 6);
-  ukShown = uk.list.filter(f => !saved.has(f.code)); const had = new Set(top.map(f => f.id)), other = world.q === text ? world.list : [], brand = [...other.filter(f => f.near), ...uk.list.slice(0, uk.exact), ...other, ...uk.list.slice(uk.exact)].map(f => saved.get(f.code) || f).filter(f => !had.has(f.id) && had.add(f.id));
+function findAll(text, max = 60, wide = true) {
+  if (wide && world.q !== text) askWorld(text);
+  const mine = own(), plain = search(mine.concat(generic || []), text), saved = new Map(mine.map(f => [f.code, f])), uk = Food.branded(ukParts, text, Math.max(40, max)), top = plain.filter((f, i) => f.own || i < 6);
+  ukShown = uk.list.filter(f => !saved.has(f.code)); const had = new Set(top.map(f => f.id)), other = world.q === text ? world.list : [], brand = [...other.filter(f => f.near), ...uk.list.slice(0, uk.exact), ...other, ...uk.list.slice(uk.exact)].map(f => saved.get(f.code) || f).filter(f => !had.has(f.id) && had.add(f.id)), first = 40 + other.length;
   ukShown = ukShown.concat(other);
-  return { list: top.concat(brand, plain.filter(f => !had.has(f.id))).slice(0, max), sure: uk.exact + other.length > 0 };
+  return { list: top.concat(brand.slice(0, first), plain.filter(f => !had.has(f.id)), brand.slice(first)).slice(0, max), sure: uk.exact + other.length > 0 };
 }
 let brands = { q: "", list: [], say: "" };
 async function findBrands() {
@@ -265,7 +265,7 @@ const VIEWS = {
   },
   food() {
     return `<div class="chips four" role="group" aria-label="Add to">${MEALS.map((m, i) => `<button type="button" data-act="meal" data-meal="${m}" aria-pressed="${m === meal}">${MEAL_I[i]}${m}</button>`).join("")}</div>${day === today() ? "" : `<p class="mut" style="margin:-2px 0 8px">Adding to ${esc(dayName(day))}.</p>`}
-      <div class="foods"><section id="usual"></section><section id="res"></section></div>
+      <section id="line"></section><div class="foods"><section id="usual"></section><section id="res"></section></div>
       <div id="tools" class="grid"><button class="btn alt" type="button" data-act="hand">Use your hand</button><button class="btn alt" type="button" data-act="bowl">Bowl on a scale</button>${numbers() ? `<button class="btn alt" type="button" data-act="quick">Quick add</button>` : ""}<button class="btn alt" type="button" data-act="unnamed">Name it later</button></div>`;
   },
   meals() {
@@ -330,16 +330,30 @@ function usual() {
   return [...n].filter(([, y]) => y.n > 1).map(([id, y]) => [id, Object.assign(y, { wd: y.days.size > 1 ? y.days.size : 0 })]).sort((a, b) => b[1].wd - a[1].wd || b[1].n - a[1].n || b[1].at - a[1].at).slice(0, 8).map(([id, y]) => { const f = all.find(z => z.id === id) || (generic || []).find(z => z.id === id); return f && Object.assign({}, f, { lastG: y.g, wd: y.wd }); }).filter(Boolean);
 }
 const startG = f => f.lastG || f.porG || Food.units(f)[0]?.g || 100, inMeal = f => onDay(day).filter(x => x.meal === meal && x.food === f.id).length;
+/* A meal typed in one line. A row that the person changed (mine) stays when more is typed. */
+let line = { q: "", rows: [] }, lineWait = 0, asked = "", picked = [];
+const rowOk = r => r.food && r.g > 0 && r.g <= 5000, rowKcal = r => numbers() && rowOk(r) ? whole(forGrams(r.food, r.g).kcal) : "";
+function readLine() {
+  const text = q.trim(); if (route !== "food" || !generic) return; if (down) { lineWait = setTimeout(readLine, 200); return; }
+  const rows = Food.meal(text, t => findAll(t, 12, false).list).map(r => line.rows.find(x => x.mine && x.text === r.text) || r);
+  line = { q: text, parts: ukParts.length, rows: rows.length > 1 && rows.some(r => r.food) || rows[0]?.food && (rows[0].mine || rows[0].g && !rows[0].guess) ? rows : [] }; results();
+}
+const lineBtn = () => { const xs = line.rows, ok = xs.filter(rowOk); return `Add ${ok.length < xs.length ? ok.length + " of " : ""}${xs.length} food${xs.length === 1 ? "" : "s"}${numbers() && ok.length ? `, ${whole(ok.reduce((n, r) => n + forGrams(r.food, r.g).kcal, 0))} kcal` : ""}`; };
+const lineCard = () => !line.rows.length ? "" : `<h2 class="cap">Your meal in one line</h2><div class="bx">${line.rows.map((r, i) => `<div class="lr"><button type="button" class="item" data-act="linepick" data-n="${i}"><span><b>${esc(r.food ? r.food.name : r.name || r.text)}</b><span>${r.food ? `"${esc(r.text)}"${r.guess ? " · check the amount" : ""}` : "Not found. Tap to choose."}</span></span></button><label><input class="in" id="lg${i}" data-lg="${i}" inputmode="decimal" autocomplete="off" value="${r.g ?? ""}" aria-label="Grams of ${esc(r.food ? r.food.name : r.text)}"> g</label><b class="n">${rowKcal(r)}</b></div>`).join("")}</div><button class="btn full" type="button" id="lineAdd" data-act="lineadd">${lineBtn()}</button>`;
+const askCard = (a, n) => !a || !a.ask && !picked.length ? "" : `<div class="ask"><b>${n < 150 ? whole(n) : whole(Math.floor(n / 100) * 100) + "+"} food${n === 1 ? "" : "s"}.</b> ${a.ask ? a.ask.q : ""}<div>${picked.map(x => [x, true]).concat(a.ask ? a.ask.options.map(o => [o.label, false]) : []).map(([x, on]) => `<button type="button" data-act="askpick" data-n="${x}" aria-pressed="${on}">${x}</button>`).join("")}</div></div>`;
 function results() {
   const el = $("res"); if (!el) return; const had = nameOf(document.activeElement), typed = q.trim();
   $("tools").hidden = !!typed; $("top").classList.toggle("typing", !!typed); if (typed && ukState === "failed") loadBrands();
   if (!typed) world = { q: "", list: [] };
-  const { list, sure } = typed ? findAll(typed) : { list: recent() }, ids = new Set(list.map(f => f.code)), online = brands.q === typed ? brands.list.filter(f => !own().some(o => o.code === f.code) && !ids.has(f.code)) : [];
-  const wait = ukState === "loading" || world.busy, more = typed && (ukState === "loading" || world.busy && !sure ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
+  if (asked !== typed) { asked = typed; picked = []; }
+  clearTimeout(lineWait); if (!typed) line = { q: "", rows: [] }; else if (line.q !== typed || line.parts !== ukParts.length) lineWait = setTimeout(readLine, 350);
+  const many = line.rows.length > 1; if (!document.activeElement?.dataset.lg || !line.rows.length) $("line").innerHTML = lineCard();
+  const still = typed && line.q === typed && !line.rows.length, { list: all, sure } = typed ? findAll(typed, still ? 1e4 : 60) : { list: recent() }, ask = still ? Food.ask(all, typed, picked) : null, list = (ask ? ask.list : all).slice(0, 60), ids = new Set(list.map(f => f.code)), online = brands.q === typed && !picked.length ? brands.list.filter(f => !own().some(o => o.code === f.code) && !ids.has(f.code)) : [];
+  const wait = ukState === "loading" || world.busy, more = typed && !many && (ukState === "loading" || world.busy && !sure ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
   const us = usual(); $("usual").innerHTML = us.length ? `<h2 class="cap">Your usual ${us[0].wd ? dateOf(day).toLocaleDateString("en-GB", { weekday: "long" }) + " " : ""}${meal.toLowerCase()}</h2><div class="chp">${us.map((f, i) => { const n = inMeal(f); return `<button type="button" data-act="addnow" data-id="${esc(f.id)}" data-n="u" style="--sc:var(--c${i % 4})" aria-label="Add ${esc(f.name)}${n ? `, ${n} in ${meal}` : ""}"><i>${n || "+"}</i><span>${esc(f.name)}</span>${numbers() ? `<small>${whole(forGrams(f, startG(f)).kcal)} kcal</small>` : ""}</button>`; }).join("")}</div>` : "";
   $("usual").parentNode.classList.toggle("find", !!typed);
-  el.innerHTML = `${typed ? "" : `<h2 class="cap">Eaten lately</h2>`}${list.length + online.length ? `<div class="bx foodl">${colHead("Food and serving", "<u></u>")}${list.concat(online).map(foodRow).join("")}</div>` : `<p>${!generic ? "Loading the food list…" : typed ? wait ? "" : `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
-    ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && !sure && !wait && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
+  el.innerHTML = `${typed ? askCard(ask, ask?.list.length) : `<h2 class="cap">Eaten lately</h2>`}${list.length + online.length ? `<div class="bx foodl">${colHead("Food and serving", "<u></u>")}${list.concat(online).map(foodRow).join("")}</div>` : many ? "" : `<p>${!generic ? "Loading the food list…" : typed ? wait ? "" : `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
+    ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && !many && !sure && !wait && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
   focusOn(had);
 }
@@ -482,7 +496,7 @@ const COG = `<span class="avcog" aria-hidden="true"><svg viewBox="0 0 24 24" wid
 const ME_BTN = `<a class="av" href="#me" aria-label="Me and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>${COG}</a>`;
 const SCAN = `<button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M8 8v8M12 8v8M16 8v8"/></svg></button>`;
 const LINE = {
-  food: SCAN + `<input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search food and brands">`,
+  food: SCAN + `<input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search or type a meal">`,
   me: `<input class="in" id="meQ" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-label="Search settings" placeholder="Search settings">`
 };
 const FIND = SCAN + `<button type="button" class="in sr" data-act="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>Search food</button>`;
@@ -1177,6 +1191,16 @@ const ACT = {
   weeks(b) { back = Math.max(0, back + +b.dataset.n); render(true); }, mealtab(b) { mealTab = +b.dataset.n; render(true); },
   usualadd() { const d = today(), xs = usualBreakfast(); if (day === d && xs.length && !onDay(d).some(x => x.meal === MEALS[0])) addAll(xs, MEALS[0], d); },
   addnow(b) { const f = usual().concat(recent()).find(x => x.id === b.dataset.id && (b.dataset.n || !q.trim())) || findFood(b.dataset.id); if (f) { newDay(); logFood(f, startG(f), meal, day, b.getBoundingClientRect()); } },
+  askpick(b) { const x = b.dataset.n; picked = picked.includes(x) ? picked.filter(y => y !== x) : picked.concat(x); results(); },
+  linepick(b) {
+    const r = line.rows[+b.dataset.n];
+    pickFood("Which food?", `"${esc(r.text)}"`, t => t ? findAll(t, 12).list : r.list, f => { if (!r.mine) Object.assign(r, (({ g, guess }) => ({ g, guess }))(Food.meal(r.text, () => [f])[0])); Object.assign(r, { food: f, mine: true }); close(); }, "");
+  },
+  lineadd() {
+    if (line.q !== q.trim()) return readLine(); const ok = line.rows.filter(rowOk); if (!ok.length) return toast("Type the grams first."); newDay();
+    q = $("q").value = line.rows.filter(r => !rowOk(r)).map(r => r.text).join(", "); line = { q: "", rows: [] };
+    addAll(ok.map(r => { const f = keepFood(r.food); return { name: f.name, src: f.src, food: f.id, g: r.g, ...forGrams(f, r.g) }; }), meal, day); results();
+  },
   add(b) { newDay(); meal = b.dataset.meal; q = ""; location.hash = "#food"; },
   meal(b) { meal = b.dataset.meal; render(true); },
   pick(b) { const f = recent().find(x => x.id === b.dataset.id && !q.trim()) || findFood(b.dataset.id); if (f) amount(f); },
@@ -1211,7 +1235,7 @@ const ACT = {
   signout() { const n = Store.queue().length; if (confirm(n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?")) Store.signOut(); }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!e.target.closest(".nt")) shutNotes(); if (b) ACT[b.dataset.act](b); });
-document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } if (e.target.id === "meQ") { meQ = e.target.value; meFilter(); scrollTo(0, 0); } });
+document.addEventListener("input", e => { if (e.target.dataset.lg) { const r = line.rows[+e.target.dataset.lg]; Object.assign(r, { g: numIn(e.target.value) || null, mine: true, guess: false }); e.target.closest(".lr").querySelector(".n").textContent = rowKcal(r); $("lineAdd").textContent = lineBtn(); } if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } if (e.target.id === "meQ") { meQ = e.target.value; meFilter(); scrollTo(0, 0); } });
 document.addEventListener("change", e => {
   if (e.target.id === "numbers") { Store.set("numbers", e.target.checked); render(true); }
   if (e.target.id === "part") Store.put("log", { id: "part-" + day, day, meal: PART, name: PART, g: 1, gone: !e.target.checked });

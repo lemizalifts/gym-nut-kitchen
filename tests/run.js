@@ -65,6 +65,27 @@ function barcodeVideo(code, file) {
 const BEANS = { code: "5000157024671", product_name: "Beanz", brands: "Heinz,Kraft", serving_quantity: 200, serving_quantity_unit: "g", nutriments: { "energy-kcal_100g": 81, proteins_100g: 4.8, carbohydrates_100g: 12.6, fat_100g: .2, fiber_100g: 3.9 } };
 const GYM = [[{"goal":"lose"},90,32,2390,160,66,289],[{"goal":"lose","sex":"f","cm":165,"days":3,"act":"desk"},70,45,1520,126,42,160],[{"goal":"gain","level":"new"},72,22,2910,115,97,394],[{"goal":"gain","level":"adv","days":6,"mins":90,"act":"hard"},85,28,4010,170,134,531],[{"goal":"stay","sex":"x","days":2},65,50,2100,117,70,251],[{"goal":"recomp","level":"new"},95,30,2400,143,67,306],[{"goal":"recomp","level":"adv"},120,40,2940,178,82,373],[{"goal":"recomp","level":"new","sex":"f","cm":168},60,25,1870,96,52,255],[{"goal":"lose","level":"adv"},95,65,2250,178,63,243],[{"goal":"lose","level":"new"},150,35,3060,143,85,431],[{"goal":"recomp","level":"new","cm":185,"act":"desk","days":6,"mins":90},110,30,2470,151,69,311],[{"goal":"recomp","level":"int","cm":185,"act":"desk","days":6,"mins":90},110,30,2760,169,77,348],[{"goal":"recomp","level":"adv","cm":185,"act":"desk","days":6,"mins":90},110,30,2910,188,81,357]];
 const TESTS = {
+  async oneLine() {
+    const list = [["Egg, boiled"], ["Toast, white"], ["Coffee, infusion, average, with whole milk"], ["Whole milk"], ["Banana"], ["Honey"], ["Cheddar cheese"], ["Ham"], ["Baked beans in tomato sauce"], ["Almonds"], ["Beef mince, 5% fat, raw"], ["Basmati rice, cooked"], ["Pie, chicken and mushroom"], ["White bread"], ["Butter, salted"]].map(([name], i) => ({ id: i, name, uk: true }));
+    const find = t => Food.search(list, t), said = l => Food.meal(l, find).map(r => `${r.food?.name.split(",")[0]} ${r.g}${r.guess ? "?" : ""}`).join(" | "), is = (l, want) => check(`"${l}"`, said(l) === want, said(l));
+    is("2 eggs, toast, coffee with milk", "Egg 100 | Toast 34? | Coffee 100?");
+    is("a banana & two slices of toast + 2 tbsp honey", "Banana 118 | Toast 68 | Honey 42");
+    is("1 1/2 slices white bread, 2 x 40g cheddar, 1,200 g rice,½ banana", "White bread 60 | Cheddar cheese 80 | Basmati rice 1200 | Banana 59");
+    is("2 large eggs on toast with 10g butter", "Egg 120 | Toast 34? | Butter 10");
+    is("beans on toast", "Baked beans in tomato sauce 100? | Toast 34?");
+    is("beef mince 5% fat 125g, 0.25kg rice, banana x2", "Beef mince 125 | Basmati rice 250 | Banana 236");
+    is("ham and cheese", "Ham 15? | Cheddar cheese 100?"); is("chicken and mushroom pie", "Pie 100?"); is("ham and cheese sandwich", "undefined null?");
+    is("7 almonds, xyzzy", "Almonds null? | undefined null?"); is(" ,, and ,", "");
+    is("one and a half bananas, 1 ½ banana, a quarter of a banana", "Banana 177 | Banana 177 | Banana 29.5"); is("5 fl oz whole milk; 1 lb 4 oz rice", "Whole milk 142 | Basmati rice 567"); is("- 2 eggs\n1. “3 bananas”", "Egg 100 | Banana 354"); is("2 eggs 3 toast", "Egg 100 | Toast 102");
+    is("toast with banana and 2 tbsp honey", "Toast 34? | Banana 118? | Honey 42");
+    is("a few eggs, 1/0 banana, 5 honey", "Egg 50? | undefined null? | Honey null?");
+    const long = Date.now(); Food.meal("egg and ".repeat(700), find); check("a very long line is fast", Date.now() - long < 1000);
+    list.push({ id: "me", name: "Banana and honey porridge", own: true, lastG: 310 }); is("banana and honey porridge", "Banana and honey porridge 310?");
+    const many = ["raw", "grilled", "roasted"].flatMap(how => ["breast", "thigh", "wing"].flatMap(cut => ["skin", "no skin"].map(s => ({ name: `Chicken, ${cut}, ${s}, ${how}` })))), first = Food.ask(many, "chicken"), then = Food.ask(many.concat(many), "chicken", ["Breast"]), last = Food.ask(many, "chicken", ["Breast", "Cooked"]);
+    check("a wide search asks for the part first", first.ask.q === "Which part?" && first.ask.options.map(o => o.label + o.n).join() === "Breast6,Thigh6,Wing6" && first.list.length === 18, first.ask);
+    check("few foods left: no question", then.ask === null && then.list.length === 12); check("the answers narrow the list, raw is not cooked", last.list.length === 4 && last.list.every(f => /breast.*(grilled|roasted)/.test(f.name)));
+    check("then raw or cooked", Food.ask(many.concat(many, many), "chicken", ["Breast"]).ask?.q === "Raw or cooked?"); check("no question when the answers hold few of the foods", Food.ask([...many.slice(0, 2), ...many.slice(6, 8), ...Array(60).fill({ name: "Chicken soup" })], "chicken").ask === null && first.ask.rest === 0); check("a food with no question", Food.ask(many, "banana").ask === null);
+  },
   async counted(b) {
     require("../food.js"); const ones = f => Food.units(f).map(u => `${u.one} ${u.g}`).join(", "), brand = o => Object.assign({ code: "1", kcal: 230, p: 9, c: 42, f: 2 }, o);
     check("plain bread, toast and eggs have units", ones({ name: "White bread" }) === "medium slice 40, thick slice 47" && ones({ name: "Toast, white" }) === "medium slice 34, thick slice 40" && ones({ name: "Egg, boiled" }) === "medium egg 50, large egg 60");
@@ -823,6 +844,20 @@ const fat = () => P.evaluate(() => JSON.parse(Store.find("plans", "more")?.goal 
     await P.locator("[data-i='0'][type=range]").fill("300"); check("at the end of the others it stops, so the total still stays", Math.abs(await kcal() - T) <= 3, [await g(), await kcal()]); await P.click("#lock"); const g2 = await g(); await P.locator("[data-i='0'][type=range]").fill("50"); check("unlocked, it moves alone", (await g()).slice(1).join() === g2.slice(1).join() && await kcal() < T);
     await P.click("#f .btn"); await a.idle(); check("the meal is in the log", rowsOf(s).some(x => x[1] === "2026-12-23" && x[2] === "Dinner" && x[3] === "My salmon" && x[4] === 50 && x[5] === 100), rowsOf(s)); check("no page errors", !a.errs.length, a.errs);
     const t = await phone(b, sheet(), { hash: "#meals", dob: "2010-01-01" }); await t.page.click("[data-act=build]"); await t.page.waitForSelector(".sw5"); check("under 18 there are no sliders and no numbers", await t.page.locator("#desk").count() === 0 && !/kcal/.test(await t.page.innerText("#dlg")));
+  },
+  async searchLine(b) {
+    const s = sheet(), a = await phone(b, s, { hash: "#food", now: "2026-12-23T08:10:00" }), P = a.page, line = () => P.innerText("#line"), type = async (t, until) => { await P.fill("#q", t); await P.waitForFunction(until); };
+    await P.waitForFunction(() => document.querySelector("#q")); await type("chicken", () => document.querySelector(".ask")); const n = () => P.innerText(".ask b").then(parseFloat), all = await n(); check("a wide search asks one question", /Which part\?/.test(await P.innerText(".ask")) && all > 12, all);
+    await P.click(".ask [data-n=Breast]"); const one = await n(); check("an answer makes the list shorter, and every food fits it", one < all && (await P.locator("#res .fr .item > span:first-child").allInnerTexts()).every(x => /breast/i.test(x)), [all, one]);
+    await P.click(".ask [data-n=Breast]"); check("a second tap takes the answer back", await n() === all && await P.locator(".ask [aria-pressed=true]").count() === 0); await P.click(".ask [data-n=Breast]");
+    await type("rice", () => /rice/i.test(document.querySelector(".ask")?.textContent)); check("a new search starts with no answer", await P.locator(".ask [aria-pressed=true]").count() === 0);
+    await type("chicken pie xyzzy", () => !document.querySelector(".ask")); check("no question when there is nothing to split", await P.locator(".ask").count() === 0);
+    await type("2 eggs, toast, 7 xyzzy", () => document.querySelectorAll(".lr").length === 3); check("one line gives a row for each food, and no message that nothing is found", /egg/i.test(await line()) && /toast/i.test(await line()) && /Not found/.test(await line()) && !/No food found/.test(await P.innerText("#res")), await line()); check("the button counts only what is ready", /Add 2 of 3 foods/i.test(await P.innerText("#lineAdd")));
+    await P.fill("#lg1", "80"); const said = await P.innerText("#lineAdd"); await P.locator("#q").press("End"); await P.type("#q", ", banana"); await P.waitForFunction(() => document.querySelectorAll(".lr").length === 4); check("a typed amount stays when more is typed", await P.inputValue("#lg1") === "80", said);
+    await P.click("[data-act=linepick][data-n='2']"); await P.fill("#iq", "honey"); await P.click("#ires [data-hit]"); check("a food that was not found can be chosen", /honey/i.test(await line()) && !/Not found/.test(await line()), await line()); await P.fill("#lg2", "");
+    await P.click("#lineAdd"); await a.idle(); const got = rowsOf(s).filter(x => x[2] === "Breakfast"); check("all ready foods are in the log", got.length === 3 && got.some(x => /toast/i.test(x[3]) && x.includes(80)) && got.some(x => /egg/i.test(x[3]) && x.includes(100)), got); check("what is not ready stays in the search box", await P.inputValue("#q") === "7 xyzzy", await P.inputValue("#q"));
+    await P.click("#toast button"); await a.idle(); check("undo takes all of them away", await P.evaluate(() => Store.list("log").length) === 0); check("no page errors", !a.errs.length, a.errs);
+    const t = await phone(b, sheet(), { hash: "#food", dob: "2010-01-01" }); await t.page.fill("#q", "2 eggs, toast"); await t.page.waitForSelector(".lr"); check("under 18 the line shows no calories", !/kcal|\b143\b/i.test(await t.page.innerText("#line")), await t.page.innerText("#line"));
   }
 };
 (async () => {

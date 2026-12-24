@@ -16,8 +16,8 @@ let day = today(), route = "today", sub = "", meQ = "", meal = "", q = "", gener
 const age = () => ageOn(Store.get("dob", ""), today());
 const allowed = () => { const a = age(); return a != null && a >= 13 && (a >= 18 || Store.get("guardian", false)); };
 const numbers = () => Store.get("numbers", null) ?? age() >= 18;
-/* What a text or a choice can need before it shows. An entry of a list names its need, and shown() leaves out the rest. */
-const NEED = { numbers, plan: () => age() >= 18 && numbers() }, shown = need => !need || NEED[need]();
+/* What a part of the app can need before it shows. A new part asks shown("name of its need"), or names the need in its list. A new setting or window also gets a line in tests/gates.js. */
+const NEED = { numbers, plan: () => age() >= 18 && numbers(), vitamins: () => age() >= 19 && numbers(), target: () => !!planKcal(), linked: () => Store.linked, uk: () => british() }, shown = need => !need || NEED[need]();
 
 const dayName = d => d === today() ? "Today" : d === addDays(today(), -1) ? "Yesterday" : d === addDays(today(), 1) ? "Tomorrow" : new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const dayIn = d => dayName(d).replace(/^(Today|Yesterday|Tomorrow)$/, x => x.toLowerCase());
@@ -324,7 +324,7 @@ function chance(a, n, b, m) {
 }
 const SIDE = 10;
 function trainCard(p) {
-  const prot = Store.linked && numbers() && p && planKcal() ? aimOf(p)?.prot : 0, days = Object.entries(Store.get("gymgood", {})); if (!prot || !days.length) return "";
+  const prot = shown("linked") && numbers() && p && planKcal() ? aimOf(p)?.prot : 0, days = Object.entries(Store.get("gymgood", {})); if (!prot || !days.length) return "";
   const full = eatenDays(), yes = [0, 0], no = [0, 0]; for (const [d, good] of days) { const eve = addDays(d, -1), g = full[eve] == null ? null : dayTotals(eve).t?.p; if (g == null) continue; const side = g >= prot - 10 ? yes : no; side[0] += good; side[1]++; }
   const row = (t, a, n) => `<div class="ft"><span>${t}</span><b class="k">${a} of ${n}</b><span class="pgr"><i style="width:${Math.min(100, a / n * 100)}%"></i></span></div>`, few = Math.min(yes[1], no[1]) < SIDE, more = yes[0] / yes[1] > no[0] / no[1];
   return `<section class="card" aria-label="Food against training"><h2>Food against training</h2>${few ? `<p class="mut">Sessions with the day before logged in full</p>${row("After enough protein", Math.min(SIDE, yes[1]), SIDE)}${row("After less protein", Math.min(SIDE, no[1]), SIDE)}<div class="note">Not enough sessions yet. It needs ${SIDE} on each side.</div>`
@@ -837,7 +837,7 @@ async function bowl() {
 const LITTLE = 150;   // with less than this left, no number and no "fits": the app never says "do not eat"
 const oneKcal = x => { const t = x.serves ? share(x.items, 1 / x.serves) : total(x.items); return plus(t, "kcal") ? null : t.kcal; };
 function fits() {
-  if (!planKcal()) return null; const xs = Store.list("meals").filter(x => x.items.length).map(x => ({ x, k: oneKcal(x) })); if (!xs.length) return null;
+  if (!shown("target")) return null; const xs = Store.list("meals").filter(x => x.items.length).map(x => ({ x, k: oneKcal(x) })); if (!xs.length) return null;
   const t = dayTotals(today()).t, left = dayKcal(today()) - (t?.kcal || 0), low = left < LITTLE; for (const y of xs) y.ok = !low && y.k != null && y.k <= left;
   return { left, low, most: t && plus(t, "kcal") ? "Up to " : "", n: xs.filter(y => y.ok).length, xs: xs.sort((a, b) => b.ok - a.ok || (a.ok ? b.k - a.k : (a.k ?? 1e9) - (b.k ?? 1e9)) || a.x.name.localeCompare(b.x.name)) };
 }
@@ -1163,7 +1163,7 @@ const likeOf = id => { const r = id && Store.find("plans", likeId(id)); if (!r |
 const microOf = ds => Food.micros(ds.flatMap(onDay), ds.length, microTable, id => { const r = Store.find("meals", id); return r && r.serves ? r : null; }, id => likeOf(id)?.food);
 const foodsN = n => `${n} food${n === 1 ? "" : "s"}`;
 function microTile() {
-  if (age() < 19 || !numbers()) return "";
+  if (!shown("vitamins")) return "";
   const tile = (big, small, bars = "") => `<button type="button" class="ti" data-act="micro" style="--sc:var(--c1)"><span class="hd">Vitamins, minerals</span><span class="tn">${big}<small>${small}</small></span>${bars}</button>`, on = day === today() ? " today" : "";
   if (!onDay(day).length) return tile("Nothing logged yet", "It fills as you add food.");
   if (!microTable) { if (!microBusy) { microBusy = true; loadMicro().then(() => { if (route === "today" && !$("dlg").open) render(true); }, () => {}).finally(() => { microBusy = false; }); } return tile("Vitamins" + on, "Tap to see all 11."); }
@@ -1220,7 +1220,7 @@ function areaOf({ key, name }) {
 /* What British farms have in each month, from the seasonal guide of the British Dietetic Association. Other countries need their own list, so they see none. */
 const SEASON = ["Leeks,Parsnips,Kale,Pears,Brussels sprouts,Swede,Celeriac,Cabbage", "Purple sprouting broccoli,Leeks,Kale,Pears,Parsnips,Brussels sprouts,Cabbage,Swede", "Purple sprouting broccoli,Rhubarb,Leeks,Spring greens,Spring onions,Radishes,Watercress,Carrots", "Rhubarb,Spinach,New potatoes,Spring greens,Radishes,Rocket,Watercress,Kale", "Asparagus,Strawberries,New potatoes,Peas,Spinach,Lettuce,Radishes,Rhubarb", "Strawberries,Asparagus,Broad beans,Cherries,Peas,Courgettes,Raspberries,Cucumber", "Raspberries,Blueberries,Courgettes,Tomatoes,Broad beans,French beans,Cherries,New potatoes", "Tomatoes,Sweetcorn,Plums,Runner beans,Blackberries,Courgettes,Aubergine,Peppers", "Blackberries,Plums,Sweetcorn,Butternut squash,Pears,Runner beans,Tomatoes,Leeks", "Apples,Pumpkin,Pears,Butternut squash,Beetroot,Sweetcorn,Kale,Leeks", "Parsnips,Apples,Brussels sprouts,Pumpkin,Cranberries,Leeks,Celeriac,Kale", "Leeks,Parsnips,Kale,Pears,Brussels sprouts,Red cabbage,Swede,Cranberries"].map(x => x.split(",")), IN_SEASON = new Set(SEASON.flat());
 const british = () => /^(Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)|GB|UTC|Etc\/.*)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
-const shopEnd = () => (british() ? `<section aria-label="In season now"><h2 class="cap">In season now <small>British ${dateOf(today()).toLocaleDateString("en-GB", { month: "long" })}</small></h2><div class="chp" id="sea">${SEASON[dateOf(today()).getMonth()].map((x, i) => `<button type="button" data-sea="${x}" aria-pressed="false" style="--sc:var(--c${i % 4})"><i></i><span>${x}</span></button>`).join("")}</div></section>` : "") + (numbers() ? `<button class="btn alt full" type="button" data-act="compare" style="margin-top:18px">Compare two foods</button>` : "");
+const shopEnd = () => (shown("uk") ? `<section aria-label="In season now"><h2 class="cap">In season now <small>British ${dateOf(today()).toLocaleDateString("en-GB", { month: "long" })}</small></h2><div class="chp" id="sea">${SEASON[dateOf(today()).getMonth()].map((x, i) => `<button type="button" data-sea="${x}" aria-pressed="false" style="--sc:var(--c${i % 4})"><i></i><span>${x}</span></button>`).join("")}</div></section>` : "") + (numbers() ? `<button class="btn alt full" type="button" data-act="compare" style="margin-top:18px">Compare two foods</button>` : "");
 /* Two foods side by side, per 100 g. The app names no winner. */
 const LINES = [["kcal", "Calories", ""], ["p", "Protein", " g"], ["c", "Carbs", " g"], ["f", "Fat", " g"], ["fib", "Fibre", " g"]];
 const alike = (a, b, k) => a == null || b == null ? a == b : Math.abs(a - b) < (k === "kcal" ? Math.max(5, Math.max(a, b) * .03) : .5);

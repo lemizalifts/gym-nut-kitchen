@@ -48,21 +48,23 @@ const byName = async text => { const j = await ask("/cgi/search.pl?" + new URLSe
   const seen = new Set(); return (Array.isArray(j.products) ? j.products : []).slice(0, 24).map(p => { try { return fromOff(p); } catch (_) { return null; } }).filter(f => f && f.kcal != null && !seen.has(f.code) && seen.add(f.code)); };
 
 /* ---- camera ---- */
-const FORMATS = ["ean_13", "ean_8", "upc_a", "upc_e"];
+const FORMATS = ["ean_13", "ean_8", "upc_a", "upc_e", "qr_code"];
+/* A QR code counts only when it holds a recipe of this app. */
+const seenAs = (text, short) => codeOf(text, short) || (/#got\/[\w-]+$/.exec(text) || [""])[0];
 let lib = null;
 const loadLib = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/zxing.min.js"; s.onload = () => ok(globalThis.ZXing); s.onerror = () => { lib = null; no({ code: "reader" }); }; document.head.append(s); }));
 // iPhone browsers and Firefox have no reader of their own. ZXing cannot read the short US code (UPC-E): the person types it.
 async function reader() {
   try { if ("BarcodeDetector" in globalThis && (await BarcodeDetector.getSupportedFormats()).includes("ean_13")) {
-    const d = new BarcodeDetector({ formats: FORMATS }); let other = null;
-    return async canvas => { if (other) return other(canvas); try { const r = (await d.detect(canvas))[0]; return r && codeOf(r.rawValue, r.format === "upc_e"); } catch (_) { other = await zxing(); } };   // some phones list a reader that does not work
+    const can = await BarcodeDetector.getSupportedFormats(), d = new BarcodeDetector({ formats: FORMATS.filter(f => can.includes(f)) }); let other = null;
+    return async canvas => { if (other) return other(canvas); try { const r = (await d.detect(canvas))[0]; return r && seenAs(r.rawValue, r.format === "upc_e"); } catch (_) { other = await zxing(); } };   // some phones list a reader that does not work
   } } catch (_) {}
   return zxing();
 }
 async function zxing() {
   const Z = await loadLib(), F = Z.BarcodeFormat, r = new Z.MultiFormatReader();
-  r.setHints(new Map([[Z.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A]], [Z.DecodeHintType.TRY_HARDER, true]]));
-  return async canvas => { try { return codeOf(r.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvas)))).getText()); } catch (_) { return ""; } };
+  r.setHints(new Map([[Z.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.QR_CODE]], [Z.DecodeHintType.TRY_HARDER, true]]));
+  return async canvas => { try { return seenAs(r.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvas)))).getText()); } catch (_) { return ""; } };
 }
 /* Reads from the camera until found(code) is called once. Gives back a function that stops it. */
 function scan(video, found, failed) {
@@ -77,19 +79,31 @@ function scan(video, found, failed) {
     const lost = () => { if (!off) { stop(); failed("The camera stopped. Open this window again, or type the number."); } };
     stream.getTracks()[0].addEventListener("ended", lost); video.srcObject = stream; await video.play();
     const canvas = document.createElement("canvas"), g = canvas.getContext("2d", { willReadFrequently: true });
-    let last = "";
+    let last = "", turn = 0;
     while (!off) {
       const w = video.videoWidth, h = video.videoHeight;
       if (w) {   // the middle of the picture is enough, and faster
-        const cw = Math.round(w * .9), ch = Math.round(h * .5), k = Math.min(1, 900 / cw); canvas.width = cw * k; canvas.height = ch * k; g.drawImage(video, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, canvas.width, canvas.height);
+        // each third look takes a square for a recipe code, in another size each time: one size alone can miss a code that another size reads
+        const sq = ++turn % 3 === 0, side = Math.min(w, h), cw = sq ? side : Math.round(w * .9), ch = sq ? side : Math.round(h * .5), k = Math.min(1, (sq ? [720, 560, 640, 480][turn / 3 % 4] : 900) / cw); canvas.width = cw * k; canvas.height = ch * k; g.drawImage(video, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, canvas.width, canvas.height);
         const code = await read(canvas);
-        if (code && code === last && !off) { stop(); return found(code); }   // two reads in a row must agree
-        last = code;
+        if (code && (code === last || code[0] === "#") && !off) { stop(); return found(code); }   // two reads of a barcode must agree
+        if (code || !sq) last = code;
       }
       await new Promise(ok => setTimeout(ok, 120));
     }
   })().catch(e => { if (off) return; stop(); failed(e && e.name === "NotAllowedError" ? "The app has no permission to use the camera. Allow it in your browser settings, or type the number." : e && e.code === "reader" ? "The barcode reader did not load. Type the number." : e && e.name === "NotReadableError" ? "Another app is using the camera. Close it, or type the number." : "No camera was found. Type the number."); });
   return stop;
 }
-globalThis.Brand = { SRC, codeOf, fromOff, odd, byCode, byName, scan };
+/* The dark squares of a QR code, as one SVG path with a border of 3 squares. reads = in how many of 3 sizes the app reads its own code:
+   about 1 code in 25 has a pattern that ZXing takes for a corner, and no camera angle helps then. */
+async function qr(text) {
+  const Z = await loadLib(), T = Z.EncodeHintType, m = new Z.QRCodeWriter().encode(text, Z.BarcodeFormat.QR_CODE, 0, 0, new Map([[T.MARGIN, 3], [T.ERROR_CORRECTION, Z.QRCodeDecoderErrorCorrectionLevel.L]])), n = m.getWidth(); let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (m.get(x, y)) { const from = x; while (x < n && m.get(x, y)) x++; d += `M${from} ${y}h${x - from}v1h${from - x}z`; }
+  const reads = [4, 5.3, 6.1].filter(k => {
+    const w = Math.ceil(n * k), l = new Uint8ClampedArray(w * w); for (let i = 0; i < l.length; i++) l[i] = m.get(Math.floor(i % w / k), Math.floor(Math.floor(i / w) / k)) ? 40 : 210;
+    try { return new Z.QRCodeReader().decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.RGBLuminanceSource(l, w, w)))).getText() === text; } catch (_) { return false; }
+  }).length;
+  return { n, d, reads };
+}
+globalThis.Brand = { qr, SRC, codeOf, fromOff, odd, byCode, byName, scan };
 })();

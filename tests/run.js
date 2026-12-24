@@ -1,5 +1,7 @@
 /* node tests/run.js   No Google and no real sheet: the files are served from disk and Google Sheets is a small copy in memory. */
-const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
+const { chromium: real } = require("playwright"), fs = require("fs"), path = require("path");
+/* The proxy does not exist, so only localhost works. The routes in phone() are not enough: Chromium lets a waiting request through when its page closes. */
+const chromium = { launch: ({ args = [], ...opt } = {}) => real.launch({ ...opt, proxy: { server: "http://127.0.0.1:9", bypass: "localhost" }, args: [...args, "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"] }) };
 const ROOT = path.resolve(__dirname, ".."), HOST = "http://localhost/", ID = "s".repeat(44);
 require("../food.js"); require("../plan.js"); require("../link.js");
 const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".tsv": "text/tab-separated-values", ".webp": "image/webp", ".webmanifest": "application/manifest+json" };
@@ -76,6 +78,15 @@ const TESTS = {
     await P.route("**/pics/*", r => r.fulfill({ status: 404, body: "" })); await P.fill("#q", ""); await tap("list"); await tap("pics"); await P.evaluate(() => { document.querySelector(".fp img").src = "pics/none.webp"; }); await P.waitForFunction(() => !document.querySelector(".fp img")); check("a photo that does not load leaves the name", /Banana/i.test(await P.locator(".fp .ph").first().innerText()) || /Banana/i.test(await P.locator(".fp .ph").last().innerText()));
     check("no page errors", !a.errs.length, a.errs); await a.ctx.close();
     const t = await phone(b, sheet(), { hash: "#food", dob: "2011-01-01" }); await t.page.evaluate(() => Store.set("pics", true)); await t.page.fill("#q", "banana"); await t.page.waitForSelector(".fp"); check("under 18: tiles with no numbers", await t.page.locator(".fp .nn").count() === 0 && !/kcal/.test(await t.page.innerText("#res"))); await t.ctx.close();
+  },
+  /* A small proxy stands in for the internet and counts what gets out. Addresses that end in .invalid never exist. */
+  async noNetwork() {
+    const out = [], net = require("net").createServer(s => { s.on("error", () => {}); s.once("data", d => { out.push(String(d).split("\r\n")[0]); s.end("HTTP/1.1 502 no\r\nContent-Length: 0\r\n\r\n"); }); }); await new Promise(ok => net.listen(0, "127.0.0.1", ok));
+    const at = "http://127.0.0.1:" + net.address().port, b = await chromium.launch({ env: { ...process.env, http_proxy: at, https_proxy: at, HTTP_PROXY: at, HTTPS_PROXY: at, no_proxy: "", NO_PROXY: "" } }), a = await phone(b, sheet());
+    const send = (p, name, x = {}) => p.evaluate(([u, x]) => { fetch(u, { method: "POST", mode: "no-cors", body: "note", ...x }).catch(() => {}); }, [`https://${name}.invalid/form`, x]);
+    for (let i = 0; i < 3; i++) { const p = await a.ctx.newPage(); await send(p, "page-closed"); await p.close(); }
+    const p = await a.ctx.newPage(); await send(p, "keepalive", { keepalive: true }); await p.waitForTimeout(300); await p.close(); await a.page.waitForTimeout(700);
+    check("a request that slips past the routes does not leave the test browser", !out.length, out); await b.close(); net.close();
   },
   async oneLine() {
     const list = [["Egg, boiled"], ["Toast, white"], ["Coffee, infusion, average, with whole milk"], ["Whole milk"], ["Banana"], ["Honey"], ["Cheddar cheese"], ["Ham"], ["Baked beans in tomato sauce"], ["Almonds"], ["Beef mince, 5% fat, raw"], ["Basmati rice, cooked"], ["Pie, chicken and mushroom"], ["White bread"], ["Butter, salted"]].map(([name], i) => ({ id: i, name, uk: true }));

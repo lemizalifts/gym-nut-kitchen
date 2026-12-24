@@ -1193,8 +1193,8 @@ const ACT = {
   addnow(b) { const f = usual().concat(recent()).find(x => x.id === b.dataset.id && (b.dataset.n || !q.trim())) || findFood(b.dataset.id); if (f) { newDay(); logFood(f, startG(f), meal, day, b.getBoundingClientRect()); } },
   askpick(b) { const x = b.dataset.n; picked = picked.includes(x) ? picked.filter(y => y !== x) : picked.concat(x); results(); },
   linepick(b) {
-    const r = line.rows[+b.dataset.n];
-    pickFood("Which food?", `"${esc(r.text)}"`, t => t ? findAll(t, 12).list : r.list, f => { if (!r.mine) Object.assign(r, (({ g, guess }) => ({ g, guess }))(Food.meal(r.text, () => [f])[0])); Object.assign(r, { food: f, mine: true }); close(); }, "");
+    const was = line.rows[+b.dataset.n];
+    pickFood("Which food?", `"${esc(was.text)}"`, t => t ? findAll(t, 12).list : was.list, f => { const r = line.rows.find(x => x.text === was.text) || was; if (!r.mine) Object.assign(r, (({ g, guess }) => ({ g, guess }))(Food.meal(r.text, () => [f])[0])); Object.assign(r, { food: f, mine: true }); close(); results(); }, "");
   },
   lineadd() {
     if (line.q !== q.trim()) return readLine(); const ok = line.rows.filter(rowOk); if (!ok.length) return toast("Type the grams first."); newDay();

@@ -180,42 +180,47 @@ const ASK = [
   [/\bwine\b/, "Which wine?", "Red", /\bred\b/, "White", /\bwhite\b/, "Rosé", /\brose\b/, "Sparkling", /\b(sparkling|prosecco|champagne)\b/],
   [/\bsoup\b/, "Which soup?", "Tomato", /\btomato\b/, "Chicken", /\bchicken\b/, "Vegetable", /\b(vegetable|minestrone)\b/, "Mushroom", /\bmushroom\b/, "Lentil or bean", /\b(lentil|beans?|peas?)\b/],
   [/\b(chicken|turkey|duck|beef|pork|lamb|mince|steak|bacon|sausages?|rice|pasta|spaghetti|noodles|oats|quinoa|couscous|carrots?|broccoli|spinach|mushrooms?|onions?|peppers?|cabbage|cauliflower)\b/, "Raw or cooked?", "Cooked", COOKED, "Raw or dry", RAW]];
-/* list = every food that the search found, picked = the answers so far. Few foods left, or nothing that splits them: ask is null. */
+/* list = every food that the search found, picked = the answers so far. Few foods left, or nothing that splits them: ask is null. rest = the foods that no answer holds, so the screen can offer a way past the question. */
 function ask(list, query, picked = []) {
   const typed = plain(query), mine = ASK.filter(a => a[0].test(typed)).map(([, q, ...o]) => ({ q, options: o.flatMap((label, i) => i % 2 ? [] : [{ label, re: o[i + 1] }]) }));
   const open = mine.filter(a => { const o = a.options.find(o => picked.includes(o.label)); if (o) list = list.filter(f => o.re.test(plain(f.name))); return !o; });
   if (list.length > 12) for (const a of open) {
     const options = a.options.map(o => ({ label: o.label, n: list.filter(f => o.re.test(plain(f.name))).length })).filter(o => o.n);
-    if (options.length > 1 && options.every(o => o.n < list.length * .9)) return { list, ask: { q: a.q, options } };
+    const rest = list.filter(f => { const n = plain(f.name); return !a.options.some(o => o.re.test(n)); }).length;
+    if (options.length > 1 && options.every(o => o.n < list.length * .9) && rest < list.length * 7 / 8) return { list, ask: { q: a.q, options, rest } };
   }
   return { list, ask: null };
 }
 /* ---- a whole meal in one line ---- */
-const NUMBER = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, half: .5, "½": .5, "¼": .25, "¾": .75 };
-const N = "(?:\\d+\\s+\\d/\\d|\\d/\\d(?!\\d)|\\d+[½¼¾]|\\d+(?:[.,]\\d+)?|[½¼¾]|(?:half an?|an?|one|two|three|four|five|six|seven|eight|nine|ten|half)(?=\\s))", WEIGHT = "(kg|kilos?|grams?|g|ml|litres?|l|oz|ounces?|lbs?|pounds?|pints?)";
-const HEAVY = { k: 1000, g: 1, m: 1, o: 28.35, p: 453.6 }, heavy = u => /^pi/.test(u) ? 568 : /^li?t?r?e?s?$/.test(u) ? 1000 : /^l/.test(u) ? 453.6 : HEAVY[u[0]];
+const NUMBER = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, half: .5, quarter: .25, couple: 2, "½": .5, "¼": .25, "¾": .75 };
+const N = "(?:\\d+\\s+\\d/[1-9](?!\\d)|\\d/[1-9](?!\\d)|\\d+\\s*[½¼¾]|\\d+(?:[.,]\\d+)?|[½¼¾]|(?:(?:a )?(?:half|quarter|couple)(?: of)?(?: an?)?|an?(?! (?:few|bit|little|lot)\\b)|one|two|three|four|five|six|seven|eight|nine|ten)(?=\\s))";
+const HEAVY = [[/^(kg|kilos?)$/, 1000], [/^(g|gr|grams?|ml)$/, 1], [/^mg$/, .001], [/^cl$/, 10], [/^(l|litres?)$/, 1000], [/^fl oz$/, 28.4], [/^(oz|ounces?)$/, 28.35], [/^(lbs?|pounds?)$/, 453.6], [/^pints?$/, 568]], heavy = u => HEAVY.find(x => x[0].test(u.toLowerCase()))[1];
+const WEIGHT = "(" + HEAVY.map(x => x[0].source.slice(1, -1)).join("|").replace(/\((?!\?)/g, "(?:") + ")(?![\\p{L}'’])";
 const MEASURE = /^(tablespoons?|tbsps?|teaspoons?|tsps?|slices?|rashers?|glass(?:es)?|cups?|mugs?|bowls?|cans?|tins?|packs?|packets?|bags?|bars?|scoops?|pieces?|portions?|servings?|bottles?|handfuls?|tubs?|pots?(?= of))\b\s*(?:of\s+)?/i, SIZE = /^(extra large|small|medium|large|thick|thin)\s+/i, POUR = /\b(milk|coffee|tea|juice|water|squash|cola|coke|lemonade|smoothie|latte|cappuccino|hot chocolate|wine|beer|cider)\b/;
-const value = t => { const s = t.toLowerCase().trim(); if (Object.hasOwn(NUMBER, s)) return NUMBER[s]; if (/^half/.test(s)) return .5; const m = /^(\d+)?\s*(?:(\d)\/(\d)|([½¼¾]))$/.exec(s); return m ? +(m[1] || 0) + (m[4] ? NUMBER[m[4]] : m[2] / m[3]) : numIn(s); };
+const value = t => { const s = t.toLowerCase().trim(); if (Object.hasOwn(NUMBER, s)) return NUMBER[s]; const w = /\b(half|quarter|couple)\b/.exec(s); if (w) return NUMBER[w[1]]; const m = /^(\d+)?\s*(?:(\d)\/(\d)|([½¼¾]))$/.exec(s); return m ? +(m[1] || 0) + (m[4] ? NUMBER[m[4]] : m[2] / m[3]) : numIn(s); };
 /* "2 slices of toast" → { n: 2, unit: "slice", name: "toast" }. A weight wins over a count: "2 x 40 g". */
 function amountOf(part) {
-  let s = part.trim().replace(/^(?:and|plus|with|on)\b\s*/i, "").replace(/^(?:(?:i )?(?:had|ate)|some|my|the|about|around)\s+/i, ""), n = null, g = null, unit = "", size = "", m;
-  const at = (re, side) => { m = new RegExp(re, "i").exec(s); if (m) s = side ? s.slice(0, m.index) : s.slice(m[0].length); return m; };
-  if (at(`^(${N})\\s*[x×]\\s*(${N})\\s*${WEIGHT}\\b\\s*(?:of\\s+)?`)) { n = value(m[1]); g = n * value(m[2]) * heavy(m[3].toLowerCase()); }
-  else if (at(`^(${N})\\s*${WEIGHT}\\b\\s*(?:of\\s+)?`)) g = value(m[1]) * heavy(m[2].toLowerCase());
+  let s = part.trim().replace(/^(?:[-–•*"“”‘'\s]+|\d+[.)]\s+(?=\S))+|["“”\s]+$/g, "").replace(/^(?:and|plus|with|on)\b\s*/i, "").replace(/^(?:(?:i )?(?:had|ate)|some|my|the|about|around|a (?:few|bit of|little|lot of))\s+/i, ""), n = null, g = null, unit = "", size = "", m;
+  const at = (re, side) => { m = new RegExp(re, "iu").exec(s); if (m) s = side ? s.slice(0, m.index) : s.slice(m[0].length); return m; };
+  if (at(`^(${N})\\s*[x×]\\s*(${N})\\s*${WEIGHT}\\s*(?:of\\s+)?`)) { n = value(m[1]); g = n * value(m[2]) * heavy(m[3].toLowerCase()); }
+  else if (at(`^(${N})\\s*${WEIGHT}\\s*(?:of\\s+)?`)) g = value(m[1]) * heavy(m[2].toLowerCase());
   else if (at(`\\s*\\(?\\b(\\d+(?:[.,]\\d+)?)\\s*${WEIGHT}\\)?$`, 1)) g = value(m[1]) * heavy(m[2].toLowerCase());
   else if (at("\\s*(?:[x×]\\s*(\\d+)|\\((\\d+)\\))$", 1)) n = +(m[1] || m[2]);
-  else if (at(`^(${N})(?!\\s*[%\\d/])(?:\\s*[x×])?\\s+(?:of\\s+)?`)) n = value(m[1]);
+  else if (at(`^(${N})(?!\\s*(?:[%\\d/]|k?cal))(?:\\s*[x×])?\\s+(?:of\\s+)?`)) n = value(m[1]);
   else if (MEASURE.test(s.replace(SIZE, "")) && s.includes(" of ")) n = 1;
   if (g == null && n != null) { if ((m = SIZE.exec(s))) { size = m[1].toLowerCase(); s = s.slice(m[0].length); } if ((m = MEASURE.exec(s)) && s.length > m[0].length) { unit = m[1].toLowerCase().replace(/^tables.*/, "tbsp").replace(/^teas.*/, "tsp").replace(/(?<=s)es$|(?<!s)s$/, ""); s = s.slice(m[0].length); } }
   return { n, g, unit, size, name: s.trim() };
 }
+/* "10 crisps" are not 10 bags. */
+const LOOSE = /\b(tbsp|tsp|tablespoons?|teaspoons?|bag|glass|cup|serving|portion|pack|packet|square)s?\b/, holds = (food, name) => { const have = keys(food.name); return keys(name).every(k => have.some(w => w.startsWith(k))); };
 /* The grams of that amount. guess = the person must look at it: no amount was typed, or the size is a usual one. g = null when the weight of one is not known: 7 almonds are not 7 portions. */
 function gramsOf(food, a) {
   if (a.g != null) return { g: a.g, guess: false };
   const us = units(food), usual = us[0]?.g || food.porG || 100, n = a.n;
   if (n == null) return { g: food.lastG || usual, guess: true };
-  const fits = us.filter(u => !a.unit || u.one.includes(a.unit)), u = fits.find(u => a.size && u.one.includes(a.size)) || fits[0];
-  if (u) return { g: n * u.g, guess: !!a.size && !u.one.includes(a.size) };
+  const has = (u, w) => u.one.split(/\W+/).some(x => x === w || x === w + "s"), alone = u => !(LOOSE.test(u.one) || /\bslice/.test(u.one) && !/\b(bread|toast|loaf)\b/.test(plain(food.name)));
+  const fits = us.filter(u => a.unit ? has(u, a.unit) : alone(u)), u = fits.find(u => a.size && u.one.includes(a.size)) || fits[0];
+  if (u) return { g: n * u.g, guess: !!a.size && !u.one.includes(a.size) || !holds(food, a.name) };
   const g = a.unit === "tbsp" ? 15 : a.unit === "tsp" ? 5 : POUR.test(plain(food.name)) && { glass: /\bwine\b/.test(plain(food.name)) ? 175 : 200, cup: 200, mug: 260, can: 330, tin: 330, bottle: 500 }[a.unit] || null;
   return { g: g && n * g, guess: true };
 }
@@ -224,19 +229,19 @@ const TOGETHER = /^(fish and chips|mac(aroni)? and cheese|half and half|cookies 
 function meal(line, find) {
   const seen = new Map(), look = t => seen.get(t) || seen.set(t, find(t)).get(t);
   const one = (t, join) => {
-    const name = amountOf(t).name.replace(/\s*[&+]\s*/g, " and "), ks = keys(name), f = look(name)[0]; if (TOGETHER.test(plain(name))) return true;
-    return !!f && ks.every(k => keys(f.name).some(w => w.startsWith(k))) && (f.own || DISH.test(plain(name)) || !f.code && /with|on/i.test(join));
+    const name = amountOf(t).name.replace(/\s*[&+]\s*/g, " and "), f = look(name)[0]; if (TOGETHER.test(plain(name))) return true;
+    return !!f && holds(f, name) && (f.own || DISH.test(plain(name)) || !f.code && /with|on/i.test(join));
   };
   const cut = t => {
     const bits = t.split(/(\s+(?:and|with|plus|on(?! the))\s+|\s*[&+]\s*)/i), out = [];
     for (let i = 0; i < bits.length;) {
-      let j = bits.length - 1;
+      let j = Math.min(bits.length - 1, i + 6);
       for (; j > i; j -= 2) if (bits.slice(i + 2, j + 1).every((b, k) => { const a = amountOf(b); return k % 2 || a.n == null && a.g == null; }) && one(bits.slice(i, j + 1).join(""), bits[i + 1])) break;
       out.push(bits.slice(i, j + 1).join("").trim()); i = j + 2;
     }
     return out;
   };
-  return String(line).replace(/(?<!baked )\bbeans on toast/gi, "baked beans on toast").split(/[\n;•]+|,(?!\d)|(?<!\d),/).flatMap(cut).filter(t => !/^[a-z]?$/i.test(amountOf(t).name)).slice(0, 20).map(text => {
+  return String(line).slice(0, 500).replace(/(\d+|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)) and a half\b/gi, (_, n) => (NUMBER[n.toLowerCase()] || n) + " 1/2").replace(/(\d+) ?(?:lbs?|pounds?) (\d+) ?(?:oz|ounces?)\b/gi, (_, a, b) => Math.round(a * 453.6 + b * 28.35) + " g").replace(/(?<!baked )\bbeans on toast/gi, "baked beans on toast").split(/[\n;•]+|,(?!\d)|(?<!\d),|(?<=\p{L}{2})\.\s+|(?<=\p{L}{3})(?<!\s(?:and|with|plus)) (?=\d+(?:\s*[x×])? \p{L}{3})/u).flatMap(cut).filter(t => !/^[a-z]?$/i.test(amountOf(t).name)).slice(0, 20).map(text => {
     const a = amountOf(text), list = look(a.name), food = list[0] || null, x = food ? gramsOf(food, a) : { g: a.g, guess: true };
     return { text, name: a.name, food, list, g: x.g == null ? null : Math.round(x.g * 10) / 10, guess: x.guess };
   });

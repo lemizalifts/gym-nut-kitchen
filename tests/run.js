@@ -76,11 +76,15 @@ const TESTS = {
     is("beef mince 5% fat 125g, 0.25kg rice, banana x2", "Beef mince 125 | Basmati rice 250 | Banana 236");
     is("ham and cheese", "Ham 15? | Cheddar cheese 100?"); is("chicken and mushroom pie", "Pie 100?"); is("ham and cheese sandwich", "undefined null?");
     is("7 almonds, xyzzy", "Almonds null? | undefined null?"); is(" ,, and ,", "");
+    is("one and a half bananas, 1 ½ banana, a quarter of a banana", "Banana 177 | Banana 177 | Banana 29.5"); is("5 fl oz whole milk; 1 lb 4 oz rice", "Whole milk 142 | Basmati rice 567"); is("- 2 eggs\n1. “3 bananas”", "Egg 100 | Banana 354"); is("2 eggs 3 toast", "Egg 100 | Toast 102");
+    is("toast with banana and 2 tbsp honey", "Toast 34? | Banana 118? | Honey 42");
+    is("a few eggs, 1/0 banana, 5 honey", "Egg 50? | undefined null? | Honey null?");
+    const long = Date.now(); Food.meal("egg and ".repeat(700), find); check("a very long line is fast", Date.now() - long < 1000);
     list.push({ id: "me", name: "Banana and honey porridge", own: true, lastG: 310 }); is("banana and honey porridge", "Banana and honey porridge 310?");
     const many = ["raw", "grilled", "roasted"].flatMap(how => ["breast", "thigh", "wing"].flatMap(cut => ["skin", "no skin"].map(s => ({ name: `Chicken, ${cut}, ${s}, ${how}` })))), first = Food.ask(many, "chicken"), then = Food.ask(many.concat(many), "chicken", ["Breast"]), last = Food.ask(many, "chicken", ["Breast", "Cooked"]);
     check("a wide search asks for the part first", first.ask.q === "Which part?" && first.ask.options.map(o => o.label + o.n).join() === "Breast6,Thigh6,Wing6" && first.list.length === 18, first.ask);
     check("few foods left: no question", then.ask === null && then.list.length === 12); check("the answers narrow the list, raw is not cooked", last.list.length === 4 && last.list.every(f => /breast.*(grilled|roasted)/.test(f.name)));
-    check("then raw or cooked", Food.ask(many.concat(many, many), "chicken", ["Breast"]).ask?.q === "Raw or cooked?"); check("a food with no question", Food.ask(many, "banana").ask === null);
+    check("then raw or cooked", Food.ask(many.concat(many, many), "chicken", ["Breast"]).ask?.q === "Raw or cooked?"); check("no question when the answers hold few of the foods", Food.ask([...many.slice(0, 2), ...many.slice(6, 8), ...Array(60).fill({ name: "Chicken soup" })], "chicken").ask === null && first.ask.rest === 0); check("a food with no question", Food.ask(many, "banana").ask === null);
   },
   async counted(b) {
     require("../food.js"); const ones = f => Food.units(f).map(u => `${u.one} ${u.g}`).join(", "), brand = o => Object.assign({ code: "1", kcal: 230, p: 9, c: 42, f: 2 }, o);

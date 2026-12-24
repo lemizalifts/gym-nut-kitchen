@@ -385,7 +385,7 @@ const lookOf = ([k, , names, first]) => [Store.get("look." + k), gymSet(k), firs
 const night = matchMedia("(prefers-color-scheme: dark)");
 function dress() {
   const [theme, size, contrast, motion] = LOOK.map(lookOf), dark = theme === "dark" || (theme === "auto" && night.matches);
-  Object.assign(document.documentElement.dataset, { theme: dark ? "dark" : "light", size, contrast, motion }); document.querySelector("meta[name=theme-color]").content = dark ? "#0E1A13" : "#E4EEDF";
+  Object.assign(document.documentElement.dataset, { theme: dark ? "dark" : "light", size, contrast, motion }); document.documentElement.toggleAttribute("data-stack", zoom() > 1 && innerWidth / zoom() < 345); document.querySelector("meta[name=theme-color]").content = dark ? "#0E1A13" : "#E4EEDF";
 }
 night.addEventListener("change", dress); dress();
 const pickRow = (label, act, names, cur) => `<h3 style="font-size:15px;margin-top:14px">${label}</h3><div class="chips" role="group" aria-label="${label}">${Object.entries(names).map(([v, n]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${v === cur}">${n}</button>`).join("")}</div>`;

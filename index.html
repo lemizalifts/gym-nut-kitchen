@@ -18,15 +18,15 @@
   <nav class="tabs" id="tabs" aria-label="Sections" hidden>
     <i class="tpill" aria-hidden="true"></i><i class="tind" aria-hidden="true"></i>
     <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Today</span></a>
-    <a href="#meals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/></svg><span>Meals</span></a>
+    <a href="#meals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM2 14h3M19 14h3"/><path d="M6 11c0-3 2.5-4.5 6-4.5s6 1.5 6 4.5M12 6.5V4"/></svg><span>Meals</span></a>
     <button type="button" class="addb" id="plus" data-act="plus" aria-expanded="false" aria-controls="fan" aria-label="Add food"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span>Add food</span></button>
-    <a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Shop</span></a>
+    <a href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l1.8 1.8L8 4.5M3 16l1.8 1.8L8 14.5M12 6.5h9M12 16.5h9"/></svg><span>Shop</span></a>
     <a href="#progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-8"/></svg><span>Progress</span></a>
   </nav>
   <div id="fan" hidden><div class="scr" data-act="unfan"></div><div class="fan" role="group" aria-label="Add food">
     <button type="button" data-act="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>Search food</button>
-    <button type="button" data-act="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12"/></svg>Scan a barcode</button>
-    <button type="button" data-act="fanGo" data-go="meals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/></svg>A saved meal</button>
+    <button type="button" data-act="scan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M8 8v8M12 8v8M16 8v8"/></svg>Scan a barcode</button>
+    <button type="button" data-act="fanGo" data-go="meals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>A saved meal</button>
     <button type="button" data-act="fanGo" data-go="quick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg>Quick add</button>
     <button type="button" class="lt" data-act="unnamed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/></svg><span>Name it later<small>One tap now, the food when you have time</small></span></button>
   </div></div>

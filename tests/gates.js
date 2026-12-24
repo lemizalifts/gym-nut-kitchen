@@ -1,6 +1,6 @@
 /* Every saved setting and every window of the app, for the test group "gates" in run.js. The test reads the code and fails when one has no line here. Pages need no line: the test finds and opens them itself.
    A setting names the needs in NEED (app.js) that it opens or closes, or "app" (it lets the person in), or "look" (it closes no need), or "data" (the app keeps it, it is not a choice). The test checks that the line is there and that its needs exist, not that the word is right.
-   Not found by the test: a choice saved in a plan row or straight in localStorage, a new row in LOOK, and a second state of a window that is already here. */
+   Not found by the test: a choice saved in a plan row or straight in localStorage, a new row in LOOK, a window made without open(), and a second state of a page or window that the test does not open. */
 exports.SETTINGS = {
   numbers: ["numbers", "plan", "vitamins", "target"], dob: ["numbers", "plan", "vitamins", "target"], sheet: ["linked"], link: ["linked"], guardian: "app",
   "look.": "look", unit: "look", pics: "look", protein: "look",

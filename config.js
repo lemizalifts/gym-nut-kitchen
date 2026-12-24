@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.12.0",
+  version: "0.12.1",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person.
   notes: [
+    ["0.12.1", "2026-12-24", ["When Hold progress is on in the Training app, the plan here also stays at the calories that hold your weight."]],
     ["0.12.0", "2026-12-24", ["No time to log? Tap the plus, then Name it later. Today shows it until you say what it was.", "What can I have? A tile on Today puts your saved meals that fit what is left at the top.", "Leave one bowl on the scale, and type what the scale shows after each food. The app works out each weight, also from a jar.", "Swap one food in a recipe for one time. Your saved recipe stays as it was.", "Your usual foods now know the day of the week. When you eat the same foods together 3 times, the app offers to save them as a meal."]],
     ["0.11.6", "2026-12-23", ["The app icon has a white background. An iPhone that already has the app can keep the old icon."]],
     ["0.11.5", "2026-12-23", ["Fat and carbs now follow the calories of your plan. With your own number, the fat was worked out from the app's guess."]],

@@ -6,6 +6,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 |---|---|
 | `config.js` | The app's name, version and Google client. Change the name here, then in `manifest.webmanifest` and `index.html` (a test compares them). |
 | `food.js` | Food maths and search |
+| `pics.js`, `pics/` | Which photo a plain food shows, and the photos, made by `tools/make-pics.py` from `tools/pics.tsv` |
 | `store.js` | Saves on the device, then to the sheet. Google sign-in. |
 | `brand.js` | Branded foods from Open Food Facts, and the barcode reader |
 | `micro.json` | 11 vitamins and minerals per 100 g, made by `tools/make-foods.py` |
@@ -16,7 +17,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 
 ## Run the tests
 
-`node tests/run.js` runs every test. `node tests/run.js roundTrip` runs one group. The tests need Playwright and use a fake Google Sheet.
+`node tests/run.js` and `node tests/pics.js` run every test. `node tests/run.js roundTrip` runs one group. The tests need Playwright and use a fake Google Sheet.
 
 ## The sheet
 

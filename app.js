@@ -297,6 +297,7 @@ const VIEWS = {
     const most = Object.values(n).filter(x => x.n > 1).sort((x, y) => y.n - x.n).slice(0, 5);
     return `<div class="pgcols">${numbers() ? chart("Calories", "kcal", "kcal", a && planKcal(), 100, 1) : `<section class="card"><h2>Days</h2><ul class="list">${[...D].reverse().map(({ d }) => { const c = onDay(d).length; return `<li><button class="item" type="button" data-act="goday" data-d="${d}"><span><b>${esc(dayName(d))}</b><span>${c ? `${c} food${c === 1 ? "" : "s"}` : "Nothing logged"}</span></span></button></li>`; }).join("")}</ul></section>`}
       ${planKcal() || (Store.linked && age() >= 18 && numbers()) ? weightChart(W, end) : ""}${numbers() ? chart("Protein", "p", "g", a && a.prot, 10, 0) : ""}
+      ${trainCard(p)}
       ${most.length ? `<section class="card"><h2>You eat most often</h2><p class="mut">In 4 weeks</p><ul class="list">${most.map(x => `<li><span class="item"><b>${esc(x.name)}</b><span class="k">${x.n} times</span></span></li>`).join("")}</ul></section>` : ""}</div>`;
   },
   me() {
@@ -306,6 +307,20 @@ const VIEWS = {
       <nav class="memenu side" id="memenu" aria-label="Settings">${ME_GROUPS.map(([g, ids]) => `<section><h2 class="megh">${g}</h2><div class="megrp">${ids.filter(k => all[k]).map(k => { const t = `data-k="${ME[k][1]}"><b>${ME[k][0]}</b><span>${esc(all[k][0])}</span><i aria-hidden="true">›</i>`; return all[k][1] ? `<a class="merow" href="#me/${k}" ${k === sub ? `aria-current="page" ` : ""}${t}</a>` : `<button class="merow" type="button" data-act="${k}" ${t}</button>`; }).join("")}</div></section>`).join("")}<p class="mut" id="meNone" role="status"></p></nav></div>`;
   }
 };
+/* ---- food against training ---- */
+/* Fisher's exact test, two-sided: how often chance alone gives a difference this big or bigger. a of n against b of m. */
+function chance(a, n, b, m) {
+  const lf = [0]; for (let i = 1; i <= n + m; i++) lf[i] = lf[i - 1] + Math.log(i); const c = (x, y) => lf[x] - lf[y] - lf[x - y], k = a + b, p = x => Math.exp(c(n, x) + c(m, k - x) - c(n + m, k)), here = p(a) * (1 + 1e-9);
+  let sum = 0; for (let x = Math.max(0, k - m); x <= Math.min(n, k); x++) if (p(x) <= here) sum += p(x); return sum;
+}
+const SIDE = 10;
+function trainCard(p) {
+  const prot = Store.linked && numbers() && p && planKcal() ? aimOf(p)?.prot : 0, days = Object.entries(Store.get("gymgood", {})); if (!prot || !days.length) return "";
+  const full = eatenDays(), yes = [0, 0], no = [0, 0]; for (const [d, good] of days) { const eve = addDays(d, -1), g = full[eve] == null ? null : dayTotals(eve).t?.p; if (g == null) continue; const side = g >= prot - 10 ? yes : no; side[0] += good; side[1]++; }
+  const row = (t, a, n) => `<div class="ft"><span>${t}</span><b class="k">${a} of ${n}</b><span class="pgr"><i style="width:${Math.min(100, a / n * 100)}%"></i></span></div>`, few = Math.min(yes[1], no[1]) < SIDE, more = yes[0] / yes[1] > no[0] / no[1];
+  return `<section class="card" aria-label="Food against training"><h2>Food against training</h2>${few ? `<p class="mut">Sessions with the day before logged in full</p>${row("After enough protein", Math.min(SIDE, yes[1]), SIDE)}${row("After less protein", Math.min(SIDE, no[1]), SIDE)}<div class="note">Not enough sessions yet. It needs ${SIDE} on each side.</div>`
+    : `<p class="mut">Sessions where you did every planned rep</p>${row("After enough protein", ...yes)}${row("After less protein", ...no)}<div class="note">${chance(...yes, ...no) >= .05 ? "Too close to call. The difference can be chance." : `More good sessions after ${more ? "enough" : "less"} protein. It is a pattern, not proof.`}</div>`}</section>`;
+}
 /* 3 weeks: a dot for each weight, and a line for the mean of the 7 days before it. Drawn at the width of the card, so its text keeps its size. */
 const zoom = () => +getComputedStyle(document.documentElement).getPropertyValue("--z") || 1;
 function weightChart(W, end) {
@@ -1370,7 +1385,7 @@ $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) close(); })
 // A phone keeps the app open overnight: come back to the new day, not to yesterday.
 let seen = today();
 function newDay() { if (seen === today()) return false; if (day === seen) day = today(); seen = today(); meal = mealNow(); return true; }
-const go = () => { if ($("dlg").open) close(); fan(false); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; if (!meal) meal = mealNow(); render(); if (!allowed()) return;
+const go = () => { if ($("dlg").open) close(); fan(false); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; if (!meal) meal = mealNow(); render(); if (!allowed()) return; if (route === "progress") Store.readGood();
   if (r === "got") { history.replaceState(null, "", "#meals"); route = "meals"; mealTab = 1; render(); got(s || ""); }
   const page = PAGES.indexOf(route), tab = TABS.indexOf(route); animateIn(lastPage < 0 || page === lastPage ? "fade" : page > lastPage ? "left" : "right"); tabFx(lastTab, tab); lastPage = page; lastTab = tab; };
 addEventListener("hashchange", go);

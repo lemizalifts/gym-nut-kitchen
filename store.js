@@ -208,12 +208,21 @@ async function link() {
   if (recs.length) { merge("days", recs); await keep(recs.map(x => ({ kind: "days", x })), []); }
   set("linked", Date.now()); onChange();
 }
+/* The sessions of the training app, for Progress. Read when that page opens, at most once in 10 minutes. A new block empties the tab, so days read before stay. */
+let goodAt = 0;
+async function readGood() {
+  if (Date.now() - goodAt < 6e5 || !token() || !linked()) return; const id = get("sheet"); goodAt = Date.now();
+  try { await openTabs(); if (!gymTabs || gymIds.Log == null) return;
+    const [daily, log] = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&ranges='Daily'!A1:G400&ranges='Log'!A1:Q"))).valueRanges.map(v => v.values || []), was = get("gymgood", {}), now = Object.assign({}, was, Link.goodDays(daily, log, dayOf));
+    if (get("sheet") === id && JSON.stringify(now) !== JSON.stringify(was)) { set("gymgood", now); onChange(); }
+  } catch (_) { goodAt = 0; }
+}
 const setLink = on => { set("link", on ? get("sheet") : "no"); onChange(); return on ? sync(true) : Promise.resolve(true); };
 let ready = "";   // the sheet id whose tabs were found since the app opened
 async function openTabs() {
   const id = get("sheet"); if (ready === id) return;
   const look = async () => { const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)"))).sheets.map(s => s.properties);
-    gymIds = Object.fromEntries(["Daily", "Targets", "App settings", "Program", "Cardio", "Feedback", "Form Responses 1"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
+    gymIds = Object.fromEntries(["Daily", "Targets", "App settings", "Program", "Cardio", "Log", "Feedback", "Form Responses 1"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
     gymTabs = ["Daily", "Targets"].every(t => have.some(s => s.title === t));
     for (const k of kinds) titles[k] = (have.find(s => s.sheetId === tabNo(k)) || {}).title || TABS[k].title;
     return kinds.filter(k => !have.some(s => s.title === titles[k])); };
@@ -295,7 +304,7 @@ const useSheet = join(async (id, take) => {
     if (take || e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
     say(e.code, e.msg); return false;
   }
-  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "link"]) del(k); data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
+  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", "link"]) del(k); goodAt = 0; data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
     else { for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
@@ -323,6 +332,6 @@ async function ownNote(row) {
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
 globalThis.Store = { ownNote, get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
-  link: setLink, linkSoon, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
+  link: setLink, linkSoon, readGood, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
   get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

@@ -16,6 +16,8 @@ let day = today(), route = "today", sub = "", meQ = "", meal = "", q = "", gener
 const age = () => ageOn(Store.get("dob", ""), today());
 const allowed = () => { const a = age(); return a != null && a >= 13 && (a >= 18 || Store.get("guardian", false)); };
 const numbers = () => Store.get("numbers", null) ?? age() >= 18;
+/* What a text or a choice can need before it shows. An entry of a list names its need, and shown() leaves out the rest. */
+const NEED = { numbers, plan: () => age() >= 18 && numbers() }, shown = need => !need || NEED[need]();
 
 const dayName = d => d === today() ? "Today" : d === addDays(today(), -1) ? "Yesterday" : d === addDays(today(), 1) ? "Tomorrow" : new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const dayIn = d => dayName(d).replace(/^(Today|Yesterday|Tomorrow)$/, x => x.toLowerCase());
@@ -158,7 +160,7 @@ function startCard() {
   const left = food ? steps.filter(x => !x[1]).slice(0, 1) : steps;
   return `<section class="card" aria-label="First steps"><h2>${food ? "Keep your meals safe" : "Start here"}</h2><ul class="list">${left.map(([t, ok, to]) => `<li>${ok ? `<span class="item"><span>✓ ${t}</span></span>` : `<a class="item" href="${to}"><span>${t}</span><b aria-hidden="true">›</b></a>`}</li>`).join("")}</ul><button class="link" type="button" data-act="later">Not now</button></section>`;
 }
-const linkCard = () => Store.canLink ? `<section class="card" aria-label="Link with the Training app"><h2>Link with your Training app?</h2><p>Type it once, and see it in both apps: calories, protein, carbs, fat, fibre, water, weight, height and goal.</p><p class="mut" style="margin-top:6px">This writes in the "Daily" and "App settings" tabs of your training sheet. A number that you typed there stays.</p><div class="row"><button class="btn alt" type="button" data-act="linkno">Not now</button><button class="btn" type="button" data-act="linkyes">Link both apps</button></div></section>` : "";
+const linkCard = () => Store.canLink ? `<section class="card" aria-label="Link with the Training app"><h2>Link with your Training app?</h2><p>Type it once, and see it in both apps: ${shown("plan") ? "calories, protein, carbs, fat, fibre, water, weight, height and goal" : "your water, the totals of your food, and a weight if you saved one"}.</p><p class="mut" style="margin-top:6px">This writes in the "Daily" and "App settings" tabs of your training sheet. A number that you typed there stays.</p><div class="row"><button class="btn alt" type="button" data-act="linkno">Not now</button><button class="btn" type="button" data-act="linkyes">Link both apps</button></div></section>` : "";
 let swap = false, sheets = { at: 0, list: [] };
 async function findSheets() {
   if (!$("found") || !Store.token()) return;
@@ -309,7 +311,7 @@ const VIEWS = {
   },
   me() {
     const all = mePages(), page = sub || (!Store.get("sheet") || Store.state.code === "noaccess" || !all.plan ? "sheet" : planKcal() ? "" : "plan");
-    if (sub === "news") Store.set("news", CFG.notes[0][0]);
+    if (sub === "news") Store.set("news", news()[0][0]);
     return `<div class="cols mecols${sub ? " pg" : ""}"><div class="mebody">${page ? all[page][1]() : `<a class="card dots mecard" href="#me/plan"><h2>My calorie plan</h2>${planTop(plan())}</a>`}</div>
       <nav class="memenu side" id="memenu" aria-label="Settings">${ME_GROUPS.map(([g, ids]) => `<section><h2 class="megh">${g}</h2><div class="megrp">${ids.filter(k => all[k]).map(k => { const t = `data-k="${ME[k][1]}"><b>${ME[k][0]}</b><span>${esc(all[k][0])}</span><i aria-hidden="true">›</i>`; return all[k][1] ? `<a class="merow" href="#me/${k}" ${k === sub ? `aria-current="page" ` : ""}${t}</a>` : `<button class="merow" type="button" data-act="${k}" ${t}</button>`; }).join("")}</div></section>`).join("")}<p class="mut" id="meNone" role="status"></p></nav></div>`;
   }
@@ -394,10 +396,10 @@ const meRow = (name, text, act, label) => `<div class="f"><div><b>${name}</b><p 
 const mePages = () => ({
   ...age() >= 18 && numbers() ? { plan: [planKcal() ? Plan.GOALS[plan().goal] : plan() ? kgToday() ? "On hold" : "Add your weight" : "Not made yet", planCard] } : {},
   numbers: [numbers() ? "Shown" : "Hidden", numbersCard],
-  you: [`Age ${age()}`, () => meCard("you", meRow("Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "birth", "Change") + (numbers() ? pickRow("Weight unit", "unit", UNITS, unit()) : ""))],
+  you: [`Age ${age()}`, () => meCard("you", meRow("Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "birth", "Change") + (shown("plan") ? pickRow("Weight unit", "unit", UNITS, unit()) : ""))],
   look: [lookText(), () => meCard("look", LOOK.map(x => pickRow(x[1], "look-" + x[0], x[2], lookOf(x))).join(""))],
   getbrands: [worldPart === 1 ? "All on this device" : worldPart ? `${Math.floor(worldPart * 100)}% on this device` : "Tap to download"],
-  news: [CFG.notes[0][0] === Store.get("news") ? "" : "New", newsCard], tell: [""], invite: [""], credits: ["", creditsCard],
+  news: [news()[0][0] === Store.get("news") ? "" : "New", newsCard], tell: [""], invite: [""], credits: ["", creditsCard],
   sheet: [!Store.get("sheet") ? "Not connected" : Store.state.code === "noaccess" ? "Cannot open" : Store.queue().length ? Store.queue().length + " waiting" : Store.state.code ? "" : "All saved", sheetCard],
   ...Store.linked || Store.canLink || Store.gym ? { link: [Store.linked ? "Linked" : "Not linked", linkPage] } : {},
   privacy: [""],
@@ -434,14 +436,15 @@ const pickRow = (label, act, names, cur) => `<h3 class="pkh">${label}</h3><div c
 const UNITS = { kg: "kg", lb: "lb", st: "st and lb" }, unit = () => { const u = Store.get("unit") || gymSet("units")?.kg || "kg"; return Object.hasOwn(UNITS, u) ? u : "kg"; };
 const inUnit = kg => { if (unit() === "kg") return String(Math.round(kg * 10) / 10); const lb = Math.round(kg / .045359237) / 10; return unit() === "lb" ? lb + " lb" : `${Math.floor(lb / 14)} st ${Math.round(lb % 14 * 10) / 10}`; };
 const kgText = kg => unit() === "kg" ? fmt(Math.round(kg * 10) / 10) + " kg" : inUnit(kg), readKg = t => Plan.weightIn(/^\s*\d+([.,]\d+)?\s*$/.test(t) && unit() !== "kg" ? t + " " + unit() : t);
-const newsCard = () => meCard("news", CFG.notes.map(([v, d, xs]) => `<h3 style="font-size:15px;margin-top:14px">Version ${v}, ${new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}</h3><ul>${xs.map(x => `<li style="margin-top:6px">${esc(x)}</li>`).join("")}</ul>`).join(""));
+const news = () => CFG.notes.map(([v, d, xs]) => [v, d, xs.map(x => [].concat(x)).filter(x => !x[1] || shown(x[0])).map(x => x.at(-1))]).filter(n => n[2].length);
+const newsCard = () => meCard("news", news().map(([v, d, xs]) => `<h3 style="font-size:15px;margin-top:14px">Version ${v}, ${new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" })}</h3><ul>${xs.map(x => `<li style="margin-top:6px">${esc(x)}</li>`).join("")}</ul>`).join(""));
 const creditsCard = () => meCard("credits", `<p>Generic foods marked UK: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, Public Health England, used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. The others: USDA FoodData Central, SR Legacy. Branded foods: contains information from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a>, made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. <a href="https://github.com/lemizalifts/gym-nut-kitchen/tree/main/off" target="_blank" rel="noopener noreferrer">The list</a> is free to copy. A barcode that is not in the list, or the words when you tap Look online, go to Open Food Facts. It gets nothing about you or your meals.</p>`);
 /* A note goes to the maker's form, with the version and nothing else about the person. It waits here when there is no signal. */
 let posting = null;
 const postNotes = () => posting || (posting = (async () => { for (let q; (q = Store.get("notes", [])).length;) { if (q[0].length < 6 && await Store.ownNote(q[0])) { q[0].push("Owner"); Store.set("notes", q); } const body = new URLSearchParams(); q[0].forEach((v, i) => body.append(CFG.form.entries[i], v)); try { await fetch(`https://docs.google.com/forms/d/e/${CFG.form.id}/formResponse`, { method: "POST", mode: "no-cors", credentials: "omit", body }); } catch (_) { return false; } Store.set("notes", Store.get("notes", []).slice(1)); } return true; })().finally(() => { posting = null; }));
 addEventListener("online", () => postNotes());
 /* The box, the kinds and the microphone are those of the gym app's feedback button. */
-const FBKINDS = [["Bug", "Broken, crashed, wrong data"], ["Visual / layout", "Text spills, alignment, dead space"], ["Confusing / UX", "Unclear or hard to find"], ["Missing food / barcode", "Food list, brands, scanner"], ["Calorie plan", "Numbers, goal, check-in"], ["Saving / sync", "Did not save, slow, offline"], ["Feature idea", "Something new"], ["Works well", "Keep this, do not change it"], ["Other", "Anything else"]];
+const FBKINDS = [["Bug", "Broken, crashed, wrong data"], ["Visual / layout", "Text spills, alignment, dead space"], ["Confusing / UX", "Unclear or hard to find"], ["Missing food / barcode", "Food list, brands, scanner"], ["Calorie plan", "Numbers, goal, check-in", "plan"], ["Saving / sync", "Did not save, slow, offline"], ["Feature idea", "Something new"], ["Works well", "Keep this, do not change it"], ["Other", "Anything else"]];
 // speech does not work in an iPhone app on the Home Screen
 const fbSR = () => navigator.standalone ? null : window.SpeechRecognition || window.webkitSpeechRecognition || null;
 let fbRec = null; const fbStop = () => { const r = fbRec; if (r) { r.onresult = null; try { r.stop(); } catch (_) {} r.onend(); } };
@@ -458,7 +461,7 @@ function fbListen() {
 }
 function tell() {
   const sr = fbSR(), where = "Kitchen " + route;
-  open(`${head("Feedback")}<form id="f" novalidate><h3 style="font-size:15px">What kind?</h3><p class="mut">Optional.</p><div class="fbkinds">${FBKINDS.map(([k, d]) => `<button type="button" data-k="${k}" aria-pressed="false"><b>${k}</b><small>${d}</small></button>`).join("")}</div>
+  open(`${head("Feedback")}<form id="f" novalidate><h3 style="font-size:15px">What kind?</h3><p class="mut">Optional.</p><div class="fbkinds">${FBKINDS.filter(x => shown(x[2])).map(([k, d]) => `<button type="button" data-k="${k}" aria-pressed="false"><b>${k}</b><small>${d}</small></button>`).join("")}</div>
     <div class="fbta"><textarea class="in" id="fb" rows="5" maxlength="5000" aria-label="Your note" placeholder="What happened, or what would make this better?">${esc(Store.get("fbdraft", "") || "")}</textarea>${sr ? `<button type="button" class="fbmic" id="fbmic" aria-pressed="false" aria-label="Speak your note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>` : ""}</div>${sr ? `<p class="mut" id="fbsay" role="status">Tap the mic and talk. The app writes it down.</p>` : ""}
     <p class="err" id="fErr" role="alert"></p><p class="mut" style="margin-top:8px">Sent with: ${esc(where)}, v${esc(CFG.version)}. Your name, meals and weight are not sent.</p><div class="row"><button class="btn">Send</button></div></form>`);
   let kind = ""; $("fb").oninput = e => Store.set("fbdraft", e.target.value); if (sr) $("fbmic").onclick = fbListen;

@@ -8,7 +8,7 @@ globalThis.KITCHEN = {
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person.
   notes: [
-    ["0.20.0", "2026-12-24", ["Photos of foods on the Food page. Tap the four squares beside Eaten lately to see pictures, or the lines to see the list. A food with no photo shows its name on a colour."]],
+    ["0.20.0", "2026-12-24", ["Photos of foods on the Food page. Tap the four squares beside Eaten lately to see pictures, or the lines to go back to the list. A food with no photo shows its name on a colour."]],
     ["0.19.1", "2026-12-24", ["A privacy page, on Me: what the app keeps, what leaves your phone, and an address to write to."]],
     ["0.19.0", "2026-12-24", ["Food against training on Progress: your sessions after a day with enough protein, next to the others. It needs the link with the Training app."]],
     ["0.18.0", "2026-12-24", ["Share a recipe: show a code that the other phone scans, or send a link.", "A food name with commas stays one food when you type it in the search."]],

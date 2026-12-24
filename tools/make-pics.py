@@ -1,7 +1,7 @@
-"""Builds pics/ (food photos, two sizes per kind) from the list tools/pics.tsv.
+"""Builds pics/ (one food photo per kind) from the list tools/pics.tsv.
 python3 tools/make-pics.py <folder with the originals> [kind ...]   (needs Pillow; an original that is not in the folder is downloaded to it)
 A row of the list: kind, page of the photo, address of the original, licence, camera in the file, day its record was read (the site's API), and the cut: centre x, centre y and width, as parts of the photo.
-pics/<kind>.webp is 360 x 256 for the tiles, pics/<kind>-s.webp is 108 x 108 for the list. A photo without a camera name in its file is not used: see THIRD_PARTY_NOTICES.md."""
+pics/<kind>.webp is 360 x 256. A photo without a camera name in its file is not used: see THIRD_PARTY_NOTICES.md."""
 import csv, pathlib, sys, time, urllib.request
 from PIL import Image, ImageCms, ImageOps
 import io
@@ -38,12 +38,10 @@ def main():
         if only and row["kind"] not in only: continue
         im = original(row, folder)
         x, y, width = float(row["x"]), float(row["y"]), float(row["width"])
-        tile = min(width * im.width, im.width, im.height * 360 / 256)
         cut(im, x, y, width, (360, 256)).save(out / f"{row['kind']}.webp", quality=72, method=6)
-        cut(im, x, y, tile * 256 / 360 / im.width, (108, 108)).save(out / f"{row['kind']}-s.webp", quality=72, method=6)
     names = {row["kind"] for row in rows}
     for file in out.glob("*.webp"):
-        if file.stem.removesuffix("-s") not in names: file.unlink()
+        if file.stem not in names: file.unlink()
     print(len(rows), "kinds,", sum(f.stat().st_size for f in out.glob("*.webp")) // 1024, "KB")
 
 if __name__ == "__main__": main()

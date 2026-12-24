@@ -1,5 +1,7 @@
 /* node tests/run.js   No Google and no real sheet: the files are served from disk and Google Sheets is a small copy in memory. */
-const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
+const { chromium: real } = require("playwright"), fs = require("fs"), path = require("path");
+/* The proxy does not exist, so only localhost works. The routes in phone() are not enough: Chromium lets a waiting request through when its page closes. */
+const chromium = { launch: ({ args = [], ...opt } = {}) => real.launch({ ...opt, proxy: { server: "http://127.0.0.1:9", bypass: "localhost" }, args: [...args, "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp"] }) };
 const ROOT = path.resolve(__dirname, ".."), HOST = "http://localhost/", ID = "s".repeat(44);
 require("../food.js"); require("../plan.js"); require("../link.js");
 const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".tsv": "text/tab-separated-values", ".webmanifest": "application/manifest+json" };
@@ -65,6 +67,15 @@ function barcodeVideo(code, file) {
 const BEANS = { code: "5000157024671", product_name: "Beanz", brands: "Heinz,Kraft", serving_quantity: 200, serving_quantity_unit: "g", nutriments: { "energy-kcal_100g": 81, proteins_100g: 4.8, carbohydrates_100g: 12.6, fat_100g: .2, fiber_100g: 3.9 } };
 const GYM = [[{"goal":"lose"},90,32,2390,160,66,289],[{"goal":"lose","sex":"f","cm":165,"days":3,"act":"desk"},70,45,1520,126,42,160],[{"goal":"gain","level":"new"},72,22,2910,115,97,394],[{"goal":"gain","level":"adv","days":6,"mins":90,"act":"hard"},85,28,4010,170,134,531],[{"goal":"stay","sex":"x","days":2},65,50,2100,117,70,251],[{"goal":"recomp","level":"new"},95,30,2400,143,67,306],[{"goal":"recomp","level":"adv"},120,40,2940,178,82,373],[{"goal":"recomp","level":"new","sex":"f","cm":168},60,25,1870,96,52,255],[{"goal":"lose","level":"adv"},95,65,2250,178,63,243],[{"goal":"lose","level":"new"},150,35,3060,143,85,431],[{"goal":"recomp","level":"new","cm":185,"act":"desk","days":6,"mins":90},110,30,2470,151,69,311],[{"goal":"recomp","level":"int","cm":185,"act":"desk","days":6,"mins":90},110,30,2760,169,77,348],[{"goal":"recomp","level":"adv","cm":185,"act":"desk","days":6,"mins":90},110,30,2910,188,81,357]];
 const TESTS = {
+  /* A small proxy stands in for the internet and counts what gets out. Addresses that end in .invalid never exist. */
+  async noNetwork() {
+    const out = [], net = require("net").createServer(s => { s.on("error", () => {}); s.once("data", d => { out.push(String(d).split("\r\n")[0]); s.end("HTTP/1.1 502 no\r\nContent-Length: 0\r\n\r\n"); }); }); await new Promise(ok => net.listen(0, "127.0.0.1", ok));
+    const at = "http://127.0.0.1:" + net.address().port, b = await chromium.launch({ env: { ...process.env, http_proxy: at, https_proxy: at, HTTP_PROXY: at, HTTPS_PROXY: at, no_proxy: "", NO_PROXY: "" } }), a = await phone(b, sheet());
+    const send = (p, name, x = {}) => p.evaluate(([u, x]) => { fetch(u, { method: "POST", mode: "no-cors", body: "note", ...x }).catch(() => {}); }, [`https://${name}.invalid/form`, x]);
+    for (let i = 0; i < 3; i++) { const p = await a.ctx.newPage(); await send(p, "page-closed"); await p.close(); }
+    const p = await a.ctx.newPage(); await send(p, "keepalive", { keepalive: true }); await p.waitForTimeout(300); await p.close(); await a.page.waitForTimeout(700);
+    check("a request that slips past the routes does not leave the test browser", !out.length, out); await b.close(); net.close();
+  },
   async oneLine() {
     const list = [["Egg, boiled"], ["Toast, white"], ["Coffee, infusion, average, with whole milk"], ["Whole milk"], ["Banana"], ["Honey"], ["Cheddar cheese"], ["Ham"], ["Baked beans in tomato sauce"], ["Almonds"], ["Beef mince, 5% fat, raw"], ["Basmati rice, cooked"], ["Pie, chicken and mushroom"], ["White bread"], ["Butter, salted"]].map(([name], i) => ({ id: i, name, uk: true }));
     const find = t => Food.search(list, t), said = l => Food.meal(l, find).map(r => `${r.food?.name.split(",")[0]} ${r.g}${r.guess ? "?" : ""}`).join(" | "), is = (l, want) => check(`"${l}"`, said(l) === want, said(l));

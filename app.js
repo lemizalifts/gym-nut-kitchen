@@ -428,7 +428,7 @@ const lookOf = ([k, , names, first]) => [Store.get("look." + k), gymSet(k), firs
 const night = matchMedia("(prefers-color-scheme: dark)");
 function dress() {
   const [theme, size, contrast, motion] = LOOK.map(lookOf), dark = theme === "dark" || (theme === "auto" && night.matches);
-  Object.assign(document.documentElement.dataset, { theme: dark ? "dark" : "light", size, contrast, motion }); document.documentElement.toggleAttribute("data-stack", zoom() > 1 && innerWidth / zoom() < 345); document.querySelector("meta[name=theme-color]").content = dark ? "#0E1A13" : "#E4EEDF";
+  Object.assign(document.documentElement.dataset, { theme: dark ? "dark" : "light", size, contrast, motion }); document.documentElement.toggleAttribute("data-stack", zoom() > 1 && innerWidth / zoom() < 345); document.querySelector("meta[name=theme-color]").content = dark ? "#17271D" : "#FFFFFF";
 }
 night.addEventListener("change", dress); addEventListener("resize", dress); dress();
 const pickRow = (label, act, names, cur) => `<h3 class="pkh">${label}</h3><div class="chips" role="group" aria-label="${label}">${Object.entries(names).map(([v, n]) => `<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${v === cur}">${n}</button>`).join("")}</div>`;
@@ -598,6 +598,7 @@ const PAGES = ["today", "food", "meals", "shop", "progress", "me"], TABS = ["tod
 function animateIn(dir) {
   if (reduceMotion()) return;
   for (const el of [$("view"), $("top")]) { el.classList.remove("in-left", "in-right", "in-fade"); void el.offsetWidth; el.classList.add("in-" + dir); }
+  $("top").onanimationend = e => { if (/^in[LRF]$/.test(e.animationName)) $("top").classList.remove("in-left", "in-right", "in-fade"); }; // or the title slides in again at the next tap
   [...$("view").querySelectorAll(".card,.megrp")].slice(0, 10).forEach((c, k) => { c.style.setProperty("--i", k); c.classList.add("rise"); });
 }
 function tabFx(from, to) {

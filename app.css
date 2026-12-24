@@ -174,7 +174,7 @@ dialog::backdrop{background:#13241A99}
 @keyframes gr{from{transform:scaleY(0)}}
 .wc{display:block;width:100%;margin-top:10px}.wc text{fill:var(--mut);font:500 12px Inter,sans-serif}.wc .a{fill:none;stroke:color-mix(in srgb,var(--main) 62%,var(--ink));stroke-width:3.5;stroke-linejoin:round}.wc circle{fill:var(--c2);stroke:var(--ink);stroke-width:1.2}.wc .gl{stroke:var(--rule)}
 @media (max-width:999px){.cols.day{display:flex;flex-direction:column}.cols.day>.tot{order:2;margin:0 -16px;border-width:2px 0 0;border-radius:0;padding:6px 6px 18px;z-index:3}
-  @media (min-height:560px){#app:has(.tot)~#toast{bottom:calc(var(--tabh) + 106px + env(safe-area-inset-bottom))}.cols.day>.tot{position:sticky;bottom:calc((var(--tabh) + env(safe-area-inset-bottom))/var(--z,1))}}main:has(.tot){padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}#app:has(.tot) .addb i{margin-top:-14px}
+  @media (min-height:560px){#app:has(.tot)~#toast{bottom:calc(var(--tabh) + 114px + env(safe-area-inset-bottom))}.cols.day>.tot{position:sticky;bottom:calc((var(--tabh) + env(safe-area-inset-bottom))/var(--z,1))}}main:has(.tot){padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom))}#app:has(.tot) .addb i{margin-top:-14px}
   #app:has(.tot){display:flex;flex-direction:column;min-height:100dvh}#app:has(.tot)>main{flex:1;width:100%;display:flex;flex-direction:column}.cols.day{flex:1}.cols.day>.tot{margin-top:auto}}
 @media (min-width:720px) and (max-width:999px){.cols.day>.tot{margin-inline:0;border-width:2px 2px 0;border-radius:var(--r) var(--r) 0 0}}
 @media (min-width:1000px){.gr{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.pgcols{columns:2;column-gap:24px}.pgcols>*{break-inside:avoid}.tot{box-shadow:4px 4px 0 var(--sh);padding:14px 4px}.chp{flex-wrap:wrap}}
@@ -216,8 +216,9 @@ button,.btn{transition:transform .16s var(--ease),background-color .2s,color .2s
 /* Larger text on a phone leaves under 345 px (dress() in app.js): a name gets its own line, and the numbers go below it. */
 :root[data-stack]{
   .r:not(.mh4,.fr,.tot *),.fr .item{grid-template-columns:repeat(4,1fr)}.foodl .r.h{grid-template-columns:repeat(4,1fr) 45px}.r.mh4{grid-template-columns:repeat(4,1fr)}
-  .r:not(.fr,.tot *)>span:first-child,.fr .item>span:first-child,.day .r .qm{grid-column:1/-1}.mh4 h2,.mh4 h2:last-child{grid-column:2/-1;font-size:15px;letter-spacing:0}
+  .r:not(.fr,.tot *)>span:first-child,.fr .item>span:first-child,.day .r .qm{grid-column:1/-1}.mh4 h2:has(.ic){grid-column:2/-1;flex-direction:row;align-items:center;gap:5px;font-size:15px;letter-spacing:0}
   .mh,.plan,.again{flex-wrap:wrap}.mh h2,.plan>span,.again>span{flex:1 0 100%}.mh .k{margin:0 auto 0 0}.plan .btn,.again .btn{flex:1}
   .merow{flex-wrap:wrap;gap:0 10px}.merow b{flex:1 0 80%}.merow span{order:1;flex:1 0 100%;text-align:left}
+  .pot1{gap:4px 12px}.pot1 .pn{grid-column:1/-1}.pot1>b{grid-column:2}
   .ing .ba{gap:4px}.ing .ba .in{margin:0;padding-inline:4px}
 }

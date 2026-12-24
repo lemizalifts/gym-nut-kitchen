@@ -45,12 +45,13 @@ globalThis.Fx = (() => {
     tab.animate([{ transform: "none" }, { transform: "scale(1.35,1.1) translateY(2px)", offset: .35 }, { transform: "rotate(18deg)", offset: .65 }, { transform: "none" }], { duration: 420, delay: 830, easing: "ease-out" });
   };
 
+  Fx.roll = (nums, on = () => true) => { if (!Fx.calm()) nums.forEach((e, i) => { if (on(i)) e.animate([{ transform: "translateY(55%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: i % 4 * 22, easing: OUT, fill: "backwards" }); }); };
   /* The totals of a day move from what they were to what they are. */
   let was = null;
   Fx.totals = (tot, day) => {
     const nums = [...tot.querySelectorAll("b")], bars = [...tot.querySelectorAll(".mix i")], now = { day, n: nums.map(e => e.textContent), s: bars.map(e => e.style.transform) }, old = was; was = now;
     if (Fx.calm() || !old || old.day !== day) return;
-    nums.forEach((e, i) => { if (old.n[i] !== now.n[i]) e.animate([{ transform: "translateY(55%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, delay: i % 4 * 22, easing: OUT, fill: "backwards" }); });
+    Fx.roll(nums, i => old.n[i] !== now.n[i]);
     bars.forEach((e, i) => { if (old.s[i] !== now.s[i]) e.animate([{ transform: old.s[i] || "scaleX(0)" }, { transform: now.s[i] }], { duration: 420, easing: "cubic-bezier(.3,1.15,.4,1)" }); });
   };
 

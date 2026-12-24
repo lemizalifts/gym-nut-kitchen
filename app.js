@@ -603,31 +603,41 @@ const open = html => { const on = $("dlg").open; if (!on) opener = nameOf(docume
 const close = () => $("dlg").close();
 const head = t => `<div class="dh"><h2 id="dlgT" tabindex="-1">${esc(t)}</h2><button class="sq" type="button" data-act="close" aria-label="Close">×</button></div>`;
 /* One window for a new entry and for a change to one. food = values per 100 g. */
+/* How it was made: the rows of the food tables with the same name but another milk, skin or way of cooking. No number is made up. */
+const MILKS = /\b(whole|semi-skimmed|skimmed|2%|1%|low fat|reduced fat|nonfat) milk\b/i, WAYS = [["Milk", MILKS], ["Skin", /\b(meat and skin|meat only|with skin|without skin|no skin)\b/i], ["Cooked", /\b(raw|boiled|grilled|fried|roasted|baked|steamed|poached|braised|microwaved|stewed)\b/i]];
+const bare = (n, re) => (re === MILKS ? n.replace(/,? (with|and) (whole|semi-skimmed|skimmed) milk$/i, "") : n).replace(re, "#").toLowerCase();
+const waysOf = food => food.own || food.code || !generic ? [] : WAYS.map(([t, re]) => { const k = bare(food.name, re), fs = generic.filter(f => f.src === food.src && bare(f.name, re) === k); return [t, fs.map(f => [(re.exec(f.name)?.[1] || "none").toLowerCase(), f])]; }).filter(([, fs]) => fs.length > 1 && new Set(fs.map(x => x[0])).size === fs.length);
+const SUGAR = { name: "Sugar", src: "UK", food: "uk:17-063", kcal: 394, p: 0, c: 100, f: 0, fib: 0 }, SPOON = 4;
 function amount(food, entry, back) {
+  const ways = entry ? [] : waysOf(food), sweet = !entry && !food.code && /^(beverages, )?(coffee|tea)\b/i.test(food.name) && !/powder|leaves|sweetened|whitener|liqueur|irish|ready/i.test(food.name.replace(/unsweetened/i, "")); let spoons = back?.spoons || 0;
   const d = day;   // the day on the screen now, also when the person finishes after midnight
   const us = Food.units(food); let g = back?.g ? back.g : entry ? entry.g : food.lastG || food.porG || us[0]?.g || 100, m = back ? back.m : entry ? entry.meal : meal;
   let u = us.find(x => Food.count({ name: "", porG: x.g }, g)) || us[0];
   const many = () => { if (!u) return; const n = numIn($("amt").value); $("n").value = n > 0 ? Math.round(n / u.g * 100) / 100 : ""; for (const x of $("f").querySelectorAll("[data-u]")) x.setAttribute("aria-pressed", us[x.dataset.u] === u); };
   const setN = n => { $("amt").value = n > 0 ? Math.round(n * u.g * 10) / 10 : ""; draw(); scale(n * u.g); };
-  const draw = () => { const n = numIn($("amt").value), ok = n > 0 && n <= 5000; $("sum").innerHTML = ok && numbers() ? `<div class="big">${fmt(forGrams(food, n).kcal)} <small>kcal</small></div>${tiles(forGrams(food, n))}` : ""; return ok ? n : null; };
+  const draw = () => { const n = numIn($("amt").value), ok = n > 0 && n <= 5000; if (ok) { const t = spoons ? total([Object.assign({ g: n }, forGrams(food, n)), Object.assign({ g: spoons * SPOON }, forGrams(SUGAR, spoons * SPOON))]) : forGrams(food, n); $("sum").innerHTML = numbers() ? `<div class="big">${fmt(t.kcal)} <small>kcal</small></div>${tiles(t)}` : ""; } else $("sum").innerHTML = ""; return ok ? n : null; };
   const from = entry && entry.src === "My recipe" && Store.find("meals", entry.food), raw = from && !from.cooked;
   open(`${head(food.name)}<form id="f" novalidate>${u ? `<label for="n">How many</label><div class="step"><button class="sq" type="button" data-n="-1" aria-label="One less">−</button><input class="in" id="n" inputmode="decimal" autocomplete="off"><button class="sq" type="button" data-n="1" aria-label="One more">+</button></div>
     <div class="chips" role="group" aria-label="Counted in">${us.map((x, i) => `<button type="button" data-u="${i}">${esc(x.one)} (${fmt(x.g)} g)</button>`).join("")}</div>` : ""}<label for="amt">${u ? "Or in grams" : "Amount in grams"}${raw ? ", raw weight" : ""}</label><div class="step"><button class="sq" type="button" data-s="-10" aria-label="10 grams less">−</button><input class="in" id="amt" inputmode="decimal" autocomplete="off" value="${g}"><button class="sq" type="button" data-s="10" aria-label="10 grams more">+</button></div><div class="rule" id="rule" aria-hidden="true"></div>
+    ${ways.map(([t, fs], k) => `<div class="way" role="group" aria-label="${t}"><b>${t}</b>${fs.map(([w, f], i) => `<button type="button" data-way="${k}" data-i="${i}" aria-pressed="${f.id === food.id}">${w[0].toUpperCase() + w.slice(1).replace(/ milk$/, "")}</button>`).join("")}</div>`).join("")}${sweet ? `<div class="way" role="group" aria-label="Sugar, teaspoons"><b>Sugar, tsp</b>${[0, 1, 2, 3].map(n => `<button type="button" data-sp="${n}" aria-pressed="${n === spoons}">${n}</button>`).join("")}</div>` : ""}
     <p class="err" id="fErr" role="alert"></p><div id="sum"></div>${entry ? "" : brandNote(food) + (food.own ? `<button class="link" type="button" data-act="foodedit" data-id="${esc(food.id)}">Edit this food</button>` : "")}
     ${mealChips(m)}
     <div class="row">${entry ? `<button class="btn alt" type="button" id="rm">Delete</button>` : ""}<button class="btn">${entry ? "Save" : "Add"}</button></div></form>`);
   const scale = Fx.ruler($("rule"), g > 1000 ? 5000 : g > 400 ? 1000 : 500, us[0] && us[0].g <= 500 && { g: us[0].g, one: us[0].one, text: esc(us[0].one) }, v => { $("amt").value = v; draw(); many(); });
-  draw(); many(); scale(g);
+  draw(); many(); scale(g); for (const x of $("f").querySelectorAll(".way [aria-pressed=true]")) x.parentElement.scrollLeft = x.offsetLeft + x.offsetWidth - x.parentElement.clientWidth + 16;
   $("amt").oninput = () => { draw(); many(); scale(numIn($("amt").value)); }; if (u) $("n").oninput = () => setN(numIn($("n").value));
   $("f").onclick = e => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.s) { $("amt").value = Math.max(1, Math.round(((numIn($("amt").value) || 0) + +b.dataset.s) * 10) / 10); draw(); many(); scale(numIn($("amt").value)); }
     if (b.dataset.n) { const n = numIn($("n").value) || 0; setN(b.dataset.n > 0 ? n < 1 ? n < .5 ? .5 : 1 : n + 1 : n > 1 ? Math.max(1, n - 1) : Math.min(n || .5, .5)); many(); }
     if (b.dataset.u) { const n = numIn($("n").value) || 1; u = us[b.dataset.u]; setN(n); many(); }
     if (b.dataset.m) { m = b.dataset.m; for (const x of $("f").querySelectorAll("[data-m]")) x.setAttribute("aria-pressed", x === b); }
+    if (b.dataset.way) { const f = ways[b.dataset.way][1][b.dataset.i][1]; amount(f, null, { g: draw() || g, m, was: back?.was, spoons }); Fx.roll([...$("sum").querySelectorAll(".big,b")]); return $("f").querySelector(`[data-way="${b.dataset.way}"][data-i="${b.dataset.i}"]`)?.focus({ preventScroll: true }); }
+    if (b.dataset.sp) { spoons = +b.dataset.sp; for (const x of $("f").querySelectorAll("[data-sp]")) x.setAttribute("aria-pressed", x === b); draw(); }
     if (b.id === "fix") return editFood(food, null, { g: draw() || g, m, was: back?.was });
     if (b.id === "rm") { close(); const row = () => [...$("view").querySelectorAll(".f4")].find(x => x.dataset.id === entry.id), put = gone => () => Store.put("log", Object.assign({}, entry, { gone })); Fx.crumbs(row, put(true)); toast("Deleted.", () => Fx.crumbs(row, put(false), true)); } };
   $("f").onsubmit = e => { e.preventDefault(); const n = draw(); if (!n) { $("fErr").textContent = "Type an amount from 1 to 5,000 grams."; return; }
     const from = $("dlgT").getBoundingClientRect(); close();
+    if (!entry && spoons) return addAll([{ name: food.name, src: food.src, food: food.id, g: n, ...forGrams(food, n) }, { ...SUGAR, g: spoons * SPOON, ...forGrams(SUGAR, spoons * SPOON) }], m, d, back?.was);
     if (!entry) return logFood(food, n, m, d, from, back?.was);
     Store.put("log", Object.assign({}, entry, { g: n, meal: m }, entry.g === n ? {} : forGrams(food, n))); toast("Saved."); };
 }
@@ -724,7 +734,8 @@ function saveMeal(m) {
 function useMeal(id) {
   const x = Store.find("meals", id), d = day; if (!x) return; let m = meal || mealNow();
   open(`${head(x.name)}<ul class="list">${x.items.map(i => `<li><span class="item"><span><b>${esc(i.name)}</b><span>${gramsText(i)}</span></span>${kcalText(i)}</span></li>`).join("")}</ul><form id="f"><p class="mut" style="margin-top:12px">Add to ${esc(dayIn(day))}:</p>${mealChips(m)}
-    <div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn">Add all</button></div>${canDesk(x.items) ? `<button class="btn alt full" type="button" id="desk" style="margin-top:10px">Change the amounts</button>` : ""}</form>`);
+    <div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn">Add all</button></div>${canDesk(x.items) ? `<button class="btn alt full" type="button" id="desk" style="margin-top:10px">Change the amounts</button>` : ""}${x.items.length > 1 ? `<button class="btn alt full" type="button" id="same" style="margin-top:10px">Have it all ready at the same time</button>` : ""}</form>`);
+  if ($("same")) $("same").onclick = () => { ringOn(); together(x.name, x.items); };
   if ($("desk")) $("desk").onclick = () => desk(x.name, x.items, m, d);
   $("f").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { m = b.dataset.m; for (const y of $("f").querySelectorAll("[data-m]")) y.setAttribute("aria-pressed", y === b); } };
   $("rm").onclick = () => { close(); Store.put("meals", Object.assign({}, x, { gone: true })); toast("Deleted.", () => Store.put("meals", Object.assign({}, x, { gone: false }))); };
@@ -827,19 +838,72 @@ function recipe(id, now) {
   const saved = Store.find("meals", id), d = day; if (!saved) return; const r = now?.r || saved; let n = now?.n || 1, m = now?.m || meal || mealNow();
   open(`${head(r.name)}<form id="f" novalidate><div class="hand"><div><b>Portions you eat</b><span>The recipe makes ${r.serves}</span></div><button class="sq" type="button" data-n="-0.5" aria-label="Half a portion less">−</button><output id="n" aria-label="Portions"></output><button class="sq" type="button" data-n="0.5" aria-label="Half a portion more">+</button></div>${r.cooked > 0 ? `<label for="pg" style="margin-top:10px">Or weigh what is on your plate (g)<input class="in" id="pg" inputmode="decimal" autocomplete="off"></label>` : ""}<p class="err" id="fErr" role="alert"></p><div id="sum"></div>
     <p class="mut" style="margin-top:10px">Add to ${esc(dayIn(d))}:</p>${mealChips(m)}<div class="row"><button class="btn">Add</button></div>${r === saved ? `<div class="row"><button class="btn alt" type="button" id="cook">I cooked this</button><button class="btn alt" type="button" id="ahead">Plan it for more days</button></div>` : ""}</form>
-    ${r === saved ? "" : `<div class="note"><b>Changed for this time.</b> Your saved recipe stays as it was. <button class="link" type="button" id="undo">Put it back</button></div>`}<h2 style="margin-top:18px">What goes in</h2><ul class="list" id="ing">${r.items.map((i, k) => `<li><span class="item"><span><b>${esc(i.name)}</b><span>${gramsText(i)}</span></span></span><button class="btn alt sw1" type="button" data-swap="${k}" aria-label="Swap ${esc(i.name)}">Swap</button></li>`).join("")}</ul>${r.steps ? `<h2 style="margin-top:18px">Steps</h2><p class="steps">${esc(r.steps)}</p>` : ""}<div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn alt" type="button" id="ed">Edit</button></div>`);
+    ${r === saved ? "" : `<div class="note"><b>Changed for this time.</b> Your saved recipe stays as it was. <button class="link" type="button" id="undo">Put it back</button></div>`}<h2 style="margin-top:18px">What goes in</h2><ul class="list" id="ing">${r.items.map((i, k) => `<li><span class="item"><span><b>${esc(i.name)}</b><span>${gramsText(i)}</span></span></span><button class="btn alt sw1" type="button" data-swap="${k}" aria-label="Swap ${esc(i.name)}">Swap</button></li>`).join("")}</ul>${r.steps ? `<h2 style="margin-top:18px">Steps</h2><p class="steps">${esc(r.steps)}</p>${r === saved ? `<button class="btn full" type="button" id="go" style="margin-top:10px">Cook one step at a time</button>` : ""}` : ""}<div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn alt" type="button" id="ed">Edit</button></div>`);
   const draw = () => { $("n").textContent = half(Math.round(n * 100) / 100); const x = portion(r, n); $("sum").innerHTML = numbers() ? `<div class="big">${fmt(x.kcal)} <small>kcal</small></div>${tiles(x)}` : ""; };
   draw(); pickMeal($("f"), v => { m = v; });
   $("f").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { n = Math.min(r.serves, Math.max(.5, Math.round(n * 2) / 2 + +b.dataset.n)); if ($("pg")) $("pg").value = ""; $("fErr").textContent = ""; draw(); } });
   const plate = () => { const t = $("pg")?.value.trim(); if (!t) return true; const g = numIn(t); if (!(g >= 1 && g <= r.cooked)) return false; n = g / r.cooked * r.serves; return true; };
   if ($("pg")) $("pg").oninput = () => { if (!$("pg").value.trim()) n = 1; if (plate()) { $("fErr").textContent = ""; draw(); } };
-  if (r === saved) { $("ahead").onclick = () => planAhead(r); $("cook").onclick = () => { close(); cooked(r); }; } else { $("undo").onclick = () => recipe(id, { n, m }); Fx.roll([...$("sum").querySelectorAll(".big,b")]); }
+  if (r === saved) { $("ahead").onclick = () => planAhead(r); $("cook").onclick = () => { close(); cooked(r); }; if ($("go")) $("go").onclick = () => { ringOn(); cook(id); }; } else { $("undo").onclick = () => recipe(id, { n, m }); Fx.roll([...$("sum").querySelectorAll(".big,b")]); }
   $("ing").onclick = e => { const b = e.target.closest("[data-swap]"); if (!b) return; const k = +b.dataset.swap, i = r.items[k];
     pickFood("Swap " + i.name, `Your new food goes in at the same weight, ${fmt(i.g)} g.`, t => t ? findAll(t, 12).list : recent().filter(f => f.id !== i.food).slice(0, 8), f => { const swaps = Object.assign({}, r.swaps, { [k]: f.name }), items = r.items.slice(); items[k] = Object.assign({ name: f.name, src: f.src, food: f.id || "", g: i.g }, forGrams(f, i.g));
       recipe(id, { n, m, r: Object.assign({}, r, { id: "", name: `${saved.name}, with ${Object.values(swaps).join(", ")}`, items, swaps }) }); }, `<div class="row"><button class="btn alt" type="button" id="back">Back</button></div>`).then(() => { $("back").onclick = () => recipe(id, { n, m, r }); }); };
   $("ed").onclick = () => editRecipe(saved);
   $("rm").onclick = () => { close(); Store.put("meals", Object.assign({}, saved, { gone: true })); toast("Deleted. Days you logged keep it.", () => Store.put("meals", Object.assign({}, saved, { gone: false }))); };
   $("f").onsubmit = e => { e.preventDefault(); if (!r.items.length) { $("fErr").textContent = "This recipe has no foods. Tap Edit to add them."; return; } if (!plate()) { $("fErr").textContent = `Type grams from 1 to ${fmt(r.cooked)}, the weight of the whole pot.`; return $("pg").focus(); } close(); addAll([portion(r, n)], m, d); };
+}
+/* ---- cooking: one step at a time, or all foods ready together ----
+   A web page cannot ring when it is closed, so the screen stays on while one of these windows is open. */
+let ring = null, awake = null, beat = 0, cooking = null, oven = null;
+const ringOn = () => { try { ring ||= new (window.AudioContext || window.webkitAudioContext)(); ring.resume(); } catch (_) {} };
+const ding = () => { navigator.vibrate?.([200, 100, 200]); try { for (const at of [0, .5, 1]) { const o = ring.createOscillator(), v = ring.createGain(); o.frequency.value = 880; v.gain.value = .15; o.connect(v); v.connect(ring.destination); o.start(ring.currentTime + at); o.stop(ring.currentTime + at + .3); } } catch (_) {} };
+const stayOn = async () => { if (awake || !beat || document.hidden) return; try { const l = await navigator.wakeLock.request("screen"); if (!beat) return l.release(); awake = l; l.addEventListener("release", () => { awake = null; }); } catch (_) {} };
+const cookStop = () => { clearInterval(beat); beat = 0; awake?.release(); };
+const cookGo = tick => { clearInterval(beat); beat = setInterval(tick, 500); tick(); stayOn(); };
+document.addEventListener("visibilitychange", stayOn);
+const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+const stepsOf = t => { const ls = String(t || "").split(/\n+/).map(x => x.trim()).filter(Boolean); return (ls.length > 1 ? ls : (ls[0] || "").split(/(?<=[a-z)]{2}[.!])\s+(?=[A-Z]|\d+[.)]\s)/)).map(x => x.replace(/^(?:step\s*)?\d+\s*[.):]\s*/i, "").trim()).filter(Boolean); };
+const minsOf = t => { const m = /\b(half an|an?|\d+(?:[.,]\d+)?)\s*(?:(?:-|–|to)\s*\d+\s*)?(min(?:ute)?s?|hours?|hrs?)\b(?:\s*(?:and\s*)?(\d+)\s*min)?/i.exec(t); if (!m) return 0; const n = /half/i.test(m[1]) ? .5 : /^a/i.test(m[1]) ? 1 : numIn(m[1]); return Math.min(600, Math.round(n * (/^h/i.test(m[2]) ? 60 : 1) + +(m[3] || 0))); };
+const PLAIN = new Set(Food.keys("white fresh dried red green low fat raw cooked whole black").concat("no", "with"));
+const foodsIn = (step, items) => { const said = Food.keys(step); return items.filter(i => Food.keys(i.name.split(",")[0]).some(k => k.length > 2 && !PLAIN.has(k) && said.includes(k))); };
+function cook(id) {
+  const r = Store.find("meals", id), S = r ? stepsOf(r.steps) : []; if (!S.length) return;
+  if (cooking?.id !== id) cooking = { id, at: 0, ends: {}, rang: {} };
+  const C = cooking, i = C.at = Math.min(C.at, S.length - 1), min = minsOf(S[i]), has = foodsIn(S[i], r.items), last = i === S.length - 1;
+  open(`${head(r.name)}<div class="mh"><h3>Step ${i + 1} of ${S.length}</h3><b class="k" id="ckT" role="timer"></b></div>${min ? `<span class="pgr ckb"><i id="ckB"></i></span>` : ""}<p class="ckt">${esc(S[i])}</p>${has.length ? `<div class="ckf">${has.map(x => `<span>${esc(x.name)}, ${fmt(x.g)} g</span>`).join("")}</div>` : ""}<p class="note" id="ckO" role="timer" hidden></p>
+    ${last && r.serves > 1 ? `<label class="tick"><input type="checkbox" id="ckF" checked> The rest goes in my fridge</label>` : ""}<div class="row">${i ? `<button class="btn alt" type="button" id="ckP">Back</button>` : ""}${min ? `<button class="btn alt" type="button" id="ckS"></button>` : ""}</div><div class="row"><button class="btn" type="button" id="ckN">${last ? "I ate 1 portion" : "Next step"}</button></div><p class="mut" style="margin-top:10px">Keep this window open. The timer cannot ring when it is closed.</p>`);
+  const go = to => { C.at = to; cook(id); };
+  if (i) $("ckP").onclick = () => go(i - 1);
+  if (min) $("ckS").onclick = () => { ringOn(); if (C.ends[i]) { delete C.ends[i]; delete C.rang[i]; } else C.ends[i] = Date.now() + min * 6e4; tick(); };
+  $("ckN").onclick = () => { if (!last) return go(i + 1); cooking = null; if ($("ckF")?.checked) setPot(id, potOf(r)); close(); addAll([portion(r, 1)], mealNow(), today()); };
+  const tick = () => {
+    if (!$("ckT")) return cookStop(); const now = Date.now(), end = C.ends[i];
+    for (const k in C.ends) if (C.ends[k] <= now && !C.rang[k]) { C.rang[k] = 1; ding(); }
+    if (min) { $("ckT").textContent = !end ? min + " min" : end > now ? mmss(end - now) : "Time is up"; $("ckB").style.width = (end ? Math.min(100, 100 - (end - now) / min / 600) : 0) + "%"; $("ckS").textContent = end ? "Stop the timer" : `Start ${min} min`; }
+    const say = Object.keys(C.ends).filter(k => +k !== i).map(k => `Step ${+k + 1}: ${C.ends[k] > now ? mmss(C.ends[k] - now) : "time is up"}`).join(" · "); if ($("ckO").textContent !== say) $("ckO").textContent = say; $("ckO").hidden = !say;
+  };
+  cookGo(tick);
+}
+function together(name, items) {
+  const key = items.map(x => x.name).join("|"), kept = Store.get("mins", {}); if (oven?.key !== key || oven.eat < Date.now() - 6e5) oven = { key, on: false, eat: 0, rang: {}, rows: items.map(x => ({ name: x.name, min: kept[x.name] || 0 })) };
+  const O = oven, five = t => Math.ceil(t / 3e5) * 3e5, most = () => Math.max(0, ...O.rows.map(x => x.min)), soon = () => five(Date.now() + most() * 6e4), hm = t => new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  open(`${head("Ready at the same time")}<div class="hand"><div><b>Eat at</b><span>${esc(name)}</span></div><button class="sq" type="button" data-e="-5" aria-label="5 minutes earlier">−</button><output id="ovE" aria-label="Eat at"></output><button class="sq" type="button" data-e="5" aria-label="5 minutes later">+</button></div>
+    <div class="ov" id="ov">${O.rows.map((x, i) => `<div><b>${esc(x.name)}</b><span id="ova${i}"></span><label><input class="in" id="ovm${i}" data-i="${i}" inputmode="numeric" autocomplete="off" value="${x.min || ""}" aria-label="Minutes for ${esc(x.name)}"> min</label><div class="ovt"><i id="ovb${i}"></i><u hidden></u></div></div>`).join("")}</div><p class="err" id="fErr" role="alert"></p><p class="note" id="ovS" role="timer" hidden></p><div class="row"><button class="btn" type="button" id="ovGo"></button></div><p class="mut" style="margin-top:10px">Type how long each food cooks. Keep this window open: it cannot ring when it is closed.</p>`);
+  const draw = () => {
+    const now = Date.now(), long = most(), from = O.eat - long * 6e4; if (!O.on) O.eat = Math.max(O.eat, soon());
+    $("ovE").textContent = hm(O.eat); $("ovGo").textContent = O.on ? "Stop" : "Start"; for (const b of $("dlg").querySelectorAll("[data-e]")) b.disabled = O.on || +b.dataset.e < 0 && O.eat - 3e5 < soon();
+    O.rows.forEach((x, i) => { $("ova" + i).textContent = x.min ? "Start " + hm(O.eat - x.min * 6e4) : "Not cooked"; $("ovb" + i).style.width = (long ? x.min / long * 100 : 0) + "%"; $("ovm" + i).disabled = O.on; });
+    for (const u of $("ov").querySelectorAll("u")) { u.hidden = !O.on || now < from; u.style.left = Math.min(100, Math.max(0, (now - from) / long / 600)) + "%"; }
+    if (!O.on) { $("ovS").hidden = true; return; }
+    const at = [...O.rows.filter(x => x.min).map(x => ({ t: O.eat - x.min * 6e4, say: x.name })), { t: O.eat, end: 1 }].sort((a, b) => a.t - b.t), done = at.filter(x => x.t <= now), next = at.find(x => x.t > now), lately = done.filter(x => x.t === done[done.length - 1].t);
+    for (const x of done) if (!O.rang[x.t]) { O.rang[x.t] = 1; ding(); }
+    const say = !next ? "All ready. Eat." : (done.length ? `Now: ${lately.map(x => x.say).join(", ")}. ` : "") + (next.end ? `All ready in ${mmss(next.t - now)}.` : `Next: ${at.filter(x => x.t === next.t).map(x => x.say).join(", ")} in ${mmss(next.t - now)}.`);
+    $("ovS").hidden = false; $("ovS").textContent = say;
+  };
+  $("dlg").querySelectorAll("[data-e]").forEach(b => { b.onclick = () => { O.eat += b.dataset.e * 6e4; draw(); }; });
+  $("ov").oninput = e => { const x = O.rows[+e.target.dataset.i], n = numIn(e.target.value) || 0; if (n > 600) { $("fErr").textContent = "Type 600 minutes or less."; return; } const was = O.eat === soon(); x.min = Math.round(n); if (was) O.eat = 0; Store.set("mins", Object.assign(Store.get("mins", {}), { [x.name]: x.min })); $("fErr").textContent = ""; draw(); };
+  $("ovGo").onclick = () => { ringOn(); if (!most()) { $("fErr").textContent = "Type the minutes for one food first."; $("ovm0").focus(); return; } O.on = !O.on; O.rang = {}; draw(); };
+  cookGo(() => $("ovE") ? draw() : cookStop());
 }
 /* ---- what is left of a pot ----
    One pot for each recipe, on this device. What is left = the portions it made, less what the log has of it since then, so Undo and Delete are right by themselves.
@@ -880,7 +944,8 @@ function rowsOf() {
 async function buildMeal() {
   await loadGeneric(); const d = day, rows = rowsOf(), on = rows.map(() => 0); let m = meal || mealNow(); rows[1].push(null); rows[2].push(null);
   open(`${head("Build a meal")}<form id="f">${rows.map((xs, k) => `<h3 class="bk">${["Main", "Side", "Extra"][k]}</h3><div class="sw5" data-r="${k}" style="--sc:var(--c${k})">${xs.map((x, i) => `<button type="button" data-i="${i}"><b>${x ? esc(x.name) : "Nothing"}</b><small>${x ? gramsText(x) + (numbers() ? `, ${fmt(x.kcal)} kcal` : "") : ""}</small></button>`).join("")}</div>`).join("")}<div id="sum"></div>${mealChips(m)}<p class="err" id="fErr" role="alert"></p>
-    <div class="row">${age() >= 18 && numbers() ? `<button class="btn alt" type="button" id="desk">Change the amounts</button>` : ""}<button class="btn">Add</button></div></form>`);
+    <div class="row">${age() >= 18 && numbers() ? `<button class="btn alt" type="button" id="desk">Change the amounts</button>` : ""}<button class="btn">Add</button></div><button class="btn alt full" type="button" id="same" style="margin-top:10px">Have it all ready at the same time</button></form>`);
+  $("same").onclick = () => { if (items().length < 2) { $("fErr").textContent = "Choose two foods or more first."; return; } ringOn(); together("Build a meal", items()); };
   const items = () => rows.map((xs, k) => xs[on[k]]).filter(Boolean), all = [...$("f").querySelectorAll(".sw5")];
   const draw = () => { all.forEach((e, k) => [...e.children].forEach((b, i) => b.setAttribute("aria-pressed", i === on[k]))); const xs = items(); $("sum").innerHTML = numbers() && xs.length ? `<div class="big">${fmt(total(xs).kcal)} <small>kcal, ${fmt(total(xs).p)} g protein</small></div>` : ""; };
   const go = (e, b) => e.scrollTo({ left: b.offsetLeft - (e.clientWidth - b.offsetWidth) / 2, behavior: reduceMotion() ? "auto" : "smooth" });
@@ -1276,7 +1341,7 @@ addEventListener("hashchange", go);
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
 Store.onChange = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
-$("dlg").addEventListener("close", () => { fbStop(); stopScan?.(); stopScan = null; if (route !== "food") render(true); else results(); focusOn(opener); });
+$("dlg").addEventListener("close", () => { cookStop(); fbStop(); stopScan?.(); stopScan = null; if (route !== "food") render(true); else results(); focusOn(opener); });
 
 Store.start().then(() => { go(); if (Store.refused) toast("Google did not give access, so your meals stay on this device. You can sign in again in Me."); if (allowed()) { keepSafe(); if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) setTimeout(loadBrands, 3000); } postNotes(); Store.sync(true).then(ok => { if (ok || !Store.get("sheet")) ownPlan(); }); });
 // A phone can keep the app open for weeks. The new version shows when the person comes back to it.

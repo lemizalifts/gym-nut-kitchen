@@ -302,13 +302,14 @@ const VIEWS = {
       <nav class="memenu side" id="memenu" aria-label="Settings">${ME_GROUPS.map(([g, ids]) => `<section><h2 class="megh">${g}</h2><div class="megrp">${ids.filter(k => all[k]).map(k => { const t = `data-k="${ME[k][1]}"><b>${ME[k][0]}</b><span>${esc(all[k][0])}</span><i aria-hidden="true">›</i>`; return all[k][1] ? `<a class="merow" href="#me/${k}" ${k === sub ? `aria-current="page" ` : ""}${t}</a>` : `<button class="merow" type="button" data-act="${k}" ${t}</button>`; }).join("")}</div></section>`).join("")}<p class="mut" id="meNone" role="status"></p></nav></div>`;
   }
 };
-/* 3 weeks: a dot for each weight, and a line for the mean of the 7 days before it. */
+/* 3 weeks: a dot for each weight, and a line for the mean of the 7 days before it. Drawn at the width of the card, so its text keeps its size. */
+const zoom = () => +getComputedStyle(document.documentElement).getPropertyValue("--z") || 1;
 function weightChart(W, end) {
   const pts = Array.from({ length: 21 }, (_, i) => ({ i, d: addDays(end, i - 20) })).filter(x => W[x.d] > 0).map(x => Object.assign(x, { v: W[x.d] }));
   if (!pts.length) return "";
   for (const x of pts) { const near = pts.filter(y => y.i <= x.i && y.i > x.i - 7); x.m = near.reduce((n, y) => n + y.v, 0) / near.length; }
-  const lo = Math.min(...pts.map(x => x.v)) - .2, hi = Math.max(...pts.map(x => x.v)) + .2, X = i => 74 + i * 11.8, Y = v => 10 + (hi - v) / (hi - lo) * 100;
-  return `<section class="card" aria-label="Weight"><h2>Weight</h2><p class="big">${esc(kgText(pts.at(-1).m))} <small>7-day average</small></p><svg class="wc" viewBox="0 0 320 132" role="img" aria-label="Weight in the 3 weeks to ${esc(dayName(end))}: from ${esc(kgText(pts[0].m))} to ${esc(kgText(pts.at(-1).m))}">${[hi - .2, (hi + lo) / 2, lo + .2].map(v => `<path class="gl" d="M74 ${Y(v)}H316"/><text x="0" y="${Y(v) + 4}">${esc(kgText(v))}</text>`).join("")}${pts.map(x => `<circle cx="${X(x.i)}" cy="${Y(x.v)}" r="3.6"/>`).join("")}<path class="a" d="M${pts.map(x => X(x.i) + " " + Y(x.m)).join("L")}"/><text x="74" y="130">${esc(dayName(addDays(end, -20)))}</text><text x="316" y="130" text-anchor="end">${esc(dayName(end))}</text></svg></section>`;
+  const lo = Math.min(...pts.map(x => x.v)) - .2, hi = Math.max(...pts.map(x => x.v)) + .2, w = Math.round((innerWidth > 999 ? (Math.min((innerWidth - 220) / zoom(), 1080) - 80) / 2 : Math.min(innerWidth / zoom(), 680) - 32) - 32), X = i => 74 + i * (w - 84) / 20, Y = v => 10 + (hi - v) / (hi - lo) * 100;
+  return `<section class="card" aria-label="Weight"><h2>Weight</h2><p class="big">${esc(kgText(pts.at(-1).m))} <small>7-day average</small></p><svg class="wc" viewBox="0 0 ${w} 132" role="img" aria-label="Weight in the 3 weeks to ${esc(dayName(end))}: from ${esc(kgText(pts[0].m))} to ${esc(kgText(pts.at(-1).m))}">${[hi - .2, (hi + lo) / 2, lo + .2].map(v => `<path class="gl" d="M74 ${Y(v)}H${w - 4}"/><text x="0" y="${Y(v) + 4}">${esc(kgText(v))}</text>`).join("")}${pts.map(x => `<circle cx="${X(x.i)}" cy="${Y(x.v)}" r="3.6"/>`).join("")}<path class="a" d="M${pts.map(x => X(x.i) + " " + Y(x.m)).join("L")}"/><text x="74" y="130">${esc(dayName(addDays(end, -20)))}</text><text x="${w - 4}" y="130" text-anchor="end">${esc(dayName(end))}</text></svg></section>`;
 }
 /* The breakfast that comes back: foods on half of the breakfast days of 4 weeks, and on 3 days or more. Newest amounts. */
 function usualBreakfast() {

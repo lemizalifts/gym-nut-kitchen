@@ -380,7 +380,7 @@ const ME_STOP = /^(how|do|does|did|i|i'm|im|my|me|the|a|an|to|can|could|where|wh
 function meFilter() {
   const all = meQ.toLowerCase().replace(/[?!.,;:]+/g, " ").split(/\s+/).filter(Boolean), keep = all.filter(w => !ME_STOP.test(w)), words = keep.length ? keep : all; let any = false;
   for (const g of $("memenu").querySelectorAll("section")) { let hit = false; for (const r of g.querySelectorAll(".merow")) { const t = (r.textContent + " " + r.dataset.k).toLowerCase(); r.hidden = !words.every(w => t.includes(w)); if (!r.hidden) hit = any = true; } g.hidden = !hit; }
-  $("memenu").parentNode.classList.toggle("finding", words.length > 0); $("meNone").textContent = any ? "" : `No setting matches "${meQ.trim()}".`;
+  $("memenu").parentNode.classList.toggle("finding", words.length > 0); $("meNone").className = any ? "" : "card"; $("meNone").textContent = any ? "" : `No setting matches "${meQ.trim()}".`;
 }
 const gymSet = k => { try { return JSON.parse(localStorage.getItem("gl.settings"))[k]; } catch (_) { return null; } };   // the first choice is the one of the gym app
 const LOOK = [["theme", "Light or dark", { auto: "Auto", light: "Light", dark: "Dark" }, "auto"], ["ts", "Text size", { s: "Standard", l: "Large", xl: "Larger" }, "s"], ["contrast", "Contrast", { std: "Standard", more: "More" }, "std"], ["motion", "Motion", { auto: "Auto", less: "Less" }, "auto"]];
@@ -1077,7 +1077,7 @@ const HOLD = {
   bmi: `<p>From your height and weight, the app sets no calorie plan for losing fat. You can still log your meals.</p><p style="margin-top:10px">If food or body weight worries you, <a href="https://www.beateatingdisorders.org.uk" target="_blank" rel="noopener noreferrer">Beat</a> can help.</p>`,
   age60: "From 60, eating less than you burn can cost muscle and bone. From your height and weight, the plan keeps you at your present weight."
 };
-const RESTS = "This week it holds your weight, because of the maintenance week or the race in your Training app.";
+const RESTS = "For now it holds your weight, because of Hold progress, a maintenance week or a race in your Training app.";
 const macros = a => `<div class="tiles three">${[["prot", "Protein"], ["carb", "Carbs"], ["fat", "Fat"]].map(([k, n]) => `<div><b>${fmt(a[k])} g</b><span>${n}</span></div>`).join("")}</div>`;
 const kcalSplit = (p, kcal) => { const a = aimOf(p); return Object.assign({}, a, a.split(kcal)); };
 const planTop = p => { const kcal = dayKcal(today()); return `<div class="big">${fmt(kcal)} <small>kcal a day</small></div>${macros(kcalSplit(p, kcal))}${kcal > planKcal() ? `<p style="margin-top:12px">${RESTS} After that it is ${fmt(planKcal())} kcal again.</p>` : ""}`; };

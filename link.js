@@ -68,9 +68,10 @@ function fromGym(s, heightIn) {
   if (n(s.mins)) out.mins = Math.min(300, n(s.mins));
   return out;
 }
-/* The weeks when the training app stops a deficit: [first day, last day] of a maintenance week it offered, and of the days before a race (its raceMaint()). */
+/* The days when the training app stops a deficit: [first day, last day] of Hold progress (no end until it is off), of a maintenance week it offered, and of the days before a race (its raceMaint()). */
 function rests(s, addDays) {
   const day = d => /^\d{4}-\d\d-\d\d$/.test(d), w = s.maintWk, r = s.ttIron && s.ttIron.race, out = [];
+  if (day(s.hold)) out.push([s.hold, "9999-12-31"]);
   if (w && day(w.from) && day(w.to)) out.push([w.from, w.to]);
   if (r && day(r.d) && Array.isArray(s.styles) && s.styles.includes("iron")) out.push([addDays(r.d, 1 - ({ half: 28, mar: 28, hyrox: 14 }[r.dist] || 7)), r.d]);
   return out;

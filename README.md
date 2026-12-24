@@ -17,7 +17,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 
 ## Run the tests
 
-`node tests/run.js` and `node tests/pics.js` run every test. `node tests/run.js roundTrip` runs one group. The tests need Playwright and use a fake Google Sheet.
+`node tests/run.js` and `node tests/pics.js` run every test. `node tests/run.js roundTrip` runs one group. The tests need Playwright and use a fake Google Sheet. A new setting, or a new window, needs a line in `tests/gates.js`: the group `gates` fails without it.
 
 ## The sheet
 

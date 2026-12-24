@@ -118,7 +118,8 @@ function ownPlan() {
   const x = eatNow(p, a, kg); if (!x || x.kcal > p.kcal - 50) return;
   Store.set("ownplan", { old: p.kcal, days: x.days, show: 1 }); Store.put("plans", Object.assign({}, p, { kcal: x.kcal, day: today() }));
 }
-const ownCard = () => { const o = Store.get("ownplan"), k = o && o.show && planKcal(); return k ? `<section class="card" aria-label="Your plan"><h2>Your plan is now ${fmt(k)} kcal</h2><p>It is the average of your own last ${o.days} logged days. It was ${fmt(o.old)}.</p><div class="row"><button class="btn alt" type="button" data-act="ownundo">Undo</button><button class="btn" type="button" data-act="ownok">OK</button></div></section>` : ""; };
+const ownNew = () => !!Store.get("ownplan")?.show && !!planKcal();
+const ownSay = () => { const o = Store.get("ownplan"); open(`${head(`Your plan is now ${fmt(planKcal())} kcal`)}<p>It is the average of your own last ${o.days} logged days. It was ${fmt(o.old)}.</p><div class="row"><button class="btn alt" type="button" data-act="ownundo">Undo</button><button class="btn" type="button" data-act="ownok">OK</button></div>`); };
 const isDue = p => addDays(p.day, Plan.EVERY) <= today() && kgToday() != null;
 /* Calories typed with no food behind them. The row needs grams, so it has 1, and the screens show the words. */
 const QUICK = "Quick add", LATER = "Not named yet", named = d => onDay(d).filter(x => x.src !== LATER), unnamed = d => onDay(d).filter(x => x.src === LATER);
@@ -254,16 +255,16 @@ const VIEWS = {
       typed ? !items.length ? "You typed this in the Training app." : `You typed ${from.has("kcal") ? "this total" : "part of this"} in the Training app. Your meals here come to ${fmt(mine.kcal)} kcal.` : ""].filter(Boolean).map(n => `<p class="mut">${n}</p>`).join("") + (typed && items.length ? `<button class="link" type="button" data-act="usemine">Use my meals</button>` : "") + (planKcal() && full ? `<label class="tick"><input type="checkbox" id="part" ${partOf(day) ? "checked" : ""}> I did not log all of this day</label>` : "");
     const offer = day === today() && MEALS.map(m => ({ m, html: again(m, items.filter(x => x.meal === m)) })).find(x => x.html);   // one question at a time
     return `<div class="cols day">${numbers() ? totals(day, got) : ""}
-      <div>${day === today() ? startCard() + ownCard() + linkCard() : ""}${full ? "" : `<p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && named(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
+      <div>${day === today() ? startCard() : ""}${full ? "" : `<p class="mut" style="margin-bottom:10px">No food logged for this day.</p>`}${!full && named(addDays(day, -1)).length ? `<button class="btn alt full" type="button" data-act="copyday" style="margin-bottom:14px">Copy the day before</button>` : ""}
       ${colHead("Food and serving")}${MEALS.map((m, i) => { const xs = items.filter(x => x.meal === m), sum = total(xs), met = guide && sum.p != null && Math.round(sum.p) >= guide, soon = planned.filter(x => x.meal === PLAN + m);
-        return `<section class="nd${xs.length ? " on" : ""}" aria-label="${m}" style="--sc:var(--c${i})"><div class="bx"><div class="r mh4${met ? " met" : ""}"><button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button><h2>${m}</h2>${xs.length ? nums(sum) : ""}${met ? `<span class="say">Protein guide reached</span>` : ""}</div>
-        ${i || xs.length || soon.length || day !== today() ? "" : usualRow()}${xs.map(x => `<button class="r f4" type="button" data-act="entry" data-id="${esc(x.id)}" aria-label="${esc(x.name)}, ${gramsText(x)}${numsSay(x)}"><span>${esc(x.name)}<small>${gramsText(x)}</small></span>${x.src === LATER ? `<b class="qm" aria-hidden="true">?</b>` : nums(x)}</button>`).join("")}${soon.map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}${offer?.m === m ? offer.html : (xs.some(x => x.src !== LATER) ? `<button class="link" type="button" data-act="savemeal" data-meal="${m}">Save as a meal</button>` : "")}</div></section>`; }).join("")}
+        return `<section class="nd${xs.length ? " on" : ""}" aria-label="${m}" style="--sc:var(--c${i})"><div class="bx"><div class="r mh4${met ? " met" : ""}"><button class="sq" type="button" data-act="add" data-meal="${m}" aria-label="Add to ${m}">+</button><h2>${MEAL_I[i]}${m}</h2>${xs.length ? nums(sum) : ""}${met ? `<span class="say">Protein guide reached</span>` : ""}</div>
+        ${i || xs.length || soon.length || day !== today() ? "" : usualRow()}${xs.map(x => `<button class="r f4" type="button" data-act="entry" data-id="${esc(x.id)}" aria-label="${esc(x.name)}, ${gramsText(x)}${numsSay(x)}"><span>${esc(x.name)}<small>${gramsText(x)}</small></span>${x.src === LATER ? `<b class="qm" aria-hidden="true">?</b>` : nums(x)}</button>`).join("")}${soon.map(x => `<div class="plan"><span><b>${esc(x.name)}</b><span class="mut">Planned</span></span><button class="btn alt" type="button" data-act="ate" data-id="${esc(x.id)}" aria-label="I ate it: ${esc(x.name)}">I ate it</button><button class="sq" type="button" data-act="unplan" data-id="${esc(x.id)}" aria-label="Remove the plan: ${esc(x.name)}">×</button></div>`).join("")}${offer?.m === m ? offer.html : (xs.some(x => x.src !== LATER) ? `<button class="link" type="button" data-act="savemeal" data-meal="${m}">${SAVED}Save as a meal</button>` : "")}</div></section>`; }).join("")}
       ${notes ? `<section class="card notes" aria-label="About this day">${notes}</section>` : ""}${full || day === today() ? helpTiles(day, full && got) : ""}
-      <section class="card" aria-label="Water"><div class="mh"><h2>Water</h2><span class="k">${water} glass${water === 1 ? "" : "es"}</span><button class="sq" type="button" data-act="water" data-n="-1" aria-label="One glass less" ${water ? "" : "aria-disabled=\"true\" style=\"opacity:.35\""}>−</button><button class="sq" type="button" data-act="water" data-n="1" aria-label="One glass more">+</button></div><p class="mut" style="margin-top:6px">${water ? fmt(water * GLASS / 1000) + " litres. " : ""}1 glass is ${GLASS} ml. Drink when you are thirsty.</p></section>
+      <section class="card" aria-label="Water"><div class="mh"><h2>Water</h2><span class="k">${water} glass${water === 1 ? "" : "es"}</span><button class="sq" type="button" data-act="water" data-n="-1" aria-label="One glass less" ${water ? "" : "aria-disabled=\"true\" style=\"opacity:.35\""}>−</button><button class="sq" type="button" data-act="water" data-n="1" aria-label="One glass more">+</button></div><div class="numb" role="img" aria-label="${fmt(water * GLASS / 1000)} litre${water * GLASS === 1000 ? "" : "s"}" data-ml="${water * GLASS}"></div><p class="mut">1 glass is ${GLASS} ml.</p></section>
       ${planKcal() || (Store.linked && age() >= 18 && numbers()) ? `<section class="card" aria-label="Weight"><div class="mh"><h2>Weight</h2>${weights()[day] ? `<span class="k">${kgText(weights()[day])}</span>` : ""}<button class="btn alt" type="button" data-act="weigh">${weights()[day] ? "Change" : "Add"}</button></div>${planKcal() && isDue(plan()) ? `<button class="btn full" type="button" data-act="checkin" style="margin-top:12px">Open my check-in</button>` : ""}</section>` : ""}</div></div>`;
   },
   food() {
-    return `<div class="chips four" role="group" aria-label="Add to">${MEALS.map(m => `<button type="button" data-act="meal" data-meal="${m}" aria-pressed="${m === meal}">${m}</button>`).join("")}</div>${day === today() ? "" : `<p class="mut" style="margin:-2px 0 8px">Adding to ${esc(dayName(day))}.</p>`}
+    return `<div class="chips four" role="group" aria-label="Add to">${MEALS.map((m, i) => `<button type="button" data-act="meal" data-meal="${m}" aria-pressed="${m === meal}">${MEAL_I[i]}${m}</button>`).join("")}</div>${day === today() ? "" : `<p class="mut" style="margin:-2px 0 8px">Adding to ${esc(dayName(day))}.</p>`}
       <div class="foods"><section id="usual"></section><section id="res"></section></div>
       <div id="tools" class="grid"><button class="btn alt" type="button" data-act="hand">Use your hand</button><button class="btn alt" type="button" data-act="bowl">Bowl on a scale</button>${numbers() ? `<button class="btn alt" type="button" data-act="quick">Quick add</button>` : ""}<button class="btn alt" type="button" data-act="unnamed">Name it later</button></div>`;
   },
@@ -471,10 +472,13 @@ function welcome() {
 /* A drawn screen has new buttons. The one that had the focus is found again, so a keyboard or screen reader keeps its place. */
 const nameOf = el => !el || el === document.body ? "" : el.id ? "#" + CSS.escape(el.id) : el.dataset.act ? `[data-act="${el.dataset.act}"]` + ["id", "meal", "n", "d"].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("") : "";
 const focusOn = name => { const el = name && document.querySelector(name); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); };
+/* The picked icons of the meals, in the order of MEALS, and the bookmark of a saved meal. */
+const icon = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, SAVED = icon(`<path d="M6 3h12v18l-6-4.5L6 21z"/>`);
+const MEAL_I = [`<path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 3v2M12 3v2"/>`, `<path d="M3 11 15.5 4a2 2 0 0 1 2.7.7L21 11z"/><path d="M3 15.5c1.5 0 1.5 1.5 3 1.5s1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5"/><path d="M3 21h18"/>`, `<path d="M4 16a8 8 0 0 1 16 0zM2 20h20M12 8V5"/>`, `<circle cx="8" cy="15" r="5"/><circle cx="16.5" cy="12.5" r="4.5"/><path d="M8 14v.01M16.5 11.5v.01M12 8c0-3 2-5 5-5 0 2.5-2 5-5 5z"/>`].map(icon);
 const FB = `<button type="button" class="fbbtn" data-act="tell" aria-label="Send feedback"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>`;
 const COG = `<span class="avcog" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" fill-rule="evenodd" d="M20.4 12.8L23.1 14.3L21.4 18.2L18.5 17.4L17.4 18.5L18.2 21.4L14.3 23.1L12.8 20.4L11.2 20.4L9.7 23.1L5.8 21.4L6.6 18.5L5.5 17.4L2.6 18.2L0.9 14.3L3.6 12.8L3.6 11.2L0.9 9.7L2.6 5.8L5.5 6.6L6.6 5.5L5.8 2.6L9.7 0.9L11.2 3.6L12.8 3.6L14.3 0.9L18.2 2.6L17.4 5.5L18.5 6.6L21.4 5.8L23.1 9.7L20.4 11.2ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></span>`;
 const ME_BTN = `<a class="av" href="#me" aria-label="Me and settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg>${COG}</a>`;
-const SCAN = `<button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 6v12M7 6v12M11 6v12M14 6v12M17 6v12M20 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+const SCAN = `<button type="button" class="sq" data-act="scan" aria-label="Scan a barcode"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M8 8v8M12 8v8M16 8v8"/></svg></button>`;
 const LINE = {
   food: SCAN + `<input class="in" id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search food and brands" placeholder="Search food and brands">`,
   me: `<input class="in" id="meQ" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-label="Search settings" placeholder="Search settings">`
@@ -506,17 +510,34 @@ function render(keepFocus) {
   if (route === "food") { if ($("q").value !== q) $("q").value = q; results(); loadGeneric(); loadBrands(); }
   if (route === "me") { meFilter(); findSheets(); }
   if (route === "shop") shopPage();
-  if (route === "today") { const tot = $("view").querySelector(".tot"); if (tot) Fx.totals(tot, day); }
+  if (route === "today") { const tot = $("view").querySelector(".tot"); if (tot) Fx.totals(tot, day); Fx.water($("view").querySelector(".numb"), day); }
   banner();
   if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
 }
-function banner() {
-  const { code, msg } = Store.state, n = Store.queue().length, w = n + " change" + (n === 1 ? "" : "s") + " waiting. ";
-  const text = code === "blocked" ? "Close the other windows of this app. Then this one can open your meals." : !allowed() ? "" : Store.full ? "This device cannot keep your changes: its storage is full, or this is a private window. " + (n ? "Keep the app open until they are in your sheet." : "")
-    : !Store.get("sheet") && !code ? "" : code === "auth" ? (n ? w : "") + "Your Google sign-in ran out (it lasts 1 hour)." : code === "offline" ? (n ? w + "They save when you are online." : "") : code === "busy" ? "Google is busy. The app tries again by itself."
-    : code === "noaccess" ? "The app cannot open that sheet. Sign in with the Google account that made it in the gym app, or make a new sheet." : code ? "Not saved to your sheet: " + msg : "";
-  $("banner").innerHTML = text ? `<div class="msg">${esc(text)}${code === "auth" ? ` <button class="link" type="button" data-act="signin">Sign in again</button>` : ""}</div>` : "";
+/* Every notice is a row { t, s, act }: title, small text, what a tap does. bad = food may be lost. */
+function notices() {
+  const { code, msg } = Store.state, n = Store.queue().length, w = n ? `${n} change${n === 1 ? "" : "s"} waiting.` : "", out = [], add = (t, s, act, bad) => out.push({ t, s, act, bad });
+  if (code === "blocked") return [{ t: "Close the other windows of this app", s: "Then this one can open your meals.", bad: true }];
+  if (!allowed()) return out;
+  if (Store.full) add("This device cannot keep your changes", "Its storage is full, or this is a private window. " + (n ? "Keep the app open until they are in your sheet." : ""), "", true);
+  if (code === "auth") add("Sign in to Google again", `${w} A sign-in lasts 1 hour.`.trim(), "signin");
+  else if (code === "offline") { if (n && Store.get("sheet")) add(w.slice(0, -1), `${n === 1 ? "It saves" : "They save"} when you are online.`); }
+  else if (code === "busy") add("Google is busy", w + " The app tries again by itself.");
+  else if (code === "noaccess") add("The app cannot open that sheet", "Sign in with the Google account that made it in the gym app, or make a new sheet.", "", true);
+  else if (code) add("Not saved to your sheet", msg, "", true);
+  if (ownNew()) add(`Your plan is now ${fmt(planKcal())} kcal`, "From your own logged days.", "ownsay");
+  if (Store.canLink) add("Link with your Training app", "Type it once, see it in both apps.", "link");
+  return out;
 }
+let notesNow = "", notesOpen = false;
+function banner() {
+  const xs = notices(), one = xs.length === 1 && xs[0].act; if (!xs.length || one) notesOpen = false;
+  const html = xs.length ? `<button type="button" class="nt${xs[0].bad ? " bad" : ""}" data-act="${one || "notes"}"${one ? "" : ` aria-expanded="${notesOpen}"`}><b>${xs.length}</b><span>${esc(xs[0].t)}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${one ? "m9 6 6 6-6 6" : "m6 9 6 6 6-6"}"/></svg></button><div class="ntl"${notesOpen ? "" : " hidden"}>${xs.map(x => x.act ? `<button type="button" class="ntr" data-act="${x.act}"><span>${esc(x.t)}<small>${esc(x.s)}</small></span><i aria-hidden="true">›</i></button>` : `<p class="ntr"><span>${esc(x.t)}<small>${esc(x.s)}</small></span></p>`).join("")}</div>` : "";
+  if (html === notesNow) return;
+  const had = $("banner").contains(document.activeElement); $("banner").innerHTML = notesNow = html; if (had) ($("banner").querySelector("button") || $("view")).focus();
+}
+const shutNotes = () => { if (notesOpen) { notesOpen = false; banner(); } };
+addEventListener("keydown", e => { if (e.key === "Escape") shutNotes(); });
 Fx.swipe($("view"), ".sw", () => ACT.usualadd());
 let toastT;
 function toast(text, undo) {
@@ -1110,7 +1131,7 @@ const ACT = {
   micro, fuel, fibre, prices, weigh, checkin: checkIn, planedit() { editPlan(); },
   planstop() { const p = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { gone: true })); toast("Plan removed. Your meals stay.", () => Store.put("plans", Object.assign({}, p, { gone: false }))); },
   signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
-  linkyes() { Store.link(true).then(ok => { if (ok) { ownPlan(); toast("Both apps are linked."); } }); }, ownok() { Store.set("ownplan", { old: 1 }); render(true); }, ownundo() { const o = Store.get("ownplan"), p = Store.find("plans", "plan"); Store.set("ownplan", { old: 1 }); if (p && !p.gone) Store.put("plans", Object.assign({}, p, { kcal: o.old })); render(true); }, linkno() { Store.link(false); render(true); },
+  linkyes() { Store.link(true).then(ok => { if (ok) { ownPlan(); toast("Both apps are linked."); } }); }, ownsay: ownSay, link() { location.hash = "#me/link"; }, notes() { notesOpen = !notesOpen; banner(); }, ownok() { close(); Store.set("ownplan", { old: 1 }); render(true); }, ownundo() { close(); const o = Store.get("ownplan"), p = Store.find("plans", "plan"); Store.set("ownplan", { old: 1 }); if (p && !p.gone) Store.put("plans", Object.assign({}, p, { kcal: o.old })); render(true); }, linkno() { Store.link(false); render(true); },
   usemine() { const r = linkDay(day), on = r && r.typed; if (!r) return; Store.put("days", Object.assign({}, r, { typed: on.split(",").filter(k => !Link.FOOD.includes(k)).join() })); toast("Your meals count for this day.", () => Store.put("days", Object.assign({}, r, { typed: on, since: Date.now() }))); Store.linkSoon(7000); },   // after the Undo is gone, the sheet gets the new total
   tell, invite, saveout, erase, update, csv() { give("gym-nut-kitchen-food.csv", "text/csv", foodCsv()); }, json() { give("gym-nut-kitchen.json", "application/json", allJson()); },
   ...Object.fromEntries(LOOK.map(([k]) => ["look-" + k, b => { Store.set("look." + k, b.dataset.v); dress(); render(true); focusOn(`[data-act="look-${k}"][data-v="${b.dataset.v}"]`); }])), unit(b) { Store.set("unit", b.dataset.v); render(true); focusOn(`[data-act=unit][data-v=${b.dataset.v}]`); },
@@ -1119,7 +1140,7 @@ const ACT = {
   async linksheet() { const id = Store.sheetIdOf($("link").value); if (!id) { $("linkErr").textContent = "That is not a Google Sheets link."; return; } return connect(Store.useSheet, id); },
   signout() { const n = Store.queue().length; if (confirm(n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?")) Store.signOut(); }
 };
-document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) ACT[b.dataset.act](b); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!e.target.closest(".nt")) shutNotes(); if (b) ACT[b.dataset.act](b); });
 document.addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } if (e.target.id === "meQ") { meQ = e.target.value; meFilter(); scrollTo(0, 0); } });
 document.addEventListener("change", e => {
   if (e.target.id === "numbers") { Store.set("numbers", e.target.checked); render(true); }

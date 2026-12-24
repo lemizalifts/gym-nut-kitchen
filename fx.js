@@ -55,6 +55,29 @@ globalThis.Fx = (() => {
     bars.forEach((e, i) => { if (old.s[i] !== now.s[i]) e.animate([{ transform: old.s[i] || "scaleX(0)" }, { transform: now.s[i] }], { duration: 420, easing: "cubic-bezier(.3,1.15,.4,1)" }); });
   };
 
+  /* The water of the day stands inside its number. It rises more slowly with each glass and never reaches the top. A finger tilts it. */
+  const WAVE = '<path fill="#8ADADA" d="M0 12q50-12 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0v300H0z"/><path fill="#37B6BD" d="M0 20q50 10 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0v300H0z"/>';
+  let w = null;
+  Fx.water = (host, day) => {
+    if (!host) return void (w = null);
+    const ml = +host.dataset.ml, l = ml / 1000, text = l.toFixed(l < 10 ? 2 : 1) + " L", goal = ml ? 72 - 70 * (1 - 1 / (1 + ml / 1250)) : 120;
+    host.innerHTML = `<svg viewBox="0 12 320 92" aria-hidden="true"><defs><clipPath id="nc"><text x="2" y="98">${text}</text></clipPath></defs><text class="nb" x="2" y="98">${text}</text><g clip-path="url(#nc)"><g class="nw">${WAVE}</g></g><text class="no" x="2" y="98">${text}</text></svg>`;
+    const nw = host.querySelector(".nw"), more = w && w.day === day ? ml - w.ml : 0;
+    if (!w || w.day !== day || Fx.calm()) w = { y: goal, vy: 0, x: 0, e: 0, tilt: 0, vt: 0, aim: 0, turn: 1 };
+    const s = w; s.day = day; s.ml = ml;
+    const put = () => nw.setAttribute("transform", `translate(${(-200 + Math.sin(s.x) * 60).toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.tilt.toFixed(2)} 360 0) scale(1 ${(.6 + s.e).toFixed(2)})`);
+    let id = 0, last = 0;
+    const step = now => { id = 0; if (!nw.isConnected) return; const d = last ? Math.min(2.5, (now - last) / 16.67) : 1; last = now;
+      s.vy += (goal - s.y) * .04 * d; s.vy *= Math.pow(.86, d); s.y += s.vy * d; s.vt += (s.aim - s.tilt) * .06 * d; s.vt *= Math.pow(.92, d); s.tilt += s.vt * d; s.aim *= Math.pow(.88, d); s.x += (.02 + s.e * .07) * d; s.e *= Math.pow(.98, d); put();
+      if (s.e > .02 || Math.abs(goal - s.y) > .3 || Math.abs(s.tilt) > .05 || Math.abs(s.vt) > .01) wake(); else last = 0; };
+    const wake = () => { if (!id) id = requestAnimationFrame(step); };
+    put(); if (Fx.calm()) return;
+    if (more) { s.e = more > 0 ? 1 : .5; s.vt += .7 * (s.turn = -s.turn); }
+    wake();
+    let x0 = null; host.onpointerdown = e => { x0 = e.clientX; host.setPointerCapture(e.pointerId); }; host.onpointerup = host.onpointercancel = () => { x0 = null; };
+    host.onpointermove = e => { if (x0 == null) return; s.aim = Math.max(-14, Math.min(14, s.aim + (e.clientX - x0) * .5)); x0 = e.clientX; s.e = Math.min(1, s.e + .02); wake(); };
+  };
+
   /* A row that does its work when it is pulled to the right. Up and down still scrolls the page. */
   Fx.swipe = (host, sel, done) => {
     let row = null, x0 = 0, y0 = 0, dx = 0, on = false;

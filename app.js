@@ -337,7 +337,7 @@ let line = { q: "", rows: [] }, lineWait = 0, asked = "", picked = [];
 const rowOk = r => r.food && r.g > 0 && r.g <= 5000, rowKcal = r => numbers() && rowOk(r) ? whole(forGrams(r.food, r.g).kcal) : "";
 function readLine() {
   const text = q.trim(); if (route !== "food" || !generic) return; if (down) { lineWait = setTimeout(readLine, 200); return; }
-  const rows = Food.meal(text, t => findAll(t, 12, false).list).map(r => line.rows.find(x => x.mine && x.text === r.text) || r);
+  const rows = Food.meal(text, t => findAll(t, 12, false).list, own().concat(generic)).map(r => line.rows.find(x => x.mine && x.text === r.text) || r);
   line = { q: text, parts: ukParts.length, rows: rows.length > 1 && rows.some(r => r.food) || rows[0]?.food && (rows[0].mine || rows[0].g && !rows[0].guess) ? rows : [] }; results();
 }
 const lineBtn = () => { const xs = line.rows, ok = xs.filter(rowOk); return `Add ${ok.length < xs.length ? ok.length + " of " : ""}${xs.length} food${xs.length === 1 ? "" : "s"}${numbers() && ok.length ? `, ${whole(ok.reduce((n, r) => n + forGrams(r.food, r.g).kcal, 0))} kcal` : ""}`; };
@@ -690,10 +690,10 @@ function quick(x) {
 /* ---- barcode ---- */
 let stopScan = null;
 function scan(done) {
-  open(`${head("Scan a barcode")}<div class="cam" id="cam"><video id="vid" playsinline muted aria-label="Camera picture"></video></div><p class="mut" id="camSay" role="status" style="margin-top:8px">Hold the barcode in the green box.</p>
+  open(`${head("Scan a barcode")}<div class="cam" id="cam"><video id="vid" playsinline muted aria-label="Camera picture"></video></div><p class="mut" id="camSay" role="status" style="margin-top:8px">Hold the barcode${done ? "" : ", or a recipe code,"} in the green box.</p>
     <form id="f" novalidate><label for="code" style="margin-top:14px">Or type the number under the barcode<input class="in" id="code" inputmode="numeric" autocomplete="off"></label><p class="err" id="fErr" role="alert"></p><div class="row"><button class="btn">Find</button></div></form>`);
   $("f").onsubmit = e => { e.preventDefault(); const c = Brand.codeOf($("code").value); if (c) lookUp(c, null, done); else { $("fErr").textContent = "That is not a barcode number. Check each digit."; $("code").focus(); } };
-  stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); lookUp(c, { at: $("cam").getBoundingClientRect(), t: Date.now() }, done); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
+  stopScan = Brand.scan($("vid"), c => { navigator.vibrate?.(60); if (c[0] === "#") { if (done) { $("cam")?.remove(); $("camSay").textContent = "This code is a recipe. Here you need the barcode of a food."; return; } close(); return got(c.slice(5)); } lookUp(c, { at: $("cam").getBoundingClientRect(), t: Date.now() }, done); }, why => { $("cam")?.remove(); if ($("camSay")) $("camSay").textContent = why; });
 }
 async function lookUp(code, cam, done) {
   const show = f => { if (done) return done(f); amount(f); if (cam && Date.now() - cam.t < 2500) Fx.bars(cam.at, $("dlg")); };
@@ -838,7 +838,8 @@ function recipe(id, now) {
   const saved = Store.find("meals", id), d = day; if (!saved) return; const r = now?.r || saved; let n = now?.n || 1, m = now?.m || meal || mealNow();
   open(`${head(r.name)}<form id="f" novalidate><div class="hand"><div><b>Portions you eat</b><span>The recipe makes ${r.serves}</span></div><button class="sq" type="button" data-n="-0.5" aria-label="Half a portion less">−</button><output id="n" aria-label="Portions"></output><button class="sq" type="button" data-n="0.5" aria-label="Half a portion more">+</button></div>${r.cooked > 0 ? `<label for="pg" style="margin-top:10px">Or weigh what is on your plate (g)<input class="in" id="pg" inputmode="decimal" autocomplete="off"></label>` : ""}<p class="err" id="fErr" role="alert"></p><div id="sum"></div>
     <p class="mut" style="margin-top:10px">Add to ${esc(dayIn(d))}:</p>${mealChips(m)}<div class="row"><button class="btn">Add</button></div>${r === saved ? `<div class="row"><button class="btn alt" type="button" id="cook">I cooked this</button><button class="btn alt" type="button" id="ahead">Plan it for more days</button></div>` : ""}</form>
-    ${r === saved ? "" : `<div class="note"><b>Changed for this time.</b> Your saved recipe stays as it was. <button class="link" type="button" id="undo">Put it back</button></div>`}<h2 style="margin-top:18px">What goes in</h2><ul class="list" id="ing">${r.items.map((i, k) => `<li><span class="item"><span><b>${esc(i.name)}</b><span>${gramsText(i)}</span></span></span><button class="btn alt sw1" type="button" data-swap="${k}" aria-label="Swap ${esc(i.name)}">Swap</button></li>`).join("")}</ul>${r.steps ? `<h2 style="margin-top:18px">Steps</h2><p class="steps">${esc(r.steps)}</p>${r === saved ? `<button class="btn full" type="button" id="go" style="margin-top:10px">Cook one step at a time</button>` : ""}` : ""}<div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn alt" type="button" id="ed">Edit</button></div>`);
+    ${r === saved ? "" : `<div class="note"><b>Changed for this time.</b> Your saved recipe stays as it was. <button class="link" type="button" id="undo">Put it back</button></div>`}<h2 style="margin-top:18px">What goes in</h2><ul class="list" id="ing">${r.items.map((i, k) => `<li><span class="item"><span><b>${esc(i.name)}</b><span>${gramsText(i)}</span></span></span><button class="btn alt sw1" type="button" data-swap="${k}" aria-label="Swap ${esc(i.name)}">Swap</button></li>`).join("")}</ul>${r.steps ? `<h2 style="margin-top:18px">Steps</h2><p class="steps">${esc(r.steps)}</p>${r === saved ? `<button class="btn full" type="button" id="go" style="margin-top:10px">Cook one step at a time</button>` : ""}` : ""}<div class="row"><button class="btn alt" type="button" id="rm">Delete</button><button class="btn alt" type="button" id="give">Share</button><button class="btn alt" type="button" id="ed">Edit</button></div>`);
+  $("give").onclick = () => shareRecipe(saved);
   const draw = () => { $("n").textContent = half(Math.round(n * 100) / 100); const x = portion(r, n); $("sum").innerHTML = numbers() ? `<div class="big">${fmt(x.kcal)} <small>kcal</small></div>${tiles(x)}` : ""; };
   draw(); pickMeal($("f"), v => { m = v; });
   $("f").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { n = Math.min(r.serves, Math.max(.5, Math.round(n * 2) / 2 + +b.dataset.n)); if ($("pg")) $("pg").value = ""; $("fErr").textContent = ""; draw(); } });
@@ -851,6 +852,40 @@ function recipe(id, now) {
   $("ed").onclick = () => editRecipe(saved);
   $("rm").onclick = () => { close(); Store.put("meals", Object.assign({}, saved, { gone: true })); toast("Deleted. Days you logged keep it.", () => Store.put("meals", Object.assign({}, saved, { gone: false }))); };
   $("f").onsubmit = e => { e.preventDefault(); if (!r.items.length) { $("fErr").textContent = "This recipe has no foods. Tap Edit to add them."; return; } if (!plate()) { $("fErr").textContent = `Type grams from 1 to ${fmt(r.cooked)}, the weight of the whole pot.`; return $("pg").focus(); } close(); addAll([portion(r, n)], m, d); };
+}
+/* ---- a recipe as a code or a link ----
+   All of it is in the text after "#", which a browser does not send to a server. A food of the app goes as its id and grams, so the code stays small. */
+const pipe = async (bytes, by) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(by)).arrayBuffer());
+async function packRecipe(r, steps, salt = 0) {
+  const items = r.items.map(i => { const f = (generic || []).find(x => x.id === i.food); return f && sameFood(f, i) ? [f.id, i.g] : [0, i.g, i.name, i.src, /^off:/.test(i.food) ? i.food : "", ...Food.NUTS.map(k => i[k])]; });
+  const bytes = await pipe(new TextEncoder().encode(JSON.stringify([1, r.name, r.serves, r.cooked, steps ? r.steps : "", items, salt])), new CompressionStream("deflate-raw"));
+  return location.origin + location.pathname + "#got/" + btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function unpackRecipe(text) {
+  if (text.length > 8000) return null;
+  const raw = await pipe(Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)), new DecompressionStream("deflate-raw")); if (raw.length > 60000) return null;
+  const [v, name, serves, cooked, steps, items] = JSON.parse(new TextDecoder().decode(raw)), str = (t, n) => typeof t === "string" ? t.trim().slice(0, n) : "", num = (n, max) => typeof n === "number" && n >= 0 && n <= max;
+  if (v !== 1 || !str(name, 60) || !Number.isInteger(serves) || serves < 1 || serves > 50 || !Array.isArray(items) || !items.length || items.length > 100) return null;
+  const xs = items.map(i => { if (!Array.isArray(i) || !num(i[1], 20000) || !i[1]) return null; const g = i[1]; if (i[0]) { const f = generic.find(x => x.id === i[0]); return f ? Object.assign({ name: f.name, src: f.src, food: f.id, g }, forGrams(f, g)) : null; }
+    const vals = Food.NUTS.map((k, n) => i[5 + n]); return str(i[2], 300) && vals.every((x, n) => num(x, 2e5) || x === null && Food.NUTS[n] === "fib") ? Object.assign({ name: str(i[2], 300), src: str(i[3], 60), food: /^off:\d{8,14}$/.test(i[4]) ? i[4] : "", g }, Object.fromEntries(Food.NUTS.map((k, n) => [k, vals[n]]))) : null; });
+  return xs.includes(null) ? null : { name: str(name, 60), serves, cooked: num(cooked, 50000) && cooked >= 10 ? cooked : null, steps: str(steps, 2000), items: xs };
+}
+async function shareRecipe(r) {
+  open(`${head("Share " + r.name)}<p role="status">Making the code…</p>`); const here = $("dlg").firstElementChild; let all = "", part = "", code = null;
+  try { await loadGeneric(); all = await packRecipe(r, true); part = all.length > 900 && r.steps ? await packRecipe(r) : all; if (part.length <= 900) for (let n = 0; n < 8 && !(code?.reads === 3); n++) { const c = await Brand.qr(n ? await packRecipe(r, part === all, n) : part); if (!code || c.reads > code.reads) code = c; } } catch (_) {}
+  if (!here.isConnected || !$("dlg").open) return;
+  if (!all) return open(`${head("Share " + r.name)}<div class="note">This browser cannot make the code. Update the phone, then try again.</div>`);
+  open(`${head("Share " + r.name)}${code ? `<svg class="qr" viewBox="0 0 ${code.n} ${code.n}" shape-rendering="crispEdges" role="img" aria-label="QR code of this recipe"><path d="${code.d}"/></svg><div class="note"><b>On the other phone:</b> open Gym Nut Kitchen, tap the barcode button and hold the camera over this code.${part !== all ? " The steps are too long for the code. The link has them." : ""}</div>` : `<div class="note">This recipe is too big for a code. Send the link: it has everything.</div>`}
+    <div class="row"><button class="btn${code ? " alt" : ""}" type="button" id="send">Send as a link</button></div><p class="mut" style="margin-top:10px">Only the recipe goes with it: name, foods, portions and steps.</p>`);
+  $("send").onclick = async () => { try { if (navigator.share) await navigator.share({ title: r.name, url: all }); else { await navigator.clipboard.writeText(all); toast("Link copied."); } } catch (e) { if (e.name !== "AbortError") toast("This browser cannot share the link."); } };
+}
+async function got(text) {
+  open(`${head("A recipe for you")}<p role="status">Opening the recipe…</p>`); const here = $("dlg").firstElementChild; let r = null; await loadGeneric(); try { r = generic && await unpackRecipe(text); } catch (_) {}
+  if (!here.isConnected || !$("dlg").open) return;
+  if (!r) return open(`${head("A recipe for you")}<div class="note">The app cannot read this recipe. The link can be cut off, or the app needs an update. Close the app, open it again, and try once more.</div>`);
+  const key = x => JSON.stringify([x.name, x.serves, x.steps, x.items.map(i => [i.name, i.g, i.kcal])]), mine = Store.list("meals").find(x => key(x) === key(r)), one = portion(Object.assign({ id: "" }, r), 1);
+  open(`${head(r.name)}<p class="mut">${r.serves === 1 ? "1 portion" : `${r.serves} portions. The numbers are for one.`}</p>${numbers() ? `<div class="big">${fmt(one.kcal)} <small>kcal</small></div>${tiles(one)}` : ""}<h2 style="margin-top:18px">What goes in</h2><ul class="list">${r.items.map(i => `<li><span class="item"><span><b>${esc(i.name)}</b><span>${gramsText(i)}</span></span></span></li>`).join("")}</ul>${r.steps ? `<h2 style="margin-top:18px">Steps</h2><p class="steps">${esc(r.steps)}</p>` : ""}<div class="row"><button class="btn" type="button" id="gotIt">${mine ? "Open my copy" : "Save in my recipes"}</button></div>`);
+  $("gotIt").onclick = () => { close(); if (mine) return recipe(mine.id); const [x] = Store.put("meals", r); recipe(x.id); toast("Saved in Meals."); };
 }
 /* ---- cooking: one step at a time, or all foods ready together ----
    A web page cannot ring when it is closed, so the screen stays on while one of these windows is open. */
@@ -1336,6 +1371,7 @@ $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) close(); })
 let seen = today();
 function newDay() { if (seen === today()) return false; if (day === seen) day = today(); seen = today(); meal = mealNow(); return true; }
 const go = () => { if ($("dlg").open) close(); fan(false); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; if (!meal) meal = mealNow(); render(); if (!allowed()) return;
+  if (r === "got") { history.replaceState(null, "", "#meals"); route = "meals"; mealTab = 1; render(); got(s || ""); }
   const page = PAGES.indexOf(route), tab = TABS.indexOf(route); animateIn(lastPage < 0 || page === lastPage ? "fade" : page > lastPage ? "left" : "right"); tabFx(lastTab, tab); lastPage = page; lastTab = tab; };
 addEventListener("hashchange", go);
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });

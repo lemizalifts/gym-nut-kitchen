@@ -226,7 +226,19 @@ function gramsOf(food, a) {
 }
 const TOGETHER = /^(fish and chips|mac(aroni)? and cheese|half and half|cookies and cream|pork and beans|bread and butter pudding|(cheese|salt|sour cream) and (onion|vinegar|chive)s?( crisps)?|.* (sandwich|toastie|baguette|panini|wrap))$/, DISH = /\s(soup|pie|pudding|pizza|salad|curry|roll|stew|pasta|crisps)$/;
 /* find(text) gives foods, the best first. A row with food: null was not found. Foods joined by "and", "with" or "on" stay one food when the name is a dish, or when a food of the person has every word. */
-function meal(line, find) {
+/* all = the foods whose names can hold commas. Such a name is one food, also when only its first part is typed. */
+const flat = t => t.toLowerCase().replace(/[\s,]+$/, "").replace(/\s*,\s*/g, ",").replace(/\s+/g, " ").trim(), HOLD = "\u0001";
+function keepNames(text, named) {
+  if (!named.size || !text.includes(",")) return text;
+  return text.split(/([\n;•]+)/).map((part, k) => {
+    if (k % 2) return part; const bits = part.split(/,(?!\d)|(?<!\d),/), out = [], name = t => flat(amountOf(t.trim()).name), whole = name(part);
+    if (bits.length > 2 && whole.split(",").length > 2 && [...named.keys()].some(n => n.startsWith(whole))) return bits.join(HOLD);
+    for (let i = 0; i < bits.length;) { let j = Math.min(bits.length - 1, i + 9); while (j > i && !named.has(name(bits.slice(i, j + 1).join(",")))) j--; out.push(bits.slice(i, j + 1).join(HOLD)); i = j + 1; }
+    return out.join(",");
+  }).join("");
+}
+function meal(line, find, all = []) {
+  const named = new Map(all.filter(f => f.name.includes(",")).map(f => [flat(f.name), f]));
   const seen = new Map(), look = t => seen.get(t) || seen.set(t, find(t)).get(t);
   const one = (t, join) => {
     const name = amountOf(t).name.replace(/\s*[&+]\s*/g, " and "), f = look(name)[0]; if (TOGETHER.test(plain(name))) return true;
@@ -241,8 +253,8 @@ function meal(line, find) {
     }
     return out;
   };
-  return String(line).slice(0, 500).replace(/(\d+|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)) and a half\b/gi, (_, n) => (NUMBER[n.toLowerCase()] || n) + " 1/2").replace(/(\d+) ?(?:lbs?|pounds?) (\d+) ?(?:oz|ounces?)\b/gi, (_, a, b) => Math.round(a * 453.6 + b * 28.35) + " g").replace(/(?<!baked )\bbeans on toast/gi, "baked beans on toast").split(/[\n;•]+|,(?!\d)|(?<!\d),|(?<=\p{L}{2})\.\s+|(?<=\p{L}{3})(?<!\s(?:and|with|plus)) (?=\d+(?:\s*[x×])? \p{L}{3})/u).flatMap(cut).filter(t => !/^[a-z]?$/i.test(amountOf(t).name)).slice(0, 20).map(text => {
-    const a = amountOf(text), list = look(a.name), food = list[0] || null, x = food ? gramsOf(food, a) : { g: a.g, guess: true };
+  return keepNames(String(line).slice(0, 500), named).replace(/(\d+|\b(?:one|two|three|four|five|six|seven|eight|nine|ten)) and a half\b/gi, (_, n) => (NUMBER[n.toLowerCase()] || n) + " 1/2").replace(/(\d+) ?(?:lbs?|pounds?) (\d+) ?(?:oz|ounces?)\b/gi, (_, a, b) => Math.round(a * 453.6 + b * 28.35) + " g").replace(/(?<!baked )\bbeans on toast/gi, "baked beans on toast").split(/[\n;•]+|,(?!\d)|(?<!\d),|(?<=\p{L}{2})\.\s+|(?<=\p{L}{3})(?<!\s(?:and|with|plus)) (?=\d+(?:\s*[x×])? \p{L}{3})/u).flatMap(t => t.includes(HOLD) ? [t.replaceAll(HOLD, ",").trim()] : cut(t)).filter(t => !/^[a-z]?$/i.test(amountOf(t).name)).slice(0, 20).map(text => {
+    const a = amountOf(text), list = look(a.name), food = named.get(flat(a.name)) || list[0] || null, x = food ? gramsOf(food, a) : { g: a.g, guess: true };
     return { text, name: a.name, food, list, g: x.g == null ? null : Math.round(x.g * 10) / 10, guess: x.guess };
   });
 }

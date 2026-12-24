@@ -141,7 +141,14 @@ function recent() {
   }
   return out;
 }
-const foodRow = f => { const g = startG(f), t = forGrams(f, g), n = inMeal(f), size = gramsText({ food: f.id, name: f.name, g }); return `<div class="r fr"><button type="button" class="item" data-act="pick" data-id="${esc(f.id)}" aria-label="${esc(f.name)}, ${size}${numsSay(t)}"><span>${esc(f.name)}<small>${size}${f.src === Brand.SRC ? "" : ` · ${esc(f.src)}`}</small></span>${nums(t)}</button><button class="sq${n ? " in" : ""}" type="button" data-act="addnow" data-id="${esc(f.id)}" aria-label="Add ${esc(f.name)}, ${size}${n ? `. ${n} in ${meal}` : ""}">${n || "+"}</button></div>`; };
+/* A food in the lists of the Food page: a row with a small photo, or a tile that the photo fills. No photo: the name on a colour. */
+const pics = () => Store.get("pics", false);
+function foodCard(f, i) {
+  const g = startG(f), t = forGrams(f, g), n = inMeal(f), size = gramsText({ food: f.id, name: f.name, g }), id = esc(f.id), name = esc(f.name), kind = Pics.picOf(f), big = pics();
+  const photo = kind ? `<img src="pics/${kind}${big ? "" : "-s"}.webp" alt="" loading="lazy" decoding="async" width="${big ? 360 : 108}" height="${big ? 256 : 108}">` : "";
+  return `<div class="fp" style="--sc:var(--c${i % 4})"><button type="button" class="item" data-act="pick" data-id="${id}" aria-label="${name}, ${size}${numsSay(t)}"><span class="ph" aria-hidden="true"><b>${big ? esc(f.name.split(",")[0]) : esc([...f.name.trim()][0] || "")}</b>${photo}</span><span class="nm">${name}<small>${size}${f.src === Brand.SRC ? "" : ` · ${esc(f.src)}`}</small></span>${numbers() ? `<span class="nn">${COLS.map(([k, l]) => `<span><b>${whole(t[k])}${plus(t, k)}</b> <small>${l.toLowerCase()}</small></span>`).join("")}</span>` : ""}</button><button class="sq${n ? " in" : ""}" type="button" data-act="addnow" data-id="${id}" aria-label="Add ${name}, ${size}${n ? `. ${n} in ${meal}` : ""}">${n || "+"}</button></div>`;
+}
+const viewHead = t => `<div class="vh"><h2 class="cap">${t}</h2><div class="vw" role="group" aria-label="Show foods as">${[["List", `<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`], ["Pictures", `<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>`]].map(([l, d], i) => `<button type="button" data-act="view" data-id="${["list", "pics"][i]}" aria-label="${l}" aria-pressed="${pics() === !!i}">${icon(d)}</button>`).join("")}</div></div>`;
 const findFood = id => own().find(f => f.id === id) || (generic || []).find(f => f.id === id) || ukShown.concat(brands.list).find(f => f.id === id);
 /* The first steps, until they are done or put away. With no sheet, the part about the sheet comes back after a week. */
 function startCard() {
@@ -235,7 +242,7 @@ const tiles = t => `<div class="tiles">${[["p", "Protein"], ["c", "Carbs"], ["f"
 const COLS = [["kcal", "KCAL", "kcal"], ["p", "PRO", "g protein"], ["f", "FAT", "g fat"], ["c", "CARB", "g carbs"]], whole = v => fmt(typeof v === "number" ? Math.round(v) : v);
 const nums = t => numbers() ? COLS.map(([k]) => `<b class="n-${k}">${whole(t[k])}${plus(t, k)}</b>`).join("") : "";
 const numsSay = t => numbers() ? COLS.map(([k, , u]) => t[k] == null ? "" : `, ${whole(t[k])} ${u}`).join("") : "";
-const colHead = (t, end = "") => numbers() ? `<div class="r h" aria-hidden="true"><span>${t}</span>${COLS.map(c => `<u>${c[1]}</u>`).join("")}${end}</div>` : "";
+const colHead = t => numbers() ? `<div class="r h" aria-hidden="true"><span>${t}</span>${COLS.map(c => `<u>${c[1]}</u>`).join("")}</div>` : "";
 const seg = (act, names, on) => `<div class="sg" role="group" style="--n:${names.length};--g:${on}">${names.map((n, i) => `<button type="button" data-act="${act}" data-n="${i}" aria-pressed="${i === on}">${n}</button>`).join("")}</div>`;
 let mealTab = 0, back = 0, shopOwn = "";
 /* The bar is as long as the day so far, in the colours of where the energy came from. */
@@ -365,11 +372,11 @@ function results() {
   if (asked !== typed) { asked = typed; picked = []; }
   clearTimeout(lineWait); if (!typed) line = { q: "", rows: [] }; else if (line.q !== typed || line.parts !== ukParts.length) lineWait = setTimeout(readLine, 350);
   const many = line.rows.length > 1; if (!document.activeElement?.dataset.lg || !line.rows.length) $("line").innerHTML = lineCard();
-  const still = typed && line.q === typed && !line.rows.length, { list: all, sure } = typed ? findAll(typed, still ? 1e4 : 60) : { list: recent() }, ask = still ? Food.ask(all, typed, picked) : null, list = (ask ? ask.list : all).slice(0, 60), ids = new Set(list.map(f => f.code)), online = brands.q === typed && !picked.length ? brands.list.filter(f => !own().some(o => o.code === f.code) && !ids.has(f.code)) : [];
+  const still = typed && line.q === typed && !line.rows.length, { list: all, sure } = typed ? findAll(typed, still ? 1e4 : 60) : { list: recent() }, ask = still ? Food.ask(all, typed, picked) : null, list = (ask ? ask.list : all).slice(0, 60), ids = new Set(list.map(f => f.code)), online = brands.q === typed && !picked.length ? brands.list.filter(f => !own().some(o => o.code === f.code) && !ids.has(f.code)) : [], shown = list.concat(online);
   const wait = ukState === "loading" || world.busy, more = typed && !many && (ukState === "loading" || world.busy && !sure ? "Getting more brands…" : brands.q === typed ? online.length ? "" : brands.say || "The branded foods found are already in your foods." : "");
   const us = usual(); $("usual").innerHTML = us.length ? `<h2 class="cap">Your usual ${us[0].wd ? dateOf(day).toLocaleDateString("en-GB", { weekday: "long" }) + " " : ""}${meal.toLowerCase()}</h2><div class="chp">${us.map((f, i) => { const n = inMeal(f); return `<button type="button" data-act="addnow" data-id="${esc(f.id)}" data-n="u" style="--sc:var(--c${i % 4})" aria-label="Add ${esc(f.name)}${n ? `, ${n} in ${meal}` : ""}"><i>${n || "+"}</i><span>${esc(f.name)}</span>${numbers() ? `<small>${whole(forGrams(f, startG(f)).kcal)} kcal</small>` : ""}</button>`; }).join("")}</div>` : "";
   $("usual").parentNode.classList.toggle("find", !!typed);
-  el.innerHTML = `${typed ? askCard(ask, ask?.list.length) : `<h2 class="cap">Eaten lately</h2>`}${list.length + online.length ? `<div class="bx foodl">${colHead("Food and serving", "<u></u>")}${list.concat(online).map(foodRow).join("")}${list.concat(online).some(f => f.src === Brand.SRC) ? `<p class="mut cr">Brand data: ${Brand.SRC}</p>` : ""}</div>` : many || typed && generic && (wait || line.q !== typed) ? "" : `<p class="card">${!generic ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
+  el.innerHTML = `${typed ? askCard(ask, ask?.list.length) : ""}${shown.length ? viewHead(typed ? "Best matches" : "Eaten lately") : typed ? "" : `<h2 class="cap">Eaten lately</h2>`}${shown.length ? `<div class="foodl ${pics() ? "gr" : "bx"}">${shown.map(foodCard).join("")}${shown.some(f => f.src === Brand.SRC) ? `<p class="mut cr">Brand data: ${Brand.SRC}</p>` : ""}</div>` : many || typed && generic && (wait || line.q !== typed) ? "" : `<p class="card">${!generic ? "Loading the food list…" : typed ? `No food found for "${esc(typed)}". Check the spelling, scan the barcode, or add it as your own food.` : "Foods you log show here."}</p>`}
     ${more ? `<p class="mut" role="status">${esc(more)}</p>` : ""}${typed && line.q === typed && !many && !sure && !wait && !(brands.q === typed && (brands.busy || brands.list.length)) ? `<button class="btn alt full" type="button" data-act="brands" style="margin-top:10px">Look online</button>` : ""}
     <button class="btn alt full" type="button" data-act="foodnew" style="margin-top:14px">Add my own food</button>`;
   focusOn(had);
@@ -1326,6 +1333,7 @@ const ACT = {
   weeks(b) { back = Math.max(0, back + +b.dataset.n); render(true); }, mealtab(b) { mealTab = +b.dataset.n; render(true); },
   usualadd() { const d = today(), xs = usualBreakfast(); if (day === d && xs.length && !onDay(d).some(x => x.meal === MEALS[0])) addAll(xs, MEALS[0], d); },
   addnow(b) { const f = usual().concat(recent()).find(x => x.id === b.dataset.id && (b.dataset.n || !q.trim())) || findFood(b.dataset.id); if (f) { newDay(); logFood(f, startG(f), meal, day, b.getBoundingClientRect()); } },
+  view(b) { Store.set("pics", b.dataset.id === "pics"); results(); },
   askpick(b) { const x = b.dataset.n; picked = picked.includes(x) ? picked.filter(y => y !== x) : picked.concat(x); results(); },
   linepick(b) {
     const was = line.rows[+b.dataset.n];
@@ -1398,5 +1406,7 @@ $("dlg").addEventListener("close", () => { cookStop(); fbStop(); stopScan?.(); s
 Store.start().then(() => { go(); if (Store.refused) toast("Google did not give access, so your meals stay on this device. You can sign in again in Me."); if (allowed()) { keepSafe(); if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) setTimeout(loadBrands, 3000); } postNotes(); Store.sync(true).then(ok => { if (ok || !Store.get("sheet")) ownPlan(); }); });
 // A phone can keep the app open for weeks. The new version shows when the person comes back to it.
 let fresh = false; if (navigator.serviceWorker) { let had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { fresh = had; had = true; }); }
+// A photo that does not load goes away: the name on the colour is behind it.
+document.addEventListener("error", e => { if (e.target.matches?.(".ph img")) e.target.remove(); }, true);
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
 })();

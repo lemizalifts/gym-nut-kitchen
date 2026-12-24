@@ -2,9 +2,10 @@
    versions. A new version is downloaded in the background and shows the next time the app opens.
    BUILD is made from the files (node tools/stamp.js). The download is kept only when it matches, so a Wi-Fi login page or a
    half-finished release is never installed. */
-const BUILD = "4c8174a69c47";
+const BUILD = "c2fd76a72826";
 const CACHE = "kitchen-" + BUILD;
-const SHELL = ["index.html", "privacy.html", "app.css", "config.js", "food.js", "link.js", "store.js", "brand.js", "plan.js", "fx.js", "app.js", "vendor/zxing.min.js", "foods.json", "micro.json", "manifest.webmanifest",
+const PICS = "kitchen-pics-503faf1b77bb";   // the food photos seen on this device, also made by stamp.js: a changed photo starts a new cache
+const SHELL = ["index.html", "privacy.html", "app.css", "config.js", "food.js", "pics.js", "link.js", "store.js", "brand.js", "plan.js", "fx.js", "app.js", "vendor/zxing.min.js", "foods.json", "micro.json", "manifest.webmanifest",
   "icons/mark.svg", "icons/lockup.svg", "icons/icon-192.png", "icons/favicon-32.png", "icons/apple-touch-icon.png",
   "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/dela-gothic-one-latin-400-normal.woff2",
   "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-500-normal.woff2", "fonts/inter-latin-600-normal.woff2"];
@@ -21,11 +22,18 @@ async function fill() {
 self.addEventListener("install", e => e.waitUntil(fill().then(() => self.skipWaiting())));
 // The gym app is on the same address and keeps its own copies: only old copies of this app are removed.
 self.addEventListener("activate", e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k.startsWith("kitchen-") && k !== CACHE) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith("kitchen-") && k !== CACHE && k !== PICS) await caches.delete(k);
   await self.clients.claim();
 })()));
+// A photo is kept when it is first shown. An answer that is not a picture, such as a Wi-Fi login page, is not kept.
+async function photo(e, url) {
+  const c = await caches.open(PICS).catch(() => null), kept = c && await c.match(url).catch(() => null); if (kept) return kept;
+  const r = await fetch(e.request, { cache: "no-cache" }); if (c && r.ok && /^image\//.test(r.headers.get("content-type"))) e.waitUntil(c.put(url, r.clone()).catch(() => {}));
+  return r;
+}
 self.addEventListener("fetch", e => {
   const url = e.request.url.split(/[?#]/)[0], page = e.request.mode === "navigate";
+  if (e.request.method === "GET" && !page && url.startsWith(full("pics/"))) return e.respondWith(photo(e, url));
   if (e.request.method !== "GET" || !(page || SHELL.some(u => full(u) === url))) return;
   const kept = caches.open(CACHE).then(c => c.match(page && url !== full("privacy.html") ? full("index.html") : url));
   e.respondWith(kept.then(r => r || fetch(e.request)));

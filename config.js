@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.20.0",
+  version: "0.21.0",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person.
   notes: [
+    ["0.21.0", "2026-12-24", ["The vitamins tile on Today now changes with each food you add. Tap it for all 11, with your average of the week before.", "It names the foods that have no vitamin figures. You can match a packet to a plain food like it, and its figures show as a striped estimate."]],
     ["0.20.0", "2026-12-24", ["Photos of foods on the Food page. Tap the four squares beside Eaten lately to see pictures, or the lines to go back to the list. A food with no photo shows its name on a colour."]],
     ["0.19.1", "2026-12-24", ["A privacy page, on Me: what the app keeps, what leaves your phone, and an address to write to."]],
     ["0.19.0", "2026-12-24", ["Food against training on Progress: your sessions after a day with enough protein, next to the others. It needs the link with the Training app."]],

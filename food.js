@@ -124,17 +124,17 @@ const MICRO = [["Calcium", "mg", 700, 700], ["Iron", "mg", 8.7, 14.8], ["Magnesi
 /* With no sex known, the higher of the two. */
 const microNeed = (i, sex, age) => { const [n, , m, f] = MICRO[i], w = n === "Iron" && age > 50 ? 8.7 : f; return sex === "m" ? m : sex === "f" ? w : Math.max(m, w); };
 /* The mean a day. A recipe counts by its foods, and its share of the pot is its share of the calories, so a cooked weight that is given later
-   does not change a past day; a food with no figures (branded, own, hand guess) is unknown, and known says
-   what share of the calories has figures. */
-function micros(rows, days, table, recipeOf) {
-  const sum = MICRO.map(() => ({ v: 0, part: false, from: new Map() })); let kcal = 0, known = 0;
+   does not change a past day. A food with no figures (branded, own, hand guess) is unknown and goes in none. likeOf gives the plain food
+   that the person matched it to: those figures go in est, never in v. counted is the number of foods with figures. */
+function micros(rows, days, table, recipeOf, likeOf = () => null) {
+  const sum = MICRO.map(() => ({ v: 0, est: 0, part: false, from: new Map() })), none = new Map(), figures = id => { const t = /^(uk|usda):/.test(id) && table[id.split(":")[1]]; return Array.isArray(t) && t.some(v => typeof v === "number") ? t : null; }; let counted = 0;
   const add = (x, times, name, deep) => {
     const r = !deep && recipeOf(x.food); if (r && r.items.length) { const of = k => r.items.reduce((a, i) => a + (i[k] || 0), 0), part = x.kcal > 0 && of("kcal") > 0 ? x.kcal / of("kcal") : x.g / (r.cooked > 0 ? r.cooked : of("g")); for (const i of r.items) add(i, part, i.name, true); return; }
-    const t = /^(uk|usda):/.test(x.food) && table[x.food.split(":")[1]]; const e = Math.max(0, x.kcal || 0) * times; kcal += e; if (t) known += e;
-    sum.forEach((s, i) => { const v = t && t[i]; if (typeof v !== "number") { s.part = true; return; } const n = v * x.g * times / 100; s.v += n; s.from.set(name, (s.from.get(name) || 0) + n); });
+    const t = figures(x.food), like = !t && x.food ? figures(likeOf(x.food)) : null; if (t) counted++; else if (!none.has(x.food || x)) none.set(x.food || x, { food: x.food, name, g: x.g, kcal: x.kcal, like: !!like });
+    sum.forEach((s, i) => { const v = t && t[i], l = like && like[i]; if (typeof l === "number") s.est += l * x.g * times / 100; if (typeof v !== "number") { s.part = true; return; } const n = v * x.g * times / 100; s.v += n; s.from.set(name, (s.from.get(name) || 0) + n); });
   };
   for (const x of rows) add(x, 1, x.name, false);
-  return { known: kcal ? known / kcal : 1, list: sum.map(s => ({ v: s.v / days, part: s.part, from: [...s.from].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]) })) };
+  return { counted, none: [...none.values()], list: sum.map(s => ({ v: s.v / days, est: s.est / days, part: s.part, from: [...s.from].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]) })) };
 }
 /* ---- things people count: slices, eggs, glasses. Only grams are saved. ----
    Weights: British Nutrition Foundation, "Get portion wise", 2019 (edible part, cooked where the name says so); fruit and potato: USDA; tsp and tbsp of oil: 5 and 15 ml. The first unit is the usual one. */

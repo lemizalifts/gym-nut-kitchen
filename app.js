@@ -1149,30 +1149,50 @@ function editPrice(x) {
 }
 
 /* ---- vitamins and minerals ----
-   The 7 days before today: one day says little, because the body keeps a store of most of them. */
+   The tile counts the day on the screen. The mean of the 7 days before it stands beside it, because the body keeps a store of most of them.
+   A food with no figures is never counted. The person can match it to a plain food: those figures are an estimate and stay apart. */
 let microTable = null, microBusy = false;
 const loadMicro = async () => { microTable ||= await (await fetch("micro.json")).json(); };
-const microDays = () => Array.from({ length: 7 }, (_, i) => addDays(today(), -i - 1)).filter(d => !partOf(d) && onDay(d).length);
-const microOf = ds => Food.micros(ds.flatMap(onDay), ds.length, microTable, id => { const r = Store.find("meals", id); return r && r.serves ? r : null; });
+const microDays = () => Array.from({ length: 7 }, (_, i) => addDays(day, -i - 1)).filter(d => !partOf(d) && onDay(d).length);
+/* One row for each matched food in the Kitchen plan tab, as JSON in "goal", so old sheets need no new column. A packet and the person's own copy of it share one match. */
+const likeKey = id => { const f = Store.find("foods", id); return f && f.code ? "off:" + f.code : id; }, likeId = id => ("like-" + likeKey(id).replace(/[^\w-]/g, "-")).slice(0, 64);
+const likeOf = id => { const r = id && Store.find("plans", likeId(id)); if (!r || r.gone) return null; try { const x = JSON.parse(r.goal); return x && typeof x.food === "string" && /^(uk|usda):/.test(x.food) && typeof x.name === "string" ? x : null; } catch (_) { return null; } };
+const microOf = ds => Food.micros(ds.flatMap(onDay), ds.length, microTable, id => { const r = Store.find("meals", id); return r && r.serves ? r : null; }, id => likeOf(id)?.food);
+const foodsN = n => `${n} food${n === 1 ? "" : "s"}`;
 function microTile() {
   if (age() < 19 || !numbers()) return "";
-  const ds = microDays(), tile = (big, small, bars = "") => `<button type="button" class="ti" data-act="micro" style="--sc:var(--c1)"><span class="hd">Vitamins, minerals</span><span class="tn">${big}<small>${small}</small></span>${bars}</button>`;
-  if (!ds.length) return tile("Not known yet", "Log one full day, and look again tomorrow.");
-  if (!microTable) { if (!microBusy) { microBusy = true; loadMicro().then(() => { if (route === "today" && !$("dlg").open) render(true); }, () => {}).finally(() => { microBusy = false; }); } return tile("Average of the last week", "Tap to see all 11."); }
-  const m = microOf(ds), part = m.list.map((x, i) => Math.min(1, x.v / Food.microNeed(i, plan()?.sex, age()))), low = part.map((v, i) => [v, Food.MICRO[i][0]]).filter(x => x[0] < 1).sort((a, b) => a[0] - b[0]).slice(0, 2).map(x => x[1]);
-  return tile(`${part.filter(v => v >= 1).length} of ${part.length} reach the UK figure`, m.known < .6 ? `Only ${Math.round(m.known * 100)}% of your food has figures, so the real amounts are higher.` : `${ds.length === 1 ? "1 day" : ds.length + "-day average"}.${low.length ? ` Lowest: ${low.join(", ")}.` : ""}`, `<span class="mb" aria-hidden="true">${part.map(v => `<i class="${v >= 1 ? "" : "lo"}" style="height:${Math.max(8, v * 100)}%"></i>`).join("")}</span>`);
+  const tile = (big, small, bars = "") => `<button type="button" class="ti" data-act="micro" style="--sc:var(--c1)"><span class="hd">Vitamins, minerals</span><span class="tn">${big}<small>${small}</small></span>${bars}</button>`, on = day === today() ? " today" : "";
+  if (!onDay(day).length) return tile("Nothing logged yet", "It fills as you add food.");
+  if (!microTable) { if (!microBusy) { microBusy = true; loadMicro().then(() => { if (route === "today" && !$("dlg").open) render(true); }, () => {}).finally(() => { microBusy = false; }); } return tile("Vitamins" + on, "Tap to see all 11."); }
+  const m = microOf([day]), out = m.none.filter(x => !x.like).length, est = m.none.length - out, need = i => Food.microNeed(i, plan()?.sex, age()), part = m.list.map((x, i) => x.v / need(i));
+  const say = [out ? `${foodsN(out)} ${out === 1 ? "has" : "have"} no figures, so the real amount is higher.` : "", est ? `Striped: estimate for ${foodsN(est)}.` : ""].filter(Boolean).join(" ") || (m.list.some(x => x.part) ? "Some figures are missing, so the real amount can be higher." : `From all the food of ${on ? "today" : "this day"}.`);
+  if (!m.counted && !est) return tile("Not known", `${foodsN(out)} ${out === 1 ? "has" : "have"} no figures. Tap to see what you can do.`);
+  return tile(m.counted ? `${part.filter(v => v >= 1).length} of ${part.length} reached${on}` : "Not known", say, `<span class="mb" aria-hidden="true">${part.map((v, i) => { const h = Math.min(1, v), e = Math.min(1 - h, m.list[i].est / need(i)); return `<span>${e > 0 ? `<i class="es" style="height:${e * 100}%"></i>` : ""}<i class="${v >= 1 ? "" : "lo"}" style="height:${h * 100}%"></i></span>`; }).join("")}</span>`);
 }
 async function micro() {
   open(`${head("Vitamins and minerals")}<p role="status">Loading…</p>`); const here = $("dlg").firstElementChild;
   try { await loadMicro(); } catch (_) { if (here.isConnected) $("dlg").querySelector("[role=status]").textContent = "The list did not load. Try again when you are online."; return; }
   if (!here.isConnected || !$("dlg").open) return;
-  const ds = microDays(), end = `<div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`;
-  if (!ds.length) return open(`${head("Vitamins and minerals")}<p>This looks at the 7 days before today. Log a full day, and look again tomorrow.</p>${end}`);
-  const m = microOf(ds), sex = plan()?.sex, one = v => fmt(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
-  open(`${head("Vitamins and minerals")}<p class="mut">The average of ${ds.length === 1 ? "1 day" : ds.length + " days"} that you logged in the last week, beside the UK recommendation for adults${sex === "m" ? " (men)" : sex === "f" ? " (women)" : ""}.</p><p style="margin-top:8px">${m.known < .995 ? `The foods with figures are <b>${Math.round(m.known * 100)}%</b> of your calories. ` : ""}${m.list.some(x => x.part) ? "+ means that some foods have no figure, so the real amount can be higher." : ""}</p>
-    <ul class="list">${m.list.map((x, i) => { const [name, unit] = Food.MICRO[i]; return `<li><span class="item"><span><b>${name}</b><span>${x.from.length ? "Most from: " + esc(x.from.join("; ")) : x.part ? "Not known for the foods you logged" : "None in the foods you logged"}</span></span><span class="k">${x.part && !x.from.length ? "?" : one(x.v) + (x.part ? "+" : "")} of ${fmt(Food.microNeed(i, sex, age()))} ${unit}</span></span></li>`; }).join("")}</ul>
-    <p class="mut" style="margin-top:12px">These are estimates. A low number does not mean that you lack something. A GP can check that. In pregnancy the needs are different.</p><p class="mut" style="margin-top:8px"><b>Vitamin D:</b> food alone seldom gives 10 µg. UK advice is to consider a daily 10 µg supplement in autumn and winter.</p>
+  const end = `<div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`, on = day === today() ? "Today" : dayName(day);
+  if (!onDay(day).length) return open(`${head("Vitamins and minerals")}<p>No food is logged on this day. Add food, and the amounts show here.</p>${end}`);
+  const m = microOf([day]), ds = microDays(), w = ds.length ? microOf(ds) : null, sex = plan()?.sex, one = v => fmt(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10), mean = ds.length === 1 ? "The day before" : `${ds.length}-day average`;
+  const val = x => x.part && !x.from.length ? "?" : one(x.v) + (x.part ? "+" : "");
+  open(`${head("Vitamins and minerals")}<p class="mut">${on}${w ? `, with the average of the ${ds.length === 1 ? "one full day" : ds.length + " full days"} in the week before it` : ""}, beside the UK recommendation for adults${sex === "m" ? " (men)" : sex === "f" ? " (women)" : ""}.</p>${m.list.some(x => x.part) ? `<p style="margin-top:8px">+ means that some foods have no figure, so the real amount can be higher.</p>` : ""}
+    ${m.none.length ? `<h3 class="mh3">Not counted</h3><ul class="list">${m.none.map((x, i) => { const l = x.like && likeOf(x.food); return `<li><span class="item"><span><b>${esc(x.name)}</b><span>${l ? `Estimate, from: ${esc(l.name)}` : "No vitamin or mineral figures."}</span></span></span>${x.food ? `<button class="btn alt sw1" type="button" data-like="${i}" aria-label="${l ? "Change the match for" : "Match"} ${esc(x.name)}">${l ? "Change" : "Match"}</button>` : ""}</li>`; }).join("")}</ul>` : ""}
+    <h3 class="mh3">${on}</h3><ul class="list">${m.list.map((x, i) => { const [name, unit] = Food.MICRO[i]; return `<li><span class="item"><span><b>${name}</b><span>${x.from.length ? "Most from: " + esc(x.from.join("; ")) : x.part ? "Not known for the foods you logged" : "None in the foods you logged"}</span>${x.est > 0 ? `<span>Estimate, not in this number: about ${one(x.est)} ${unit} more</span>` : ""}${w ? `<span>${mean}: ${val(w.list[i])} ${unit}</span>` : ""}</span><span class="k">${val(x)} of ${fmt(Food.microNeed(i, sex, age()))} ${unit}</span></span></li>`; }).join("")}</ul>
+    <p class="mut" style="margin-top:12px">These are estimates. One day says little, and a low number does not mean that you lack something. A GP can check that. In pregnancy the needs are different.</p><p class="mut" style="margin-top:8px"><b>Vitamin D:</b> food alone seldom gives 10 µg. UK advice is to consider a daily 10 µg supplement in autumn and winter.</p>
     <p class="mut" style="margin-top:8px">Figures: the UK government's food tables, then USDA. For USDA foods, the vitamins that US makers add are left out. Recommendations: <a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/618167/government_dietary_recommendations.pdf" target="_blank" rel="noopener noreferrer">Public Health England, 2016</a>.</p>${end}`);
+  $("dlg").querySelectorAll("[data-like]").forEach(b => { b.onclick = () => matchFood(m.none[b.dataset.like]); });
+}
+function matchFood(x) {
+  const old = likeOf(x.food), per = x.g > 0 && x.kcal != null ? Math.round(x.kcal / x.g * 100) : null, save = goal => { Store.put("plans", { id: likeId(x.food), day: today(), goal, gone: !goal }); micro(); };
+  let hits = [];
+  open(`${head("Match " + x.name)}<form id="f" novalidate><label for="iq">Which plain food is most like it?<input class="in" id="iq" type="search" autocomplete="off" placeholder="Try sandwich or yogurt"></label><p class="mut" style="margin-top:6px">Its vitamins and minerals show as an estimate, each time you log this food.${per == null ? "" : ` This food has ${fmt(per)} kcal per 100 g. Choose one that is close.`}</p><ul class="list" id="ires"></ul><div class="row">${old ? `<button class="btn alt" type="button" id="rm">Remove match</button>` : ""}<button class="btn" type="button" data-act="micro">Back</button></div></form>`);
+  const find = () => { const t = $("iq").value.trim(); hits = t && generic ? Food.search(generic, t).filter(f => microTable[f.id.split(":")[1]]?.some(v => v != null)).slice(0, 12) : []; $("ires").innerHTML = hits.map((f, i) => `<li><button class="item" type="button" data-hit="${i}"><span><b>${esc(f.name)}</b><span>${esc(f.src)} · ${fmt(f.kcal)} kcal per 100 g</span></span></button></li>`).join("") || (t ? `<li><p class="mut">${generic ? "No plain food with this name. Try one word." : "Loading the food list…"}</p></li>` : ""); };
+  $("iq").oninput = find; $("f").onsubmit = e => { e.preventDefault(); $("ires").querySelector("[data-hit]")?.click(); };
+  $("ires").onclick = e => { const b = e.target.closest("[data-hit]"); if (b) { const f = hits[+b.dataset.hit]; save(JSON.stringify({ food: f.id, name: f.name.slice(0, 200) })); } };
+  if (old) $("rm").onclick = () => save("");
+  $("iq").focus(); if (!generic) loadGeneric().then(() => { if ($("iq") && $("ires")) find(); });
 }
 
 /* ---- shopping list ----

@@ -104,5 +104,13 @@ function answers(p, gym, seen, newer = () => true) {
     if (g !== undefined && (seen ? g !== seen[k] : newer(k))) adopt[k] = g; else if (k !== "days" && k !== "mins") send.push(k); }
   return { adopt, send };
 }
-globalThis.Link = { sessions, KEY, rests, cardio, fromGym, toGym, answers, FOOD, KEYS, id, read, dayTotal, plan, typedOf };
+/* The "Log" tab: for each day with a session, 1 when every planned set has at least the lowest planned reps, else 0. Daily says on which date a session was done. */
+function goodDays(daily, log, dayOf) {
+  const head = log.findIndex(r => r[0] === "Week" && r[2] === "Exercise"), top = daily.findIndex(r => r[0] === "Date" && /^Session done/i.test(r[6])), all = {}, out = {}; if (head < 0 || top < 0) return out;
+  for (const r of log.slice(head + 1)) { const n = Math.min(5, Math.floor(+r[3])), low = +(/\d+/.exec(r[4] ?? "") || [1])[0]; if (!r[2] || !(n > 0)) continue;
+    const s = all[r[0] + "|" + r[1]] ||= { some: false, good: true }; for (let k = 0; k < 5; k++) { const did = /\d+/.exec(r[8 + 2 * k] ?? ""); if (did) s.some = true; if (k < n && !(did && +did[0] >= low)) s.good = false; } }
+  for (const r of daily.slice(top + 1)) { const d = dayOf(r[0] ?? ""), s = r[6] && all[r[2] + "|" + r[6]]; if (s && s.some && /^\d{4}-\d\d-\d\d$/.test(d)) out[d] = s.good ? 1 : 0; }
+  return out;
+}
+globalThis.Link = { goodDays, sessions, KEY, rests, cardio, fromGym, toGym, answers, FOOD, KEYS, id, read, dayTotal, plan, typedOf };
 })();

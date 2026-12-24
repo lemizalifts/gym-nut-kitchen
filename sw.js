@@ -2,9 +2,9 @@
    versions. A new version is downloaded in the background and shows the next time the app opens.
    BUILD is made from the files (node tools/stamp.js). The download is kept only when it matches, so a Wi-Fi login page or a
    half-finished release is never installed. */
-const BUILD = "e1efb9b5ac3a";
+const BUILD = "2aef452bf07c";
 const CACHE = "kitchen-" + BUILD;
-const SHELL = ["index.html", "app.css", "config.js", "food.js", "link.js", "store.js", "brand.js", "plan.js", "fx.js", "app.js", "vendor/zxing.min.js", "foods.json", "micro.json", "manifest.webmanifest",
+const SHELL = ["index.html", "privacy.html", "app.css", "config.js", "food.js", "link.js", "store.js", "brand.js", "plan.js", "fx.js", "app.js", "vendor/zxing.min.js", "foods.json", "micro.json", "manifest.webmanifest",
   "icons/mark.svg", "icons/lockup.svg", "icons/icon-192.png", "icons/favicon-32.png", "icons/apple-touch-icon.png",
   "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/dela-gothic-one-latin-400-normal.woff2",
   "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-500-normal.woff2", "fonts/inter-latin-600-normal.woff2"];
@@ -27,7 +27,7 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
 self.addEventListener("fetch", e => {
   const url = e.request.url.split(/[?#]/)[0], page = e.request.mode === "navigate";
   if (e.request.method !== "GET" || !(page || SHELL.some(u => full(u) === url))) return;
-  const kept = caches.open(CACHE).then(c => c.match(page ? full("index.html") : url));
+  const kept = caches.open(CACHE).then(c => c.match(page && url !== full("privacy.html") ? full("index.html") : url));
   e.respondWith(kept.then(r => r || fetch(e.request)));
   // an update of the gym app, or a phone that is low on space, can remove the copy: make it again
   if (page) e.waitUntil(kept.then(r => r || fill()).catch(() => {}));

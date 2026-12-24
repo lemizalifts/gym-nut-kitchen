@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.14.1",
+  version: "0.15.0",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person.
   notes: [
+    ["0.15.0", "2026-12-24", ["Type a whole meal in the search box, such as 2 eggs, toast, coffee with milk. Check the rows, then add all of them with one tap.", "A wide search asks one question back. For chicken: which part, then raw or cooked."]],
     ["0.14.1", "2026-12-24", ["When Hold progress is on in the Training app, the plan here also stays at the calories that hold your weight."]],
     ["0.14.0", "2026-12-24", ["Fridge, on Meals: open a recipe and tap I cooked this. You see how many portions are left and until when to eat them.", "Build a meal from a main, a side and an extra. The foods are your own from the last 60 days.", "Change the amounts of a meal with sliders: one food goes up, the others go down, and the calories stay the same."]],
     ["0.13.0", "2026-12-24", ["Your water stands inside the big number. Move your finger over it to tilt it.", "All notices share one line under the top bar. It is there only when there is one: tap it to see them.", "New icons for the meals, the bottom bar, the scanner and saved meals."]],

@@ -379,9 +379,9 @@ const ME = {
   plan: ["My calorie plan", "goal target burn check-in weight lose gain steps cardio macros fat"], numbers: ["Numbers and protein", "display hide show calories nutrients guide meal"], you: ["About you", "birth date birthday age weight unit kg lb pounds stone"],
   look: ["Look and text size", "dark light mode theme font bigger larger contrast colour"], getbrands: ["Branded foods", "brands download offline barcode products world list"],
   news: ["What is new", "version update patch notes"], tell: ["Send feedback", "bug fault idea question note"], invite: ["Share the app", "friend link"], credits: ["Food data", "where source open food facts licence credit"],
-  sheet: ["My Google Sheet", "connect sync save spreadsheet another"], link: ["Training app", "link gym stop both apps"], data: ["Export and delete", "download csv backup file remove erase account"], app: ["App and account", "update version sign out log out logout google"]
+  sheet: ["My Google Sheet", "connect sync save spreadsheet another"], link: ["Training app", "link gym stop both apps"], privacy: ["Privacy", "data policy contact email address maker"], data: ["Export and delete", "download csv backup file remove erase account"], app: ["App and account", "update version sign out log out logout google"]
 };
-const ME_GROUPS = [["Your food", ["plan", "numbers", "you"]], ["App", ["look", "getbrands"]], ["Help and news", ["news", "tell", "invite", "credits"]], ["Data and account", ["sheet", "link", "data", "app"]]];
+const ME_GROUPS = [["Your food", ["plan", "numbers", "you"]], ["App", ["look", "getbrands"]], ["Help and news", ["news", "tell", "invite", "credits"]], ["Data and account", ["sheet", "link", "privacy", "data", "app"]]];
 const meCard = (k, body) => `<section class="card"><h2>${ME[k][0]}</h2>${body}</section>`;
 const meRow = (name, text, act, label) => `<div class="f"><div><b>${name}</b><p class="mut">${text}</p></div><button class="btn alt" type="button" data-act="${act}">${label}</button></div>`;
 const mePages = () => ({
@@ -393,6 +393,7 @@ const mePages = () => ({
   news: [CFG.notes[0][0] === Store.get("news") ? "" : "New", newsCard], tell: [""], invite: [""], credits: ["", creditsCard],
   sheet: [!Store.get("sheet") ? "Not connected" : Store.state.code === "noaccess" ? "Cannot open" : Store.queue().length ? Store.queue().length + " waiting" : Store.state.code ? "" : "All saved", sheetCard],
   ...Store.linked || Store.canLink || Store.gym ? { link: [Store.linked ? "Linked" : "Not linked", linkPage] } : {},
+  privacy: [""],
   data: ["", () => meCard("data", meRow("Export", "Your food, weights and meals as files.", "saveout", "Export") + meRow("Delete my data", "From your sheet and this device.", "erase", "Delete"))],
   app: ["Version " + CFG.version, () => meCard("app", meRow("Update", "You have version " + CFG.version + ".", "update", "Update") + meRow("Sign out", "Clears this device. Your sheet keeps your meals.", "signout", "Sign out"))]
 });
@@ -499,7 +500,7 @@ function saveAge() {
 function welcome() {
   $("app").classList.add("solo"); $("tabs").hidden = true; $("top").hidden = true;
   $("view").innerHTML = `<div class="hello"><img src="icons/lockup.svg" alt=""><h1>${esc(CFG.name)}</h1><p class="mut">${esc(CFG.tagline)}</p>
-    <form class="card" id="ageForm" novalidate><label for="dob">Your birth date<input class="in" id="dob" type="date" max="${today()}" autocomplete="bday" value="${esc(gymDob())}"></label><p class="mut" style="margin-top:6px">The app is for people aged 13 and over. Your birth date stays on this device.</p>
+    <form class="card" id="ageForm" novalidate><label for="dob">Your birth date<input class="in" id="dob" type="date" max="${today()}" autocomplete="bday" value="${esc(gymDob())}"></label><p class="mut" style="margin-top:6px">The app is for people aged 13 and over. Your birth date stays on this device. <a href="privacy.html">Privacy policy</a></p>
     <label class="tick" style="margin-top:8px" id="guardRow" ${isTeen(ageOn(gymDob(), today())) ? "" : "hidden"}><input type="checkbox" id="guard"> A parent or guardian says I can use this app</label><p class="err" id="ageErr" role="alert"></p><button class="btn full" style="margin-top:14px">Start</button></form></div>`;
 }
 /* A drawn screen has new buttons. The one that had the focus is found again, so a keyboard or screen reader keeps its place. */
@@ -1362,7 +1363,7 @@ const ACT = {
   signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   linkyes() { Store.link(true).then(ok => { if (ok) { ownPlan(); toast("Both apps are linked."); } }); }, ownsay: ownSay, link() { location.hash = "#me/link"; }, notes() { notesOpen = !notesOpen; banner(); }, ownok() { close(); Store.set("ownplan", { old: 1 }); render(true); }, ownundo() { close(); const o = Store.get("ownplan"), p = Store.find("plans", "plan"); Store.set("ownplan", { old: 1 }); if (p && !p.gone) Store.put("plans", Object.assign({}, p, { kcal: o.old })); render(true); }, linkno() { Store.link(false); render(true); },
   usemine() { const r = linkDay(day), on = r && r.typed; if (!r) return; Store.put("days", Object.assign({}, r, { typed: on.split(",").filter(k => !Link.FOOD.includes(k)).join() })); toast("Your meals count for this day.", () => Store.put("days", Object.assign({}, r, { typed: on, since: Date.now() }))); Store.linkSoon(7000); },   // after the Undo is gone, the sheet gets the new total
-  tell, invite, saveout, erase, update, csv() { give("gym-nut-kitchen-food.csv", "text/csv", foodCsv()); }, json() { give("gym-nut-kitchen.json", "application/json", allJson()); },
+  tell, invite, privacy() { location.href = "privacy.html"; }, saveout, erase, update, csv() { give("gym-nut-kitchen-food.csv", "text/csv", foodCsv()); }, json() { give("gym-nut-kitchen.json", "application/json", allJson()); },
   ...Object.fromEntries(LOOK.map(([k]) => ["look-" + k, b => { Store.set("look." + k, b.dataset.v); dress(); render(true); focusOn(`[data-act="look-${k}"][data-v="${b.dataset.v}"]`); }])), unit(b) { Store.set("unit", b.dataset.v); render(true); focusOn(`[data-act=unit][data-v=${b.dataset.v}]`); },
   birth, later() { Store.set("later", Date.now()); render(true); }, swap() { swap = !swap; render(true); },
   gymsheet() { return connect(Store.useSheet, Store.gymSheet()); }, usefound(b) { return connect(Store.useSheet, b.dataset.id); }, newsheet() { return connect(Store.newSheet); },

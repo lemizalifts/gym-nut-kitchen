@@ -65,6 +65,23 @@ function barcodeVideo(code, file) {
 const BEANS = { code: "5000157024671", product_name: "Beanz", brands: "Heinz,Kraft", serving_quantity: 200, serving_quantity_unit: "g", nutriments: { "energy-kcal_100g": 81, proteins_100g: 4.8, carbohydrates_100g: 12.6, fat_100g: .2, fiber_100g: 3.9 } };
 const GYM = [[{"goal":"lose"},90,32,2390,160,66,289],[{"goal":"lose","sex":"f","cm":165,"days":3,"act":"desk"},70,45,1520,126,42,160],[{"goal":"gain","level":"new"},72,22,2910,115,97,394],[{"goal":"gain","level":"adv","days":6,"mins":90,"act":"hard"},85,28,4010,170,134,531],[{"goal":"stay","sex":"x","days":2},65,50,2100,117,70,251],[{"goal":"recomp","level":"new"},95,30,2400,143,67,306],[{"goal":"recomp","level":"adv"},120,40,2940,178,82,373],[{"goal":"recomp","level":"new","sex":"f","cm":168},60,25,1870,96,52,255],[{"goal":"lose","level":"adv"},95,65,2250,178,63,243],[{"goal":"lose","level":"new"},150,35,3060,143,85,431],[{"goal":"recomp","level":"new","cm":185,"act":"desk","days":6,"mins":90},110,30,2470,151,69,311],[{"goal":"recomp","level":"int","cm":185,"act":"desk","days":6,"mins":90},110,30,2760,169,77,348],[{"goal":"recomp","level":"adv","cm":185,"act":"desk","days":6,"mins":90},110,30,2910,188,81,357]];
 const TESTS = {
+  async oneLine() {
+    const list = [["Egg, boiled"], ["Toast, white"], ["Coffee, infusion, average, with whole milk"], ["Whole milk"], ["Banana"], ["Honey"], ["Cheddar cheese"], ["Ham"], ["Baked beans in tomato sauce"], ["Almonds"], ["Beef mince, 5% fat, raw"], ["Basmati rice, cooked"], ["Pie, chicken and mushroom"], ["White bread"], ["Butter, salted"]].map(([name], i) => ({ id: i, name, uk: true }));
+    const find = t => Food.search(list, t), said = l => Food.meal(l, find).map(r => `${r.food?.name.split(",")[0]} ${r.g}${r.guess ? "?" : ""}`).join(" | "), is = (l, want) => check(`"${l}"`, said(l) === want, said(l));
+    is("2 eggs, toast, coffee with milk", "Egg 100 | Toast 34? | Coffee 100?");
+    is("a banana & two slices of toast + 2 tbsp honey", "Banana 118 | Toast 68 | Honey 42");
+    is("1 1/2 slices white bread, 2 x 40g cheddar, 1,200 g rice,½ banana", "White bread 60 | Cheddar cheese 80 | Basmati rice 1200 | Banana 59");
+    is("2 large eggs on toast with 10g butter", "Egg 120 | Toast 34? | Butter 10");
+    is("beans on toast", "Baked beans in tomato sauce 100? | Toast 34?");
+    is("beef mince 5% fat 125g, 0.25kg rice, banana x2", "Beef mince 125 | Basmati rice 250 | Banana 236");
+    is("ham and cheese", "Ham 15? | Cheddar cheese 100?"); is("chicken and mushroom pie", "Pie 100?"); is("ham and cheese sandwich", "undefined null?");
+    is("7 almonds, xyzzy", "Almonds null? | undefined null?"); is(" ,, and ,", "");
+    list.push({ id: "me", name: "Banana and honey porridge", own: true, lastG: 310 }); is("banana and honey porridge", "Banana and honey porridge 310?");
+    const many = ["raw", "grilled", "roasted"].flatMap(how => ["breast", "thigh", "wing"].flatMap(cut => ["skin", "no skin"].map(s => ({ name: `Chicken, ${cut}, ${s}, ${how}` })))), first = Food.ask(many, "chicken"), then = Food.ask(many.concat(many), "chicken", ["Breast"]), last = Food.ask(many, "chicken", ["Breast", "Cooked"]);
+    check("a wide search asks for the part first", first.ask.q === "Which part?" && first.ask.options.map(o => o.label + o.n).join() === "Breast6,Thigh6,Wing6" && first.list.length === 18, first.ask);
+    check("few foods left: no question", then.ask === null && then.list.length === 12); check("the answers narrow the list, raw is not cooked", last.list.length === 4 && last.list.every(f => /breast.*(grilled|roasted)/.test(f.name)));
+    check("then raw or cooked", Food.ask(many.concat(many, many), "chicken", ["Breast"]).ask?.q === "Raw or cooked?"); check("a food with no question", Food.ask(many, "banana").ask === null);
+  },
   async counted(b) {
     require("../food.js"); const ones = f => Food.units(f).map(u => `${u.one} ${u.g}`).join(", "), brand = o => Object.assign({ code: "1", kcal: 230, p: 9, c: 42, f: 2 }, o);
     check("plain bread, toast and eggs have units", ones({ name: "White bread" }) === "medium slice 40, thick slice 47" && ones({ name: "Toast, white" }) === "medium slice 34, thick slice 40" && ones({ name: "Egg, boiled" }) === "medium egg 50, large egg 60");

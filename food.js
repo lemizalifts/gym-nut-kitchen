@@ -145,7 +145,7 @@ const BREAD = ["medium slice", 40, "thick slice", 47], EGG = ["medium egg", 50, 
   [/^bacon.* back.*raw$/, ["rasher", 37.5]], [/^bacon.* back/, ["rasher", 25]], [/^sausages, vegetarian/, ["sausage", 40]], [/^sausages.*raw$/, ["sausage", 57]], [/^(pork )?sausages, /, ["sausage", 45]], [/^fish fingers/, ["fish finger", 30]],
   [/^ham$/, ["slice", 15]], [/^oatcakes, plain/, ["oatcake", 12]], [/^cream crackers/, ["cracker", 8]], [/^weetabix/, ["biscuit", 20]], [/^crisps$/, ["bag", 25]], [/^avocado/, ["avocado", 160]],
   [/^banana$/, ["medium banana", 118]], [/^apple, with skin/, ["medium apple", 182]], [/^orange$/, ["large orange", 184]], [/^baked potato/, ["medium potato", 173]], [/^sweet potato, baked/, ["medium potato", 114]],
-  [/^(\w+ )?oil$|^oil, /, ["tbsp", 14, "tsp", 4.6]], [/^peanut butter/, ["tbsp", 16]], [/^mayonnaise/, ["tbsp", 14]], [/^honey$/, ["tbsp", 21, "tsp", 7]], [/^sugar, /, ["tsp", 4]], [/^(whole|skimmed|semi-skimmed|soya|almond|oat) milk/, ["glass", 206]]];
+  [/^(\w+ )?oil$|^oil, /, ["tbsp", 14, "tsp", 4.6]], [/^peanut butter/, ["tbsp", 16]], [/^mayonnaise/, ["tbsp", 14]], [/^honey$/, ["tbsp", 21, "tsp", 7]], [/^sugar(,|$)/, ["tsp", 4]], [/^(whole|skimmed|semi-skimmed|soya|almond|oat) milk/, ["glass", 206]]];
 const NOBREAD = /crisp|short|ginger|banana|flat|garlic|pudding|crumb|stick|mix|flour|sauce|pit+a|naan|roll|malt|fruit|cheese|sandwich|soup|thin|bun|butter|crumpet|onion|mozz|pesto|pizza|piadina|mayo| on |with bread/, NOEGG = /scotch|mini|creme|picnic|quail|duck|noodle|mayo|white|yolks?$|cooked|bites|choc|liquid|salad|custard|pot|omelette|hard|boiled|spinach|plant/;
 function units(f) {
   const name = plain(f.name), out = [], add = l => { for (let i = 0; i < l.length; i += 2) if (!out.some(u => u.g === l[i + 1])) out.push({ one: l[i], g: l[i + 1] }); };
@@ -159,7 +159,89 @@ function units(f) {
 const many = (n, one) => n <= 1 || /(\d|\b(medium|large|small|regular|whole|tbsp|tsp))$|s$/.test(one) ? one : one.replace(/(ch|sh|x)$/, "$1e").replace(/([^aeiou])y$/, "$1ie") + "s";
 /* "2 medium slices" when the grams are a whole or a half number of a unit, else "". */
 function count(f, g) { for (const u of units(f)) { const n = Math.round(g / u.g * 2) / 2; if (n && n <= 20 && Math.abs(n * u.g - g) <= Math.max(.5, g * .01)) return `${n % 1 ? (n > 1 ? Math.floor(n) : "") + "½" : n} ${many(n, u.one)}`; } return ""; }
+/* ---- one question back ----
+   [the words typed, the question, answer, what the name holds, ...]. The first question that still splits the foods is asked, so what the food is comes before raw or cooked. */
+const RAW = /\b(raw|uncooked|unprepared|unheated)\b|, dr(y|ied)\b(?! heat)|\b(dry|dried)$/, COOKED = /^(?!.*\b(raw|uncooked|unprepared|unheated)\b).*\b(cooked|boiled|grilled|roast(ed)?|baked|fried|stewed|braised|broiled|steamed|microwaved|poached|scrambled|casseroled|simmered|rotisserie|barbecued|heated|chargrilled)\b/;
+const ASK = [
+  [/\b(chicken|turkey|duck)\b/, "Which part?", "Breast", /\bbreasts?\b/, "Thigh", /\bthighs?\b/, "Drumstick", /\bdrumsticks?\b/, "Wing", /\bwings?\b/, "Leg", /\b(legs?|quarters?)\b/, "Mince", /\b(minced?|ground)\b/],
+  [/\bbeef\b/, "Which cut?", "Mince", /\b(minced?|ground)\b/, "Steak", /\bsteaks?\b/, "Roasting joint", /\b(roast|joint|topside|silverside)\b/, "Brisket", /\bbrisket\b/, "Ribs", /\bribs?\b/, "Burger", /\b(burgers?|patty|patties)\b/],
+  [/\bpork\b/, "Which cut?", "Chop", /\bchops?\b/, "Loin", /\b(tender)?loins?\b/, "Shoulder", /\bshoulder\b/, "Belly", /\bbelly\b/, "Mince", /\b(minced?|ground)\b/, "Ham", /\bham\b/, "Sausage", /\bsausages?\b/],
+  [/\blamb\b/, "Which cut?", "Leg", /\bleg\b/, "Shoulder", /\bshoulder\b/, "Chop", /\bchops?\b/, "Mince", /\b(minced?|ground)\b/, "Loin", /\bloin\b/, "Shank", /\bshank\b/],
+  [/\bmilk\b/, "Which milk?", "Whole", /\bwhole milk\b|\bmilk, whole\b/, "Semi-skimmed", /semi.?skimmed|\b2%/, "Skimmed", /(?<!semi.?)\bskimmed\b|\bnonfat\b/, "Oat", /\boat\b/, "Soya", /\bsoya?\b/, "Almond", /\balmond\b/, "Chocolate", /\bchocolate\b/],
+  [/\bcheese\b/, "Which cheese?", "Cheddar", /\bcheddar\b/, "Mozzarella", /\bmozzarella\b/, "Cottage", /\bcottage\b/, "Cream cheese", /\bcream cheese\b|\bcheese, cream\b/, "Feta", /\bfeta\b/, "Parmesan", /\bparmesan\b/, "Blue", /\b(blue|stilton)\b/],
+  [/\bbread\b/, "Which bread?", "White", /\bwhite\b/, "Wholemeal", /\b(wholemeal|whole.?wheat)\b/, "Brown", /\bbrown\b/, "Seeded", /\b(seeded|seeds?|multi.?grain)\b/, "Rolls", /\brolls?\b/, "Pitta or naan", /\b(pitt?a|naan)\b/, "Gluten free", /\bgluten.?free\b/],
+  [/\brice\b/, "Which rice?", "White", /\bwhite\b/, "Brown", /\bbrown\b/, "Basmati", /\bbasmati\b/, "Egg fried", /\begg.*fried\b|\bfried.*egg\b/, "Rice cakes", /\bcakes?\b/, "Pudding", /\bpudding\b/],
+  [/\bpotato(es)?\b/, "Which kind?", "Boiled", /\bboiled\b/, "Baked", /\bbaked\b/, "Mashed", /\bmash(ed)?\b/, "Roast", /\broast(ed)?\b/, "Chips", /\b(chips|french fried)\b/, "Crisps", /\b(crisps|potato chips)\b/, "Sweet potato", /\bsweet potato(es)?\b/],
+  [/\beggs?\b/, "How was it made?", "Boiled", /\bboiled\b/, "Fried", /\bfried\b/, "Poached", /\bpoached\b/, "Scrambled", /\bscrambled\b/, "Omelette", /\bomelette?\b/, "Raw", /\braw\b/, "White only", /\b(egg )?whites?\b/],
+  [/\byogh?urt\b/, "Which yoghurt?", "Greek", /\bgreek\b/, "Plain", /\b(plain|natural)\b/, "Fruit", /\b(fruit|strawberry|raspberry|blueberry|peach|cherry)\b/, "Low fat", /\b(low.?fat|nonfat|fat.?free|0%)/, "Frozen", /\bfrozen\b/],
+  [/\bcoffee\b/, "Which coffee?", "With milk", /\b(milk|latte|cappuccino|white)\b/, "Black", /^coffee, infusion, (average|strong|weak)$|\b(black|espresso|brewed)\b/, "Instant", /\binstant\b/, "Decaf", /\bdecaff?(einated)?\b/],
+  [/\b(fish|cod|haddock|salmon|tuna|mackerel)\b/, "Fresh, tinned or smoked?", "Tinned", /\b(canned|tinned|tin|brine)\b/, "Smoked", /\bsmoked\b/, "In batter or crumbs", /\b(batter(ed)?|bread(ed|crumbs?)|crumbs?)\b/, "Raw", RAW, "Cooked", COOKED],
+  [/\b(beans|chickpeas?|lentils?)\b/, "Tinned or dried?", "Tinned", /\b(canned|tinned|tin)\b/, "Dried", RAW, "Boiled", /\b(boiled|cooked)\b/, "Baked beans", /\bbaked beans\b|\bbeans, baked\b/],
+  [/\bwine\b/, "Which wine?", "Red", /\bred\b/, "White", /\bwhite\b/, "Rosé", /\brose\b/, "Sparkling", /\b(sparkling|prosecco|champagne)\b/],
+  [/\bsoup\b/, "Which soup?", "Tomato", /\btomato\b/, "Chicken", /\bchicken\b/, "Vegetable", /\b(vegetable|minestrone)\b/, "Mushroom", /\bmushroom\b/, "Lentil or bean", /\b(lentil|beans?|peas?)\b/],
+  [/\b(chicken|turkey|duck|beef|pork|lamb|mince|steak|bacon|sausages?|rice|pasta|spaghetti|noodles|oats|quinoa|couscous|carrots?|broccoli|spinach|mushrooms?|onions?|peppers?|cabbage|cauliflower)\b/, "Raw or cooked?", "Cooked", COOKED, "Raw or dry", RAW]];
+/* list = every food that the search found, picked = the answers so far. Few foods left, or nothing that splits them: ask is null. */
+function ask(list, query, picked = []) {
+  const typed = plain(query), mine = ASK.filter(a => a[0].test(typed)).map(([, q, ...o]) => ({ q, options: o.flatMap((label, i) => i % 2 ? [] : [{ label, re: o[i + 1] }]) }));
+  const open = mine.filter(a => { const o = a.options.find(o => picked.includes(o.label)); if (o) list = list.filter(f => o.re.test(plain(f.name))); return !o; });
+  if (list.length > 12) for (const a of open) {
+    const options = a.options.map(o => ({ label: o.label, n: list.filter(f => o.re.test(plain(f.name))).length })).filter(o => o.n);
+    if (options.length > 1 && options.every(o => o.n < list.length * .9)) return { list, ask: { q: a.q, options } };
+  }
+  return { list, ask: null };
+}
+/* ---- a whole meal in one line ---- */
+const NUMBER = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, half: .5, "½": .5, "¼": .25, "¾": .75 };
+const N = "(?:\\d+\\s+\\d/\\d|\\d/\\d(?!\\d)|\\d+[½¼¾]|\\d+(?:[.,]\\d+)?|[½¼¾]|(?:half an?|an?|one|two|three|four|five|six|seven|eight|nine|ten|half)(?=\\s))", WEIGHT = "(kg|kilos?|grams?|g|ml|litres?|l|oz|ounces?|lbs?|pounds?|pints?)";
+const HEAVY = { k: 1000, g: 1, m: 1, o: 28.35, p: 453.6 }, heavy = u => /^pi/.test(u) ? 568 : /^li?t?r?e?s?$/.test(u) ? 1000 : /^l/.test(u) ? 453.6 : HEAVY[u[0]];
+const MEASURE = /^(tablespoons?|tbsps?|teaspoons?|tsps?|slices?|rashers?|glass(?:es)?|cups?|mugs?|bowls?|cans?|tins?|packs?|packets?|bags?|bars?|scoops?|pieces?|portions?|servings?|bottles?|handfuls?|tubs?|pots?(?= of))\b\s*(?:of\s+)?/i, SIZE = /^(extra large|small|medium|large|thick|thin)\s+/i, POUR = /\b(milk|coffee|tea|juice|water|squash|cola|coke|lemonade|smoothie|latte|cappuccino|hot chocolate|wine|beer|cider)\b/;
+const value = t => { const s = t.toLowerCase().trim(); if (Object.hasOwn(NUMBER, s)) return NUMBER[s]; if (/^half/.test(s)) return .5; const m = /^(\d+)?\s*(?:(\d)\/(\d)|([½¼¾]))$/.exec(s); return m ? +(m[1] || 0) + (m[4] ? NUMBER[m[4]] : m[2] / m[3]) : numIn(s); };
+/* "2 slices of toast" → { n: 2, unit: "slice", name: "toast" }. A weight wins over a count: "2 x 40 g". */
+function amountOf(part) {
+  let s = part.trim().replace(/^(?:and|plus|with|on)\b\s*/i, "").replace(/^(?:(?:i )?(?:had|ate)|some|my|the|about|around)\s+/i, ""), n = null, g = null, unit = "", size = "", m;
+  const at = (re, side) => { m = new RegExp(re, "i").exec(s); if (m) s = side ? s.slice(0, m.index) : s.slice(m[0].length); return m; };
+  if (at(`^(${N})\\s*[x×]\\s*(${N})\\s*${WEIGHT}\\b\\s*(?:of\\s+)?`)) { n = value(m[1]); g = n * value(m[2]) * heavy(m[3].toLowerCase()); }
+  else if (at(`^(${N})\\s*${WEIGHT}\\b\\s*(?:of\\s+)?`)) g = value(m[1]) * heavy(m[2].toLowerCase());
+  else if (at(`\\s*\\(?\\b(\\d+(?:[.,]\\d+)?)\\s*${WEIGHT}\\)?$`, 1)) g = value(m[1]) * heavy(m[2].toLowerCase());
+  else if (at("\\s*(?:[x×]\\s*(\\d+)|\\((\\d+)\\))$", 1)) n = +(m[1] || m[2]);
+  else if (at(`^(${N})(?!\\s*[%\\d/])(?:\\s*[x×])?\\s+(?:of\\s+)?`)) n = value(m[1]);
+  else if (MEASURE.test(s.replace(SIZE, "")) && s.includes(" of ")) n = 1;
+  if (g == null && n != null) { if ((m = SIZE.exec(s))) { size = m[1].toLowerCase(); s = s.slice(m[0].length); } if ((m = MEASURE.exec(s)) && s.length > m[0].length) { unit = m[1].toLowerCase().replace(/^tables.*/, "tbsp").replace(/^teas.*/, "tsp").replace(/(?<=s)es$|(?<!s)s$/, ""); s = s.slice(m[0].length); } }
+  return { n, g, unit, size, name: s.trim() };
+}
+/* The grams of that amount. guess = the person must look at it: no amount was typed, or the size is a usual one. g = null when the weight of one is not known: 7 almonds are not 7 portions. */
+function gramsOf(food, a) {
+  if (a.g != null) return { g: a.g, guess: false };
+  const us = units(food), usual = us[0]?.g || food.porG || 100, n = a.n;
+  if (n == null) return { g: food.lastG || usual, guess: true };
+  const fits = us.filter(u => !a.unit || u.one.includes(a.unit)), u = fits.find(u => a.size && u.one.includes(a.size)) || fits[0];
+  if (u) return { g: n * u.g, guess: !!a.size && !u.one.includes(a.size) };
+  const g = a.unit === "tbsp" ? 15 : a.unit === "tsp" ? 5 : POUR.test(plain(food.name)) && { glass: /\bwine\b/.test(plain(food.name)) ? 175 : 200, cup: 200, mug: 260, can: 330, tin: 330, bottle: 500 }[a.unit] || null;
+  return { g: g && n * g, guess: true };
+}
+const TOGETHER = /^(fish and chips|mac(aroni)? and cheese|half and half|cookies and cream|pork and beans|bread and butter pudding|(cheese|salt|sour cream) and (onion|vinegar|chive)s?( crisps)?|.* (sandwich|toastie|baguette|panini|wrap))$/, DISH = /\s(soup|pie|pudding|pizza|salad|curry|roll|stew|pasta|crisps)$/;
+/* find(text) gives foods, the best first. A row with food: null was not found. Foods joined by "and", "with" or "on" stay one food when the name is a dish, or when a food of the person has every word. */
+function meal(line, find) {
+  const seen = new Map(), look = t => seen.get(t) || seen.set(t, find(t)).get(t);
+  const one = (t, join) => {
+    const name = amountOf(t).name.replace(/\s*[&+]\s*/g, " and "), ks = keys(name), f = look(name)[0]; if (TOGETHER.test(plain(name))) return true;
+    return !!f && ks.every(k => keys(f.name).some(w => w.startsWith(k))) && (f.own || DISH.test(plain(name)) || !f.code && /with|on/i.test(join));
+  };
+  const cut = t => {
+    const bits = t.split(/(\s+(?:and|with|plus|on(?! the))\s+|\s*[&+]\s*)/i), out = [];
+    for (let i = 0; i < bits.length;) {
+      let j = bits.length - 1;
+      for (; j > i; j -= 2) if (bits.slice(i + 2, j + 1).every((b, k) => { const a = amountOf(b); return k % 2 || a.n == null && a.g == null; }) && one(bits.slice(i, j + 1).join(""), bits[i + 1])) break;
+      out.push(bits.slice(i, j + 1).join("").trim()); i = j + 2;
+    }
+    return out;
+  };
+  return String(line).replace(/(?<!baked )\bbeans on toast/gi, "baked beans on toast").split(/[\n;•]+|,(?!\d)|(?<!\d),/).flatMap(cut).filter(t => !/^[a-z]?$/i.test(amountOf(t).name)).slice(0, 20).map(text => {
+    const a = amountOf(text), list = look(a.name), food = list[0] || null, x = food ? gramsOf(food, a) : { g: a.g, guess: true };
+    return { text, name: a.name, food, list, g: x.g == null ? null : Math.round(x.g * 10) / 10, guess: x.guess };
+  });
+}
 /* What 30 g of protein costs, the cheapest first. */
 const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
-globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff,  NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
+globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff, ask, meal, NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
 })();

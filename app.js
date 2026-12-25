@@ -577,10 +577,10 @@ const ASK = {
     if (only) { Store.set("answers", Object.assign(answers(), { diet: s.diet, leave: s.leave })); ASK.cancel(); return toast("Saved."); }
     Store.set("dob", s.dob); Store.set("guardian", s.teen); Store.set("onboard", null);
     if (s.diet) Store.set("answers", { name: s.name.trim(), jobs: s.jobs.filter(x => !s.teen || !["goal", "vit"].includes(x)), diet: s.diet, leave: s.leave, where: s.where });
+    if (s.teen || s.numbers) Store.set("numbers", s.teen ? null : s.numbers !== "none");
     if (!s.back) {
-      Store.set("numbers", s.teen ? null : s.numbers !== "none");
       if (s.kgNow) { if (s.wu !== unit()) Store.set("unit", s.wu); if (s.kgNow !== kgToday()) saveWeight(today(), Math.round(s.kg * 100) / 100); }
-      if (s.plan) { const { log, fatPct, ...p } = s.plan, m = Object.assign({}, log && { log }, fatPct && { fatPct }, s.own && { own: 1 }), row = { day: today(), gone: false }; if (s.own) Store.set("ownplan", { old: 1 }); Store.put("plans", [{ id: "plan", ...row, ...p }, ...Object.keys(m).length || Store.find("plans", "more") ? [{ id: "more", ...row, goal: JSON.stringify(m) }] : []]); }
+      if (s.plan) { const { log, fatPct, ...p } = s.plan, m = Object.assign({}, log && { log }, fatPct && { fatPct }, s.own && { own: 1 }), row = { day: today(), gone: false }; if (s.own) Store.set("ownplan", { old: 1 }); Store.put("plans", [{ id: "plan", ...row, ...p }, ...!s.unread && (Object.keys(m).length || Store.find("plans", "more")) ? [{ id: "more", ...row, goal: JSON.stringify(m) }] : []], s.unread ? 1 : undefined); }   // a plan in a sheet that is not read yet wins
       if (s.brands === "now") { Store.set("nobrands", null); ukTried = 0; loadBrands(); keepWorld(true); } else Store.set("nobrands", CFG.brands);
     }
     keepSafe(); go(); Store.sync(true).then(ok => { if (ok) ownPlan(); });

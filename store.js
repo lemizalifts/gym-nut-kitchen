@@ -118,8 +118,9 @@ other.onmessage = ({ data: m }) => {
 
 const newId = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint32Array(3))].map(n => n.toString(36)).join("");
 /* Save one item or a list. The screen changes at once. */
-function put(kind, items) {
-  const changes = [].concat(items).map(item => { const old = item.id && data[kind].get(item.id); return { kind, x: clean(kind, Object.assign({}, item, { id: item.id || newId(), at: Math.max(Date.now(), old ? old.at + 1 : 0) })) }; });
+/* from: 1 makes a row that loses to any row of the same id in a sheet that is not read yet */
+function put(kind, items, from = Date.now()) {
+  const changes = [].concat(items).map(item => { const old = item.id && data[kind].get(item.id); return { kind, x: clean(kind, Object.assign({}, item, { id: item.id || newId(), at: Math.max(from, old ? old.at + 1 : 0) })) }; });
   for (const q of changes) { data[kind].set(q.x.id, q.x); waiting.set(keyOf(q), q); }
   onChange();
   keep(changes, changes).then(() => { tell({ changes }); if (full) onChange(); return sync(); });

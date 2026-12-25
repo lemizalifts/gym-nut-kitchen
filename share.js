@@ -37,8 +37,8 @@ function fold(events, S = nil()) {
     else if (e.op === "use") {
       const l = "$" + e.log, timed = e.id.endsWith(TIMED), w = S.last[l] || { key: e.key, at: 0 }, less = (x, g) => { if (x && !x.out && x.g != null) x.g -= g; };
       if (timed && (e.at < w.at || (e.at === w.at && !e.g && e.key !== w.key))) continue;   // from an older copy of the log, or the "0" for the food before, sent again
-      // A log counts on one food, so the food before it gets its grams back. Rows from before 0.28.1 add up as they did then, because a person can have corrected that amount by hand.
-      less(!timed || w.key === e.key ? x : w.at ? L["$" + w.key] : null, -(S.used[l] || 0)); less(x, e.g); S.used[l] = e.g; S.last[l] = { key: e.key, at: timed ? e.at : 0 };
+      // A log counts on one food, so the food before it gets its grams back. What was counted before 0.28.1 adds up as it did then, because a person can have corrected that amount by hand.
+      less(!timed || !w.at || w.key === e.key ? x : L["$" + w.key], -(S.used[l] || 0)); less(x, e.g); S.used[l] = e.g; S.last[l] = { key: e.key, at: timed ? e.at : 0 };
     }
     else if (e.op === "join") { if (!S.since[k]?.on.length) S.since[k] = { at: e.at, on: [] }; S.since[k].on.push(e.log); }   // when this person came in, and with which devices
     else if (e.op === "leave") { if (S.since[k]) S.since[k].on = S.since[k].on.filter(d => d !== e.log); }
@@ -92,8 +92,8 @@ function eaten(log, isPlan, dayOf, made = []) {
   for (const x of log) {
     const id = "$" + x.id, used = v.used[id], last = v.last[id] || { key: x.food, at: 0 }, h = x.food && v.home["$" + x.food], born = bornAt(x.id); if (born < old || (used != null && !(x.at > last.at || (x.at === last.at && last.key !== x.food)))) continue;
     const fits = h => { if (!h || h.out) return false; const put = dayOf(new Date(h.put)); return x.day >= put && (used == null || x.day !== put || born > h.put); }, row = (key, g) => out.push({ id: newId() + TIMED, list: "home", key, op: "use", g, log: x.id, at: x.at });
-    const known = used != null && last.key === x.food, moved = used > 0 && !known && last.at > 0; if (moved) { if (!fits(v.home["$" + last.key])) continue; row(last.key, 0); }   // the entry has another food now, or no food. Of a row from before 0.28.1 a person can have corrected the amount by hand
-    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g); if (fits(h) && (known || (own.has(x.id) && born > c.live?.["$" + x.food])) && (known || !last.at ? used || 0 : 0) !== g) row(x.food, g);
+    const known = used != null && (last.key === x.food || !last.at), moved = used > 0 && !known; if (moved) { if (!fits(v.home["$" + last.key])) continue; row(last.key, 0); }   // the entry has another food now, or no food
+    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g); if (fits(h) && (known || (own.has(x.id) && born > c.live?.["$" + x.food])) && (known ? used : 0) !== g) row(x.food, g);
   }
   add(out);
 }

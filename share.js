@@ -60,7 +60,7 @@ function diff(list, was, now) {
 }
 
 /* ---- this device ----
-   kept: { id: the sheet, me, S: the lists as Google has them, out: changes that wait, plan: the foods for this person's planned meals at the last look, dev: this device, live: when it first saw each food at home }.
+   kept: { id: the sheet, me, S: the lists as Google has them, out: changes that wait, plan: the foods for this person's planned meals at the last look, dev: this device, live: when it first saw each food at home, made: the logs made on it }.
    It is read again for each step, so two open windows do not write over each other. */
 const kept = () => Store.get("share", null), newId = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint32Array(2))].map(n => n.toString(36)).join("");
 let hooks = { changed() {}, plan: () => [], got: () => ({}), take() {}, log() {} }, error = "", busy = null, again = false, due = false, timer = 0, seenS = "", view = nil();
@@ -78,12 +78,14 @@ const change = (list, was, next) => { add(diff(list, was, next)); return () => {
 function mark() {
   const c = kept(), v = now().home, was = c.live || {}; c.live = {}; for (const k in v) if (live(v[k])) c.live[k] = was[k] || Date.now(); Store.set("share", c);
 }
-/* A food that a person logs comes off the list. Only a log from the time that the food was on the list goes in the sheet: all others stay private.
-   The row names the log entry, so a second device of the same person does not take it off again. It waits for a look at the sheet, because an old copy can show a food that is used up. */
-function eaten(log, isPlan, dayOf) {
-  if (busy) { due = true; return; } const c = kept(); if (!c) return; const v = now(), old = Date.now() - 60 * 864e5, out = [];
-  for (const x of log) { const k = "$" + x.food, h = x.food && v.home[k], born = bornAt(x.id), used = v.used["$" + x.id]; if (!h || h.out || born < old || (used == null && !(born > c.live?.[k]))) continue;
-    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g), put = dayOf(new Date(h.put)); if ((used || 0) === g || !(x.day > put || (x.day === put && born > h.put))) continue;
+/* A food that a person logs comes off the list. Only a log that was made on this device, while the food was on the list, goes in the sheet: all others stay private.
+   Another device of the same person decides about its own logs, because it can have an old copy of the list. A log that is counted already can be corrected from each device.
+   It waits for a look at the sheet: an old copy can show a food that is used up. made: ids of the logs that this device made just now. */
+function eaten(log, isPlan, dayOf, made = []) {
+  const c = kept(); if (!c) return; if (made.some(id => !c.made?.includes(id))) { c.made = [...new Set([...(c.made || []), ...made])].slice(-500); Store.set("share", c); }
+  if (busy) { due = true; return; } const v = now(), old = Date.now() - 60 * 864e5, out = [], own = new Set(c.made);
+  for (const x of log) { const k = "$" + x.food, h = x.food && v.home[k], born = bornAt(x.id), used = v.used["$" + x.id]; if (!h || h.out || born < old || (used == null && !(own.has(x.id) && born > c.live?.[k]))) continue;
+    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g), put = dayOf(new Date(h.put)); if ((used || 0) === g || x.day < put || (used != null && x.day === put && born <= h.put)) continue;
     out.push({ list: "home", key: x.food, op: "use", g, log: x.id }); }
   add(out);
 }

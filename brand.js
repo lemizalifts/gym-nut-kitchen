@@ -18,7 +18,7 @@ const one = v => v == null ? null : Math.round(v * 10) / 10;
 function fromOff(p) {
   const n = p.nutriments || {}, code = codeOf(p.code), kj = num(n["energy-kj_100g"]), kcal = num(n["energy-kcal_100g"]) ?? (kj == null ? null : kj / 4.184);
   // "Mars Wrigley UK Ltd" is a company, not a name on the packet
-  const brand = String(p.brands || "").split(",").map(b => b.replace(/^xx:/, "").trim()).find(b => b && !/\b(ltd|limited|plc|inc|llc|gmbh|services|s\.?a\.?|b\.?v|uk)\b/i.test(b)) || "", title = String(p.product_name_en || p.product_name || "").trim();
+  const brand = String(p.brands || "").split(",").map(b => b.replace(/^xx:/, "").trim()).find(b => b && !/\b(ltd|limited|plc|inc|llc|gmbh|services|s\.?a\.?|b\.?v|uk)\b/i.test(b)) || "", title = Food.spell(String(p.product_name_en || p.product_name || "").trim());
   if (!code || !title) return null;
   const food = { code, src: SRC, name: (brand && !title.toLowerCase().includes(brand.toLowerCase()) ? brand + " " : "") + title, kcal: kcal == null ? null : Math.round(kcal),
     p: one(num(n.proteins_100g)), c: one(num(n.carbohydrates_100g)), f: one(num(n.fat_100g)), fib: one(num(n.fiber_100g)) };

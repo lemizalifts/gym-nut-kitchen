@@ -641,6 +641,9 @@ document.addEventListener("pointerdown", ev => {
   const r = b.getBoundingClientRect(); b.style.setProperty("--tx", (ev.clientX - r.left) + "px"); b.style.setProperty("--ty", (ev.clientY - r.top) + "px");
   b.classList.remove("tapfill"); void b.offsetWidth; b.classList.add("tapfill"); setTimeout(() => b.classList.remove("tapfill"), 520);
 }, { passive: true });
+/* Typing in a box, and the return key of a phone keyboard, are no reason for a focus ring. Any other key is. */
+addEventListener("pointerdown", () => { document.documentElement.dataset.tap = ""; }, true);
+addEventListener("keydown", e => { if (/^(Tab|Arrow|Escape)/.test(e.key) || !e.target.matches?.("input,textarea")) delete document.documentElement.dataset.tap; }, true);
 document.addEventListener("click", e => { const b = e.target.closest(".chips button"); if (b) setTimeout(() => { if (reduceMotion()) return; const on = b.isConnected ? b : document.activeElement; if (on.matches(".chips [aria-pressed=true]")) on.animate([{ transform: "scale(.9)" }, { transform: "scale(1.06)", offset: .6 }, { transform: "scale(1)" }], { duration: 220, easing: "cubic-bezier(.22,1,.36,1)" }); }); });
 
 /* ---- windows ---- */

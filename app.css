@@ -18,6 +18,9 @@ a{color:var(--teal)}
 button,input,select{font:inherit;color:inherit}::placeholder{color:var(--mut);opacity:1}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+/* After a tap, focus still goes back to the button that opened a window, for screen readers, but only a keyboard shows a ring on it. */
+:root[data-tap] :focus-visible:not(input,textarea,select){outline:0}
+.addb:focus-visible{outline:0}:root:not([data-tap]) .addb:focus-visible i{outline:3px solid var(--teal);outline-offset:2px}
 main:focus{outline:0}
 h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.1;margin:0;text-transform:uppercase;word-spacing:.18em;overflow-wrap:anywhere}
 h1{font-size:22px}h2{font-size:17px}

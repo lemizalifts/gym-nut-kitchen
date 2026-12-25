@@ -53,9 +53,11 @@ function search(list, query, max = 30) {
   }
   return out.sort((a, b) => b[0] - a[0]).slice(0, max).map(x => x[1]);
 }
+/* People type the names at Open Food Facts, and a slip on the keyboard hides the food from a search for chicken. "Chickn" stays: some brands write it so. */
+const spell = t => t.replace(/\b(ch)(?:8cken|ucken|ocken|oken|ecken|ciken|cicken|iccken|i[ksvx]?ken|ick[dr]n|iclen)\b/gi, "$1icken");
 /* The UK branded foods: 149,000 rows, so they stay text. keys holds the words of each row on one line, the same line number as rows. */
-const row1 = r => { const [code, name, kcal, p, c, f, fib, por, porG] = r.split("\t"); return { id: "off:" + code, code, name, src: "Open Food Facts", kcal: +kcal, p: +p, c: +c, f: +f, fib: fib === "" ? null : +fib, ...porG ? { por: por || "1 serving", porG: +porG } : {} }; };
-const pack = text => { const rows = text.split("\n"); return { rows, keys: "\n" + rows.map(r => " " + words(r.split("\t", 2)[1]).map(stem).join(" ")).join("\n") + "\n" }; };
+const row1 = r => { const [code, name, kcal, p, c, f, fib, por, porG] = r.split("\t"); return { id: "off:" + code, code, name: spell(name), src: "Open Food Facts", kcal: +kcal, p: +p, c: +c, f: +f, fib: fib === "" ? null : +fib, ...porG ? { por: por || "1 serving", porG: +porG } : {} }; };
+const pack = text => { const rows = spell(text).split("\n"); return { rows, keys: "\n" + rows.map(r => " " + words(r.split("\t", 2)[1]).map(stem).join(" ")).join("\n") + "\n" }; };
 function hits(part, ws, max) {
   const [first, ...rest] = ws.slice().sort((a, b) => b.length - a.length).map(w => " " + w), k = part.keys, out = []; let line = -1, from = 0;
   for (let at = k.indexOf(first); at > -1 && out.length < max;) {
@@ -68,7 +70,7 @@ function hits(part, ws, max) {
 }
 /* The most scanned products come first in the parts. A name that is all of the words typed goes up. With few full matches, one typed word may be missing. */
 function branded(parts, query, max = 40) {
-  const ws = [...new Set(words(query).map(stem))]; if (!ws.length) return { list: [], near: false, exact: 0 };
+  const ws = [...new Set(words(spell(query)).map(stem))]; if (!ws.length) return { list: [], near: false, exact: 0 };
   const look = q => { const seen = new Set(), out = []; let n = 0; for (const part of parts) for (const [r, key] of hits(part, q, 150)) { const f = row1(r), same = key + f.kcal; n++; if (seen.has(same)) continue; seen.add(same); const own = key.trim().split(" "); out.push([n + (own.length - q.length) * 12 - q.filter(w => own.includes(w)).length * 60, f]); } return out; };
   let got = look(ws), near = false; const exact = got.length;
   if (got.length < 6 && ws.length > 1) { near = !got.length; const best = new Map(got.map(x => [x[1].code, x])); for (const w of ws) for (const [s, f] of look(ws.filter(x => x !== w))) if (!best.has(f.code)) best.set(f.code, [s + 1e6, f]); got = [...best.values()]; }
@@ -85,7 +87,8 @@ async function worldwide(read, query, land = "", max = 20) {
   lists.sort((a, b) => a.size - b.size); const ids = [...lists[0]].filter(i => lists.every(l => l.has(i))).sort((a, b) => near.has(b) - near.has(a) || a - b), out = [];
   for (let i = 0; i < ids.length && i < 200 && out.length < max; i += max) {
     const some = ids.slice(i, i + max), files = new Map(await Promise.all([...new Set(some.map(x => Math.floor(x / BLOCK)))].map(async n => [n, (await read(`p/${n}.tsv`)).split("\n")])));
-    for (const x of some) { const f = row1(files.get(Math.floor(x / BLOCK))[x % BLOCK]), k = keys(f.name); if (ws.every(w => k.some(y => y.startsWith(w)))) { if (near.has(x)) f.near = 1; out.push(f); } }
+    for (const x of some) { const r = files.get(Math.floor(x / BLOCK))[x % BLOCK], f = row1(r), k = keys(f.name + " " + r.split("\t", 2)[1]);   // the index has the name as it was typed
+      if (ws.every(w => k.some(y => y.startsWith(w)))) { if (near.has(x)) f.near = 1; out.push(f); } }
     if (long.length === ws.length) break;
   }
   return out;
@@ -260,5 +263,5 @@ function meal(line, find, all = []) {
 }
 /* What 30 g of protein costs, the cheapest first. */
 const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
-globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff, ask, meal, NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
+globalThis.Food = { byProtein, spell, MICRO, microNeed, micros, shopping, toBuy, tickOff, ask, meal, NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
 })();

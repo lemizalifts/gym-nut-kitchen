@@ -1025,6 +1025,15 @@ const fat = () => P.evaluate(() => JSON.parse(Store.find("plans", "more")?.goal 
     const s = sheet(), a = await phone(b, s), on = () => a.page.evaluate(() => { const e = document.activeElement; return e.id || e.dataset.act + (e.dataset.meal || e.dataset.n || ""); }); await a.page.evaluate(() => { location.hash = "#food"; }); await a.page.waitForSelector("#q"); await a.page.focus("[data-act=meal][data-meal=Dinner]"); await a.page.keyboard.press("Enter"); check("focus stays on a meal button", await on() === "mealDinner", await on());
     await a.page.fill("#q", "banana"); await a.page.focus("[data-act=pick]"); await a.page.keyboard.press("Enter"); check("the window has a name", await a.page.evaluate(() => document.getElementById(document.querySelector("dialog").getAttribute("aria-labelledby")).textContent) === "Banana"); await a.page.focus("#amt"); await a.page.keyboard.press("Enter"); await a.idle(); check("focus goes back to the food after Add", await on() === "pick", await on());
   },
+  async manyDays(b) {
+    const s = gymFile(), a = await phone(b, s, { keys: { "gk.link": ID } }), P = a.page; await a.idle();
+    const row = (ago, n) => ({ id: (Date.now() - ago * 864e5 + n).toString(36) + "abc", day: Food.addDays(Food.iso(new Date()), -ago), meal: "Lunch", name: "Rice", g: 100, kcal: 130, p: 3, c: 28, f: 1, fib: 1, src: "My food", food: "x" });
+    const rows = Array.from({ length: 200 }, (_, i) => row(i, i)); await P.evaluate(xs => { Store.put("log", xs); }, rows); await a.idle();
+    await P.evaluate(ds => { Store.put("days", ds.map(d => ({ id: "d-" + d, day: d, kcal: 130, typed: "" }))); }, Array.from({ length: 200 }, (_, i) => Food.addDays(Food.iso(new Date()), -i))); await a.idle();
+    const asks = await P.evaluate(async () => { let n = 0; for (const k of ["list", "any"]) { const f = Store[k]; Store[k] = (...x) => { n++; return f(...x); }; } location.hash = "#progress"; await new Promise(ok => setTimeout(ok, 300)); return n; });
+    check("Progress with 200 linked days asks for the whole lists a few times, not for each day", await P.evaluate(() => Store.linked) && asks > 0 && asks < 60, asks);
+    check("no page errors", !a.errs.length, a.errs);
+  },
   async twoYears(b) {
     const s = sheet(), a = await phone(b, s); await a.idle(); for (let i = 0; i < 15000; i++) s.tabs[1].rows.push(["r" + i, Food.addDays("2026-12-20", -Math.floor(i / 20)), "Lunch", "Chicken breast, no skin, roasted", 150, 248, 46.5, 0, 5.4, 0, "USDA", "usda:171477", "", 1e12 + i]);
     let t = Date.now(); await a.page.evaluate(() => Store.sync(true)); const read = Date.now() - t; await a.page.reload(); await a.page.waitForSelector(".tiles, .card"); t = Date.now(); await log(a, "banana", 100); const add = Date.now() - t;

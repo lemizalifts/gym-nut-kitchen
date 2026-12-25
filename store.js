@@ -57,8 +57,17 @@ function fromRow(kind, r) {
 }
 const data = Object.fromEntries(kinds.map(k => [k, new Map()]));
 // Newest copy of each id. Gives back the items that were new.
-const merge = (kind, items) => items.filter(x => { if (!x) return false; const old = data[kind].get(x.id); if (old && old.at > x.at) return false; data[kind].set(x.id, x); return !old || old.at < x.at || toRow(kind, old).join("\t") !== toRow(kind, x).join("\t"); });
-const list = kind => [...data[kind].values()].filter(x => !x.gone);
+const same = (kind, a, b) => TABS[kind].cols.every(c => a[c] === b[c] || (c === "items" ? JSON.stringify(a.items) === JSON.stringify(b.items) : (a[c] ?? "") === (b[c] ?? "")));
+const merge = (kind, items) => { const out = items.filter(x => { if (!x) return false; const old = data[kind].get(x.id); if (old && old.at > x.at) return false; if (old && old.at === x.at && same(kind, old, x)) return false; data[kind].set(x.id, x); return true; }); if (out.length) changed(kind); return out; };
+/* The lists that the screens ask for many times in one draw: made once, and again after a change of that kind. */
+const made = {}, times = Object.fromEntries(kinds.map(k => [k, 0])), changed = kind => { delete made[kind]; times[kind]++; };
+const lists = kind => made[kind] ||= { live: [...data[kind].values()].filter(x => !x.gone), days: null };
+const list = kind => lists(kind).live.slice();
+/* Every row of one day, the deleted ones too. */
+function onDay(kind, d) {
+  const m = lists(kind); if (!m.days) { m.days = new Map(); for (const x of data[kind].values()) { const xs = m.days.get(x.day); if (xs) xs.push(x); else m.days.set(x.day, [x]); } }
+  return m.days.get(d) || [];
+}
 
 /* ---- the device's copy: IndexedDB, with one record for each item and each change that waits ----
    An item and its waiting change are written together or not at all, and two open windows never write over each other. */
@@ -122,6 +131,7 @@ const newId = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uin
 function put(kind, items, from = Date.now()) {
   const changes = [].concat(items).map(item => { const old = item.id && data[kind].get(item.id); return { kind, x: clean(kind, Object.assign({}, item, { id: item.id || newId(), at: Math.max(from, old ? old.at + 1 : 0) })) }; });
   for (const q of changes) { data[kind].set(q.x.id, q.x); waiting.set(keyOf(q), q); }
+  changed(kind);
   onChange();
   keep(changes, changes).then(() => { tell({ changes }); if (full) onChange(); return sync(); });
   if (linked()) linkSoon();
@@ -325,10 +335,10 @@ const useSheet = join(async (id, take) => {
     if (take || e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
     say(e.code, e.msg); return false;
   }
-  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", ...get("link") === "no" ? [] : ["link"]]) del(k); goodAt = 0; data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
+  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", ...get("link") === "no" ? [] : ["link"]]) del(k); goodAt = 0; data.days.clear(); changed("days"); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
-    else { await tidyPhotos(); for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
+    else { await tidyPhotos(); for (const k of kinds) { data[k].clear(); changed(k); } if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
   }
   state = { code: "" };
   return sync(true);
@@ -354,7 +364,7 @@ async function ownNote(row) {
   try { if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
-globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
   link: setLink, linkSoon, readGood, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
   get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

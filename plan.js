@@ -53,7 +53,7 @@ function aim(p, kg, age, burn, first) {
   return { kcal, floor: low, little: cut && !hold && low > want && kcal > burn * .95, hold, band, prot, ...split(kcal), split };
 }
 
-const dayNo = d => Math.round(Date.parse(d + "T00:00Z") / 864e5);
+const nos = new Map(), dayNo = d => { let n = nos.get(d); if (n === undefined) nos.set(d, n = Math.round(Date.parse(d + "T00:00Z") / 864e5)); return n; };
 /* weights: { day: kg }. The mean of the 7 days up to the newest one. */
 function kgNow(weights, today) {
   const t = dayNo(today), w = Object.entries(weights).map(([d, kg]) => [dayNo(d), kg]).filter(([d, kg]) => d <= t && inside(kg, KG)); if (!w.length) return null;

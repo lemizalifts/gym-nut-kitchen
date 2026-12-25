@@ -70,7 +70,7 @@ function hits(part, ws, max) {
 }
 /* The most scanned products come first in the parts. A name that is all of the words typed goes up. With few full matches, one typed word may be missing. */
 function branded(parts, query, max = 40) {
-  const ws = [...new Set(words(query).map(stem))]; if (!ws.length) return { list: [], near: false, exact: 0 };
+  const ws = [...new Set(words(spell(query)).map(stem))]; if (!ws.length) return { list: [], near: false, exact: 0 };
   const look = q => { const seen = new Set(), out = []; let n = 0; for (const part of parts) for (const [r, key] of hits(part, q, 150)) { const f = row1(r), same = key + f.kcal; n++; if (seen.has(same)) continue; seen.add(same); const own = key.trim().split(" "); out.push([n + (own.length - q.length) * 12 - q.filter(w => own.includes(w)).length * 60, f]); } return out; };
   let got = look(ws), near = false; const exact = got.length;
   if (got.length < 6 && ws.length > 1) { near = !got.length; const best = new Map(got.map(x => [x[1].code, x])); for (const w of ws) for (const [s, f] of look(ws.filter(x => x !== w))) if (!best.has(f.code)) best.set(f.code, [s + 1e6, f]); got = [...best.values()]; }
@@ -87,7 +87,8 @@ async function worldwide(read, query, land = "", max = 20) {
   lists.sort((a, b) => a.size - b.size); const ids = [...lists[0]].filter(i => lists.every(l => l.has(i))).sort((a, b) => near.has(b) - near.has(a) || a - b), out = [];
   for (let i = 0; i < ids.length && i < 200 && out.length < max; i += max) {
     const some = ids.slice(i, i + max), files = new Map(await Promise.all([...new Set(some.map(x => Math.floor(x / BLOCK)))].map(async n => [n, (await read(`p/${n}.tsv`)).split("\n")])));
-    for (const x of some) { const f = row1(files.get(Math.floor(x / BLOCK))[x % BLOCK]), k = keys(f.name); if (ws.every(w => k.some(y => y.startsWith(w)))) { if (near.has(x)) f.near = 1; out.push(f); } }
+    for (const x of some) { const r = files.get(Math.floor(x / BLOCK))[x % BLOCK], f = row1(r), k = keys(f.name + " " + r.split("\t", 2)[1]);   // the index has the name as it was typed
+      if (ws.every(w => k.some(y => y.startsWith(w)))) { if (near.has(x)) f.near = 1; out.push(f); } }
     if (long.length === ws.length) break;
   }
   return out;

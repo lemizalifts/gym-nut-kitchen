@@ -512,6 +512,8 @@ const TESTS = {
     check("slips of chicken are put right", name("Spar Ch8cken Caesar tortilla wrap") === "Spar Chicken Caesar tortilla wrap" && name("Hungry Boar Chixken Sticklers") === "Hungry Boar Chicken Sticklers" && name("chiken pizza") === "chicken pizza", [name("Spar Ch8cken Caesar tortilla wrap"), name("Hungry Boar Chixken Sticklers")]);
     for (const n of ["Chicken wrap", "Quorn Chickn Fillets", "Chichen Itza sauce", "Kitchen soup", "Food2go"]) check(`"${n}" stays`, name(n) === n, name(n));
     check("a search for chicken finds them", Food.branded([Food.pack(row("Spar Ch8cken Caesar tortilla wrap"))], "chicken wrap").list[0]?.name === "Spar Chicken Caesar tortilla wrap");
+    check("the same slip in the search still finds them", Food.branded([Food.pack(row("Spar Ch8cken Caesar tortilla wrap"))], "chiken wrap").list.length === 1);
+    const world = async p => p[0] === "p" ? row("Chiken piletima") : p[0] === "i" ? "chiken\t0\npiletima\t0" : ""; check("and in the world list", (await Food.worldwide(world, "chiken piletima"))[0]?.name === "Chicken piletima");
     global.document = {}; eval(fs.readFileSync(ROOT + "/brand.js", "utf8")); const f = globalThis.Brand.fromOff(Object.assign({}, BEANS, { product_name: "Chixken soup" })); delete global.document; check("also by barcode", f.name === "Heinz Chicken soup", f.name);
   },
   async quickAdd(b) {
@@ -883,6 +885,7 @@ const fat = () => P.evaluate(() => JSON.parse(Store.find("plans", "more")?.goal 
     const a = await phone(b, sheet(), { hash: "#today" }), p = a.page, ring = () => p.evaluate(() => { const e = document.activeElement, on = x => getComputedStyle(x).outlineStyle !== "none"; return { id: e.id, box: on(e), square: on(e.querySelector("i") || e) }; });
     const add = async () => { await p.fill("#qk", "280"); await p.focus("#qk"); await p.keyboard.press("Enter"); await a.idle(); return ring(); };
     await p.click("#plus"); await p.click("[data-go=quick]"); let r = await add(); check("Quick add by touch, saved with the return key: focus is back on the plus, with no ring", r.id === "plus" && !r.box && !r.square, r);
+    await p.click("#plus"); await p.keyboard.press("Escape"); r = await ring(); check("a key after a click brings the ring back", r.id === "plus" && r.square, r);
     await p.keyboard.press("Shift+Tab"); await p.keyboard.press("Tab"); r = await ring(); check("with the Tab key the ring is there, on the green square", r.id === "plus" && !r.box && r.square, r);
     await p.keyboard.press("Enter"); await p.focus("[data-go=quick]"); await p.keyboard.press("Enter"); r = await add(); check("Quick add by keyboard only keeps the ring", r.id === "plus" && r.square, r); check("no page errors", !a.errs.length, a.errs);
   },

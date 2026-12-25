@@ -8,7 +8,7 @@ globalThis.KITCHEN = {
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].
   notes: [
-    ["0.23.1", "2026-12-25", ["After Quick add, no blue border stays around the plus.", "Branded foods with a misspelled chicken in the name are put right, so a search finds them."]],
+    ["0.23.1", "2026-12-25", ["After Quick add, no blue border stays around the plus.", "Branded foods with a misspelled chicken in the name, such as Ch8cken, now show it right."]],
     ["0.23.0", "2026-12-24", ["Add your own photo to a food or a saved meal: open it and tap Add photo. The photo stays on this device only."]],
     ["0.22.0", "2026-12-24", ["The top of the app is white with round corners and a green line under it. The green band on the left is gone."]],
     ["0.21.1", "2026-12-24", ["With numbers off, or under 18, four more places now leave them out: What is new, the link with the Training app, Send feedback and About you."]],

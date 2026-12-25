@@ -53,9 +53,11 @@ function search(list, query, max = 30) {
   }
   return out.sort((a, b) => b[0] - a[0]).slice(0, max).map(x => x[1]);
 }
+/* People type the names at Open Food Facts, and a slip on the keyboard hides the food from a search for chicken. "Chickn" stays: some brands write it so. */
+const spell = t => t.replace(/\b(ch)(?:8cken|ucken|ocken|oken|ecken|ciken|cicken|iccken|i[ksvx]?ken|ick[dr]n|iclen)\b/gi, "$1icken");
 /* The UK branded foods: 149,000 rows, so they stay text. keys holds the words of each row on one line, the same line number as rows. */
-const row1 = r => { const [code, name, kcal, p, c, f, fib, por, porG] = r.split("\t"); return { id: "off:" + code, code, name, src: "Open Food Facts", kcal: +kcal, p: +p, c: +c, f: +f, fib: fib === "" ? null : +fib, ...porG ? { por: por || "1 serving", porG: +porG } : {} }; };
-const pack = text => { const rows = text.split("\n"); return { rows, keys: "\n" + rows.map(r => " " + words(r.split("\t", 2)[1]).map(stem).join(" ")).join("\n") + "\n" }; };
+const row1 = r => { const [code, name, kcal, p, c, f, fib, por, porG] = r.split("\t"); return { id: "off:" + code, code, name: spell(name), src: "Open Food Facts", kcal: +kcal, p: +p, c: +c, f: +f, fib: fib === "" ? null : +fib, ...porG ? { por: por || "1 serving", porG: +porG } : {} }; };
+const pack = text => { const rows = spell(text).split("\n"); return { rows, keys: "\n" + rows.map(r => " " + words(r.split("\t", 2)[1]).map(stem).join(" ")).join("\n") + "\n" }; };
 function hits(part, ws, max) {
   const [first, ...rest] = ws.slice().sort((a, b) => b.length - a.length).map(w => " " + w), k = part.keys, out = []; let line = -1, from = 0;
   for (let at = k.indexOf(first); at > -1 && out.length < max;) {
@@ -260,5 +262,5 @@ function meal(line, find, all = []) {
 }
 /* What 30 g of protein costs, the cheapest first. */
 const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
-globalThis.Food = { byProtein, MICRO, microNeed, micros, shopping, toBuy, tickOff, ask, meal, NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
+globalThis.Food = { byProtein, spell, MICRO, microNeed, micros, shopping, toBuy, tickOff, ask, meal, NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
 })();

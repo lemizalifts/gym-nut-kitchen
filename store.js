@@ -80,6 +80,24 @@ async function keep(items, changes, sent = []) {
   } catch (_) { full = true; }   // the changes stay in memory and are still sent while the app is open
   saving--;
 }
+/* The person's own photos, by food or meal: small pictures as text. They have their own database, so an older version of the app still opens the meals.
+   shortcut: all of them are in memory, about 40 KB each. Read them one by one when someone has more than a few hundred. */
+const photos = new Map(); let pdb = null;
+const openPhotos = () => new Promise((ok, no) => { const r = indexedDB.open("kitchen-photos", 1); r.onupgradeneeded = () => r.result.createObjectStore("photos"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+/* Sign out: PHOTOS_OUT stays until the photos are gone, so a database that does not answer now is cleared at the next start, before a photo shows. */
+const PHOTOS_OUT = "kitchen-photos-out";
+async function clearPhotos() { pdb ??= await openPhotos(); if (!localStorage.getItem(PHOTOS_OUT)) return; const tx = pdb.transaction("photos", "readwrite"), end = done(tx); tx.objectStore("photos").clear(); await end; localStorage.removeItem(PHOTOS_OUT); }
+async function readPhotos() { await clearPhotos(); await new Promise((ok, no) => { const r = pdb.transaction("photos").objectStore("photos").openCursor(); r.onsuccess = () => { const c = r.result; if (!c) return ok(); photos.set(c.key, c.value); c.continue(); }; r.onerror = () => no(r.error); }); }
+/* Keeps a photo, or removes it when url is empty. Gives false when the device did not save it. */
+async function setPhoto(id, url) {
+  if (localStorage.getItem(PHOTOS_OUT)) return false;   // the next start would clear it
+  try { const tx = pdb.transaction("photos", "readwrite"), end = done(tx), s = tx.objectStore("photos"); url ? s.put(url, id) : s.delete(id); await end; } catch (_) { return false; }
+  url ? photos.set(id, url) : photos.delete(id); tell({ photo: [id, url] }); onChange(); return true;
+}
+/* A deleted food or meal takes its photo with it at the next start, not at once: a delete can be undone. */
+async function tidyPhotos() {
+  for (const id of [...photos.keys()]) { const code = id.startsWith("code:") && id.slice(5), xs = code ? [...data.foods.values()].filter(f => f.code === code) : [data.foods.get(id) || data.meals.get(id.replace(/^meal:/, ""))]; if (xs.length && xs.every(x => x?.gone)) await setPhoto(id, ""); }
+}
 async function readItems() { for (const k of kinds) merge(k, (await all(k)).map(x => clean(k, x))); }
 async function readQueue() {
   for (const q of await all("queue")) { const x = q && TABS[q.kind] && clean(q.kind, q.x); if (x) { waiting.set(keyOf({ kind: q.kind, x }), { kind: q.kind, x }); merge(q.kind, [x]); } }
@@ -92,6 +110,7 @@ const other = new BroadcastChannel("kitchen");
 const tell = m => other.postMessage(m);
 other.onmessage = ({ data: m }) => {
   if (m.out) return location.reload();
+  if (m.photo) m.photo[1] ? photos.set(...m.photo) : photos.delete(m.photo[0]);
   for (const q of m.changes || []) { merge(q.kind, [q.x]); waiting.set(keyOf(q), q); }
   for (const k of m.sent || []) waiting.delete(k);
   onChange();
@@ -127,6 +146,7 @@ function readRedirect() {
 async function signOut() {
   for (const k of Object.keys(localStorage)) if (k.startsWith(PRE)) localStorage.removeItem(k);
   if (db) { const tx = db.transaction([...kinds, "queue"], "readwrite"), end = done(tx); for (const s of tx.objectStoreNames) tx.objectStore(s).clear(); await end.catch(() => {}); }
+  localStorage.setItem(PHOTOS_OUT, "1"); await Promise.race([clearPhotos().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
   tell({ out: true }); location.reload();
 }
 
@@ -307,7 +327,7 @@ const useSheet = join(async (id, take) => {
   if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", "link"]) del(k); goodAt = 0; data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
-    else { for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
+    else { await tidyPhotos(); for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
   }
   state = { code: "" };
   return sync(true);
@@ -323,6 +343,8 @@ addEventListener("online", () => sync(true));
 
 async function start() {
   try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
+  // The first screen waits for the photos, but not for a database that does not answer.
+  await Promise.race([readPhotos().then(tidyPhotos).then(() => started && onChange()).catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
   readRedirect(); started = true;
 }
 /* The maker's own note goes to the Feedback tab first: the form's script trusts the name "Owner" only when that row is there.
@@ -331,7 +353,7 @@ async function ownNote(row) {
   try { if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
-globalThis.Store = { ownNote, get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
   link: setLink, linkSoon, readGood, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
   get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

@@ -6,7 +6,7 @@
 (() => {
 "use strict";
 const CFG = globalThis.KITCHEN, TAB = "Shared kitchen", HEAD = ["Id", "Saved at", "List", "Key", "Food", "Change", "Grams", "Date", "Details"];
-const RANGE = `'${TAB}'!A1:I`, NUMS = ["kcal", "p", "c", "f", "fib", "porG"], TEXTS = ["src", "code", "por"], LISTS = ["home", "shop", "plan"], MOST = 50000;
+const RANGE = `'${TAB}'!A1:I`, NUMS = ["kcal", "p", "c", "f", "fib", "porG"], TEXTS = ["src", "code", "por"], LISTS = ["home", "shop", "plan"], MOST = 50000, TIMED = "-t";   // TIMED ends the id of a "use" row that has the time of the log. Before 0.28.1 it was the time of sending.
 const text = (v, n) => [...String(v ?? "")].slice(0, n).join("").replace(/[\ud800-\udfff]/gu, "").trim(), num = v => v === "" || v == null || !isFinite(+v) ? null : +v, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d);
 const nil = () => ({ home: {}, shop: {}, plan: {}, used: {}, last: {}, since: {} }), live = x => !!x && !x.out && (x.g == null || x.g > 0), bornAt = id => parseInt(String(id).slice(0, 8), 36) || 0;
 
@@ -34,7 +34,7 @@ function fold(events, S = nil()) {
     const L = S[e.list], k = "$" + e.key, x = L[k], on = live(x);
     if (e.op === "put" && e.list === "plan") L[k] = { name: e.name, food: e.food || {}, g: e.g, next: e.next, got: on && x.got && e.got ? joined(x.got, e.got) : on && x.got || e.got || null, day: on && x.day || e.day };
     else if (e.op === "put") L[k] = { name: e.name, food: Object.assign({}, e.food, { tick: !on && e.food.tick }), put: on ? x.put : e.at, day: e.list === "home" && on ? [x.day, e.day].filter(Boolean).sort()[0] || "" : e.day, g: !on ? e.g : e.list === "home" ? (e.g == null || x.g == null ? null : x.g + e.g) : (x.g || 0) + (e.g || 0) || null };
-    else if (e.op === "use") { const was = S.used["$" + e.log] || 0; S.used["$" + e.log] = e.g; S.last["$" + e.log] = { key: e.key, at: e.at }; if (x && !x.out && x.g != null) x.g -= e.g - was; }
+    else if (e.op === "use") { const l = "$" + e.log, y = L["$" + (S.last[l]?.key ?? e.key)], less = (x, g) => { if (x && !x.out && x.g != null) x.g -= g; }; less(y, -(S.used[l] || 0)); less(x, e.g); S.used[l] = e.g; S.last[l] = { key: e.key, at: e.id.endsWith(TIMED) ? e.at : 0 }; }   // a log counts on one food, so the food before it gets its grams back
     else if (e.op === "join") { if (!S.since[k]?.on.length) S.since[k] = { at: e.at, on: [] }; S.since[k].on.push(e.log); }   // when this person came in, and with which devices
     else if (e.op === "leave") { if (S.since[k]) S.since[k].on = S.since[k].on.filter(d => d !== e.log); }
     else if (e.op === "back") { if (x) delete x.out; }
@@ -85,8 +85,8 @@ function eaten(log, isPlan, dayOf, made = []) {
   const c = kept(); if (!c) return; if (made.some(id => !c.made?.includes(id))) { c.made = [...new Set([...(c.made || []), ...made])].slice(-500); Store.set("share", c); }
   if (busy) { due = true; return; } const v = now(), old = Date.now() - 60 * 864e5, out = [], own = new Set(c.made);
   for (const x of log) {
-    const id = "$" + x.id, used = v.used[id], last = v.last[id], h = x.food && v.home["$" + x.food], born = bornAt(x.id); if (born < old || (used != null && !(x.at > last?.at))) continue;
-    const fits = h => { if (!h || h.out) return false; const put = dayOf(new Date(h.put)); return x.day >= put && (used == null || x.day !== put || born > h.put); }, row = (key, g) => out.push({ list: "home", key, op: "use", g, log: x.id, at: x.at });
+    const id = "$" + x.id, used = v.used[id], last = v.last[id] || { key: x.food, at: 0 }, h = x.food && v.home["$" + x.food], born = bornAt(x.id); if (born < old || (used != null && !(x.at > last.at))) continue;
+    const fits = h => { if (!h || h.out) return false; const put = dayOf(new Date(h.put)); return x.day >= put && (used == null || x.day !== put || born > h.put); }, row = (key, g) => out.push({ id: newId() + TIMED, list: "home", key, op: "use", g, log: x.id, at: x.at });
     const known = used != null && last.key === x.food, moved = used > 0 && !known; if (moved) { if (!fits(v.home["$" + last.key])) continue; row(last.key, 0); }   // the entry has another food now, or no food
     const g = x.gone || isPlan(x) ? 0 : Math.round(x.g); if (fits(h) && (known || (own.has(x.id) && born > c.live?.["$" + x.food])) && (known ? used : 0) !== g) row(x.food, g);
   }

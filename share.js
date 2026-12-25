@@ -60,7 +60,7 @@ function diff(list, was, now) {
 }
 
 /* ---- this device ----
-   kept: { id: the sheet, me, S: the lists as Google has them, out: changes that wait, plan: the foods for this person's planned meals at the last look, dev: this device }.
+   kept: { id: the sheet, me, S: the lists as Google has them, out: changes that wait, plan: the foods for this person's planned meals at the last look, dev: this device, from: when it joined, skip: log entries of foods that were used up }.
    It is read again for each step, so two open windows do not write over each other. */
 const kept = () => Store.get("share", null), newId = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint32Array(2))].map(n => n.toString(36)).join("");
 let hooks = { changed() {}, plan: () => [], got: () => ({}), take() {} }, error = "", busy = null, again = false, timer = 0, seenS = "", view = nil();
@@ -74,13 +74,14 @@ function add(events) {
 }
 /* Changes a list and gives the way back. A food that was taken out comes back as it was, with what was used from it. */
 const change = (list, was, next) => { add(diff(list, was, next)); return () => { const v = now()[list]; add(diff(list, next, was).map(e => e.op === "put" && v["$" + e.key]?.out ? { list, key: e.key, op: "back" } : e)); }; };
-/* A food that a person logs comes off the list, but not what the person logged before joining. The row names the log entry, so a second device of the same person does not take it off again. */
+/* A food that a person logs comes off the list. A food that is used up, and what the person logged before joining, stay private: c.from is this device's own time, because the sheet can be edited by others. The row names the log entry, so a second device of the same person does not take it off again. */
 function eaten(log, isPlan, dayOf) {
-  const c = kept(); if (!c) return; const v = now(), old = Date.now() - 60 * 864e5, out = [], since = v.since["$" + c.me]?.at || Infinity;
+  const c = kept(); if (!c) return; const skip = new Set(c.skip), had = skip.size, v = now(), old = Date.now() - 60 * 864e5, out = [], since = Math.max(c.from, v.since["$" + c.me]?.at || Infinity);
   for (const x of log) { const h = x.food && v.home["$" + x.food], born = bornAt(x.id); if (!h || h.out || born < old) continue;
-    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g), put = dayOf(new Date(h.put)); if ((v.used["$" + x.id] || 0) === g || born <= since || !(x.day > put || (x.day === put && born > h.put))) continue;
+    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g), put = dayOf(new Date(h.put)); if ((v.used["$" + x.id] || 0) === g || born <= since || skip.has(x.id) || !(x.day > put || (x.day === put && born > h.put))) continue;
+    if (!live(h) && v.used["$" + x.id] == null) { skip.add(x.id); continue; }
     out.push({ list: "home", key: x.food, op: "use", g, log: x.id }); }
-  add(out);
+  if (skip.size > had) { c.skip = [...skip].slice(-500); Store.set("share", c); } add(out);
 }
 /* The foods for this person's planned meals are on the shared list too, under the person's own key.
    The ticks come from the sheet. The amounts come from the plan, and a person's second device can have an old plan. So a device writes an amount only when it changed here since the last look (c.plan).
@@ -112,7 +113,7 @@ function tick(key, got) {
 const API = "https://sheets.googleapis.com/v4/spreadsheets", FILES = "https://www.googleapis.com/drive/v3/files", at = id => `${API}/${encodeURIComponent(id)}/values/${encodeURIComponent(RANGE)}`;
 async function read(id) {
   const v = (await Store.call("GET", at(id) + "?valueRenderOption=UNFORMATTED_VALUE")).values || [];
-  if (HEAD.some((h, i) => v[0]?.[i] !== h)) throw { code: "heads" }; return v.slice(1).map(fromRow).filter(Boolean);
+  if (HEAD.some((h, i) => v[0]?.[i] !== h)) throw { code: "heads" }; return v.slice(1).map(r => { try { return fromRow(r); } catch (_) { return null; } }).filter(Boolean);
 }
 const write = (id, events) => Store.call("POST", at(id) + ":append?valueInputOption=RAW&insertDataOption=INSERT_ROWS", { values: events.map(toRow) });
 const soon = (ms = 1200) => { clearTimeout(timer); timer = setTimeout(sync, ms); };
@@ -133,7 +134,7 @@ function sync() {
 /* Starts to use a shared sheet. What this phone has and the sheet does not have goes in. A food that both have keeps the amount in the sheet. */
 async function join(id, mine) {
   const S = fold(await read(id)), main = Store.get("sheet") || newId(), me = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kitchen " + main)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
-  Store.set("share", { id, me, S, out: [], plan: null, dev: newId() }); error = "";
+  Store.set("share", { id, me, S, out: [], plan: null, from: Date.now(), dev: newId() }); error = "";
   for (const list of ["home", "shop"]) add(diff(list, [], mine[list].filter(x => { const y = S[list]["$" + x.key]; return !(list === "home" ? live(y) : y && !y.out); })));
   add([{ list: "plan", key: me, op: "join", log: kept().dev }]); hooks.changed(); return sync();
 }
@@ -142,7 +143,7 @@ async function create(mine) {
   await join(j.spreadsheetId, mine); return j.spreadsheetId;
 }
 const perms = (id = "", q = "") => `${FILES}/${encodeURIComponent(kept().id)}/permissions${id && "/" + encodeURIComponent(id)}${q}`;
-const people = async () => ((await Store.call("GET", perms("", "?fields=permissions(id,type,role,emailAddress,displayName)"))).permissions || []).filter(p => p.type === "user").map(p => ({ id: String(p.id), owner: p.role === "owner", name: text(p.emailAddress || p.displayName || "Google account", 120) }));
+const people = async () => ((await Store.call("GET", perms("", "?fields=permissions(id,type,role,emailAddress,displayName)"))).permissions || []).map(p => ({ id: String(p.id), owner: p.role === "owner", name: text(p.type === "anyone" ? "Anyone with the link" : p.emailAddress || p.displayName || "Google account", 120) }));
 const invite = emailAddress => Store.call("POST", perms(), { role: "writer", type: "user", emailAddress });
 /* Google answers a removal with an empty page, which Store.call reads as no signal. So the list of people says if it worked. */
 async function remove(id) { try { await Store.call("DELETE", perms(id)); } catch (e) { if (e?.code !== "offline") throw e; } if ((await people()).some(p => p.id === id)) throw { code: "offline" }; }

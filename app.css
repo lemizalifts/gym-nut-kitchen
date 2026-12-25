@@ -313,3 +313,6 @@ dialog{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}.dh{margin-bot
 @media (min-width:720px) and (max-width:999px){.cols.day>.tot{border-width:1px 1px 0}}
 @media (max-width:360px){.new{gap:4px}.l1 h1{font-size:18px}.meup+.ttl h1{font-size:15px}.dt{font-size:13px}.mh4 h2,.mh4 h2:has(.ic){font-size:12px}.r b,.fr .item b{font-size:15px}.chips.four button{font-size:12px}}
 
+
+/* the shared kitchen: who is in it, and the foods for the other person's meals */
+.who{flex:1;min-width:0;overflow-wrap:anywhere;padding:10px 0}.tick span small{display:block;font-size:12px;color:var(--mut)}

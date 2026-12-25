@@ -17,7 +17,7 @@ const age = () => ageOn(Store.get("dob", ""), today());
 const allowed = () => { const a = age(); return a != null && a >= 13 && (a >= 18 || Store.get("guardian", false)); };
 const numbers = () => Store.get("numbers", null) ?? age() >= 18;
 /* What a part of the app can need before it shows. A new part asks shown("name of its need"), or names the need in its list. A new setting or window also gets a line in tests/gates.js. */
-const NEED = { numbers, plan: () => age() >= 18 && numbers(), vitamins: () => age() >= 19 && numbers(), target: () => !!planKcal(), linked: () => Store.linked, uk: () => british() }, shown = need => !need || NEED[need]();
+const NEED = { numbers, adult: () => age() >= 18, plan: () => age() >= 18 && numbers(), vitamins: () => age() >= 19 && numbers(), target: () => !!planKcal(), linked: () => Store.linked, uk: () => british() }, shown = need => !need || NEED[need]();
 
 const dayName = d => d === today() ? "Today" : d === addDays(today(), -1) ? "Yesterday" : d === addDays(today(), 1) ? "Tomorrow" : new Date(d + "T12:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const dayIn = d => dayName(d).replace(/^(Today|Yesterday|Tomorrow)$/, x => x.toLowerCase());
@@ -532,7 +532,7 @@ const allJson = () => JSON.stringify(Object.fromEntries([["app", CFG.name + " " 
 const saveout = () => open(`${head("Export")}<p>These are copies. Your meals stay where they are.</p><button class="btn full" type="button" data-act="csv" style="margin-top:14px">Food log, for a spreadsheet</button><button class="btn alt full" type="button" data-act="json" style="margin-top:12px">Everything, in one file</button>`);
 function erase() {
   const id = Store.get("sheet"), out = id && !Store.token();
-  open(`${head("Delete my data?")}<p>This deletes your meals, foods, recipes, weights, plan and photos from this device${id ? ` and the "Kitchen" tabs from <a href="https://docs.google.com/spreadsheets/d/${esc(id)}" target="_blank" rel="noopener">your sheet</a>` : ""}. ${id ? `Your training data and the sheet itself stay.${Store.linked ? " So do the numbers that the Training app already has: day totals, weights, goal and calories." : ""}` : ""}</p><p style="margin-top:8px"><b>There is no undo in the app.</b> Export your data first if you want to keep it.</p>${out ? `<p class="err">Sign in first, so the app can reach your sheet.</p>` : ""}<p class="err" id="fErr" role="alert"></p>
+  open(`${head("Delete my data?")}<p>This deletes your meals, foods, recipes, weights, plan and photos from this device${id ? ` and the "Kitchen" tabs from <a href="https://docs.google.com/spreadsheets/d/${esc(id)}" target="_blank" rel="noopener">your sheet</a>` : ""}. ${id ? `Your training data and the sheet itself stay.${Store.linked ? " So do the numbers that the Training app already has: day totals, weights, goal and calories." : ""}` : ""}${Share.on ? " The shared kitchen also stays, so stop sharing it first." : ""}</p><p style="margin-top:8px"><b>There is no undo in the app.</b> Export your data first if you want to keep it.</p>${out ? `<p class="err">Sign in first, so the app can reach your sheet.</p>` : ""}<p class="err" id="fErr" role="alert"></p>
     <div class="row"><button class="btn alt" type="button" data-act="saveout">Export</button>${out ? `<button class="btn" type="button" data-act="signin">Sign in</button>` : `<button class="btn" type="button" id="wipe">Delete</button>`}</div>`);
   if ($("wipe")) $("wipe").onclick = async e => { const b = e.currentTarget; b.disabled = true; if (!id) return Store.signOut(); if (!await Store.wipe()) { b.disabled = false; $("fErr").textContent = Store.state.code === "noaccess" ? "The app cannot open your sheet. Sign out clears this device, and you can delete the tabs in Google Sheets." : Store.state.code === "auth" ? "Your sign-in has ended. Sign in on Me, then delete." : "The app could not finish. Tap Delete again when you have signal."; } };
 }
@@ -621,7 +621,7 @@ function fan(on) {
 const aimToday = () => { newDay(); if (route !== "today" && route !== "food") day = today(); if (route !== "food") meal = mealNow(); };
 function render(keepFocus) {
   if (!allowed() || editing) return welcome();
-  const had = keepFocus && nameOf(document.activeElement);
+  const box = document.activeElement, had = keepFocus && nameOf(box), caret = had && box.type === "text" ? [box.selectionStart, box.selectionEnd] : null;
   $("app").classList.remove("solo"); $("tabs").hidden = false; $("top").hidden = false;
   document.title = (sub ? ME[sub][0] : TITLES[route]) + " · " + CFG.name;
   if (route === "me" && sub && !mePages()[sub]?.[1]) return location.replace("#me");
@@ -634,7 +634,7 @@ function render(keepFocus) {
   if (route === "shop") shopPage();
   if (route === "today") { const tot = $("view").querySelector(".tot"); if (tot) Fx.totals(tot, day); Fx.water($("view").querySelector(".numb"), day); }
   banner();
-  if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
+  if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else { focusOn(had); if (caret && document.activeElement !== box && document.activeElement.type === "text") document.activeElement.setSelectionRange(...caret); }
 }
 /* Every notice is a row { t, s, act }: title, small text, what a tap does. bad = food may be lost. */
 function notices() {
@@ -647,6 +647,7 @@ function notices() {
   else if (code === "busy") add("Google is busy", w + " The app tries again by itself.");
   else if (code === "noaccess") add("The app cannot open that sheet", "Sign in with the Google account that made it in the gym app, or make a new sheet.", "", true);
   else if (code) add("Not saved to your sheet", msg, "", true);
+  if (Share.on && /noaccess|heads/.test(Share.error)) add("The shared kitchen does not open", "Your changes wait on this phone.", "sharehome", true);
   if (ownNew()) add(`Your plan is now ${fmt(planKcal())} kcal`, "From your own logged days.", "ownsay");
   if (Store.canLink) add("Link with your Training app", "Type it once, see it in both apps.", "link");
   return out;
@@ -1096,9 +1097,12 @@ function pot(id) {
 /* ---- food at home ----
    Raw foods and packets, on this device, like the pots. An amount goes down when the same food is logged. g is null when the person did not say how much. */
 const short = Home.label, soonest = (x, y) => (x.by || "9") < (y.by || "9") ? -1 : (x.by || "9") > (y.by || "9") ? 1 : x.name.localeCompare(y.name);
-const atHome = () => Store.get("home", []).map(x => Object.assign({}, x, { left: x.g == null ? null : Math.round(x.g - Math.max(0, eatenOf(x.id, x.day, 1) - x.was)) })).filter(x => x.left == null || x.left > 0).sort(soonest);
+const atHome = () => Share.on ? Share.rows("home").map(x => { const m = bagNote[x.key]; return Object.assign({}, x.food, { id: x.key, name: x.name, g: x.g, left: x.g, by: x.day, day: today(), was: 0 }, m && m.g === x.g && m.by === x.day ? { prev: m.prev, bag: m.bag } : {}); }).sort(soonest) : Store.get("home", []).map(x => Object.assign({}, x, { left: x.g == null ? null : Math.round(x.g - Math.max(0, eatenOf(x.id, x.day, 1) - x.was)) })).filter(x => x.left == null || x.left > 0).sort(soonest);
 /* Undo puts back only the foods that this change touched. A finished food stays 60 days, so that Undo or Delete in the log can bring it back. */
-const setHome = f => { const was = Store.get("home", []), live = new Set(atHome().map(x => x.id)), now = f(was.filter(x => live.has(x.id) || x.day > addDays(today(), -60)).map(x => Object.assign({}, x))), of = (xs, id) => xs.find(x => x.id === id), draw = () => { if (route === "meals") render(true); };
+let bagNote = {};   // with a shared list: what a food was before a tick in Shop, until it changes again
+const asShared = xs => xs.map(x => ({ key: x.id, name: x.name, food: x, g: x.g, day: x.by || "" })), drawHome = () => { if (route === "meals") render(true); };
+const setHome = f => { if (Share.on) { const was = atHome(), now = f(was.map(x => Object.assign({}, x))), back = Share.change("home", asShared(was), asShared(now)); for (const x of now) if (x.prev !== undefined) bagNote[x.id] = { g: x.g, by: x.by || "", prev: x.prev, bag: x.bag }; drawHome(); return () => { back(); drawHome(); }; }
+  const was = Store.get("home", []), live = new Set(atHome().map(x => x.id)), now = f(was.filter(x => live.has(x.id) || x.day > addDays(today(), -60)).map(x => Object.assign({}, x))), of = (xs, id) => xs.find(x => x.id === id), draw = () => { if (route === "meals") render(true); };
   const ids = [...new Set(was.concat(now).map(x => x.id))].filter(id => JSON.stringify(of(was, id)) !== JSON.stringify(of(now, id))); Store.set("home", now); draw();
   return () => { Store.set("home", Store.get("home", []).filter(x => !ids.includes(x.id)).concat(ids.map(id => of(was, id)).filter(Boolean))); draw(); }; };
 const homeRow = (f, g, by = "") => Object.assign({}, ...["id", "name", "src", "code", "por", "porG", ...Food.NUTS].map(k => ({ [k]: f[k] ?? null })), { g, by, day: today(), was: eatenOf(f.id, today(), 1) });
@@ -1114,7 +1118,7 @@ const old = x => x.by && x.by < today(), good = () => atHome().filter(x => !old(
 /* The numbers for a food that is known by its id, or only by a name such as "Milk". */
 const foodOf = (id, name) => { const same = x => id && x.food === id && x.g > 0, row = findFood(id) || [...Store.list("meals").flatMap(m => m.serves && m.id === id ? [] : m.items), ...Store.list("log").filter(x => x.src !== "My recipe")].find(same); return row && (row.food ? perHundred(row) : row) || findFood(Home.typed(name)?.food); };
 const homeCard = () => { const xs = atHome(), full = x => xs.some(y => y !== x && short(y.name) === short(x.name)) ? x.name : short(x.name);
-  return `<section class="card lz" aria-label="Food at home"><div class="mh"><h2>Food at home</h2><button type="button" class="btn alt" data-act="homeadd">Add food</button></div>${xs.map(x => `<div class="lzr"><button type="button" class="pn" data-act="homeedit" data-id="${esc(x.id)}">${esc(full(x))}<small${old(x) ? ` class="late"` : ""}>${x.by ? byDay(x.by) : "Add its date"}</small></button><b>${leftSay(x)}</b>${old(x) ? `<button type="button" class="sq" data-act="homeout" data-id="${esc(x.id)}" aria-label="Take out: ${esc(short(x.name))}">×</button>` : `<button type="button" class="sq go" data-act="homeeat" data-id="${esc(x.id)}" aria-label="Eat: ${esc(short(x.name))}">+</button>`}</div>`).join("") || `<p>Add what you have, or tick a food in Shop. Then you see here what you can make. After you cook a recipe, tap <b>I cooked this</b>, and the portions that are left show here too.</p>`}</section>`; };
+  return `<section class="card lz" aria-label="Food at home"><div class="mh"><h2>Food at home</h2><button type="button" class="btn alt" data-act="homeadd">Add food</button></div>${xs.map(x => `<div class="lzr"><button type="button" class="pn" data-act="homeedit" data-id="${esc(x.id)}">${esc(full(x))}<small${old(x) ? ` class="late"` : ""}>${x.by ? byDay(x.by) : "Add its date"}</small></button><b>${leftSay(x)}</b>${old(x) ? `<button type="button" class="sq" data-act="homeout" data-id="${esc(x.id)}" aria-label="Take out: ${esc(short(x.name))}">×</button>` : `<button type="button" class="sq go" data-act="homeeat" data-id="${esc(x.id)}" aria-label="Eat: ${esc(short(x.name))}">+</button>`}</div>`).join("") || `<p>Add what you have, or tick a food in Shop. Then you see here what you can make. After you cook a recipe, tap <b>I cooked this</b>, and the portions that are left show here too.</p>`}${shareBtn("margin-top:10px")}</section>`; };
 let allIdeas = false;
 const canCard = () => { const xs = atHome(), no = Onboard.banned({ leave: [], ...answers() }), can = Home.canMake(good(), Store.list("meals")).filter(x => x.m || !Home.holds(x, no)); if (!xs.length) return "";
   return `<section class="card lz" aria-label="What you can make"><h2>What you can make</h2>${can.slice(0, allIdeas ? 99 : 6).map(x => `<div class="lzr mk"><button type="button" class="pn" data-act="${!x.m ? "idea" : x.m.serves ? "recipe" : "usemeal"}" data-id="${x.m ? esc(x.m.id) : x.i}">${esc(x.name)}<small>${x.miss.length ? `Missing: ${esc(x.miss.map(p => p.label.toLowerCase()).join(", "))}` : "You have it all"}</small></button><span class="pie" style="--p:${100 - x.miss.length / x.n * 100}%" role="img" aria-label="${x.n - x.miss.length} of ${x.n} foods"><b>${x.n - x.miss.length}/${x.n}</b></span></div>`).join("") || `<p>No meal in the app uses these foods yet.</p>`}<div class="row">${can.length > 6 ? `<button type="button" class="btn alt" data-act="ideas">${allIdeas ? "Show fewer" : `Show all ${can.length}`}</button>` : ""}${good().length ? `<button type="button" class="btn" data-act="makehome">Choose foods</button>` : ""}</div></section>`; };
@@ -1125,9 +1129,10 @@ async function homeAdd() {
 function homeEdit(x, fresh) {
   const u = homeUnit(x), g = fresh ? packOf(x.id) || null : x.left;
   open(`${head(short(x.name))}<form id="f" novalidate><label for="hg">${u ? `How many (1 ${esc(u.one.replace(/^medium /, ""))} is ${fmt(u.g)} g)` : "How much, in grams"}<input class="in" id="hg" inputmode="decimal" autocomplete="off" placeholder="Leave it empty if you do not know" value="${g == null ? "" : u ? Math.round(g / u.g * 10) / 10 : g}"></label><label for="hd" style="margin-top:12px">Date on the packet<input class="in" id="hd" type="date" value="${x.by || ""}"></label><p class="err" id="fErr" role="alert"></p><div class="row">${fresh ? "" : `<button class="btn alt" type="button" id="rm">Take out</button>`}<button class="btn">Save</button></div></form>`);
+  const g0 = $("hg").value, d0 = $("hd").value;   // what the person does not change stays as it is now: the other person can use the food meanwhile
   if (!fresh) $("rm").onclick = () => { close(); homeOut(x.id); };
   $("f").onsubmit = e => { e.preventDefault(); const t = $("hg").value.trim(), n = t ? numIn(t) * (u ? u.g : 1) : null, by = $("hd").value; if (t && !(n > 0 && n <= 50000)) { $("fErr").textContent = "Type an amount, or leave it empty."; return $("hg").focus(); }
-    close(); toast(fresh ? `${short(x.name)} is in your food at home.` : "Saved.", fresh ? putHome(x, n, by) : setHome(a => a.map(y => y.id === x.id ? homeRow(y, n, by) : y))); };
+    close(); toast(fresh ? `${short(x.name)} is in your food at home.` : "Saved.", fresh ? putHome(x, n, by) : setHome(a => { const now = atHome().find(y => y.id === x.id); return a.map(y => y.id === x.id ? homeRow(y, t === g0 && now ? now.left : n, by === d0 && now ? now.by : by) : y); })); };
 }
 const homeOut = id => { toast("Taken out.", setHome(a => a.filter(x => x.id !== id))); if (document.activeElement === document.body) focusOn("[data-act=homeadd]"); };
 /* A meal from foods to tick: one of the common meals, or what is at home. rows: { f, g, on, note, miss }. */
@@ -1146,10 +1151,37 @@ async function idea(i) {
   make(c.name, "For one person. Oil, salt and spices are not counted.", c.kinds.map(k => { const at = Home.homeFor(home, "", k.label, k), f = at || findFood(k.food); return { f, kind: k, g: Math.min(Home.plate(k, f), at?.left ?? 1e9), on: true, miss: !at, note: at ? `At home: ${leftSay(at)}` : "Missing" }; }));
 }
 const makeHome = () => { const xs = good(); if (xs.length) make("A meal from your food", "Tick what goes in.", xs.map((x, i) => { const k = Home.kindOf(x.name), u = homeUnit(x); return { f: x, g: Math.min(x.left ?? 1e9, k ? Home.plate(k, x) : u ? u.g : x.porG || 100), on: i < 2, note: `${leftSay(x)}${x.by ? ` · ${byDay(x.by)}` : ""}` }; })); };
+/* ---- one kitchen for two people ---- */
+const shareErr = { auth: "Sign in to Google again. Then try once more.", offline: "That did not work. Check your signal and try again.", noaccess: "Google does not open the shared list for this account. Ask your partner to share it again.", heads: "That file is not a shared kitchen, or its headings were changed.", busy: "Google is busy. Try again in a minute." };
+const shareBtn = style => shown("adult") || Share.on ? `<button type="button" class="btn alt full" data-act="sharehome"${style ? ` style="${style}"` : ""}>${Share.on ? "Shared kitchen" : "Share with a partner"}</button>` : "";
+async function shareHome() {
+  const mine = () => ({ home: asShared(atHome()), shop: ownThings(readBag().own) }), mail = `<label for="sm">Your partner's Google email<input class="in" id="sm" type="email" autocomplete="off" autocapitalize="none" placeholder="name@gmail.com"></label>`, err = `<p class="err" id="fErr" role="alert"></p>`;
+  /* One step at a time: the buttons wait, and an error shows in words. */
+  const run = async f => { const bs = [...$("dlg").querySelectorAll(".btn")], here = $("dlgT"); bs.forEach(b => { b.disabled = true; }); $("fErr").textContent = ""; try { await f(); } catch (e) { if (!e || !e.code) throw e; if ($("dlgT") === here) $("fErr").textContent = e.code === "http" ? `Google says: ${e.msg}` : shareErr[e.code] || shareErr.offline; } finally { bs.forEach(b => { b.disabled = false; }); } };
+  const email = () => { const v = $("sm").value.trim(); if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return v; $("fErr").textContent = "Type the whole email address."; $("sm").focus(); return ""; };
+  if (!Store.token()) { open(`${head("Shared kitchen")}<p>The shared lists are in a Google Sheet, so sign in to Google first.</p><button class="btn full" type="button" data-act="signin">Sign in with Google</button>`); return; }
+  if (!Share.on) {
+    open(`${head("Share with a partner")}<p>You both see one list of the food at home and one shopping list. The foods for your planned meals show there too. When you log a food from it, the amount goes down for both, and your partner can see the food, the grams and the time. The rest of your food log stays private.</p><form id="f" novalidate style="margin-top:14px">${mail}${err}<div class="row"><button class="btn">Share my kitchen</button></div></form><div id="sf"></div><p class="mut" style="margin:14px 0 8px">Did your partner share theirs with you?</p><button class="btn alt full" type="button" id="sj">Join their kitchen</button>`);
+    const enter = async id => { await Share.join(id, mine()); close(); toast("You now share one kitchen."); };
+    Share.mine().then(xs => { if ($("sf") && xs.length) { $("sf").innerHTML = `<p class="mut" style="margin-top:14px">You already have a shared kitchen.</p>${xs.map(x => `<button class="btn full" type="button" data-f="${esc(x.id)}">Open “${esc(x.name)}”</button>`).join("")}`; $("sf").onclick = e => { const b = e.target.closest("[data-f]"); if (b) run(() => enter(b.dataset.f)); }; } }).catch(e => { if (!e || !e.code) throw e; });
+    $("f").onsubmit = e => { e.preventDefault(); const to = email(); if (to) run(async () => { await Share.create(mine()); await shareHome(); $("sm").value = to; try { await Share.invite(to); } catch (e) { if (!e || !e.code) throw e; $("fErr").textContent = e.code === "http" ? `Google says: ${e.msg}` : shareErr[e.code] || shareErr.offline; return; } await shareHome(); toast("Shared. Google sends your partner an email."); }); };
+    $("sj").onclick = () => run(async () => { const id = await Share.pick(); if (id) await enter(id); });
+    return;
+  }
+  open(`${head("Shared kitchen")}${Share.error ? `<p class="err">${shareErr[Share.error] || shareErr.offline}</p>` : ""}<div id="sp" class="list"><p class="mut">Looking for who is in it.</p></div><form id="f" novalidate style="margin-top:14px">${shown("adult") ? mail : ""}${err}${shown("adult") ? `<div class="row"><button class="btn">Add this person</button></div>` : ""}</form><p class="mut" style="margin-top:14px">Your partner opens the Kitchen, taps Meals, Fridge, Share with a partner, then Join their kitchen.</p><div class="row"><button class="btn alt" type="button" id="so">Stop sharing here</button><a class="btn alt" href="https://docs.google.com/spreadsheets/d/${encodeURIComponent(Share.id)}/edit" target="_blank" rel="noopener noreferrer">Open the sheet</a></div>`);
+  const who = async () => { const xs = await Share.people(); if (!$("sp")) return; $("sp").innerHTML = xs.map(x => `<div class="tk"><span class="who">${esc(x.name)}</span>${x.owner ? `<small class="mut">Made it</small>` : `<button type="button" class="sq" data-p="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">×</button>`}</div>`).join(""); };
+  $("f").onsubmit = e => { e.preventDefault(); const to = email(); if (to) run(async () => { await Share.invite(to); $("sm").value = ""; await who(); toast("Google sends them an email."); }); };
+  $("sp").onclick = e => { const b = e.target.closest("[data-p]"); if (b) run(async () => { await Share.remove(b.dataset.p); await who(); }); };
+  $("so").onclick = () => run(async () => {
+    const x = await Share.leave(); Store.set("home", x.home.map(y => homeRow(Object.assign({}, y.food, { id: y.key, name: y.name }), y.g, y.day))); Store.set("shop", Object.assign({}, Store.get("shop", {}), { own: x.shop.map(y => ({ name: y.name, day: y.day, g: y.g, food: y.food.id })) }));
+    close(); toast("This phone keeps its own copy of both lists.");
+  });
+  await who().catch(e => { if (!e || !e.code) throw e; if ($("sp")) $("sp").innerHTML = ""; });
+}
 /* ---- foods to the shopping list ---- */
 function addShop(xs) {
-  const was = Store.get("shop", {}), own = (Array.isArray(was.own) ? was.own : []).map(x => Object.assign({}, x)); for (const x of xs) { const y = own.find(o => !o.day && (o.food && o.food === x.food || o.name.toLowerCase() === x.name.toLowerCase())); if (!y) own.push(Object.assign({ day: "" }, x)); else { y.food ||= x.food; if (x.g) y.g = (y.g || 0) + x.g; } }
-  const draw = () => { if (route === "shop") render(true); }; Store.set("shop", Object.assign({}, was, { own })); draw(); toast(`${xs.length} food${xs.length === 1 ? "" : "s"} on your shopping list.`, () => { Store.set("shop", was); draw(); });
+  const was = readBag(), own = was.own.map(x => Object.assign({}, x)); for (const x of xs) { const y = own.find(o => !o.day && (o.food && o.food === x.food || o.name.toLowerCase() === x.name.toLowerCase())); if (!y) own.push(Object.assign({ day: "" }, x)); else { y.food ||= x.food; if (x.g) y.g = (y.g || 0) + x.g; } }
+  const draw = () => { if (route === "shop") render(true); }; const back = saveBag(Object.assign({}, was, { own })); draw(); toast(`${xs.length} food${xs.length === 1 ? "" : "s"} on your shopping list.`, () => { back(); draw(); });
 }
 function toShop(x) {
   const home = good(), at = x.items.map(i => Home.homeFor(home, i.food, i.name));
@@ -1160,7 +1192,7 @@ function toShop(x) {
 async function bought({ name, food, g }, on) {
   await loadGeneric(); const f = foodOf(food, name); if (!f) return on && !generic && toast("The food list did not load, so this is not in your food at home.");
   if (on) return toast(`${short(name)} is in your food at home.`, putHome(f, g || null, "", true));
-  setHome(a => a.flatMap(x => x.id !== f.id ? [x] : x.prev !== undefined && x.bag === (g || null) ? x.prev || [] : g && x.g != null ? x.g > g ? [Object.assign(x, { g: x.g - g, prev: undefined, bag: undefined })] : [] : [x]));
+  setHome(a => a.flatMap(x => x.id !== f.id ? [x] : x.prev !== undefined && x.bag === (g || null) ? x.prev || [] : g && x.g != null ? x.g > g ? [Object.assign(x, { g: x.g - g, prev: undefined, bag: undefined })] : [] : Share.on && x.tick && x.g == null && !g ? [] : [x]));
 }
 /* ---- a meal from a main, a side and an extra: foods from the person's own lunches and dinners, then plain ones ---- */
 const START = [["chicken breast grilled", 150], ["salmon grilled", 130], ["eggs boiled", 100], ["basmati rice boiled", 180], ["baked potato", 200], ["pasta boiled", 180], ["broccoli boiled", 80], ["tomatoes raw", 80], ["yogurt greek", 150]];
@@ -1370,11 +1402,22 @@ function matchFood(x) {
 
 /* ---- shopping list ----
    Ticks and own things stay on this device. After 7 days, food left in a pot no longer counts, and a tick on an own thing ends. */
+const recipeOf = id => { const r = Store.find("meals", id); return r && !r.gone ? r : null; };
 const week = () => plans().filter(x => x.day >= today() && x.day <= addDays(today(), 6));
+/* Saves the ticks and the person's own things, and gives the way back. The own things go to the shared list when there is one. */
+const ownThings = xs => [...new Map(xs.map(x => [x.name.trim().toLowerCase(), x])).values()].map(x => ({ key: x.name.trim().toLowerCase(), name: x.name, food: { id: x.food || "" }, g: x.g ?? null, day: x.day }));
+function saveBag(bag) {
+  const was = Store.get("shop", {}); if (!Share.on) { Store.set("shop", bag); return () => Store.set("shop", was); }
+  const got = Object.assign({}, was.got), same = (a, b) => JSON.stringify(a) === JSON.stringify(b); const mine = []; for (const k of new Set([...Object.keys(bag.got), ...Object.keys(bag.had)])) if (!same(bag.got[k], bag.had[k])) { mine.push(k); if (bag.got[k]) got[k] = bag.got[k]; else delete got[k]; }
+  const put = to => { takeGot(Object.fromEntries(mine.map(k => [k, to[k]]))); for (const k of mine) Share.tick(k, to[k]); };
+  put(got); const back = Share.change("shop", bag.was, ownThings(bag.own)); return () => { put(was.got || {}); back(); };
+}
 function readBag() {
+  // with a shared list, "was" is the list as this page knows it: what came in later is not deleted by a save
   const s = Store.get("shop", {}), got = {}, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d), old = d => addDays(d, 7) <= today();
   for (const [k, t] of Object.entries(s.got || {})) if (t && isDay(t.day) && Array.isArray(t.ids) && addDays(t.day, 90) > today()) got[k] = { ids: t.ids, day: t.day, spare: old(t.day) ? {} : Object.assign({}, t.spare) };
-  return { got, own: (Array.isArray(s.own) ? s.own : []).filter(x => x && typeof x.name === "string").map(x => Object.assign({}, x, { day: isDay(x.day) && !old(x.day) ? x.day : "" })) };
+  const own = (Share.on ? Share.rows("shop").map(x => ({ name: x.name, day: x.day, g: x.g, food: x.food.id })) : Array.isArray(s.own) ? s.own : []).filter(x => x && typeof x.name === "string").map(x => Object.assign({}, x, { day: isDay(x.day) && !old(x.day) ? x.day : "" }));
+  return Share.on ? { got, own, was: ownThings(own), had: Object.assign({}, got) } : { got, own };
 }
 const AREAS = ["Fruit and veg", "Meat and fish", "Dairy and eggs", "Cupboard", "My own things"], AREA_C = [0, 2, 3, 1, 0], GROUP = { 13: 0, 14: 0, 16: 1, 18: 1, 19: 1, 12: 2 };
 /* UK foods carry their group in the id. For the others the name decides. */
@@ -1390,7 +1433,7 @@ function areaOf({ key, name }) {
 /* What British farms have in each month, from the seasonal guide of the British Dietetic Association. Other countries need their own list, so they see none. */
 const SEASON = ["Leeks,Parsnips,Kale,Pears,Brussels sprouts,Swede,Celeriac,Cabbage", "Purple sprouting broccoli,Leeks,Kale,Pears,Parsnips,Brussels sprouts,Cabbage,Swede", "Purple sprouting broccoli,Rhubarb,Leeks,Spring greens,Spring onions,Radishes,Watercress,Carrots", "Rhubarb,Spinach,New potatoes,Spring greens,Radishes,Rocket,Watercress,Kale", "Asparagus,Strawberries,New potatoes,Peas,Spinach,Lettuce,Radishes,Rhubarb", "Strawberries,Asparagus,Broad beans,Cherries,Peas,Courgettes,Raspberries,Cucumber", "Raspberries,Blueberries,Courgettes,Tomatoes,Broad beans,French beans,Cherries,New potatoes", "Tomatoes,Sweetcorn,Plums,Runner beans,Blackberries,Courgettes,Aubergine,Peppers", "Blackberries,Plums,Sweetcorn,Butternut squash,Pears,Runner beans,Tomatoes,Leeks", "Apples,Pumpkin,Pears,Butternut squash,Beetroot,Sweetcorn,Kale,Leeks", "Parsnips,Apples,Brussels sprouts,Pumpkin,Cranberries,Leeks,Celeriac,Kale", "Leeks,Parsnips,Kale,Pears,Brussels sprouts,Red cabbage,Swede,Cranberries"].map(x => x.split(",")), IN_SEASON = new Set(SEASON.flat());
 const british = () => /^(Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)|GB|UTC|Etc\/.*)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
-const shopEnd = () => (shown("uk") ? `<section aria-label="In season now"><h2 class="cap">In season now <small>British ${dateOf(today()).toLocaleDateString("en-GB", { month: "long" })}</small></h2><div class="chp" id="sea">${SEASON[dateOf(today()).getMonth()].map((x, i) => `<button type="button" data-sea="${x}" aria-pressed="false" style="--sc:var(--c${i % 4})"><i></i><span>${x}</span></button>`).join("")}</div></section>` : "") + (numbers() ? `<button class="btn alt full" type="button" data-act="compare" style="margin-top:18px">Compare two foods</button>` : "");
+const shopEnd = () => (shown("uk") ? `<section aria-label="In season now"><h2 class="cap">In season now <small>British ${dateOf(today()).toLocaleDateString("en-GB", { month: "long" })}</small></h2><div class="chp" id="sea">${SEASON[dateOf(today()).getMonth()].map((x, i) => `<button type="button" data-sea="${x}" aria-pressed="false" style="--sc:var(--c${i % 4})"><i></i><span>${x}</span></button>`).join("")}</div></section>` : "") + (numbers() ? `<button class="btn alt full" type="button" data-act="compare" style="margin-top:18px">Compare two foods</button>` : "") + (Share.on ? shareBtn("margin-top:12px") : "");
 /* Two foods side by side, per 100 g. The app names no winner. */
 const LINES = [["kcal", "Calories", ""], ["p", "Protein", " g"], ["c", "Carbs", " g"], ["f", "Fat", " g"], ["fib", "Fibre", " g"]];
 const alike = (a, b, k) => a == null || b == null ? a == b : Math.abs(a - b) < (k === "kcal" ? Math.max(5, Math.max(a, b) * .03) : .5);
@@ -1403,20 +1446,22 @@ async function compare(F = [null, null], all = false) {
   $("dlg").querySelectorAll("[data-side]").forEach(b => { b.onclick = () => compare(F.map((x, i) => i === +b.dataset.side ? null : x)); });
 }
 function shopPage() {
-  const bag = readBag(), save = () => Store.set("shop", bag), xs = week(), recipeOf = id => { const r = Store.find("meals", id); return r && !r.gone ? r : null; };
+  const bag = readBag(), save = () => { saveBag(bag); if (Share.on) Object.assign(bag, readBag()); }, xs = week(), theirs = () => Share.on ? Share.rows("plan", k => !k.startsWith(Share.me + ":")) : [];
   let list = []; const grams = g => g >= 1000 ? fmt(Math.round(g / 10) / 100) + " kg" : fmt(g) + " g";
-  const draw = () => { const had = nameOf(document.activeElement), was = Object.fromEntries([...$("shopL").querySelectorAll("label")].map(x => [x.dataset.k, x.getBoundingClientRect().top])); list = Food.toBuy(xs, recipeOf, bag.got);
-    const all = [...list.map((x, i) => ({ k: x.key, id: "b" + i, at: `data-i="${i}"`, name: x.name, w: grams(x.g), has: x.has, area: areaOf(x) })), ...bag.own.map((x, i) => ({ k: "o" + x.name, id: "o" + i, at: `data-o="${i}"`, name: x.name, w: x.g > 0 ? grams(x.g) : "", has: !!x.day, area: x.food ? areaOf({ key: x.food, name: x.name }) : IN_SEASON.has(x.name) ? 0 : 4, rm: i }))], got = all.filter(x => x.has).length;
-    $("shopL").innerHTML = `${all.length ? `<section class="card" aria-label="In the bag"><div class="bag"><span>${got} of ${all.length} in the bag</span><span class="pgr"><i style="width:${got / all.length * 100}%"></i></span></div>${xs.length ? `<p class="mut">For planned meals to ${esc(dayName(addDays(today(), 6)))}. Weights as in the recipe.</p>` : ""}</section>` : ""}${AREAS.map((name, j) => { const ys = all.filter(x => x.area === j).sort((x, y) => x.has - y.has), left = ys.filter(x => !x.has).length; return ys.length ? `<section class="gp" style="--sc:var(--c${AREA_C[j]})"><h2 class="hd">${name}<small>${left ? left + " to buy" : "Done"}</small></h2>${ys.map(x => `<div class="tk"><label class="tick" data-k="${esc(x.k)}"><input type="checkbox" id="${x.id}" ${x.at} ${x.has ? "checked" : ""}><span>${esc(x.name)}</span><b>${x.w}</b></label>${x.rm == null ? "" : `<button class="sq" type="button" data-rm="${x.rm}" aria-label="Remove ${esc(x.name)}">×</button>`}</div>`).join("")}</section>` : ""; }).join("")}`; focusOn(had);
+  const draw = () => { const had = nameOf(document.activeElement), was = Object.fromEntries([...$("shopL").querySelectorAll("label")].map(x => [x.dataset.k, x.getBoundingClientRect().top])); list = Food.toBuy(xs, recipeOf, bag.got); const them = theirs();
+    const all = [...list.map((x, i) => ({ k: x.key, id: "b" + i, at: `data-i="${i}"`, name: x.name, w: grams(x.g), has: x.has, area: areaOf(x) })), ...bag.own.map((x, i) => ({ k: "o" + x.name, id: "o" + i, at: `data-o="${i}"`, name: x.name, w: x.g > 0 ? grams(x.g) : "", has: !!x.day, area: x.food ? areaOf({ key: x.food, name: x.name }) : IN_SEASON.has(x.name) ? 0 : 4, rm: i, rmAt: `data-rm="${i}"` })), ...them.map((x, i) => ({ k: x.key, id: "t" + i, at: `data-t="${esc(x.key)}"`, name: x.name, w: x.g > 0 ? grams(x.g) : "", has: !!x.day, area: areaOf({ key: x.food.id || "", name: x.name }), them: true, rm: i, rmAt: `data-rt="${esc(x.key)}"` }))], got = all.filter(x => x.has).length;
+    $("shopL").innerHTML = `${all.length ? `<section class="card" aria-label="In the bag"><div class="bag"><span>${got} of ${all.length} in the bag</span><span class="pgr"><i style="width:${got / all.length * 100}%"></i></span></div>${xs.length ? `<p class="mut">For planned meals to ${esc(dayName(addDays(today(), 6)))}. Weights as in the recipe.</p>` : ""}</section>` : ""}${AREAS.map((name, j) => { const ys = all.filter(x => x.area === j).sort((x, y) => x.has - y.has), left = ys.filter(x => !x.has).length; return ys.length ? `<section class="gp" style="--sc:var(--c${AREA_C[j]})"><h2 class="hd">${name}<small>${left ? left + " to buy" : "Done"}</small></h2>${ys.map(x => `<div class="tk"><label class="tick" data-k="${esc(x.k)}"><input type="checkbox" id="${x.id}" ${x.at} ${x.has ? "checked" : ""}><span>${esc(x.name)}${x.them ? `<small>For your partner's meal</small>` : ""}</span><b>${x.w}</b></label>${x.rm == null ? "" : `<button class="sq" type="button" ${x.rmAt} aria-label="Remove ${esc(x.name)}">×</button>`}</div>`).join("")}</section>` : ""; }).join("")}`; focusOn(had);
     if (!reduceMotion()) for (const x of $("shopL").querySelectorAll("label")) { const d = was[x.dataset.k] - x.getBoundingClientRect().top; if (d) x.parentNode.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }); }
     for (const b of $("sea")?.children || []) { const on = bag.own.some(x => x.name === b.dataset.sea && !x.day); b.setAttribute("aria-pressed", on); b.firstElementChild.textContent = on ? "✓" : "+"; } };
   draw();
   if ($("sea")) $("sea").onclick = e => { const name = e.target.closest("[data-sea]")?.dataset.sea; if (!name) return; const i = bag.own.findIndex(x => x.name === name); if (i > -1 && !bag.own[i].day) bag.own.splice(i, 1); else if (i > -1) bag.own[i].day = ""; else bag.own.push({ name, day: "" }); save(); draw(); };
-  $("shopL").onchange = e => { const { i, o } = e.target.dataset, on = e.target.checked; bought(i != null ? { name: list[i].name, food: list[i].key, g: list[i].g } : bag.own[o], on); if (i != null) { const k = list[i].key; if (on) bag.got[k] = Food.tickOff(xs, recipeOf, bag.got[k], today()); else delete bag.got[k]; } else bag.own[o].day = on ? today() : ""; save(); draw(); };
-  $("shopL").onclick = e => { const b = e.target.closest("[data-rm]"); if (b) { bag.own.splice(+b.dataset.rm, 1); save(); draw(); $("own").focus(); } };
+  $("shopL").onchange = e => { const { i, o, t } = e.target.dataset, on = e.target.checked;
+    if (t) { const was = theirs(), x = was.find(y => y.key === t); if (x) { bought({ name: x.name, food: x.food.id, g: x.g }, on); Share.change("plan", was, was.map(y => y === x ? Object.assign({}, y, on ? { day: today() } : { day: "", got: null }) : y)); } return draw(); }
+    bought(i != null ? { name: list[i].name, food: list[i].key, g: list[i].g } : bag.own[o], on); if (i != null) { const k = list[i].key; if (on) bag.got[k] = Food.tickOff(xs, recipeOf, bag.got[k], today()); else delete bag.got[k]; } else bag.own[o].day = on ? today() : ""; save(); draw(); };
+  $("shopL").onclick = e => { const r = e.target.closest("[data-rt]"); if (r) { const was = theirs(); Share.change("plan", was, was.filter(x => x.key !== r.dataset.rt)); draw(); $("own").focus(); return; } const b = e.target.closest("[data-rm]"); if (b) { bag.own.splice(+b.dataset.rm, 1); save(); draw(); $("own").focus(); } };
   $("own").oninput = () => { shopOwn = $("own").value; };
   $("shopF").onsubmit = e => { e.preventDefault(); const name = $("own").value.trim(); if (!name) return $("own").focus(); bag.own.push({ name, day: "" }); save(); $("own").value = shopOwn = ""; draw(); };
-  $("send").onclick = async () => { const say = m => { if ($("shopSay")) $("shopSay").textContent = m; }, text = [...list.filter(x => !x.has).map(x => `${x.name}, ${grams(x.g)}`), ...bag.own.filter(x => !x.day).map(x => x.name + (x.g > 0 ? `, ${grams(x.g)}` : ""))].join("\n"); if (!text) return say("Nothing left to buy.");
+  $("send").onclick = async () => { const say = m => { if ($("shopSay")) $("shopSay").textContent = m; }, text = [...list.filter(x => !x.has).map(x => `${x.name}, ${grams(x.g)}`), ...bag.own.concat(theirs()).filter(x => !x.day).map(x => x.name + (x.g > 0 ? `, ${grams(x.g)}` : ""))].join("\n"); if (!text) return say("Nothing left to buy.");
     try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); say("List copied."); } } catch (e) { if (e.name !== "AbortError") say("This browser cannot share the list."); } };
 }
 
@@ -1554,7 +1599,7 @@ const ACT = {
   getbrands() { ukTried = 0; loadBrands(); keepWorld(true); toast(worldPart === 1 ? "All branded foods are on this device." : "The download goes on while the app is open. It is about 50 MB, one time."); },
   copyday() { const xs = named(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   build() { aimToday(); buildMeal(); }, pot(b) { pot(b.dataset.id); }, eatone(b) { eatOne(b.dataset.id); }, potout(b) { takeOut(b.dataset.id); },
-  homeadd: homeAdd, homeedit(b) { const x = atHome().find(y => y.id === b.dataset.id); if (x) homeEdit(x); }, homeout(b) { homeOut(b.dataset.id); }, makehome: makeHome, idea(b) { idea(+b.dataset.id); }, ideas() { allIdeas = !allIdeas; render(true); },
+  homeadd: homeAdd, sharehome: shareHome, homeedit(b) { const x = atHome().find(y => y.id === b.dataset.id); if (x) homeEdit(x); }, homeout(b) { homeOut(b.dataset.id); }, makehome: makeHome, idea(b) { idea(+b.dataset.id); }, ideas() { allIdeas = !allIdeas; render(true); },
   homeeat(b) { const x = atHome().find(y => y.id === b.dataset.id); if (!x) return; aimToday(); meal = mealNow(); if (!findFood(x.id) && x.src === Brand.SRC) Store.put("foods", Object.assign(clean(x), { id: x.id, gone: false })); amount(Object.assign({}, findFood(x.id) || x, { lastG: Math.min(x.left ?? 1e9, homeUnit(x)?.g || x.porG || 100) })); },
   recipe(b) { recipe(b.dataset.id); }, newrecipe() { editRecipe(); },
   ate(b) { const x = Store.find("log", b.dataset.id); if (x && isPlan(x)) { const t = Date.now(); Store.set("ate", Object.assign(Object.fromEntries(Object.entries(Store.get("ate", {})).filter(e => e[1] > t - 864e5)), { [x.id]: t })); const r = Store.find("meals", x.food), m = x.meal.slice(PLAN.length);   // a recipe that changed after the plan was made counts as it is now
@@ -1572,7 +1617,7 @@ const ACT = {
   birth, eating() { editing = true; render(); }, later() { Store.set("later", Date.now()); render(true); }, swap() { swap = !swap; render(true); },
   gymsheet() { return connect(Store.useSheet, Store.gymSheet()); }, usefound(b) { return connect(Store.useSheet, b.dataset.id); }, newsheet() { return connect(Store.newSheet); },
   async linksheet() { const id = Store.sheetIdOf($("link").value); if (!id) { $("linkErr").textContent = "That is not a Google Sheets link."; return; } return connect(Store.useSheet, id); },
-  signout() { const n = Store.queue().length, ph = Store.photos.size ? " Your own photos are only on this device and will be deleted." : ""; if (confirm((n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?") + ph)) Store.signOut(); }
+  signout() { const n = Store.queue().length + Share.waiting, ph = Store.photos.size ? " Your own photos are only on this device and will be deleted." : ""; if (confirm((n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?") + ph)) Store.signOut(); }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!e.target.closest(".nt")) shutNotes(); if (b) ACT[b.dataset.act](b); });
 document.addEventListener("input", e => { if (e.target.dataset.lg) { const r = line.rows[+e.target.dataset.lg]; Object.assign(r, { g: numIn(e.target.value) || null, mine: true, guess: false }); e.target.closest(".lr").querySelector(".n").textContent = rowKcal(r); $("lineAdd").textContent = lineBtn(); } if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } if (e.target.id === "meQ") { meQ = e.target.value; meFilter(); scrollTo(0, 0); } });
@@ -1592,12 +1637,22 @@ const go = () => { editing = false; if ($("dlg").open) close(); fan(false); newD
   if (r === "got") { history.replaceState(null, "", "#meals"); route = "meals"; mealTab = 1; render(); got(s || ""); }
   const page = PAGES.indexOf(route), tab = TABS.indexOf(route); animateIn(lastPage < 0 || page === lastPage ? "fade" : page > lastPage ? "left" : "right"); tabFx(lastTab, tab); lastPage = page; lastTab = tab; };
 addEventListener("hashchange", go);
-document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
+addEventListener("hashchange", () => { if (LISTS.includes(route)) Share.sync(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); Share.sync(); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
-Store.onChange = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
+const LISTS = ["meals", "shop"], redraw = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
+const eatShared = () => Share.eaten(Store.any("log"), isPlan, iso, Store.queue().filter(q => q.kind === "log" && Date.now() - parseInt(q.x.id.slice(0, 8), 36) < 60000).map(q => q.x.id));
+Store.onChange = () => { if (Share.on && shown("adult")) { if (Store.queue().some(x => x.kind === "meals" || x.kind === "log")) Share.soon(); eatShared(); } redraw(); };
+const takeGot = ticks => { const s = Store.get("shop", {}); Store.set("shop", Object.assign({}, s, { got: Object.assign({}, s.got, ticks) })); };
+Share.hooks = { changed: redraw, today, got: () => Store.get("shop", {}).got || {}, take: takeGot, log: eatShared,
+  plan() { const xs = week(), { got } = readBag(); return Food.toBuy(xs, recipeOf, got).map(x => { const own = xs.filter(p => Food.shopping([p], recipeOf).some(y => y.key === x.key)); return Object.assign({}, x, { ids: own.map(p => p.id), next: Food.tickOff(own, recipeOf, got[x.key], today()) }); }); } };
+// While a list is on the screen, the other person's changes come in by themselves.
+setInterval(() => { if (Share.on && !document.hidden && LISTS.includes(route)) Share.sync(); }, 20000);
+addEventListener("online", () => Share.sync());
+addEventListener("storage", e => { if (e.key === "gk.share") redraw(); });   // another window of this app
 $("dlg").addEventListener("close", () => { cookStop(); fbStop(); stopScan?.(); stopScan = null; if (route !== "food") render(true); else results(); focusOn(opener); });
 
-Store.start().then(() => { go(); if (Store.refused) toast("Google did not give access, so your meals stay on this device. You can sign in again in Me."); if (allowed()) { keepSafe(); if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) setTimeout(loadBrands, 3000); } postNotes(); Store.sync(true).then(ok => { if (ok || !Store.get("sheet")) ownPlan(); }); });
+Store.start().then(() => { go(); if (Store.refused) toast("Google did not give access, so your meals stay on this device. You can sign in again in Me."); if (allowed()) { keepSafe(); if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) setTimeout(loadBrands, 3000); } postNotes(); Share.sync(); Store.sync(true).then(ok => { if (ok || !Store.get("sheet")) ownPlan(); }); });
 // A phone can keep the app open for weeks. The new version shows when the person comes back to it.
 let fresh = false; if (navigator.serviceWorker) { let had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { fresh = had; had = true; }); }
 // A photo that does not load goes away: the name on the colour is behind it.

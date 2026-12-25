@@ -309,7 +309,7 @@ function sync(read) {
 async function mySheets() {
   const q = "mimeType='application/vnd.google-apps.spreadsheet' and trashed=false";
   const j = await call("GET", "https://www.googleapis.com/drive/v3/files?orderBy=modifiedTime%20desc&pageSize=50&fields=files(id,name)&q=" + encodeURIComponent(q));
-  return (j.files || []).filter(f => sheetIdOf(f.id) && !/backup/i.test(f.name)).slice(0, 6);
+  return (j.files || []).filter(f => sheetIdOf(f.id) && !/backup|kitchen shared$/i.test(f.name)).slice(0, 6);
 }
 /* Connect a sheet. When the sheet before it is gone, or with take, everything on this device is saved again in the new one. */
 let joining = 0;   // a sheet is being connected
@@ -353,7 +353,7 @@ async function ownNote(row) {
   try { if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
-globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
   link: setLink, linkSoon, readGood, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
   get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

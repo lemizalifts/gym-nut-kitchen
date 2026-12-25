@@ -4,7 +4,7 @@
 exports.SETTINGS = {
   numbers: ["numbers", "plan", "vitamins", "target"], dob: ["numbers", "plan", "vitamins", "target"], sheet: ["linked"], link: ["linked"], guardian: "app",
   "look.": "look", unit: "look", pics: "look", protein: "look",
-  ate: "data", auth: "data", authstate: "data", drafts: "data", fbdraft: "data", gymans: "data", gymgood: "data", gymkcal: "data", gymkg: "data", gymlog: "data", gymrests: "data", gymsaw: "data", gymweek: "data", later: "data", linked: "data", mins: "data", news: "data", nobrands: "data", nomeal: "data", notes: "data", ownplan: "data", pots: "data", shop: "data"
+  ate: "data", auth: "data", authstate: "data", drafts: "data", fbdraft: "data", gymans: "data", gymgood: "data", gymkcal: "data", gymkg: "data", gymlog: "data", gymrests: "data", gymsaw: "data", gymweek: "data", later: "data", linked: "data", mins: "data", news: "data", nobrands: "data", nomeal: "data", notes: "data", ownplan: "data", pots: "data", home: "data", shop: "data"
 };
 exports.NOT_SAVED = ["uk"];   // needs that no saved setting opens: the time zone of the phone
 /* The function that makes the window: [how the test opens it (a list for two ways), its need, the data-act of its button if a page has one: the test then checks that the button goes too]. With no need, all people can open it. */
@@ -12,7 +12,7 @@ const food = `{ id: "x", name: "Rice", src: "UK", kcal: 130, p: 3, c: 28, f: 1, 
 exports.WINDOWS = {
   tell: ["tell()"], saveout: ["saveout()"], erase: ["erase()"], birth: ["birth()"], hand: ["hand()"], quick: [`quick(Store.list("log").find(x => x.src === QUICK))`], scan: ["scan()"], copyTo: [`copyTo(Store.list("log").find(x => x.food).id)`], lookUp: [`lookUp("5000157024671")`], bowl: ["bowl()"],
   photo: [`photo("x", "Rice", () => {})`], amount: [[`amount(${food})`, `editEntry(Store.list("log").find(x => x.food).id)`]], editFood: ["editFood()"], pickFood: [`pickFood("Food", "Choose one.", () => recent(), () => {}, "")`], saveMeal: [`saveMeal("Lunch")`], useMeal: [`useMeal(${meal}.id)`], buildMeal: ["buildMeal()"], fuel: ["fuel()"],
-  recipe: [`recipe(${recipe}.id)`], shareRecipe: [`shareRecipe(${recipe})`], got: [`packRecipe(${recipe}).then(got)`], cook: [`cook(${recipe}.id)`], together: [`together("Dinner", ${recipe}.items)`], pot: [`pot(${recipe}.id)`], planAhead: [`planAhead(${recipe})`], editRecipe: [`editRecipe(${recipe})`],
+  recipe: [`recipe(${recipe}.id)`], shareRecipe: [`shareRecipe(${recipe})`], got: [`packRecipe(${recipe}).then(got)`], cook: [`cook(${recipe}.id)`], together: [`together("Dinner", ${recipe}.items)`], pot: [`pot(${recipe}.id)`], homeEdit: [`homeEdit(${food}, true)`], make: [[`idea(0)`, `make("Meal", "", [{ f: ${food}, g: 100, on: true, note: "" }])`]], toShop: [`toShop(${meal})`], planAhead: [`planAhead(${recipe})`], editRecipe: [`editRecipe(${recipe})`],
   fibre: ["fibre()", "numbers", "fibre"], prices: ["prices()", "numbers", "prices"], findPrice: ["findPrice()", "numbers"], editPrice: [`editPrice({ id: "p-1", name: "Rice", food: "x", p: 3, kcal: 100 })`, "numbers"], compare: [`compare([${food}, ${food}])`, "numbers", "compare"],
   editPlan: ["editPlan()", "plan", "planedit"], weigh: ["weigh()", "plan", "weigh"], desk: [`desk("Bowl", ${meal}.items, "Lunch", day)`, "plan"], micro: ["micro()", "vitamins", "micro"], matchFood: [`matchFood({ food: "x", name: "Rice", g: 100, kcal: 200 })`, "vitamins"],
   fit: ["fit()", "target", "fit"], checkIn: ["checkIn()", "target", "checkin"], ownSay: ["ownSay()", "target", "ownsay"]

@@ -1161,7 +1161,7 @@ function toShop(x) {
 async function bought({ name, food, g }, on) {
   await loadGeneric(); const f = foodOf(food, name); if (!f) return on && !generic && toast("The food list did not load, so this is not in your food at home.");
   if (on) return toast(`${short(name)} is in your food at home.`, putHome(f, g || null, "", true));
-  setHome(a => a.flatMap(x => x.id !== f.id ? [x] : x.prev !== undefined && x.bag === (g || null) ? x.prev || [] : g && x.g != null ? x.g > g ? [Object.assign(x, { g: x.g - g, prev: undefined, bag: undefined })] : [] : Share.on && x.g == null && !g ? [] : [x]));
+  setHome(a => a.flatMap(x => x.id !== f.id ? [x] : x.prev !== undefined && x.bag === (g || null) ? x.prev || [] : g && x.g != null ? x.g > g ? [Object.assign(x, { g: x.g - g, prev: undefined, bag: undefined })] : [] : Share.on && x.tick && x.g == null && !g ? [] : [x]));
 }
 /* ---- a meal from a main, a side and an extra: foods from the person's own lunches and dinners, then plain ones ---- */
 const START = [["chicken breast grilled", 150], ["salmon grilled", 130], ["eggs boiled", 100], ["basmati rice boiled", 180], ["baked potato", 200], ["pasta boiled", 180], ["broccoli boiled", 80], ["tomatoes raw", 80], ["yogurt greek", 150]];
@@ -1377,14 +1377,15 @@ const week = () => plans().filter(x => x.day >= today() && x.day <= addDays(toda
 const ownThings = xs => [...new Map(xs.map(x => [x.name.trim().toLowerCase(), x])).values()].map(x => ({ key: x.name.trim().toLowerCase(), name: x.name, food: { id: x.food || "" }, g: x.g ?? null, day: x.day }));
 function saveBag(bag) {
   const was = Store.get("shop", {}); if (!Share.on) { Store.set("shop", bag); return () => Store.set("shop", was); }
-  Store.set("shop", Object.assign({}, was, { got: bag.got })); const back = Share.change("shop", bag.was, ownThings(bag.own)); return () => { Store.set("shop", was); back(); };
+  const got = Object.assign({}, was.got), same = (a, b) => JSON.stringify(a) === JSON.stringify(b); let mine = false; for (const k of new Set([...Object.keys(bag.got), ...Object.keys(bag.had)])) if (!same(bag.got[k], bag.had[k])) { mine = true; if (bag.got[k]) got[k] = bag.got[k]; else delete got[k]; }
+  if (mine) { Store.set("shop", Object.assign({}, was, { got })); Share.dirty(); } const back = Share.change("shop", bag.was, ownThings(bag.own)); return () => { if (mine) { Store.set("shop", was); Share.dirty(); } back(); };
 }
 function readBag() {
   // with a shared list, "was" is the list as this page knows it: what came in later is not deleted by a save
   const s = Store.get("shop", {}), got = {}, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d), old = d => addDays(d, 7) <= today();
   for (const [k, t] of Object.entries(s.got || {})) if (t && isDay(t.day) && Array.isArray(t.ids) && addDays(t.day, 90) > today()) got[k] = { ids: t.ids, day: t.day, spare: old(t.day) ? {} : Object.assign({}, t.spare) };
   const own = (Share.on ? Share.rows("shop").map(x => ({ name: x.name, day: x.day, g: x.g, food: x.food.id })) : Array.isArray(s.own) ? s.own : []).filter(x => x && typeof x.name === "string").map(x => Object.assign({}, x, { day: isDay(x.day) && !old(x.day) ? x.day : "" }));
-  return Share.on ? { got, own, was: ownThings(own) } : { got, own };
+  return Share.on ? { got, own, was: ownThings(own), had: Object.assign({}, got) } : { got, own };
 }
 const AREAS = ["Fruit and veg", "Meat and fish", "Dairy and eggs", "Cupboard", "My own things"], AREA_C = [0, 2, 3, 1, 0], GROUP = { 13: 0, 14: 0, 16: 1, 18: 1, 19: 1, 12: 2 };
 /* UK foods carry their group in the id. For the others the name decides. */
@@ -1413,7 +1414,7 @@ async function compare(F = [null, null], all = false) {
   $("dlg").querySelectorAll("[data-side]").forEach(b => { b.onclick = () => compare(F.map((x, i) => i === +b.dataset.side ? null : x)); });
 }
 function shopPage() {
-  const bag = readBag(), save = () => { saveBag(bag); if (Share.on) Object.assign(bag, readBag(), { got: bag.got }); }, xs = week(), theirs = () => Share.on ? Share.rows("plan", k => !k.startsWith(Share.me + ":")) : [];
+  const bag = readBag(), save = () => { saveBag(bag); if (Share.on) Object.assign(bag, readBag()); }, xs = week(), theirs = () => Share.on ? Share.rows("plan", k => !k.startsWith(Share.me + ":")) : [];
   let list = []; const grams = g => g >= 1000 ? fmt(Math.round(g / 10) / 100) + " kg" : fmt(g) + " g";
   const draw = () => { const had = nameOf(document.activeElement), was = Object.fromEntries([...$("shopL").querySelectorAll("label")].map(x => [x.dataset.k, x.getBoundingClientRect().top])); list = Food.toBuy(xs, recipeOf, bag.got); const them = theirs();
     const all = [...list.map((x, i) => ({ k: x.key, id: "b" + i, at: `data-i="${i}"`, name: x.name, w: grams(x.g), has: x.has, area: areaOf(x) })), ...bag.own.map((x, i) => ({ k: "o" + x.name, id: "o" + i, at: `data-o="${i}"`, name: x.name, w: x.g > 0 ? grams(x.g) : "", has: !!x.day, area: x.food ? areaOf({ key: x.food, name: x.name }) : IN_SEASON.has(x.name) ? 0 : 4, rm: i, rmAt: `data-rm="${i}"` })), ...them.map((x, i) => ({ k: x.key, id: "t" + i, at: `data-t="${esc(x.key)}"`, name: x.name, w: x.g > 0 ? grams(x.g) : "", has: !!x.day, area: areaOf({ key: x.food.id || "", name: x.name }), them: true, rm: i, rmAt: `data-rt="${esc(x.key)}"` }))], got = all.filter(x => x.has).length;
@@ -1610,7 +1611,7 @@ addEventListener("hashchange", () => { if (LISTS.includes(route)) Share.sync(); 
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); Share.sync(); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
 const LISTS = ["meals", "shop"], redraw = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
-Store.onChange = () => { Share.eaten(Store.any("log"), isPlan, iso); redraw(); };
+Store.onChange = () => { if (Share.on) { if (Store.queue().some(x => x.kind === "meals" || x.kind === "log")) Share.dirty(); Share.eaten(Store.any("log"), isPlan, iso); } redraw(); };
 Share.hooks = { changed: redraw, today, plan: () => Food.toBuy(week(), recipeOf, readBag().got), tick(key, on) { const s = Store.get("shop", {}), got = Object.assign({}, s.got); if (on) got[key] = Food.tickOff(week(), recipeOf, got[key], today()); else delete got[key]; Store.set("shop", Object.assign({}, s, { got })); } };
 // While a list is on the screen, the other person's changes come in by themselves.
 setInterval(() => { if (Share.on && !document.hidden && LISTS.includes(route)) Share.sync(); }, 20000);

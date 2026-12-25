@@ -3,8 +3,8 @@
    Not found by the test: a choice saved in a plan row or straight in localStorage, a new row in LOOK, a setting saved without Store.set(), a window made without open() or inside a function that is already here, and a second state of a page or window that the test does not open. */
 exports.SETTINGS = {
   numbers: ["numbers", "plan", "vitamins", "target"], dob: ["numbers", "plan", "vitamins", "target"], sheet: ["linked"], link: ["linked"], guardian: "app",
-  "look.": "look", unit: "look", pics: "look", protein: "look",
-  ate: "data", auth: "data", authstate: "data", drafts: "data", fbdraft: "data", gymans: "data", gymgood: "data", gymkcal: "data", gymkg: "data", gymlog: "data", gymrests: "data", gymsaw: "data", gymweek: "data", later: "data", linked: "data", mins: "data", news: "data", nobrands: "data", nomeal: "data", notes: "data", ownplan: "data", pots: "data", home: "data", shop: "data"
+  "look.": "look", "look.theme": "look", unit: "look", pics: "look", protein: "look",
+  answers: "data", onboard: "data", ate: "data", auth: "data", authstate: "data", drafts: "data", fbdraft: "data", gymans: "data", gymgood: "data", gymkcal: "data", gymkg: "data", gymlog: "data", gymrests: "data", gymsaw: "data", gymweek: "data", later: "data", linked: "data", mins: "data", news: "data", nobrands: "data", nomeal: "data", notes: "data", ownplan: "data", pots: "data", home: "data", shop: "data"
 };
 exports.NOT_SAVED = ["uk"];   // needs that no saved setting opens: the time zone of the phone
 /* The function that makes the window: [how the test opens it (a list for two ways), its need, the data-act of its button if a page has one: the test then checks that the button goes too]. With no need, all people can open it. */

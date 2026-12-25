@@ -1,7 +1,7 @@
-"""Builds pics/ (one food photo per kind) from the list tools/pics.tsv.
+"""Builds pics/ (one food photo per kind) from the list tools/pics.tsv, and onboard/ (the photos of the first questions) from tools/onboard-pics.tsv.
 python3 tools/make-pics.py <folder with the originals> [kind ...]   (needs Pillow; an original that is not in the folder is downloaded to it)
 A row of the list: kind, page of the photo, address of the original, licence, camera in the file, day its record was read (the site's API), and the cut: centre x, centre y and width, as parts of the photo.
-pics/<kind>.webp is 360 x 256. A photo without a camera name in its file is not used: see THIRD_PARTY_NOTICES.md."""
+pics/<kind>.webp is 360 x 256. The list of onboard/ has its own size at the end of each row. A photo without a camera name in its file is not used: see THIRD_PARTY_NOTICES.md."""
 import csv, pathlib, sys, time, urllib.request
 from PIL import Image, ImageCms, ImageOps
 import io
@@ -32,16 +32,18 @@ def cut(im, x, y, width, size):
 
 def main():
     folder = pathlib.Path(sys.argv[1]); only = sys.argv[2:]
-    rows = list(csv.DictReader(open(ROOT / "tools/pics.tsv", encoding="utf-8"), delimiter="\t"))
-    out = ROOT / "pics"; out.mkdir(exist_ok=True)
-    for row in rows:
-        if only and row["kind"] not in only: continue
-        im = original(row, folder)
-        x, y, width = float(row["x"]), float(row["y"]), float(row["width"])
-        cut(im, x, y, width, (360, 256)).save(out / f"{row['kind']}.webp", quality=72, method=6)
-    names = {row["kind"] for row in rows}
-    for file in out.glob("*.webp"):
-        if file.stem not in names: file.unlink()
-    print(len(rows), "kinds,", sum(f.stat().st_size for f in out.glob("*.webp")) // 1024, "KB")
+    for name in ("pics", "onboard"):
+        rows = list(csv.DictReader(open(ROOT / f"tools/{'' if name == 'pics' else 'onboard-'}pics.tsv", encoding="utf-8"), delimiter="\t"))
+        out = ROOT / name; out.mkdir(exist_ok=True)
+        for row in rows:
+            if only and row["kind"] not in only: continue
+            im = original(row, folder)
+            x, y, width = float(row["x"]), float(row["y"]), float(row["width"])
+            size = tuple(map(int, row.get("size", "360x256").split("x")))
+            cut(im, x, y, width, size).save(out / f"{row['kind']}.webp", quality=72, method=6)
+        names = {row["kind"] for row in rows}
+        for file in out.glob("*.webp"):
+            if file.stem not in names: file.unlink()
+        print(name, len(rows), "photos,", sum(f.stat().st_size for f in out.glob("*.webp")) // 1024, "KB")
 
 if __name__ == "__main__": main()

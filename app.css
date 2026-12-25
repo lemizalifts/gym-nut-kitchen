@@ -112,7 +112,6 @@ dialog::backdrop{background:#13241A99}
 .numb{max-width:340px;margin:8px 0 6px;touch-action:pan-y;cursor:grab}.numb svg{display:block;width:100%}.numb text{font:700 116px var(--num);letter-spacing:2px}.nb{fill:#EEF8F6}.no{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
 #toast{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 34px);transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--card);border-radius:var(--r);padding:4px 14px;min-height:48px;width:max-content;max-width:calc(100% - 32px)}
 #toast:empty{display:none}#toast .link{color:var(--say)}
-.hello{text-align:center;padding-top:24px}.hello img{width:min(240px,60vw)}.hello .card{text-align:left;margin-top:16px}
 @media (min-width:1000px){
   #app{display:grid;grid-template-columns:220px 1fr;grid-template-rows:auto auto 1fr;min-height:100dvh}
   #app.solo{display:block}

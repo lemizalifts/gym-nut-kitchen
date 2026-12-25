@@ -87,7 +87,7 @@ Store.hooks = { today, have: haveOf,
     const at = {}, s = {}; rows.forEach((r, i) => { if (i && r[0]) { at[r[0]] = { row: i, t: +r[2] || 0 }; try { s[r[0]] = JSON.parse(r[1]); } catch (_) {} } });
     const gym = Object.assign(Link.fromGym(s, Plan.heightIn), fatIn(s.fatPct) ? { fatPct: fatIn(s.fatPct) } : {}), seen = Store.get("gymsaw", null), kcal = Store.get("gymkcal", null), p = plan(), out = [];
     const log = Link.cardio(cardio, dayOf, addDays(today(), -27), today()); Store.set("gymlog", log); Store.set("gymrests", Link.rests(s, addDays));
-    Store.set("gymans", gym); const saw = Object.assign({}, gym, { kcal });
+    Store.set("gymans", Object.assign({}, gym, typeof s.name === "string" && s.name.trim() ? { name: s.name.trim().slice(0, 16) } : {})); const saw = Object.assign({}, gym, { kcal });
     if (!p && !(s.kitchenPlan && Store.find("plans", "plan")?.gone)) return { rows: [], saw: gym };
     // one number for both apps lives in "kitchenPlan". A training app that reads it answers with "kitchenLink". Only then the other answers go there: a new goal alone would move its calories.
     const both = !!s.kitchenLink, key = s.kitchenPlan && s.kitchenPlan.kcal >= 1000 && s.kitchenPlan.kcal <= 8000 ? s.kitchenPlan.kcal : null, row = (k, v) => { if (JSON.stringify(s[k]) === JSON.stringify(v)) return; out.push({ row: at[k]?.row ?? null, cells: [k, JSON.stringify(v), String(Math.max(Date.now(), (at[k]?.t || 0) + 1))] }); };
@@ -172,10 +172,12 @@ function foodTile(f, i) {
 }
 const viewHead = t => `<div class="vh"><h2 class="cap">${t}</h2><div class="vw" role="group" aria-label="Show foods as">${[["List", `<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`], ["Pictures", `<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>`]].map(([l, d], i) => `<button type="button" data-act="view" data-id="${["list", "pics"][i]}" aria-label="${l}" aria-pressed="${pics() === !!i}">${icon(d)}</button>`).join("")}</div></div>`;
 const findFood = id => own().find(f => f.id === id) || (generic || []).find(f => f.id === id) || ukShown.concat(brands.list).find(f => f.id === id);
+/* What a person wants help with: a step more in the first steps. [answer, its need, text, done, page] */
+const START_JOBS = [["protein", "plan", "Set a protein guide for each meal.", () => proteinGuide() > 0, "#me/numbers"], ["batch", "", "Save a recipe that you cook for days.", () => Store.list("meals").some(x => x.serves), "#meals"], ["plan", "", "Plan a meal for this week.", () => plans().length > 0, "#meals"]];
 /* The first steps, until they are done or put away. With no sheet, the part about the sheet comes back after a week. */
 function startCard() {
   const sheet = !!Store.get("sheet"), away = Store.get("later", 0) > Date.now() - 7 * 864e5, food = Store.list("log").some(x => x.meal !== WATER);
-  const steps = [["Connect your Google Sheet. Without it, your meals are only on this device.", sheet, "#me/sheet"], ...age() >= 18 && numbers() ? [["Make a calorie plan, if you want one.", !!plan(), "#me/plan"]] : [], ["Log your first food.", food, "#food"]];
+  const steps = [["Connect your Google Sheet. Without it, your meals are only on this device.", sheet, "#me/sheet"], ...age() >= 18 && numbers() ? [["Make a calorie plan, if you want one.", !!plan(), "#me/plan"]] : [], ...START_JOBS.filter(x => answers().jobs?.includes(x[0]) && shown(x[1])).map(x => [x[2], x[3](), x[4]]), [{ shop: "Scan your first packet, or search for a food.", out: "Log your first food, or tap Name it later." }[answers().where?.[0]] || "Log your first food.", food, "#food"]];
   if (away || (sheet && (food || Store.get("later", 0)))) return "";
   const left = food ? steps.filter(x => !x[1]).slice(0, 1) : steps;
   return `<section class="card" aria-label="First steps"><h2>${food ? "Keep your meals safe" : "Start here"}</h2><ul class="list">${left.map(([t, ok, to]) => `<li>${ok ? `<span class="item"><span>✓ ${t}</span></span>` : `<a class="item" href="${to}"><span>${t}</span><b aria-hidden="true">›</b></a>`}</li>`).join("")}</ul><button class="link" type="button" data-act="later">Not now</button></section>`;
@@ -432,7 +434,7 @@ function results() {
 }
 /* ---- Me: settings and help ---- */
 const ME = {
-  plan: ["My calorie plan", "goal target burn check-in weight lose gain steps cardio macros fat"], numbers: ["Numbers and protein", "display hide show calories nutrients guide meal"], you: ["About you", "birth date birthday age weight unit kg lb pounds stone"],
+  plan: ["My calorie plan", "goal target burn check-in weight lose gain steps cardio macros fat"], numbers: ["Numbers and protein", "display hide show calories nutrients guide meal"], you: ["About you", "birth date birthday age weight unit kg lb pounds stone diet vegetarian vegan allergy leave out"],
   look: ["Look and text size", "dark light mode theme font bigger larger contrast colour"], getbrands: ["Branded foods", "brands download offline barcode products world list"],
   news: ["What is new", "version update patch notes"], tell: ["Send feedback", "bug fault idea question note"], invite: ["Share the app", "friend link"], credits: ["Food data", "where source open food facts licence credit"],
   sheet: ["My Google Sheet", "connect sync save spreadsheet another"], link: ["Training app", "link gym stop both apps"], privacy: ["Privacy", "data policy contact email address maker"], data: ["Export and delete", "download csv backup file remove erase account"], app: ["App and account", "update version sign out log out logout google"]
@@ -443,7 +445,7 @@ const meRow = (name, text, act, label) => `<div class="f"><div><b>${name}</b><p 
 const mePages = () => ({
   ...age() >= 18 && numbers() ? { plan: [planKcal() ? Plan.GOALS[plan().goal] : plan() ? kgToday() ? "On hold" : "Add your weight" : "Not made yet", planCard] } : {},
   numbers: [numbers() ? "Shown" : "Hidden", numbersCard],
-  you: [`Age ${age()}`, () => meCard("you", meRow("Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "birth", "Change") + (shown("plan") ? pickRow("Weight unit", "unit", UNITS, unit()) : ""))],
+  you: [`Age ${age()}`, () => meCard("you", meRow("Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "birth", "Change") + meRow("How you eat", eatingText(), "eating", "Change") + (shown("plan") ? pickRow("Weight unit", "unit", UNITS, unit()) : ""))],
   look: [lookText(), () => meCard("look", LOOK.map(x => pickRow(x[1], "look-" + x[0], x[2], lookOf(x))).join(""))],
   getbrands: [worldPart === 1 ? "All on this device" : worldPart ? `${Math.floor(worldPart * 100)}% on this device` : "Tap to download"],
   news: [news()[0][0] === Store.get("news") ? "" : "New", newsCard], tell: [""], invite: [""], credits: ["", creditsCard],
@@ -554,12 +556,37 @@ function saveAge() {
   if (a < 18 && !(age() < 18)) Store.set("numbers", null);   // calorie numbers start off under 18
   Store.set("dob", v); Store.set("guardian", a < 18); return true;
 }
+/* ---- the first questions (onboard.js) ---- */
+let editing = false;   // the food page of the questions, opened from Me
+/* answers: { name, jobs, diet, leave, where }, on this device only. The ideas on Meals leave out the foods of diet and leave, "Start here" uses jobs and where. */
+const answers = () => Store.get("answers", {});
+const ASK = {
+  calm: () => reduceMotion(), dark: () => document.documentElement.dataset.theme === "dark", look(v) { Store.set("look.theme", v); dress(); },
+  safari: navigator.standalone === false,   // an iPhone or iPad, not opened from the Home Screen
+  async country() { const land = await landNow(); try { return new Intl.DisplayNames(["en-GB"], { type: "region" }).of(land.toUpperCase()); } catch (_) { return land.toUpperCase(); } },
+  /* what the Training app knows: with the link, all its answers; without it, only what it keeps in this browser */
+  known() {
+    const out = { dob: gymDob(), wu: unit() }; if (!Store.linked) return out; const { days, ...a } = Store.get("gymans", {}), p = Store.find("plans", "plan");
+    return Object.assign(out, a, { lift: days, kg: kgToday(), log: Store.get("gymlog", null), gymKcal: Store.get("gymkcal", 0), kitchen: Plan.ok(p) && !p.gone });
+  },
+  cancel() { editing = false; render(); focusOn("[data-act=eating]"); },
+  done(s, only) {
+    if (only) { Store.set("answers", Object.assign(answers(), { diet: s.diet, leave: s.leave })); ASK.cancel(); return toast("Saved."); }
+    Store.set("dob", s.dob); Store.set("guardian", s.teen); Store.set("onboard", null);
+    if (!s.back) {
+      Store.set("numbers", s.teen ? null : s.numbers !== "none"); Store.set("answers", { name: s.name.trim(), jobs: s.jobs.filter(x => !s.teen || !["goal", "vit"].includes(x)), diet: s.diet, leave: s.leave, where: s.where });
+      if (s.kgNow) { if (s.wu !== unit()) Store.set("unit", s.wu); if (s.kgNow !== kgToday()) saveWeight(today(), Math.round(s.kg * 100) / 100); }
+      if (s.plan) { const { log, fatPct, ...p } = s.plan, m = Object.assign({}, log && { log }, fatPct && { fatPct }, s.own && { own: 1 }), row = { day: today(), gone: false }; if (s.own) Store.set("ownplan", { old: 1 }); Store.put("plans", [{ id: "plan", ...row, ...p }, ...Object.keys(m).length ? [{ id: "more", ...row, goal: JSON.stringify(m) }] : []]); }
+      if (s.brands === "now") { Store.set("nobrands", null); ukTried = 0; loadBrands(); keepWorld(true); } else Store.set("nobrands", CFG.brands);
+    }
+    keepSafe(); go(); Store.sync(true).then(ok => { if (ok) ownPlan(); });
+  }
+};
 function welcome() {
-  $("app").classList.add("solo"); $("tabs").hidden = true; $("top").hidden = true;
-  $("view").innerHTML = `<div class="hello"><img src="icons/lockup.svg" alt=""><h1>${esc(CFG.name)}</h1><p class="mut">${esc(CFG.tagline)}</p>
-    <form class="card" id="ageForm" novalidate><label for="dob">Your birth date<input class="in" id="dob" type="date" max="${today()}" autocomplete="bday" value="${esc(gymDob())}"></label><p class="mut" style="margin-top:6px">The app is for people aged 13 and over. Your birth date stays on this device. <a href="privacy.html">Privacy policy</a></p>
-    <label class="tick" style="margin-top:8px" id="guardRow" ${isTeen(ageOn(gymDob(), today())) ? "" : "hidden"}><input type="checkbox" id="guard"> A parent or guardian says I can use this app</label><p class="err" id="ageErr" role="alert"></p><button class="btn full" style="margin-top:14px">Start</button></form></div>`;
+  if ($("ob")) return; $("app").classList.add("solo"); $("tabs").hidden = true; $("top").hidden = true; document.title = CFG.name;
+  $("view").innerHTML = `<div id="ob"></div>`; Onboard.open($("ob"), ASK, editing && { diet: answers().diet, leave: answers().leave || [], more: true, touch: { dob: 1 }, y: +Store.get("dob").slice(0, 4), m: +Store.get("dob").slice(5, 7), d: +Store.get("dob").slice(8) });
 }
+const eatingText = () => { const { diet, leave = [] } = answers(); return diet ? Onboard.DIETS[diet][0] + (leave.length ? `. Left out: ${leave.map(k => Onboard.LEAVE.find(x => x[0] === k)[1].toLowerCase()).join(", ")}` : "") + "." : "The ideas on Meals then leave out what you do not eat."; };
 /* A drawn screen has new buttons. The one that had the focus is found again, so a keyboard or screen reader keeps its place. */
 const nameOf = el => !el || el === document.body ? "" : el.id ? "#" + CSS.escape(el.id) : el.dataset.act ? `[data-act="${el.dataset.act}"]` + ["id", "meal", "n", "d"].filter(k => el.dataset[k] != null).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("") : "";
 const focusOn = name => { const el = name && document.querySelector(name); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); };
@@ -589,7 +616,7 @@ function fan(on) {
 /* A food that is added from another page goes to today, not to the day that was open before. */
 const aimToday = () => { newDay(); if (route !== "today" && route !== "food") day = today(); if (route !== "food") meal = mealNow(); };
 function render(keepFocus) {
-  if (!allowed()) return welcome();
+  if (!allowed() || editing) return welcome();
   const had = keepFocus && nameOf(document.activeElement);
   $("app").classList.remove("solo"); $("tabs").hidden = false; $("top").hidden = false;
   document.title = (sub ? ME[sub][0] : TITLES[route]) + " · " + CFG.name;
@@ -1085,7 +1112,7 @@ const foodOf = (id, name) => { const same = x => id && x.food === id && x.g > 0,
 const homeCard = () => { const xs = atHome(), full = x => xs.some(y => y !== x && short(y.name) === short(x.name)) ? x.name : short(x.name);
   return `<section class="card lz" aria-label="Food at home"><div class="mh"><h2>Food at home</h2><button type="button" class="btn alt" data-act="homeadd">Add food</button></div>${xs.map(x => `<div class="lzr"><button type="button" class="pn" data-act="homeedit" data-id="${esc(x.id)}">${esc(full(x))}<small${old(x) ? ` class="late"` : ""}>${x.by ? byDay(x.by) : "Add its date"}</small></button><b>${leftSay(x)}</b>${old(x) ? `<button type="button" class="sq" data-act="homeout" data-id="${esc(x.id)}" aria-label="Take out: ${esc(short(x.name))}">×</button>` : `<button type="button" class="sq go" data-act="homeeat" data-id="${esc(x.id)}" aria-label="Eat: ${esc(short(x.name))}">+</button>`}</div>`).join("") || `<p>Add what you have, or tick a food in Shop. Then you see here what you can make. After you cook a recipe, tap <b>I cooked this</b>, and the portions that are left show here too.</p>`}</section>`; };
 let allIdeas = false;
-const canCard = () => { const xs = atHome(), can = Home.canMake(good(), Store.list("meals")); if (!xs.length) return "";
+const canCard = () => { const xs = atHome(), no = Onboard.banned({ leave: [], ...answers() }), can = Home.canMake(good(), Store.list("meals")).filter(x => x.m || !Home.holds(x, no)); if (!xs.length) return "";
   return `<section class="card lz" aria-label="What you can make"><h2>What you can make</h2>${can.slice(0, allIdeas ? 99 : 6).map(x => `<div class="lzr mk"><button type="button" class="pn" data-act="${!x.m ? "idea" : x.m.serves ? "recipe" : "usemeal"}" data-id="${x.m ? esc(x.m.id) : x.i}">${esc(x.name)}<small>${x.miss.length ? `Missing: ${esc(x.miss.map(p => p.label.toLowerCase()).join(", "))}` : "You have it all"}</small></button><span class="pie" style="--p:${100 - x.miss.length / x.n * 100}%" role="img" aria-label="${x.n - x.miss.length} of ${x.n} foods"><b>${x.n - x.miss.length}/${x.n}</b></span></div>`).join("") || `<p>No meal in the app uses these foods yet.</p>`}<div class="row">${can.length > 6 ? `<button type="button" class="btn alt" data-act="ideas">${allIdeas ? "Show fewer" : `Show all ${can.length}`}</button>` : ""}${good().length ? `<button type="button" class="btn" data-act="makehome">Choose foods</button>` : ""}</div></section>`; };
 async function homeAdd() {
   await pickFood("Add food at home", "Search, or scan the packet.", t => t ? findAll(t, 12).list : recent().filter(f => f.src !== "My recipe").slice(0, 6), f => homeEdit(keepFood(f), true), `<div class="row"><button class="btn" type="button" id="homeScan">Scan the barcode</button></div>`);
@@ -1538,7 +1565,7 @@ const ACT = {
   usemine() { const r = linkDay(day), on = r && r.typed; if (!r) return; Store.put("days", Object.assign({}, r, { typed: on.split(",").filter(k => !Link.FOOD.includes(k)).join() })); toast("Your meals count for this day.", () => Store.put("days", Object.assign({}, r, { typed: on, since: Date.now() }))); Store.linkSoon(7000); },   // after the Undo is gone, the sheet gets the new total
   tell, invite, privacy() { location.href = "privacy.html"; }, saveout, erase, update, csv() { give("gym-nut-kitchen-food.csv", "text/csv", foodCsv()); }, json() { give("gym-nut-kitchen.json", "application/json", allJson()); },
   ...Object.fromEntries(LOOK.map(([k]) => ["look-" + k, b => { Store.set("look." + k, b.dataset.v); dress(); render(true); focusOn(`[data-act="look-${k}"][data-v="${b.dataset.v}"]`); }])), unit(b) { Store.set("unit", b.dataset.v); render(true); focusOn(`[data-act=unit][data-v=${b.dataset.v}]`); },
-  birth, later() { Store.set("later", Date.now()); render(true); }, swap() { swap = !swap; render(true); },
+  birth, eating() { editing = true; render(); }, later() { Store.set("later", Date.now()); render(true); }, swap() { swap = !swap; render(true); },
   gymsheet() { return connect(Store.useSheet, Store.gymSheet()); }, usefound(b) { return connect(Store.useSheet, b.dataset.id); }, newsheet() { return connect(Store.newSheet); },
   async linksheet() { const id = Store.sheetIdOf($("link").value); if (!id) { $("linkErr").textContent = "That is not a Google Sheets link."; return; } return connect(Store.useSheet, id); },
   signout() { const n = Store.queue().length, ph = Store.photos.size ? " Your own photos are only on this device and will be deleted." : ""; if (confirm((n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?") + ph)) Store.signOut(); }
@@ -1551,15 +1578,13 @@ document.addEventListener("change", e => {
   if (e.target.id === "protein") { const t = e.target.value.trim(), n = t ? numIn(t) : 0, ok = !t || (n >= 5 && n <= 100); $("protErr").textContent = ok ? "" : "Type a number from 5 to 100, or leave it empty."; if (ok) Store.set("protein", n); }
   if (e.target.id === "dob") { const a = ageOn(e.target.value, today()); $("guardRow").hidden = !isTeen(a); }
 });
-document.addEventListener("submit", e => { if (e.target.id !== "ageForm") return; e.preventDefault();
-  if (saveAge()) { keepSafe(); go(); } });
 const keepSafe = () => navigator.storage?.persist?.().catch(() => {});   // asks the browser not to clear the meals when space is low
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("fan").hidden) fan(false); });
 $("dlg").addEventListener("click", e => { if (e.target === $("dlg")) close(); });
 // A phone keeps the app open overnight: come back to the new day, not to yesterday.
 let seen = today();
 function newDay() { if (seen === today()) return false; if (day === seen) day = today(); seen = today(); meal = mealNow(); return true; }
-const go = () => { if ($("dlg").open) close(); fan(false); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; openRow = ""; if (!meal) meal = mealNow(); render(); if (!allowed()) return; if (route === "progress") Store.readGood();
+const go = () => { editing = false; if ($("dlg").open) close(); fan(false); newDay(); const [r, s] = location.hash.slice(1).split("/"); route = Object.hasOwn(VIEWS, r) ? r : "today"; sub = route === "me" && Object.hasOwn(ME, s) ? s : ""; meQ = ""; openRow = ""; if (!meal) meal = mealNow(); render(); if (!allowed()) return; if (route === "progress") Store.readGood();
   if (r === "got") { history.replaceState(null, "", "#meals"); route = "meals"; mealTab = 1; render(); got(s || ""); }
   const page = PAGES.indexOf(route), tab = TABS.indexOf(route); animateIn(lastPage < 0 || page === lastPage ? "fade" : page > lastPage ? "left" : "right"); tabFx(lastTab, tab); lastPage = page; lastTab = tab; };
 addEventListener("hashchange", go);

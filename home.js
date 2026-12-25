@@ -48,6 +48,9 @@ function canMake(home, saved) {
   const common = COMMON.map((c, i) => of(c.kinds.map(k => ({ label: k.label, kind: k, at: homeFor(home, "", k.label, k) })), { name: c.name, i })).filter(x => !names.has(x.name.toLowerCase()));
   return mine.concat(common).filter(x => x.miss.length < x.n).sort((a, b) => a.miss.length / a.n - b.miss.length / b.n || !b.m - !a.m || b.n - a.n);
 }
+/* What a common meal holds, in the words of the question "Anything you leave out?" (onboard.js). For ideas only: it is no allergy check. */
+const HOLDS = Object.entries({ meat: "mince sausages chicken steak bacon ham", beef: "mince steak", pork: "sausages bacon ham", fish: "salmon fish tuna", shell: "prawns", egg: "eggs mayo noodles", milk: "yogurt cheese milk", wheat: "noodles pasta bread wraps sausages", peanut: "pbutter", soya: "tofu", tomato: "tinned tomatoes baked", mushroom: "mushrooms", coconut: "coco", onion: "onion" }).map(([k, v]) => [k, v.split(" ")]);
+const holds = (meal, no) => (no.has("chilli") && /chilli|curry|fajitas/i.test(meal.name)) || HOLDS.some(([k, ids]) => no.has(k) && meal.parts.some(p => ids.includes(p.kind?.id)));
 const plate = (kind, f) => kind.dry && f.kcal > 250 ? kind.dry : kind.g;   // a packet of dry rice has 350 kcal for 100 g, and cooked rice 130
-globalThis.Home = { KINDS, COMMON, kindOf, typed, label, homeFor, canMake, plate };
+globalThis.Home = { KINDS, COMMON, kindOf, typed, label, homeFor, canMake, holds, plate };
 })();

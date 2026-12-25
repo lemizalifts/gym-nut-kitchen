@@ -23,13 +23,13 @@ const dayName = d => d === today() ? "Today" : d === addDays(today(), -1) ? "Yes
 const dayIn = d => dayName(d).replace(/^(Today|Yesterday|Tomorrow)$/, x => x.toLowerCase());
 /* Water is a row in the log too, one for each glass, so two devices can count at the same time. It is never in the food totals. */
 const WATER = "Water", GLASS = 250;
-const glasses = d => Store.list("log").filter(x => x.day === d && x.meal === WATER).sort((a, b) => a.at - b.at);
+const glasses = d => Store.onDay("log", d).filter(x => !x.gone && x.meal === WATER).sort((a, b) => a.at - b.at);
 /* A planned meal is a row whose meal is "Planned Lunch". It is in no total. "I ate it" makes it a normal row. */
 const PLAN = "Planned ", isPlan = x => x.meal.startsWith(PLAN);
 const plans = () => Store.list("log").filter(isPlan).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.at - b.at);
-const onDay = d => Store.list("log").filter(x => x.day === d && x.meal !== WATER && x.meal !== PART && !isPlan(x)).sort((a, b) => a.id < b.id ? -1 : 1);
+const onDay = d => Store.onDay("log", d).filter(x => !x.gone && x.meal !== WATER && x.meal !== PART && !isPlan(x)).sort((a, b) => a.id < b.id ? -1 : 1);
 /* A day the person did not log in full is marked with one row, so the plan does not read it as a day with little food. */
-const PART = "Not complete", partOf = d => Store.list("log").find(x => x.id === "part-" + d);
+const PART = "Not complete", partOf = d => { const x = Store.find("log", "part-" + d); return x && !x.gone ? x : undefined; };
 const mealNow = () => { const h = new Date().getHours(); return h < 11 ? "Breakfast" : h < 15 ? "Lunch" : h < 17 ? "Snacks" : "Dinner"; };
 // A guide a person can choose, with no judgement when a meal is under it: the total of the day counts more (Fuel 5.1).
 const proteinGuide = () => age() >= 18 && numbers() ? Store.get("protein", 0) : 0;
@@ -48,8 +48,11 @@ function more() {
 }
 const withMore = (p, m = more(), kg = kgToday()) => Object.assign({}, p, m, { lean: m.fat && kg && addDays(m.fatDay, 84) >= today() && Math.abs(kg / m.fatKg - 1) < .03 ? m.fatKg * (1 - m.fat / 100) : null });
 const plan = () => { const p = age() >= 18 && numbers() && Store.list("plans").find(x => x.id === "plan"); return Plan.ok(p) && p.kcal >= 1000 && p.kcal <= 8000 ? now(withMore(p)) : null; };
-const weights = () => Object.assign({}, Store.get("gymkg", {}), Object.fromEntries(Store.list("weights").map(x => [x.day, x.kg])));
-const kgToday = () => Plan.kgNow(weights(), today());
+/* The last answer of f, until one of its inputs is another one. Nobody may change the answer. */
+const once = (inputs, f) => { let was, out; return () => { const now = inputs(); if (!was || now.some((v, i) => v !== was[i])) { out = f(); was = now; } return out; }; };
+const weights = once(() => [Store.times.weights, localStorage.getItem("gk.gymkg")], () => Object.assign({}, Store.get("gymkg", {}), Object.fromEntries(Store.list("weights").map(x => [x.day, x.kg]))));
+let kgOf = null, kgs = new Map();
+const kgOn = d => { const w = weights(); if (w !== kgOf) { kgOf = w; kgs = new Map(); } if (!kgs.has(d)) kgs.set(d, Plan.kgNow(w, d)); return kgs.get(d); }, kgToday = () => kgOn(today());
 const aimOf = p => { const kg = kgToday(); return kg && Plan.aim(p, kg, age(), p.burn || Plan.guess(p, kg, age()).burn, !p.burn); };
 /* The number for the screens, never under the floor. None with no weight, or when the person must not lose more. */
 const planKcal = () => { const p = plan(), a = p && aimOf(p); return a && a.hold !== "bmi" ? Math.max(p.kcal, a.floor) : null; };
@@ -58,16 +61,16 @@ const restKcal = p => { const a = aimOf(p); return Math.max(p.kcal, a.floor, p.b
 const resting = (d, p = plan()) => !!p && ["lose", "recomp"].includes(p.goal) && Store.linked && Store.get("gymrests", []).some(([a, b]) => d >= a && d <= b);
 const dayKcal = d => { const k = planKcal(); return k && resting(d) ? restKcal(plan()) : k; };
 const measured = p => { const g = Plan.guess(p, kgToday(), age()); return Plan.measure(weights(), eatenDays(), today(), g.rmr, p.burn || p.hold || g.burn); };
-function eatenDays() {
+const eatenDays = once(() => [Store.times.log, Store.times.days, Store.linked], () => {
   const food = {}, bad = new Set();
   for (const x of Store.list("log")) if (x.meal === PART) bad.add(x.day); else if (x.meal !== WATER && !isPlan(x)) { if (x.kcal == null) bad.add(x.day); food[x.day] = (food[x.day] || 0) + x.kcal; }
   if (Store.linked) for (const r of Store.list("days")) { const { t, from } = dayTotals(r.day); if (from.has("kcal")) { food[r.day] = t.kcal; if (!partOf(r.day)) bad.delete(r.day); } }
   for (const d of bad) delete food[d];
   return food;
-}
+});
 /* ---- the link with the training app: what this app has for a day, and how it takes a value over ---- */
-const haveOf = d => { const xs = onDay(d), ws = Store.any("log").filter(x => x.day === d && x.meal === WATER);
-  return { food: xs.length ? total(xs) : null, foodAt: Math.max(0, ...xs.map(x => x.at)), water: ws.length ? Math.round(ws.reduce((a, x) => a + (x.gone ? 0 : x.g), 0)) / 1000 : null, kg: Store.list("weights").find(x => x.day === d)?.kg ?? null }; };
+const haveOf = d => { const xs = onDay(d), ws = Store.onDay("log", d).filter(x => x.meal === WATER);
+  return { food: xs.length ? total(xs) : null, foodAt: Math.max(0, ...xs.map(x => x.at)), water: ws.length ? Math.round(ws.reduce((a, x) => a + (x.gone ? 0 : x.g), 0)) / 1000 : null, kg: Store.onDay("weights", d).find(x => !x.gone)?.kg ?? null }; };
 const linkDay = d => Store.linked ? Store.find("days", Link.id(d)) : null;
 /* The totals of a day in both apps. from: the figures that were typed in the training app. */
 const dayTotals = d => { const h = haveOf(d), rec = linkDay(d), mine = h.food || { part: [] }; if (!rec || rec.gone) return { t: h.food, from: new Set() };
@@ -116,7 +119,7 @@ const eatNow = (p, a, kg) => { const x = a.hold || a.band[0] < -.3 || !["recomp"
    shortcut: Undo is remembered on this device only, a mark in the sheet when somebody uses Undo and two devices. */
 const onFormula = p => { const a = aimOf(p); return !!a && !p.burn && Math.abs(p.kcal / a.kcal - 1) < .01; };
 const near = (k, p, kg) => [Plan.guess0, Plan.guess1].some(f => Math.abs(k / Plan.aim(p, kg, age(), f(p, kg, age()), f === Plan.guess1).kcal - 1) < .01);
-const planKg = p => Plan.kgNow(weights(), p.day) || kgToday();
+const planKg = p => kgOn(p.day) || kgToday();
 /* A plan that still has the older, higher first guess shows the new one. Not a save: that would need a read of the sheet first, and with no sign-in the old number stayed. */
 function now(p) { const kg = kgToday(), a = !p.burn && !p.own && kg && aimOf(p); return a && !onFormula(p) && near(p.kcal, p, planKg(p)) ? Object.assign(p, { kcal: a.kcal }) : p; }
 function ownPlan() {
@@ -134,14 +137,16 @@ const gramsText = x => { if (x.src === QUICK) return [x.g > 1 ? servings(x.g) : 
 const kcalText = x => numbers() && x.kcal != null ? `<span class="k">${fmt(x.kcal)} kcal</span>` : "";
 
 /* ---- foods ---- */
-const own = () => Store.list("foods").map(x => Object.assign({}, x, { own: 1, src: x.src || "My food" }));
-async function loadGeneric() { if (generic) return; try { generic = (await (await fetch("foods.json")).json()).map(fromRow); } catch (_) { return; } if (route === "food") results(); }
+const asOwn = x => Object.assign({}, x, { own: 1, src: x.src || "My food" }), own = () => Store.list("foods").map(asOwn);
+let byId = new Map();   // the plain foods
+const known = id => { const x = Store.find("foods", id); return x && !x.gone ? asOwn(x) : byId.get(id); };
+async function loadGeneric() { if (generic) return; try { generic = (await (await fetch("foods.json")).json()).map(fromRow); byId = new Map(generic.map(f => [f.id, f])); } catch (_) { return; } if (route === "food") results(); }
 /* The last different foods, newest first. The values per 100 g come from the food itself when it is still there. */
 function recent() {
-  const seen = new Set(), all = own(), out = [];
+  const seen = new Set(), out = [];
   for (const x of Store.list("log").sort((a, b) => b.at - a.at)) {
     if (seen.has(x.food) || !x.food) continue; seen.add(x.food);
-    const f = all.find(y => y.id === x.food) || (generic || []).find(y => y.id === x.food);
+    const f = known(x.food);
     if (f) out.push(Object.assign({}, f, { lastG: x.g }));
     if (out.length === 20) break;
   }
@@ -174,7 +179,7 @@ function foodTile(f, i) {
   return `<div class="fp" style="--sc:var(--c${i % 4})"><button type="button" class="item" data-act="pick" data-id="${id}" aria-label="${name}, ${size}${numsSay(t)}"><span class="ph" aria-hidden="true"><b>${esc(f.name.split(",")[0])}</b>${src ? `<img src="${src}" alt="" loading="lazy" decoding="async" width="360" height="256">` : ""}</span><span class="nm">${name}<small>${size}${f.src === Brand.SRC ? "" : ` · ${esc(f.src)}`}</small></span>${numbers() ? `<span class="nn">${COLS.map(([k, l]) => `<span><b>${whole(t[k])}${plus(t, k)}</b> <small>${l.toLowerCase()}</small></span>`).join("")}</span>` : ""}</button><button class="sq${n ? " in" : ""}" type="button" data-act="addnow" data-id="${id}" aria-label="Add ${name}, ${size}${n ? `. ${n} in ${meal}` : ""}">${n || "+"}</button>${src ? "" : `<button class="addp" type="button" data-act="photo" data-id="${id}" aria-label="Add a photo of ${name}">${CAM}</button>`}</div>`;
 }
 const viewHead = t => `<div class="vh"><h2 class="cap">${t}</h2><div class="vw" role="group" aria-label="Show foods as">${[["List", `<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`], ["Pictures", `<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>`]].map(([l, d], i) => `<button type="button" data-act="view" data-id="${["list", "pics"][i]}" aria-label="${l}" aria-pressed="${pics() === !!i}">${icon(d)}</button>`).join("")}</div></div>`;
-const findFood = id => own().find(f => f.id === id) || (generic || []).find(f => f.id === id) || ukShown.concat(brands.list).find(f => f.id === id);
+const findFood = id => known(id) || ukShown.concat(brands.list).find(f => f.id === id);
 /* What a person wants help with: a step more in the first steps. [answer, its need, text, done, page] */
 const START_JOBS = [["protein", "plan", "Set a protein guide for each meal.", () => proteinGuide() > 0, "#me/numbers"], ["batch", "", "Save a recipe that you cook for days.", () => Store.list("meals").some(x => x.serves), "#meals"], ["plan", "", "Plan a meal for this week.", () => plans().length > 0, "#meals"]];
 /* The first steps, until they are done or put away. With no sheet, the part about the sheet comes back after a week. */
@@ -403,9 +408,9 @@ function usualRow() {
 }
 /* The foods eaten most at this meal in the last 60 days. The ones that come back on this day of the week are first. */
 function usual() {
-  const n = new Map(), from = addDays(today(), -60), all = own(), wd = dateOf(day).getDay();
+  const n = new Map(), from = addDays(today(), -60), wd = dateOf(day).getDay();
   for (const x of Store.list("log")) if (x.meal === meal && x.food && x.day > from && x.src !== "My recipe") { const y = n.get(x.food) || { n: 0, at: 0, days: new Set() }; y.n++; if (dateOf(x.day).getDay() === wd) y.days.add(x.day); if (x.at > y.at) Object.assign(y, { at: x.at, g: x.g }); n.set(x.food, y); }
-  return [...n].filter(([, y]) => y.n > 1).map(([id, y]) => [id, Object.assign(y, { wd: y.days.size > 1 ? y.days.size : 0 })]).sort((a, b) => b[1].wd - a[1].wd || b[1].n - a[1].n || b[1].at - a[1].at).slice(0, 8).map(([id, y]) => { const f = all.find(z => z.id === id) || (generic || []).find(z => z.id === id); return f && Object.assign({}, f, { lastG: y.g, wd: y.wd }); }).filter(Boolean);
+  return [...n].filter(([, y]) => y.n > 1).map(([id, y]) => [id, Object.assign(y, { wd: y.days.size > 1 ? y.days.size : 0 })]).sort((a, b) => b[1].wd - a[1].wd || b[1].n - a[1].n || b[1].at - a[1].at).slice(0, 8).map(([id, y]) => { const f = known(id); return f && Object.assign({}, f, { lastG: y.g, wd: y.wd }); }).filter(Boolean);
 }
 const startG = f => f.lastG || f.porG || Food.units(f)[0]?.g || 100, inMeal = f => onDay(day).filter(x => x.meal === meal && x.food === f.id).length;
 /* A meal typed in one line. A row that the person changed (mine) stays when more is typed. */
@@ -988,7 +993,7 @@ function recipe(id, now) {
    All of it is in the text after "#", which a browser does not send to a server. A food of the app goes as its id and grams, so the code stays small. */
 const pipe = async (bytes, by) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(by)).arrayBuffer());
 async function packRecipe(r, steps, salt = 0) {
-  const items = r.items.map(i => { const f = (generic || []).find(x => x.id === i.food); return f && sameFood(f, i) ? [f.id, i.g] : [0, i.g, i.name, i.src, /^off:/.test(i.food) ? i.food : "", ...Food.NUTS.map(k => i[k])]; });
+  const items = r.items.map(i => { const f = byId.get(i.food); return f && sameFood(f, i) ? [f.id, i.g] : [0, i.g, i.name, i.src, /^off:/.test(i.food) ? i.food : "", ...Food.NUTS.map(k => i[k])]; });
   const bytes = await pipe(new TextEncoder().encode(JSON.stringify([1, r.name, r.serves, r.cooked, steps ? r.steps : "", items, salt])), new CompressionStream("deflate-raw"));
   return location.origin + location.pathname + "#got/" + btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -997,7 +1002,7 @@ async function unpackRecipe(text) {
   const raw = await pipe(Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)), new DecompressionStream("deflate-raw")); if (raw.length > 60000) return null;
   const [v, name, serves, cooked, steps, items] = JSON.parse(new TextDecoder().decode(raw)), str = (t, n) => typeof t === "string" ? t.trim().slice(0, n) : "", num = (n, max) => typeof n === "number" && n >= 0 && n <= max;
   if (v !== 1 || !str(name, 60) || !Number.isInteger(serves) || serves < 1 || serves > 50 || !Array.isArray(items) || !items.length || items.length > 100) return null;
-  const xs = items.map(i => { if (!Array.isArray(i) || !num(i[1], 20000) || !i[1]) return null; const g = i[1]; if (i[0]) { const f = generic.find(x => x.id === i[0]); return f ? Object.assign({ name: f.name, src: f.src, food: f.id, g }, forGrams(f, g)) : null; }
+  const xs = items.map(i => { if (!Array.isArray(i) || !num(i[1], 20000) || !i[1]) return null; const g = i[1]; if (i[0]) { const f = byId.get(i[0]); return f ? Object.assign({ name: f.name, src: f.src, food: f.id, g }, forGrams(f, g)) : null; }
     const vals = Food.NUTS.map((k, n) => i[5 + n]); return str(i[2], 300) && vals.every((x, n) => num(x, 2e5) || x === null && Food.NUTS[n] === "fib") ? Object.assign({ name: str(i[2], 300), src: str(i[3], 60), food: /^off:\d{8,14}$/.test(i[4]) ? i[4] : "", g }, Object.fromEntries(Food.NUTS.map((k, n) => [k, vals[n]]))) : null; });
   return xs.includes(null) ? null : { name: str(name, 60), serves, cooked: num(cooked, 50000) && cooked >= 10 ? cooked : null, steps: str(steps, 2000), items: xs };
 }

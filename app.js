@@ -1425,7 +1425,7 @@ function shopPage() {
   draw();
   if ($("sea")) $("sea").onclick = e => { const name = e.target.closest("[data-sea]")?.dataset.sea; if (!name) return; const i = bag.own.findIndex(x => x.name === name); if (i > -1 && !bag.own[i].day) bag.own.splice(i, 1); else if (i > -1) bag.own[i].day = ""; else bag.own.push({ name, day: "" }); save(); draw(); };
   $("shopL").onchange = e => { const { i, o, t } = e.target.dataset, on = e.target.checked;
-    if (t) { const was = theirs(), x = was.find(y => y.key === t); if (x) { bought({ name: x.name, food: x.food.id, g: x.g }, on); Share.change("plan", was, was.map(y => y === x ? Object.assign({}, y, { day: on ? today() : "" }) : y)); } return draw(); }
+    if (t) { const was = theirs(), x = was.find(y => y.key === t); if (x) { bought({ name: x.name, food: x.food.id, g: x.g }, on); Share.change("plan", was, was.map(y => y === x ? Object.assign({}, y, on ? { day: today() } : { day: "", got: null }) : y)); } return draw(); }
     bought(i != null ? { name: list[i].name, food: list[i].key, g: list[i].g } : bag.own[o], on); if (i != null) { const k = list[i].key; if (on) bag.got[k] = Food.tickOff(xs, recipeOf, bag.got[k], today()); else delete bag.got[k]; } else bag.own[o].day = on ? today() : ""; save(); draw(); };
   $("shopL").onclick = e => { const r = e.target.closest("[data-rt]"); if (r) { const was = theirs(); Share.change("plan", was, was.filter(x => x.key !== r.dataset.rt)); draw(); $("own").focus(); return; } const b = e.target.closest("[data-rm]"); if (b) { bag.own.splice(+b.dataset.rm, 1); save(); draw(); $("own").focus(); } };
   $("own").oninput = () => { shopOwn = $("own").value; };

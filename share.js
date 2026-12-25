@@ -32,16 +32,16 @@ function fold(events, S = nil()) {
   for (const e of events) {
     if (!e || seen.has(e.id)) continue; seen.add(e.id);
     const L = S[e.list], k = "$" + e.key, x = L[k], on = live(x);
-    if (e.op === "put" && e.list === "plan") L[k] = { name: e.name, food: e.food || {}, g: e.g, next: e.next, got: on && x.got || e.got || null, day: on && x.day || e.day };
+    if (e.op === "put" && e.list === "plan") L[k] = { name: e.name, food: e.food || {}, g: e.g, next: e.next, got: on && x.got && e.got ? joined(x.got, e.got) : on && x.got || e.got || null, day: on && x.day || e.day };
     else if (e.op === "put") L[k] = { name: e.name, food: Object.assign({}, e.food, { tick: !on && e.food.tick }), put: on ? x.put : e.at, day: e.list === "home" && on ? [x.day, e.day].filter(Boolean).sort()[0] || "" : e.day, g: !on ? e.g : e.list === "home" ? (e.g == null || x.g == null ? null : x.g + e.g) : (x.g || 0) + (e.g || 0) || null };
     else if (e.op === "use") { const was = S.used["$" + e.log] || 0; S.used["$" + e.log] = e.g; if (x && !x.out && x.g != null) x.g -= e.g - was; }
     else if (e.op === "join") { if (!S.since[k]?.on.length) S.since[k] = { at: e.at, on: [] }; S.since[k].on.push(e.log); }   // when this person came in, and with which devices
     else if (e.op === "leave") { if (S.since[k]) S.since[k].on = S.since[k].on.filter(d => d !== e.log); }
     else if (e.op === "back") { if (x) delete x.out; }
+    else if (x && e.list === "plan" && e.op === "day") Object.assign(x, e.day && e.got ? { got: joined(x.got, e.got), day: covers(e.got, x.next?.ids || []) ? e.day : x.day } : { got: e.got || null, day: "" });   // two people can buy at the same time, and the amount can be more than what was bought
     else if (!x || x.out) continue;
     else if (e.op === "add") { if (x.g != null) x.g += e.g; }
     else if (e.list === "plan" && e.op === "set") Object.assign(x, { g: e.g, day: e.day, next: e.next || x.next });
-    else if (e.list === "plan" && e.op === "day") Object.assign(x, e.day && e.got ? { got: joined(x.got, e.got), day: covers(e.got, x.next?.ids || []) ? e.day : x.day } : { got: e.got || null, day: "" });   // two people can buy at the same time, and the amount can be more than what was bought
     else if (e.op === "set") x.g = e.g;
     else if (e.op === "day") x.day = e.day;
     else x.out = true;
@@ -87,7 +87,7 @@ function eaten(log, isPlan, dayOf) {
    An amount of 0 says that nobody needs the food. A food that somebody took off comes back only for a meal that was planned after that. */
 function takeTicks() {
   const c = kept(), v = now().plan, had = hooks.got(), set = {}, up = [];
-  for (const k in v) { const key = k.slice(c.me.length + 2), a = had[key], { got, out } = v[k]; if (!k.startsWith(`$${c.me}:`) || out || same(a, got)) continue;
+  for (const k in v) { const key = k.slice(c.me.length + 2), a = Object.hasOwn(had, key) && had[key], { got } = v[k]; if (!k.startsWith(`$${c.me}:`) || same(a, got)) continue;
     if (!c.plan && a && !covers(got, a.ids)) up.push({ list: "plan", key: k.slice(1), op: "day", day: a.day, got: tickOf(a) });   // a tick from before this device joined
     else set[key] = got || undefined; }
   add(up); if (Object.keys(set).length) hooks.take(set); return Object.keys(set).length > 0;
@@ -95,9 +95,9 @@ function takeTicks() {
 function putPlan() {
   const c = kept(), v = now().plan, first = !c.plan, was = new Map((c.plan || []).map(x => [x.key, x.at])), out = [], plan = [];
   for (const x of hooks.plan()) {
-    const key = `${c.me}:${x.key}`, y = v["$" + key], g = Math.round(x.g), day = x.has ? hooks.today() : "", next = tickOf(x.next), at = JSON.stringify([g, !!x.has, x.ids]); plan.push({ key, at });
+    const key = text(`${c.me}:${x.key}`, 300), y = v["$" + key], g = Math.round(x.g), day = x.has ? hooks.today() : "", next = tickOf(x.next), at = JSON.stringify([g, !!x.has, x.ids, next.spare]); plan.push({ key, at });
     if (!y || (y.out ? !covers(y.next, x.ids) : !y.g)) out.push({ list: "plan", key, op: "put", name: x.name, food: plain({ id: x.key }), g, day, next, got: tickOf(hooks.got()[x.key]) });
-    else if (!y.out && was.get(key) !== at && (y.g !== g || !y.day === !!x.has || !covers(y.next, x.ids))) out.push({ list: "plan", key, op: "set", g, day, next });
+    else if (!y.out && was.get(key) !== at && (y.g !== g || !y.day === !!x.has || !covers(y.next, x.ids) || JSON.stringify(y.next.spare) !== JSON.stringify(next.spare))) out.push({ list: "plan", key, op: "set", g, day, next });
   }
   for (const k in v) if (k.startsWith(`$${c.me}:`) && !v[k].out && v[k].g && !plan.some(x => "$" + x.key === k) && (first || was.has(k.slice(1)))) out.push({ list: "plan", key: k.slice(1), op: "set", g: 0 });
   c.plan = plan; Store.set("share", c); add(out);
@@ -105,7 +105,7 @@ function putPlan() {
 /* The person ticks a food for a planned meal, or takes the tick off. */
 function tick(key, got) {
   const c = kept(), y = c && now().plan[`$${c.me}:${key}`]; if (!c?.plan) return soon();   // the first look sends it
-  if (live(y)) add([{ list: "plan", key: `${c.me}:${key}`, op: "day", day: covers(got, y.next?.ids || []) ? got.day : "", got: tickOf(got) }]); else putPlan();
+  if (y && (y.out || y.g)) add([{ list: "plan", key: `${c.me}:${key}`, op: "day", day: covers(got, y.next?.ids || []) ? got.day : "", got: tickOf(got) }]); else putPlan();
 }
 
 /* ---- Google ---- */

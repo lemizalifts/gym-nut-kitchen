@@ -6,7 +6,7 @@
 (() => {
 "use strict";
 const CFG = globalThis.KITCHEN, TAB = "Shared kitchen", HEAD = ["Id", "Saved at", "List", "Key", "Food", "Change", "Grams", "Date", "Details"];
-const RANGE = `'${TAB}'!A1:I`, NUMS = ["kcal", "p", "c", "f", "fib", "porG"], TEXTS = ["src", "code", "por"], LISTS = ["home", "shop", "plan"];
+const RANGE = `'${TAB}'!A1:I`, NUMS = ["kcal", "p", "c", "f", "fib", "porG"], TEXTS = ["src", "code", "por"], LISTS = ["home", "shop", "plan"], MOST = 50000;
 const text = (v, n) => [...String(v ?? "")].slice(0, n).join("").replace(/[\ud800-\udfff]/gu, "").trim(), num = v => v === "" || v == null || !isFinite(+v) ? null : +v, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d);
 const nil = () => ({ home: {}, shop: {}, plan: {}, used: {}, since: {} }), live = x => !!x && !x.out && (x.g == null || x.g > 0), bornAt = id => parseInt(String(id).slice(0, 8), 36) || 0;
 
@@ -17,7 +17,7 @@ const toRow = e => [e.id, e.at, e.list, e.key, e.name || "", e.op, e.g ?? "", e.
 /* Each person with the sheet can type anything in it, so a row that is not right is left out. */
 function fromRow(r) {
   const e = { id: text(r[0], 64), at: num(r[1]) || 0, list: r[2], key: text(r[3], 300), name: text(r[4], 200), op: r[5], g: num(r[6]), day: isDay(r[7]) ? r[7] : "" };
-  if (!/^[\w-]+$/.test(e.id) || !LISTS.includes(e.list) || !e.key || !["put", "add", "set", "day", "out", "back", "use", "join", "leave"].includes(e.op) || Math.abs(e.g) > 50000) return null;
+  if (!/^[\w-]+$/.test(e.id) || !LISTS.includes(e.list) || !e.key || !["put", "add", "set", "day", "out", "back", "use", "join", "leave"].includes(e.op) || Math.abs(e.g) > MOST) return null;
   if (e.op === "put" && !e.name) return null;
   if (/^(use|join|leave)$/.test(e.op)) e.log = text(r[8], 64); else if (e.op === "put") { let f = {}; try { f = JSON.parse(r[8]) || {}; } catch (_) { } e.food = plain(f); }
   return e;
@@ -33,6 +33,7 @@ function fold(events, S = nil()) {
     else if (e.op === "join") { if (!S.since[k]?.on.length) S.since[k] = { at: e.at, on: [] }; S.since[k].on.push(e.log); }   // when this person came in, and with which devices
     else if (e.op === "leave") { if (S.since[k]) S.since[k].on = S.since[k].on.filter(d => d !== e.log); }
     else if (e.op === "back") { if (x) delete x.out; }
+    else if (x && e.op === "set" && e.g === 0 && e.list === "plan") { x.g = 0; delete x.out; }
     else if (!x || x.out) continue;
     else if (e.op === "add") { if (x.g != null) x.g += e.g; }
     else if (e.op === "set") x.g = e.g;
@@ -53,16 +54,17 @@ function diff(list, was, now) {
 }
 
 /* ---- this device ----
-   kept: { id: the sheet, me, S: the lists as Google has them, out: changes that wait, plan: what this person's planned meals put on the list }.
+   kept: { id: the sheet, me, S: the lists as Google has them, out: changes that wait, plan: the foods for this person's planned meals at the last look, dev: this device }.
    It is read again for each step, so two open windows do not write over each other. */
 const kept = () => Store.get("share", null), newId = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint32Array(2))].map(n => n.toString(36)).join("");
 let hooks = { changed() {}, plan: () => [], tick() {} }, error = "", busy = null, again = false, timer = 0, seenS = "", view = nil();
 /* The lists with the waiting changes on top. */
 function now() { const c = kept(); if (!c) return nil(); const k = JSON.stringify([c.S, c.out]); if (k !== seenS) { seenS = k; view = fold(c.out, c.S); } return view; }
-const rows = (list, f = () => true) => Object.entries(now()[list]).filter(([k, x]) => (list === "home" ? live(x) : !x.out) && f(k.slice(1))).map(([k, x]) => ({ key: k.slice(1), name: x.name, food: x.food || {}, g: x.g, day: x.day }));
+const rows = (list, f = () => true) => Object.entries(now()[list]).filter(([k, x]) => (list === "shop" ? !x.out : live(x)) && f(k.slice(1))).map(([k, x]) => ({ key: k.slice(1), name: x.name, food: x.food || {}, g: x.g, day: x.day }));
 function add(events) {
   const c = kept(); if (!c || !events.length) return; const at = Date.now();
-  c.out.push(...events.map(e => Object.assign({ id: newId(), at }, e))); Store.set("share", c); soon();
+  // A row that no phone would read is not sent.
+  c.out.push(...events.map(e => Object.assign({ id: newId(), at }, e, e.g > MOST ? { g: MOST } : e.g < -MOST ? { g: -MOST } : {})).filter(e => fromRow(toRow(e)))); Store.set("share", c); soon();
 }
 /* Changes a list and gives the way back. A food that was taken out comes back as it was, with what was used from it. */
 const change = (list, was, next) => { add(diff(list, was, next)); return () => { const v = now()[list]; add(diff(list, next, was).map(e => e.op === "put" && v["$" + e.key]?.out ? { list, key: e.key, op: "back" } : e)); }; };
@@ -75,18 +77,26 @@ function eaten(log, isPlan, dayOf) {
   add(out);
 }
 /* The foods for this person's planned meals are on the shared list too, under the person's own key.
-   Only the device where the person changed something writes amounts and ticks. Another device of the same person gets the plan later, so it follows the sheet. A food that is no longer needed goes off from any device. */
-const own = x => ({ key: `${kept().me}:${x.key}`, name: x.name, food: { id: x.key }, g: x.g, has: !!x.has });
+   A person can have two devices, and each gets the other's plan and ticks late. So a device writes only what changed here since its last look (c.plan) and is not on the sheet yet.
+   An amount of 0 says that nobody needs the food. "out" says that somebody took it off: it comes back only when more is needed. */
+const own = x => ({ key: `${kept().me}:${x.key}`, name: x.name, food: { id: x.key }, g: Math.round(x.g), has: !!x.has });
 function putPlan() {
-  const c = kept(), v = now().plan, was = (c.plan || []).slice(), mine = hooks.plan().map(own), day = hooks.today(), say = xs => xs.map(x => Object.assign({}, x, { day: x.has ? day : "" }));
-  for (const x of mine) { const y = v["$" + x.key]; if (y && !y.out && !was.some(z => z.key === x.key)) { x.has = !!y.day; was.push(Object.assign({}, x, { g: y.g })); } }   // another device of this person put it there
-  const need = new Map(was.map(x => [x.key, x.g])), out = diff("plan", say(was), say(mine)).filter(e => c.dirty || e.op === "out").flatMap(e => {
-    if (!v["$" + e.key]?.out || e.op === "put") return [e]; const x = mine.find(y => y.key === e.key); return e.op === "set" && x && x.g > need.get(e.key) ? diff("plan", [], say([x])) : []; });   // the other person removed it: it comes back only when more is needed
-  c.plan = mine; c.dirty = false; Store.set("share", c); add(out);
+  const c = kept(), v = now().plan, was = new Map((c.plan || []).map(x => [x.key, x])), mine = hooks.plan().map(own), out = [];
+  for (const x of mine) {
+    const y = v["$" + x.key], p = was.get(x.key), at = { list: "plan", key: x.key }, day = { ...at, op: "day", day: x.has ? hooks.today() : "" }, tick = x.has !== !!y?.day; was.delete(x.key);
+    if (!y || (y.out ? x.g > (p || y).g && x.g !== y.g : !y.g)) out.push({ ...at, op: "put", name: x.name, food: plain(x.food), g: x.g, day: day.day });
+    else if (y.out) continue;
+    else if (p && x.g !== p.g) { if (x.g !== y.g) out.push({ ...at, op: "set", g: x.g }, ...(tick ? [day] : [])); }
+    else if (tick && x.has !== !!p?.has) out.push(day);
+  }
+  for (const key of was.keys()) if (v["$" + key]?.g) out.push({ list: "plan", key, op: "set", g: 0 });
+  c.plan = mine; Store.set("share", c); add(out);
 }
+/* The ticks of the other people and devices. A tick that went off with another amount is a need that grew: this device sees that when it gets the plan. */
 function takeTicks() {
-  const c = kept(), v = now().plan; let on = 0; for (const p of c.plan || []) { const x = v["$" + p.key]; if (!x || x.out) continue; const has = !!x.day, here = hooks.plan().find(y => own(y).key === p.key); if (here && !!here.has !== has) { on++; hooks.tick(here.key, has); } p.has = has; }
-  Store.set("share", c); return on;
+  const v = now().plan; let on = 0;
+  for (const x of hooks.plan()) { const o = own(x), y = v["$" + o.key]; if (y && !y.out && y.g && !!y.day !== o.has && (y.day || y.g === o.g)) { on++; hooks.tick(x.key, !!y.day); } }
+  if (on) { const c = kept(); c.plan = hooks.plan().map(own); Store.set("share", c); } return on;
 }
 
 /* ---- Google ---- */
@@ -114,7 +124,7 @@ function sync() {
 /* Starts to use a shared sheet. What this phone has and the sheet does not have goes in. A food that both have keeps the amount in the sheet. */
 async function join(id, mine) {
   const S = fold(await read(id)), main = Store.get("sheet") || newId(), me = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kitchen " + main)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
-  Store.set("share", { id, me, S, out: [], plan: null, dirty: true, dev: newId() }); error = "";
+  Store.set("share", { id, me, S, out: [], plan: null, dev: newId() }); error = "";
   for (const list of ["home", "shop"]) add(diff(list, [], mine[list].filter(x => { const y = S[list]["$" + x.key]; return !(list === "home" ? live(y) : y && !y.out); })));
   add([{ list: "plan", key: me, op: "join", log: kept().dev }]); hooks.changed(); return sync();
 }
@@ -132,7 +142,7 @@ const mine = async () => ((await Store.call("GET", `${FILES}?orderBy=modifiedTim
 /* Stops on this device and gives the lists back, so that they stay here. With the person's last device, the foods for their own meals leave the shared list. */
 async function leave() {
   if (busy) await busy; if (!/noaccess|heads/.test(error)) {
-    const c = kept(), last = !now().since["$" + c.me]?.on.some(d => d !== c.dev); add([...(last ? diff("plan", rows("plan", k => k.startsWith(c.me + ":")), []) : []), { list: "plan", key: c.me, op: "leave", log: c.dev }]); clearTimeout(timer); timer = 0;
+    const c = kept(), last = !now().since["$" + c.me]?.on.some(d => d !== c.dev); add([...(last ? rows("plan", k => k.startsWith(c.me + ":")).map(x => ({ list: "plan", key: x.key, op: "set", g: 0 })) : []), { list: "plan", key: c.me, op: "leave", log: c.dev }]); clearTimeout(timer); timer = 0;
     try { await write(c.id, kept().out); } catch (e) { const d = kept(); d.out = c.out; Store.set("share", d); if (!/noaccess|http/.test(e?.code)) throw e; }   // no access any more: this device still can stop
   }
    const x = { home: rows("home"), shop: rows("shop") }; Store.set("share", null); clearTimeout(timer); timer = 0; error = ""; return x; }
@@ -149,5 +159,5 @@ async function pick() {
   }).build().setVisible(true));
 }
 globalThis.Share = { fold, diff, fromRow, toRow, HEAD, rows, change, eaten, sync, join, create, people, invite, remove, leave, mine, pick,
-  get on() { return !!kept(); }, get id() { return kept()?.id || ""; }, get me() { return kept()?.me || ""; }, get error() { return error; }, dirty() { const c = kept(); if (c) { c.dirty = true; Store.set("share", c); soon(); } }, get waiting() { return kept()?.out.length || 0; }, get working() { return !!busy || !!timer; }, set hooks(h) { hooks = h; } };
+  get on() { return !!kept(); }, get id() { return kept()?.id || ""; }, get me() { return kept()?.me || ""; }, get error() { return error; }, soon, get waiting() { return kept()?.out.length || 0; }, get working() { return !!busy || !!timer; }, set hooks(h) { hooks = h; } };
 })();

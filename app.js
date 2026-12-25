@@ -590,7 +590,7 @@ function fan(on) {
 const aimToday = () => { newDay(); if (route !== "today" && route !== "food") day = today(); if (route !== "food") meal = mealNow(); };
 function render(keepFocus) {
   if (!allowed()) return welcome();
-  const had = keepFocus && nameOf(document.activeElement);
+  const box = document.activeElement, had = keepFocus && nameOf(box), caret = had && box.type === "text" ? [box.selectionStart, box.selectionEnd] : null;
   $("app").classList.remove("solo"); $("tabs").hidden = false; $("top").hidden = false;
   document.title = (sub ? ME[sub][0] : TITLES[route]) + " · " + CFG.name;
   if (route === "me" && sub && !mePages()[sub]?.[1]) return location.replace("#me");
@@ -603,7 +603,7 @@ function render(keepFocus) {
   if (route === "shop") shopPage();
   if (route === "today") { const tot = $("view").querySelector(".tot"); if (tot) Fx.totals(tot, day); Fx.water($("view").querySelector(".numb"), day); }
   banner();
-  if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else focusOn(had);
+  if (!keepFocus) { scrollTo(0, 0); $("view").focus({ preventScroll: true }); } else { focusOn(had); if (caret && document.activeElement !== box && document.activeElement.type === "text") document.activeElement.setSelectionRange(...caret); }
 }
 /* Every notice is a row { t, s, act }: title, small text, what a tap does. bad = food may be lost. */
 function notices() {
@@ -1378,7 +1378,7 @@ const ownThings = xs => [...new Map(xs.map(x => [x.name.trim().toLowerCase(), x]
 function saveBag(bag) {
   const was = Store.get("shop", {}); if (!Share.on) { Store.set("shop", bag); return () => Store.set("shop", was); }
   const got = Object.assign({}, was.got), same = (a, b) => JSON.stringify(a) === JSON.stringify(b); let mine = false; for (const k of new Set([...Object.keys(bag.got), ...Object.keys(bag.had)])) if (!same(bag.got[k], bag.had[k])) { mine = true; if (bag.got[k]) got[k] = bag.got[k]; else delete got[k]; }
-  if (mine) { Store.set("shop", Object.assign({}, was, { got })); Share.dirty(); } const back = Share.change("shop", bag.was, ownThings(bag.own)); return () => { if (mine) { Store.set("shop", was); Share.dirty(); } back(); };
+  if (mine) { Store.set("shop", Object.assign({}, was, { got })); Share.soon(); } const back = Share.change("shop", bag.was, ownThings(bag.own)); return () => { if (mine) { Store.set("shop", was); Share.soon(); } back(); };
 }
 function readBag() {
   // with a shared list, "was" is the list as this page knows it: what came in later is not deleted by a save
@@ -1611,7 +1611,7 @@ addEventListener("hashchange", () => { if (LISTS.includes(route)) Share.sync(); 
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); Share.sync(); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
 const LISTS = ["meals", "shop"], redraw = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
-Store.onChange = () => { if (Share.on) { if (Store.queue().some(x => x.kind === "meals" || x.kind === "log")) Share.dirty(); Share.eaten(Store.any("log"), isPlan, iso); } redraw(); };
+Store.onChange = () => { if (Share.on) { if (Store.queue().some(x => x.kind === "meals" || x.kind === "log")) Share.soon(); Share.eaten(Store.any("log"), isPlan, iso); } redraw(); };
 Share.hooks = { changed: redraw, today, plan: () => Food.toBuy(week(), recipeOf, readBag().got), tick(key, on) { const s = Store.get("shop", {}), got = Object.assign({}, s.got); if (on) got[key] = Food.tickOff(week(), recipeOf, got[key], today()); else delete got[key]; Store.set("shop", Object.assign({}, s, { got })); } };
 // While a list is on the screen, the other person's changes come in by themselves.
 setInterval(() => { if (Share.on && !document.hidden && LISTS.includes(route)) Share.sync(); }, 20000);

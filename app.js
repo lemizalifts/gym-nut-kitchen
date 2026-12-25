@@ -88,6 +88,7 @@ Store.hooks = { today, have: haveOf,
     const gym = Object.assign(Link.fromGym(s, Plan.heightIn), fatIn(s.fatPct) ? { fatPct: fatIn(s.fatPct) } : {}), seen = Store.get("gymsaw", null), kcal = Store.get("gymkcal", null), p = plan(), out = [];
     const log = Link.cardio(cardio, dayOf, addDays(today(), -27), today()); Store.set("gymlog", log); Store.set("gymrests", Link.rests(s, addDays));
     Store.set("gymans", Object.assign({}, gym, typeof s.name === "string" && s.name.trim() ? { name: s.name.trim().slice(0, 16) } : {})); const saw = Object.assign({}, gym, { kcal });
+    if (age() == null) return { rows: [] };   // no birth date on this device yet: the first questions are open, and plan() is empty. Nothing counts as seen
     if (!p && !(s.kitchenPlan && Store.find("plans", "plan")?.gone)) return { rows: [], saw: gym };
     // one number for both apps lives in "kitchenPlan". A training app that reads it answers with "kitchenLink". Only then the other answers go there: a new goal alone would move its calories.
     const both = !!s.kitchenLink, key = s.kitchenPlan && s.kitchenPlan.kcal >= 1000 && s.kitchenPlan.kcal <= 8000 ? s.kitchenPlan.kcal : null, row = (k, v) => { if (JSON.stringify(s[k]) === JSON.stringify(v)) return; out.push({ row: at[k]?.row ?? null, cells: [k, JSON.stringify(v), String(Math.max(Date.now(), (at[k]?.t || 0) + 1))] }); };
@@ -527,7 +528,7 @@ async function give(name, type, text) {
   const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(file), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 const foodCsv = () => "\ufeff" + [["Date", "Meal", "Food", "Grams", ...numbers() ? ["Calories kcal", "Protein g", "Carbs g", "Fat g", "Fibre g"] : [], "Source"], ...Store.list("log").filter(x => x.meal !== PART).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : a.at - b.at).map(x => [x.day, x.meal, x.name, x.g, ...numbers() ? [x.kcal, x.p, x.c, x.f, x.fib] : [], x.src])].map(r => r.map(cell).join(",")).join("\r\n");
-const allJson = () => JSON.stringify(Object.fromEntries([["app", CFG.name + " " + CFG.version], ...["log", "foods", "meals", "weights", "plans", "prices"].map(k => [k, Store.list(k)]), ["photos", Object.fromEntries(Store.photos)]]), null, 1);
+const allJson = () => JSON.stringify(Object.fromEntries([["app", CFG.name + " " + CFG.version], ...["log", "foods", "meals", "weights", "plans", "prices"].map(k => [k, Store.list(k)]), ["birthDate", Store.get("dob")], ["answers", answers()], ["photos", Object.fromEntries(Store.photos)]]), null, 1);
 const saveout = () => open(`${head("Export")}<p>These are copies. Your meals stay where they are.</p><button class="btn full" type="button" data-act="csv" style="margin-top:14px">Food log, for a spreadsheet</button><button class="btn alt full" type="button" data-act="json" style="margin-top:12px">Everything, in one file</button>`);
 function erase() {
   const id = Store.get("sheet"), out = id && !Store.token();
@@ -564,19 +565,22 @@ const ASK = {
   calm: () => reduceMotion(), dark: () => document.documentElement.dataset.theme === "dark", look(v) { Store.set("look.theme", v); dress(); },
   safari: navigator.standalone === false,   // an iPhone or iPad, not opened from the Home Screen
   async country() { const land = await landNow(); try { return new Intl.DisplayNames(["en-GB"], { type: "region" }).of(land.toUpperCase()); } catch (_) { return land.toUpperCase(); } },
+  /* a plan from before, on this device or from the sheet */
+  kitchen() { const p = Store.find("plans", "plan"); return !!p && Plan.ok(p) && !p.gone; },
   /* what the Training app knows: with the link, all its answers; without it, only what it keeps in this browser */
   known() {
-    const out = { dob: gymDob(), wu: unit() }; if (!Store.linked) return out; const { days, ...a } = Store.get("gymans", {}), p = Store.find("plans", "plan");
-    return Object.assign(out, a, { lift: days, kg: kgToday(), log: Store.get("gymlog", null), gymKcal: Store.get("gymkcal", 0), kitchen: Plan.ok(p) && !p.gone });
+    const out = { dob: gymDob(), wu: unit() }; if (!Store.linked) return out; const { days, ...a } = Store.get("gymans", {});
+    return Object.assign(out, a, { lift: days, kg: kgToday(), log: Store.get("gymlog", null), gymKcal: Store.get("gymkcal", 0) });
   },
   cancel() { editing = false; render(); focusOn("[data-act=eating]"); },
   done(s, only) {
     if (only) { Store.set("answers", Object.assign(answers(), { diet: s.diet, leave: s.leave })); ASK.cancel(); return toast("Saved."); }
     Store.set("dob", s.dob); Store.set("guardian", s.teen); Store.set("onboard", null);
+    if (s.diet) Store.set("answers", { name: s.name.trim(), jobs: s.jobs.filter(x => !s.teen || !["goal", "vit"].includes(x)), diet: s.diet, leave: s.leave, where: s.where });
     if (!s.back) {
-      Store.set("numbers", s.teen ? null : s.numbers !== "none"); Store.set("answers", { name: s.name.trim(), jobs: s.jobs.filter(x => !s.teen || !["goal", "vit"].includes(x)), diet: s.diet, leave: s.leave, where: s.where });
+      Store.set("numbers", s.teen ? null : s.numbers !== "none");
       if (s.kgNow) { if (s.wu !== unit()) Store.set("unit", s.wu); if (s.kgNow !== kgToday()) saveWeight(today(), Math.round(s.kg * 100) / 100); }
-      if (s.plan) { const { log, fatPct, ...p } = s.plan, m = Object.assign({}, log && { log }, fatPct && { fatPct }, s.own && { own: 1 }), row = { day: today(), gone: false }; if (s.own) Store.set("ownplan", { old: 1 }); Store.put("plans", [{ id: "plan", ...row, ...p }, ...Object.keys(m).length ? [{ id: "more", ...row, goal: JSON.stringify(m) }] : []]); }
+      if (s.plan) { const { log, fatPct, ...p } = s.plan, m = Object.assign({}, log && { log }, fatPct && { fatPct }, s.own && { own: 1 }), row = { day: today(), gone: false }; if (s.own) Store.set("ownplan", { old: 1 }); Store.put("plans", [{ id: "plan", ...row, ...p }, ...Object.keys(m).length || Store.find("plans", "more") ? [{ id: "more", ...row, goal: JSON.stringify(m) }] : []]); }
       if (s.brands === "now") { Store.set("nobrands", null); ukTried = 0; loadBrands(); keepWorld(true); } else Store.set("nobrands", CFG.brands);
     }
     keepSafe(); go(); Store.sync(true).then(ok => { if (ok) ownPlan(); });

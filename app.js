@@ -1612,9 +1612,10 @@ addEventListener("hashchange", () => { if (LISTS.includes(route)) Share.sync(); 
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); Store.sync(true); Share.sync(); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
 const LISTS = ["meals", "shop"], redraw = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
-Store.onChange = () => { if (Share.on && shown("adult")) { if (Store.queue().some(x => x.kind === "meals" || x.kind === "log")) Share.soon(); Share.eaten(Store.any("log"), isPlan, iso); } redraw(); };
+const eatShared = () => Share.eaten(Store.any("log"), isPlan, iso);
+Store.onChange = () => { if (Share.on && shown("adult")) { if (Store.queue().some(x => x.kind === "meals" || x.kind === "log")) Share.soon(); eatShared(); } redraw(); };
 const takeGot = ticks => { const s = Store.get("shop", {}); Store.set("shop", Object.assign({}, s, { got: Object.assign({}, s.got, ticks) })); };
-Share.hooks = { changed: redraw, today, got: () => Store.get("shop", {}).got || {}, take: takeGot,
+Share.hooks = { changed: redraw, today, got: () => Store.get("shop", {}).got || {}, take: takeGot, log: eatShared,
   plan() { const xs = week(), { got } = readBag(); return Food.toBuy(xs, recipeOf, got).map(x => { const own = xs.filter(p => Food.shopping([p], recipeOf).some(y => y.key === x.key)); return Object.assign({}, x, { ids: own.map(p => p.id), next: Food.tickOff(own, recipeOf, got[x.key], today()) }); }); } };
 // While a list is on the screen, the other person's changes come in by themselves.
 setInterval(() => { if (Share.on && !document.hidden && LISTS.includes(route)) Share.sync(); }, 20000);

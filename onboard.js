@@ -181,7 +181,7 @@ async function useSheet(id) {
   put(true); if (ok && at !== "phone") { M.page(); $("h2", bd)?.focus({ preventScroll: true }); }
 }
 /* "No, only the Kitchen" after a yes: the link goes off, and its numbers no longer count */
-function unlink() { S.gym = "no"; if (S.linked || Store.linked || Store.get("link")) Store.link(false); S.linked = false; S.have = []; S.log = null; S.gymKcal = 0; S.fatPct = null; }
+function unlink() { S.gym = "no"; Store.link(false); S.linked = false; S.have = []; S.log = null; S.gymKcal = 0; S.fatPct = null; }
 /* the answers of the Training app */
 function take(k) {
   S.linked = true; S.have = Object.keys(k).filter(x => k[x] != null && k[x] !== ""); for (const x of S.have) if (x !== "dob") S[x] = k[x];
@@ -200,7 +200,7 @@ function click(e) {
     if (d.g === "gym" && v === "no") unlink();
     if (cur === "gym") moving = setTimeout(() => step(1, from), 430); return; }
   if (d.go) return step(1, from); if (d.back) return step(-1); if (d.end) return finish();
-  if (d.used) { S.back = true; return show("age", 1); } if (d.sign) { S.asked = cur === "phone"; return Store.token() ? findSheet() : sign(); }
+  if (d.used) { if (S.gym === "no") Store.set("link", null); S.gym = ""; S.back = true; return show("age", 1); } if (d.sign) { S.asked = cur === "phone"; return Store.token() ? findSheet() : sign(); }
   if (d.nogym || d.fresh) { S.back = false; if (d.nogym) unlink(); return show(d.nogym ? "kitchen" : app.safari ? "home" : "gym", 1); } if (d.sheet) return useSheet(d.sheet); if (d.new) return useSheet("");
   const w = +(b.closest("[data-w]")?.dataset.w ?? 0);
   if (d.unit) { S[w ? "wu" : "hu"] = d.unit; return again(`[data-w="${w}"] .un`); }

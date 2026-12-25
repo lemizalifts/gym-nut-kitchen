@@ -14,11 +14,24 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 | `plan.js` | Maths of the calorie plan and the check-in. It must give the same first guess as `nutriPlan()` in gym-log |
 | `app.js` | Screens: Today, Food, Meals, Me |
 | `foods.json` | 8,826 generic foods per 100 g (UK government tables first, then USDA), made by `tools/make-foods.py` |
+| `tools/live-check.js` | Checks the live app after each release |
 | `sw.js` | Offline use. Run `node tools/stamp.js` after a change to an app file. |
 
 ## Run the tests
 
 `node tests/run.js` and `node tests/pics.js` run every test. `node tests/run.js roundTrip` runs one group. The tests need Playwright and use a fake Google Sheet. A new setting, or a new window, needs a line in `tests/gates.js`: the group `gates` fails without it.
+
+## Undo a release
+
+GitHub publishes each push to `main` in about 50 seconds. Then the workflow "Live check" compares the live files with `main` and opens the app. If it is red, or a release does harm, take the change back with a pull request:
+
+1. Read the change first. Stop, and repair forward, if it raised the number in `indexedDB.open` (the older code then cannot open the person's data) or changed what the app writes to the sheet or the device. An undo never removes rows that people already saved.
+2. On a new branch from `main`: `git revert <the commit on main>`. If other releases came after it, `config.js` and `sw.js` clash. For these two: `git checkout --ours config.js sw.js`.
+3. In `config.js`, set `version` to the next new number, never back to an old one, and keep the notes of the other versions. Add a note that says what was taken back.
+4. `node tools/stamp.js`, then `git add -A` and `git revert --continue` (`git commit` if nothing clashed).
+5. `node tests/run.js`, push, open the pull request. Merge when `test` is green, then wait for a green "Live check".
+
+A phone that has the app gets the undo like any new version: it downloads when the app opens and shows the next time.
 
 ## The sheet
 

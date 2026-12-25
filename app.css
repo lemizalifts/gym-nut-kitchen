@@ -242,3 +242,65 @@ button,.btn{transition:transform .16s var(--ease),background-color .2s,color .2s
 .way{position:relative;display:flex;align-items:center;gap:8px;margin:8px -16px 0;padding:0 16px;overflow-x:auto;scrollbar-width:none}.way b{flex:none;min-width:44px;font-size:14px;font-weight:600}.way button{flex:none;min-width:44px;height:44px;padding:0 12px;border:var(--line);border-radius:999px;background:var(--card);font-size:15px;font-weight:600}.way [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .qr{display:block;width:min(100%,340px);margin:0 auto 12px;border:var(--line);border-radius:12px;background:#fff}.qr path{fill:#000}
 .ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0}.ft .pgr{grid-column:1/-1;margin:0}
+
+/* Compact look. Phone and tablet only: a computer keeps its sizes (Kyle, 25 Dec). */
+@media (max-width:999px){
+:root{--line:1px solid var(--ink)}
+body{font-size:14px;line-height:1.4}
+h2{font-size:15px}h1{font-size:20px}.mut{font-size:12.5px;line-height:1.4}
+/* top bar: same shape, same green line */
+.top{padding:calc(8px + env(safe-area-inset-top)) 14px 10px 16px;box-shadow:0 4px 0 var(--main);margin-bottom:4px}
+.l1 h1{font-size:21px}.meup+.ttl h1{font-size:16px}.ttl p{font-size:12.5px;line-height:1.3}.dt{font-size:14px}.r2{margin-top:7px}.r2 .sq{box-shadow:2px 2px 0 var(--sh)}
+main{padding:14px 16px calc(var(--tabh) + env(safe-area-inset-bottom) + 34px)}
+/* boxes: less inside, 16 px kept between sections */
+.card{padding:10px 12px;box-shadow:2px 2px 0 var(--sh)}.card>h2+*{margin-top:4px}.gp,.ti{box-shadow:2px 2px 0 var(--sh)}
+.btn{min-height:44px;padding:4px 14px;font-size:17px;box-shadow:2px 2px 0 var(--sh)}.btn+.btn.full{margin-top:10px}.btn .ic{margin-right:7px}
+.in{height:44px;margin-top:3px}label{font-size:13px}.tick{font-size:14px;gap:8px}.tick input{width:20px;height:20px}
+.grid{gap:8px 10px;margin-top:8px}.row{gap:8px;margin-top:10px}.note{padding:7px 10px;margin-top:8px;font-size:13px}.err{font-size:13px;margin-top:4px}
+.big{font-size:30px;margin-top:4px}.big small{font-size:13px}
+.tiles{gap:6px;margin-top:8px}.tiles div{padding:5px 4px}.tiles b{font-size:18px}
+.tiles.three div{display:flex;justify-content:center;align-items:baseline;gap:5px;flex-wrap:wrap;padding:6px 2px}
+.chips{gap:8px;margin:8px 0}.chips button{min-width:44px;font-size:13.5px;padding:0 12px}.chips.four button{min-height:44px;padding:3px 2px;font-size:12.5px;line-height:1.15;gap:1px;border-radius:12px}.chips.four .ic{width:17px;height:17px}
+.mh .k,.item .k{font-size:16px}.list{margin-top:4px}
+.item{min-height:44px;padding:4px 0;line-height:1.3}.item span span{font-size:12px}span.item{min-height:32px;padding:3px 0}
+.link{font-size:13.5px}.steps{font-size:13.5px;line-height:1.45;margin-top:2px}
+.sg{margin-bottom:12px}.sg button{font-size:16px}
+/* Today */
+.r:not(.fr,.mh4,.h){padding:4px 12px 4px 10px}.r>span,.fr .item span{font-size:13.5px;line-height:1.25}.r small{font-size:12px;line-height:1.3}.r b,.fr .item b{font-size:16px}.r.h,.r u{font-size:12px}.r.h{padding-bottom:3px}
+.f4{min-height:44px}.nd{margin-bottom:12px}.nd:has(+.nd)::after{height:12px;bottom:-12px;width:1px}.nd.on .bx{box-shadow:3px 3px 0 var(--sc)}
+.r.mh4{padding:0 12px 0 4px;min-height:44px}:root[data-stack] .r.mh4{padding-block:5px}.mh4 h2{font-size:13.5px}.mh4 .sq{position:relative;width:36px;height:36px;font-size:20px;margin-left:1px}.mh4 .sq::after{content:"";position:absolute;inset:-5px}
+.plan,.nd .plan{margin:6px 8px;padding:4px 8px;border-width:1px}.again{padding:6px 10px}.again>span{font-size:13px}.again small{font-size:12px}
+.notes{padding-block:6px}
+.gr{gap:12px;margin-bottom:16px}.ti{min-height:0}.hd{padding:2px 10px;font-size:15px}.tn{padding:5px 10px 6px;font-size:14px}.tn small{margin-top:1px;line-height:1.3}.ti>small{padding-bottom:6px}
+.wide .pgr{margin:0 10px 8px}.pgr{height:8px;border-width:1px}.mb{margin-bottom:8px}.mb span{height:24px}
+.card[aria-label=Water]{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:12px}.card[aria-label=Water] .mh{grid-column:1/-1}.numb{width:172px;margin:2px 0 0}.card[aria-label=Water]>.mut{text-align:right;margin:0}
+.cols.day>.tot{padding:3px 6px 15px;border-width:1px 0 0}.tot .r{padding-block:1px}.tot .r b{font-size:18px}.pgr.mix{height:9px;margin-block:4px}
+/* Food */
+.cap{font-size:14px;margin:2px 0 6px}.vh{margin-bottom:6px}.foods.find #usual{margin-top:14px}#usual:not(:empty){margin-bottom:14px}.chp button{font-size:13px}
+.fr .item{min-height:46px;padding:4px 0 4px 10px}.foodl .r.h{padding:4px 6px 3px 10px}
+.fr .sq{position:relative;width:36px;height:36px;font-size:19px;justify-self:center}.fr .sq::after{content:"";position:absolute;inset:-5px}
+.fp{box-shadow:2px 2px 0 var(--sc)}.fp .ph{height:100px;padding:8px}.fp .ph b{-webkit-line-clamp:2}.fp .item{gap:4px;font-size:14px;padding-bottom:6px}.fp .item small{line-height:1.25}.fp .nn b{font-size:16px}
+/* Shop: field and its two buttons on one line */
+.cr{font-size:12px;padding:7px 10px}.bag{font-size:13.5px}.bag+p{margin-top:3px}.gp .hd{font-size:13px;padding:3px 10px}.gp .hd small{font-size:12px}.tk .tick{padding:0 10px}.tk b{font-size:16px}
+#shopF{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:end}#shopF>.mut{grid-column:1/-1;grid-row:2;margin:0!important}#shopF .row{margin:0}#shopF .row .btn{flex:none;padding-inline:14px}
+/* Meals */
+.pots .mh{margin-bottom:4px}.pot1{padding:4px 0;gap:10px;grid-template-columns:minmax(0,1fr) auto 80px}.pn small{font-size:12px;line-height:1.3}.pot1>b{font-size:24px}.pots>.mut{font-size:12px;padding-top:6px}.pn{line-height:1.25}
+.new{min-height:60px;flex-direction:row;gap:10px;text-align:left}.new .ic{width:24px;height:24px}
+.ti:has(>.sq[data-act=unplan]) .tn{padding-bottom:0}.ti:has(>.sq[data-act=unplan]) .tn small{min-height:40px;padding-right:40px}.ti>.sq[data-act=unplan]{position:absolute;right:4px;bottom:4px;margin:0;width:36px;height:36px}.ti>.sq[data-act=unplan]::after{content:"";position:absolute;inset:-5px}
+/* Progress */
+.br{height:120px;margin-top:8px}.br button{height:100px}.kn{margin-top:6px}.wc{margin-top:4px}.ov{gap:8px;margin:8px 0}
+/* Me */
+.memenu{gap:14px}.megh{font-size:12px;margin-bottom:5px}.megrp{border-radius:10px}.merow{min-height:44px;padding:4px 12px}.merow b{font-size:14.5px}.merow span{font-size:12.5px}.merow i{font-size:18px}
+.f{padding:6px 0}.pkh{font-size:14px;margin-top:10px}.f .btn{min-width:92px}
+/* windows */
+dialog{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}.dh{margin-bottom:6px;align-items:center}.dh h2{font-size:16px;padding-top:0}
+.fbkinds button{min-height:44px;padding:5px 10px;border-width:1px;line-height:1.15}.fbkinds{margin:4px 0 8px}
+.step{margin-top:4px}.step .in{font-size:22px}.step .sq{width:44px;height:44px}.hand{padding:4px 0}.hand span{font-size:12px}.hand output{font-size:20px}
+.rule{height:50px;margin:8px 0 2px}.way{margin-top:4px}.way button,.ask button{font-size:13.5px}.ask{margin-bottom:6px}
+.goals label{min-height:0;padding:6px 10px;font-size:14px}.goals small{font-size:12px;margin-top:1px;line-height:1.3}.sw1{font-size:15px;padding:4px 10px;box-shadow:none}
+.bk{margin:6px 0 3px}.sw5 button{min-height:54px;padding:4px 12px;border-width:1px}.sw5 [aria-pressed=true]{box-shadow:3px 3px 0 var(--sc)}.sw5 b{font-size:14px}.sw5 small{font-size:12px}
+#dlg .list>li:has(.ing,.sw1){padding:3px 0}dialog h2[style]{margin-top:12px!important}
+}
+@media (min-width:720px) and (max-width:999px){.cols.day>.tot{border-width:1px 1px 0}}
+@media (max-width:360px){.new{gap:4px}.l1 h1{font-size:18px}.meup+.ttl h1{font-size:15px}.dt{font-size:13px}.mh4 h2,.mh4 h2:has(.ic){font-size:12px}.r b,.fr .item b{font-size:15px}.chips.four button{font-size:12px}}
+

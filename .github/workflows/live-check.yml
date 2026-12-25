@@ -2,12 +2,12 @@ name: Live check
 # GitHub publishes each push to main by itself. This waits for that and checks the live app. Red = the live app is not right: see "Undo a release" in README.md.
 on:
   push:
-    branches: [main]
+    branches: [claude/project-thread-3tubiq]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  live:
+  right-version:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -20,4 +20,20 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node tools/live-check.js
         env:
-          BEFORE: ${{ github.event.before }}
+          MAIN: origin/main
+  wrong-version:
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node tools/live-check.js
+        env:
+          LIMIT: 60
+          MAIN: ${{ github.sha }}

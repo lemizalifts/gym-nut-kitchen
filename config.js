@@ -3,7 +3,7 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.28.2",
+  version: "9.9.9",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].

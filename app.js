@@ -74,7 +74,7 @@ const dayTotals = d => { const h = haveOf(d), rec = linkDay(d), mine = h.food ||
   const { total: t, from } = Link.dayTotal(h, rec); return { t: from.size || h.food ? Object.assign(t, { part: mine.part.filter(k => !from.has(k)) }) : null, from, mine: h.food }; };
 Store.hooks = { today, have: haveOf,
   /* The sheet is read. A plan from the first questions that waited for it (at = 1) now counts from its real day, unless the sheet has a plan from before. */
-  read() { const n = Store.get("newplan", null), p = Store.find("plans", "plan"); if (!n) return; Store.set("newplan", null); if (!p || p.at === 1 || (p.gone && p.at < n.t)) Store.put("plans", n.rows); },
+  read() { const n = Store.get("newplan", null), p = Store.find("plans", "plan"); if (!n) return; Store.set("newplan", null); if (!p || p.at === 1 || (p.gone && p.at < n.t)) { const m = Store.find("plans", "more"), r = n.rows.find(x => x.id === "more") || (m && { ...n.rows[0], id: "more", goal: "{}" }); Store.put("plans", [n.rows[0], ...r && !(m?.at > n.t) ? [{ id: "more", day: r.day, gone: false, goal: r.goal }] : []]); } },
   adopt(list) {
     const kgs = [], cups = [];
     for (const { day: d, k, v } of list) {

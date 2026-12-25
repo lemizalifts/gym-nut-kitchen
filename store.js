@@ -289,7 +289,7 @@ function sync(read) {
     try {
       await openTabs();
       await send();   // first: a slow read must not hold back a save
-      if (read && !(linked() && gymTabs && hooks)) { await load(); hooks?.read(); }
+      if (read && (!(linked() && gymTabs && hooks) || get("newplan"))) { await load(); hooks?.read(); }
       if (read) { clearTimeout(linkT); linkT = 0; }
       if (read && linked() && gymTabs) await link();
       else if (read) readGym();   // not waited for: it must not hold back a save

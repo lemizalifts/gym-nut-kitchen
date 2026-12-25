@@ -1377,8 +1377,9 @@ const week = () => plans().filter(x => x.day >= today() && x.day <= addDays(toda
 const ownThings = xs => [...new Map(xs.map(x => [x.name.trim().toLowerCase(), x])).values()].map(x => ({ key: x.name.trim().toLowerCase(), name: x.name, food: { id: x.food || "" }, g: x.g ?? null, day: x.day }));
 function saveBag(bag) {
   const was = Store.get("shop", {}); if (!Share.on) { Store.set("shop", bag); return () => Store.set("shop", was); }
-  const got = Object.assign({}, was.got), same = (a, b) => JSON.stringify(a) === JSON.stringify(b); let mine = false; for (const k of new Set([...Object.keys(bag.got), ...Object.keys(bag.had)])) if (!same(bag.got[k], bag.had[k])) { mine = true; if (bag.got[k]) got[k] = bag.got[k]; else delete got[k]; }
-  if (mine) { Store.set("shop", Object.assign({}, was, { got })); Share.soon(); } const back = Share.change("shop", bag.was, ownThings(bag.own)); return () => { if (mine) { Store.set("shop", was); Share.soon(); } back(); };
+  const got = Object.assign({}, was.got), same = (a, b) => JSON.stringify(a) === JSON.stringify(b); const mine = []; for (const k of new Set([...Object.keys(bag.got), ...Object.keys(bag.had)])) if (!same(bag.got[k], bag.had[k])) { mine.push(k); if (bag.got[k]) got[k] = bag.got[k]; else delete got[k]; }
+  const put = to => { takeGot(Object.fromEntries(mine.map(k => [k, to[k]]))); for (const k of mine) Share.tick(k, to[k]); };
+  put(got); const back = Share.change("shop", bag.was, ownThings(bag.own)); return () => { put(was.got || {}); back(); };
 }
 function readBag() {
   // with a shared list, "was" is the list as this page knows it: what came in later is not deleted by a save
@@ -1612,7 +1613,9 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) { Sto
 // A screen that is being typed in is not drawn again.
 const LISTS = ["meals", "shop"], redraw = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };
 Store.onChange = () => { if (Share.on) { if (Store.queue().some(x => x.kind === "meals" || x.kind === "log")) Share.soon(); Share.eaten(Store.any("log"), isPlan, iso); } redraw(); };
-Share.hooks = { changed: redraw, today, plan: () => Food.toBuy(week(), recipeOf, readBag().got), tick(key, on) { const s = Store.get("shop", {}), got = Object.assign({}, s.got); if (on) got[key] = Food.tickOff(week(), recipeOf, got[key], today()); else delete got[key]; Store.set("shop", Object.assign({}, s, { got })); } };
+const takeGot = ticks => { const s = Store.get("shop", {}); Store.set("shop", Object.assign({}, s, { got: Object.assign({}, s.got, ticks) })); };
+Share.hooks = { changed: redraw, today, got: () => Store.get("shop", {}).got || {}, take: takeGot,
+  plan() { const xs = week(), { got } = readBag(); return Food.toBuy(xs, recipeOf, got).map(x => { const own = xs.filter(p => Food.shopping([p], recipeOf).some(y => y.key === x.key)); return Object.assign({}, x, { ids: own.map(p => p.id), next: Food.tickOff(own, recipeOf, got[x.key], today()) }); }); } };
 // While a list is on the screen, the other person's changes come in by themselves.
 setInterval(() => { if (Share.on && !document.hidden && LISTS.includes(route)) Share.sync(); }, 20000);
 addEventListener("online", () => Share.sync());

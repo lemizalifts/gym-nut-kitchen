@@ -87,6 +87,17 @@ globalThis.Fx = (() => {
     host.addEventListener("pointerup", () => end(true)); host.addEventListener("pointercancel", () => end(false));
   };
 
+  /* A row that slides to the left. A short slide shows the button behind it, a long slide does the work of that button. */
+  Fx.slide = (host, sel, done) => {
+    const W = 84; let row = null, was = 0, x0 = 0, y0 = 0, dx = 0, on = false, stop = 0; const shut = keep => { for (const e of host.querySelectorAll(sel)) if (e !== keep && e.dataset.out) back(e); }, back = e => { delete e.dataset.out; e.style.transform = ""; setTimeout(() => { if (!e.dataset.out && e !== row) e.parentNode?.classList.remove("on"); }, 220); };
+    const end = ok => { const e = row; row = null; if (!e || !on) return; stop = Date.now(); e.style.transition = ""; const far = e.parentNode.classList.contains("far"); e.parentNode.classList.remove("far"); if (ok && far) { back(e); return done(e); }
+      if (ok && dx < -W / 2) { e.dataset.out = 1; e.style.transform = `translateX(-${W}px)`; } else back(e); };
+    host.addEventListener("pointerdown", e => { row = e.isPrimary && e.button === 0 ? e.target.closest(sel) : null; if (!e.target.closest(".slb")) shut(row); x0 = e.clientX; y0 = e.clientY; dx = 0; on = false; was = row && row.dataset.out ? W : 0; });
+    host.addEventListener("pointermove", e => { if (!row) return; const x = e.clientX - x0; if (!on) { if (Math.abs(e.clientY - y0) > 10) return void (row = null); if (x > -8 && !(was && x > 8)) return; on = true; row.parentNode.classList.add("on"); row.setPointerCapture(e.pointerId); } dx = Math.min(0, x - was); row.style.transition = "none"; row.style.transform = `translateX(${dx}px)`; row.parentNode.classList.toggle("far", dx < -row.offsetWidth * .55); });
+    host.addEventListener("pointerup", () => end(true)); host.addEventListener("pointercancel", () => end(false));
+    host.addEventListener("click", e => { const r = e.target.closest(sel); if (!r) return; if (Date.now() - stop < 350) e.stopPropagation(); else if (r.dataset.out) { e.stopPropagation(); shut(); } }, true);
+  };
+
   /* A deleted food breaks into crumbs. change() makes the real change at once. With back, the crumbs go together again. */
   const spots = () => new Map([...document.querySelectorAll("#view .f4,#view .nd,#view .notes")].map(e => [e.dataset.id || e.getAttribute("aria-label") || e.className, e]));
   Fx.crumbs = (find, change, back) => {

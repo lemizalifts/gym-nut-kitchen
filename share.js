@@ -8,7 +8,7 @@
 const CFG = globalThis.KITCHEN, TAB = "Shared kitchen", HEAD = ["Id", "Saved at", "List", "Key", "Food", "Change", "Grams", "Date", "Details"];
 const RANGE = `'${TAB}'!A1:I`, NUMS = ["kcal", "p", "c", "f", "fib", "porG"], TEXTS = ["src", "code", "por"], LISTS = ["home", "shop", "plan"];
 const text = (v, n) => [...String(v ?? "")].slice(0, n).join("").replace(/[\ud800-\udfff]/gu, "").trim(), num = v => v === "" || v == null || !isFinite(+v) ? null : +v, isDay = d => /^\d{4}-\d\d-\d\d$/.test(d);
-const nil = () => ({ home: {}, shop: {}, plan: {}, used: {} }), live = x => !!x && !x.out && (x.g == null || x.g > 0), bornAt = id => parseInt(String(id).slice(0, 8), 36) || 0;
+const nil = () => ({ home: {}, shop: {}, plan: {}, used: {}, since: {} }), live = x => !!x && !x.out && (x.g == null || x.g > 0), bornAt = id => parseInt(String(id).slice(0, 8), 36) || 0;
 
 /* What a row says about a food: its numbers and its label, nothing about the person. */
 const plain = f => Object.assign({ id: text(f.id, 300) }, ...TEXTS.map(k => ({ [k]: text(f[k], 200) || null })), ...NUMS.map(k => { const n = num(f[k]); return { [k]: n != null && n >= 0 && n <= 5000 ? n : null }; }));
@@ -17,7 +17,7 @@ const toRow = e => [e.id, e.at, e.list, e.key, e.name || "", e.op, e.g ?? "", e.
 /* Each person with the sheet can type anything in it, so a row that is not right is left out. */
 function fromRow(r) {
   const e = { id: text(r[0], 64), at: num(r[1]) || 0, list: r[2], key: text(r[3], 300), name: text(r[4], 200), op: r[5], g: num(r[6]), day: isDay(r[7]) ? r[7] : "" };
-  if (!/^[\w-]+$/.test(e.id) || !LISTS.includes(e.list) || !e.key || !["put", "add", "set", "day", "out", "use"].includes(e.op) || Math.abs(e.g) > 50000) return null;
+  if (!/^[\w-]+$/.test(e.id) || !LISTS.includes(e.list) || !e.key || !["put", "add", "set", "day", "out", "back", "use", "join", "leave"].includes(e.op) || Math.abs(e.g) > 50000) return null;
   if (e.op === "put" && !e.name) return null;
   if (e.op === "use") e.log = text(r[8], 64); else if (e.op === "put") { let f = {}; try { f = JSON.parse(r[8]) || {}; } catch (_) { } e.food = plain(f); }
   return e;
@@ -30,6 +30,9 @@ function fold(events, S = nil()) {
     const L = S[e.list], k = "$" + e.key, x = L[k], on = live(x);
     if (e.op === "put") L[k] = { name: e.name, food: e.food, put: on ? x.put : e.at, day: e.list === "home" && on ? [x.day, e.day].filter(Boolean).sort()[0] || "" : e.day, g: !on || e.list === "plan" ? e.g : e.list === "home" ? (e.g == null || x.g == null ? null : x.g + e.g) : (x.g || 0) + (e.g || 0) || null };
     else if (e.op === "use") { const was = S.used["$" + e.log] || 0; S.used["$" + e.log] = e.g; if (x && !x.out && x.g != null) x.g -= e.g - was; }
+    else if (e.op === "join") { if (!S.since[k] || S.since[k].left) S.since[k] = { at: e.at }; }   // when this person came in, for all devices of the person
+    else if (e.op === "leave") { if (S.since[k]) S.since[k].left = true; }
+    else if (e.op === "back") { if (x) delete x.out; }
     else if (!x || x.out) continue;
     else if (e.op === "add") { if (x.g != null) x.g += e.g; }
     else if (e.op === "set") x.g = e.g;
@@ -61,19 +64,24 @@ function add(events) {
   const c = kept(); if (!c || !events.length) return; const at = Date.now();
   c.out.push(...events.map(e => Object.assign({ id: newId(), at }, e))); Store.set("share", c); soon();
 }
-/* Changes a list and gives the way back. */
-const change = (list, was, next) => { add(diff(list, was, next)); return () => add(diff(list, next, was)); };
-/* A food that a person logs comes off the list. The row names the log entry, so a second device of the same person does not take it off again. */
+/* Changes a list and gives the way back. A food that was taken out comes back as it was, with what was used from it. */
+const change = (list, was, next) => { add(diff(list, was, next)); return () => { const v = now()[list]; add(diff(list, next, was).map(e => e.op === "put" && v["$" + e.key]?.out ? { list, key: e.key, op: "back" } : e)); }; };
+/* A food that a person logs comes off the list, but not what the person logged before joining. The row names the log entry, so a second device of the same person does not take it off again. */
 function eaten(log, isPlan, dayOf) {
-  if (!kept()) return; const v = now(), old = Date.now() - 60 * 864e5, out = [];
+  const c = kept(); if (!c) return; const v = now(), old = Date.now() - 60 * 864e5, out = [], since = v.since["$" + c.me]?.at || Infinity, planned = new Set(c.planned);
+  const plans = log.filter(x => !x.gone && isPlan(x)).map(x => x.id).filter(id => !planned.has(id)); if (plans.length) { c.planned = [...planned, ...plans].slice(-300); Store.set("share", c); }   // a planned food counts on the day it is eaten
   for (const x of log) { const h = x.food && v.home["$" + x.food], born = bornAt(x.id); if (!h || h.out || born < old) continue;
-    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g), put = dayOf(new Date(h.put)); if ((v.used["$" + x.id] || 0) === g || !(x.day > put || (x.day === put && born > h.put))) continue;
+    const g = x.gone || isPlan(x) ? 0 : Math.round(x.g), put = dayOf(new Date(h.put)), was = planned.has(x.id); if ((v.used["$" + x.id] || 0) === g || !(was || born > since) || !(x.day > put || (x.day === put && (was || born > h.put)))) continue;
     out.push({ list: "home", key: x.food, op: "use", g, log: x.id }); }
   add(out);
 }
 /* The foods for this person's planned meals are on the shared list too, under the person's own key. */
 function putPlan() {
-  const c = kept(), mine = hooks.plan().map(x => ({ key: `${c.me}:${x.key}`, name: x.name, food: { id: x.key }, g: x.g, has: !!x.has })), was = c.plan || rows("plan", k => k.startsWith(c.me + ":")).map(x => Object.assign(x, { has: !!x.day })), day = hooks.today();
+  const read = () => hooks.plan().map(x => ({ key: `${c.me}:${x.key}`, name: x.name, food: { id: x.key }, g: x.g, has: !!x.has })), there = rows("plan", k => k.startsWith(kept().me + ":")).map(x => Object.assign(x, { has: !!x.day })), day = hooks.today();
+  const c = kept(), was = (c.plan || []).slice(); let mine = read();
+  // new on this device, but in the sheet already: another device of the same person put it there, and its tick counts
+  for (const x of mine) { const y = !was.some(z => z.key === x.key) && there.find(z => z.key === x.key); if (y) { was.push(y); if (y.has !== x.has) hooks.tick(x.key.slice(c.me.length + 1), y.has); } }
+  mine = read();
   const say = xs => xs.map(x => Object.assign({}, x, { day: x.has ? day : "" })); c.plan = mine; Store.set("share", c); add(diff("plan", say(was), say(mine)));
 }
 function takeTicks() {
@@ -107,7 +115,7 @@ async function join(id, mine) {
   const S = fold(await read(id)), main = Store.get("sheet") || newId(), me = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kitchen " + main)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
   Store.set("share", { id, me, S, out: [], plan: null }); error = "";
   for (const list of ["home", "shop"]) add(diff(list, [], mine[list].filter(x => { const y = S[list]["$" + x.key]; return !(list === "home" ? live(y) : y && !y.out); })));
-  hooks.changed(); return sync();
+  add([{ list: "plan", key: me, op: "join" }]); hooks.changed(); return sync();
 }
 async function create(mine) {
   const j = await Store.call("POST", API, { properties: { title: `${CFG.name} shared` }, sheets: [{ properties: { title: TAB, gridProperties: { frozenRowCount: 1, columnCount: HEAD.length } }, data: [{ rowData: [{ values: HEAD.map(h => ({ userEnteredValue: { stringValue: h } })) }] }] }] });
@@ -118,8 +126,15 @@ const people = async () => ((await Store.call("GET", perms("", "?fields=permissi
 const invite = emailAddress => Store.call("POST", perms(), { role: "writer", type: "user", emailAddress });
 /* Google answers a removal with an empty page, which Store.call reads as no signal. So the list of people says if it worked. */
 async function remove(id) { try { await Store.call("DELETE", perms(id)); } catch (e) { if (e?.code !== "offline") throw e; } if ((await people()).some(p => p.id === id)) throw { code: "offline" }; }
-/* Stops on this device and gives the lists back, so that they stay here. */
-function leave() { const x = { home: rows("home"), shop: rows("shop") }; Store.set("share", null); clearTimeout(timer); timer = 0; error = ""; return x; }
+/* Files on this Google account that this app made or opened before: a second phone of the maker finds the kitchen here. */
+const mine = async () => ((await Store.call("GET", `${FILES}?orderBy=modifiedTime%20desc&pageSize=20&fields=files(id,name)&q=` + encodeURIComponent("mimeType='application/vnd.google-apps.spreadsheet' and trashed=false and name contains 'kitchen shared'"))).files || []).filter(f => /kitchen shared$/i.test(f.name)).slice(0, 3);
+/* Stops on this device and gives the lists back, so that they stay here. The foods for this person's own meals leave the shared list. */
+async function leave() {
+  if (busy) await busy; if (!/noaccess|heads/.test(error)) {
+    const c = kept(), keep = c.plan; add([...diff("plan", rows("plan", k => k.startsWith(c.me + ":")), []), { list: "plan", key: c.me, op: "leave" }]); clearTimeout(timer); timer = 0;
+    try { await write(c.id, kept().out); } catch (e) { const d = kept(); d.out = c.out; d.plan = keep; Store.set("share", d); if (!/noaccess|http/.test(e?.code)) throw e; }   // no access any more: this device still can stop
+  }
+   const x = { home: rows("home"), shop: rows("shop") }; Store.set("share", null); clearTimeout(timer); timer = 0; error = ""; return x; }
 
 /* Google's own file window. The app asks only for the files that it made or that the person picks there. */
 let api = null;
@@ -132,6 +147,6 @@ async function pick() {
     if (d.action === P.Action.PICKED) ok(d.docs?.[0]?.id || ""); else if (d.action === P.Action.CANCEL) ok(""); else if (d.action === P.Action.ERROR) no({ code: "offline" });
   }).build().setVisible(true));
 }
-globalThis.Share = { fold, diff, fromRow, toRow, HEAD, rows, change, eaten, sync, join, create, people, invite, remove, leave, pick,
+globalThis.Share = { fold, diff, fromRow, toRow, HEAD, rows, change, eaten, sync, join, create, people, invite, remove, leave, mine, pick,
   get on() { return !!kept(); }, get id() { return kept()?.id || ""; }, get me() { return kept()?.me || ""; }, get error() { return error; }, get waiting() { return kept()?.out.length || 0; }, get working() { return !!busy || !!timer; }, set hooks(h) { hooks = h; } };
 })();

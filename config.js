@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.27.0",
+  version: "0.28.0",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-22", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].
   notes: [
+    ["0.28.0", "2026-12-25", ["New first questions, with photos: your kitchen, what you want to see, how you eat and your week. If you use the Training app, it brings your answers.", "How you eat, on Me, About you: the ideas on Meals leave out what you do not eat."]],
     ["0.27.0", "2026-12-25", [["adult", "Share your kitchen with a partner: one list of the food at home and one shopping list, on both phones. Open Meals, Fridge."]]],
     ["0.26.0", "2026-12-25", ["Meals, Fridge has a list of the food you have at home. Add a food there, or tick it in Shop.", "It shows what you can make with that food: your own meals and 40 common ones, and what is missing.", "Open a meal or a recipe to put its foods on your shopping list. What you have at home is left out."]],
     ["0.25.0", "2026-12-25", ["Tap a food on Today to change how many you had, copy it to another day or delete it.", "Slide a food on Today to the left to delete it. Undo brings it back.", "A food now has sizes to tap: the label serving, 100 g, the full pack and what you had last time.", "The barcode window shows which digits to type, and counts them."]],

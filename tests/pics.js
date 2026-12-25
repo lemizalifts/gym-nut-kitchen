@@ -40,10 +40,16 @@ const rows = fs.readFileSync(ROOT + "/tools/pics.tsv", "utf8").trimEnd().split("
 const kinds = [...new Set(foods.map(Pics.picOf).filter(Boolean))].sort(), dir = ROOT + "/pics";
 same("a source line for each kind", rows.map(r => r[0]).sort().join(), kinds.join());
 same("one file for each kind, and no other file", fs.readdirSync(dir).sort().join(), kinds.map(k => k + ".webp").sort().join());
-for (const r of rows) {
-  const v = Object.fromEntries(head.map((h, i) => [h, r[i]]));
+const lines = (dir, head, rows, size) => { for (const r of rows) {
+  const v = Object.fromEntries(head.map((h, i) => [h, r[i]])), file = v.kind + ".webp", [w, h] = size(v), b = fs.readFileSync(`${dir}/${file}`);
   same(`${v.kind}: the source line is complete`, r.length === head.length && r.every(Boolean) && /^https:\/\/wordpress\.org\/photos\/photo\/\w+\/$/.test(v.page) && v.licence === "CC0 1.0" && /^\d{4}-\d\d-\d\d$/.test(v.read), true);
-  for (const [file, w, h] of [[v.kind + ".webp", 360, 256]]) { const b = fs.readFileSync(`${dir}/${file}`); same(`${file} is complete`, b.readUInt32LE(4) + 8, b.length); same(`${file} is a ${w} x ${h} WebP`, `${b.toString("latin1", 8, 16)} ${b.readUInt16LE(26) & 16383} x ${b.readUInt16LE(28) & 16383}`, `WEBPVP8  ${w} x ${h}`); }
-}
+  same(`${file} is complete`, b.readUInt32LE(4) + 8, b.length); same(`${file} is a ${w} x ${h} WebP`, `${b.toString("latin1", 8, 16)} ${b.readUInt16LE(26) & 16383} x ${b.readUInt16LE(28) & 16383}`, `WEBPVP8  ${w} x ${h}`);
+} };
+lines(dir, head, rows, () => [360, 256]);
+/* The photos of the first questions. */
+const first = fs.readFileSync(ROOT + "/tools/onboard-pics.tsv", "utf8").trimEnd().split("\n").map(l => l.split("\t")), firstHead = first.shift(), code = fs.readFileSync(ROOT + "/onboard.js", "utf8");
+same("onboard/ has one file for each source line, and no other", fs.readdirSync(ROOT + "/onboard").sort().join(), first.map(r => r[0] + ".webp").sort().join());
+same("each photo that onboard.js names is there", [...new Set(code.match(/"[hj]-[a-z]+"/g))].map(x => x.slice(1, -1)).sort().join(), first.map(r => r[0]).sort().join());
+lines(ROOT + "/onboard", firstHead, first, v => v.size.split("x").map(Number));
 console.log(`${n - bad} of ${n} checks passed: ${Object.values(WANT).flat().length} named foods, ${kinds.length} photos, ${foods.filter(Pics.picOf).length} of ${foods.length} foods have a photo`);
 process.exit(bad ? 1 : 0);

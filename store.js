@@ -118,8 +118,9 @@ other.onmessage = ({ data: m }) => {
 
 const newId = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint32Array(3))].map(n => n.toString(36)).join("");
 /* Save one item or a list. The screen changes at once. */
-function put(kind, items) {
-  const changes = [].concat(items).map(item => { const old = item.id && data[kind].get(item.id); return { kind, x: clean(kind, Object.assign({}, item, { id: item.id || newId(), at: Math.max(Date.now(), old ? old.at + 1 : 0) })) }; });
+/* from: 1 makes a row that loses to any row of the same id in a sheet that is not read yet */
+function put(kind, items, from = Date.now()) {
+  const changes = [].concat(items).map(item => { const old = item.id && data[kind].get(item.id); return { kind, x: clean(kind, Object.assign({}, item, { id: item.id || newId(), at: Math.max(from, old ? old.at + 1 : 0) })) }; });
   for (const q of changes) { data[kind].set(q.x.id, q.x); waiting.set(keyOf(q), q); }
   onChange();
   keep(changes, changes).then(() => { tell({ changes }); if (full) onChange(); return sync(); });
@@ -288,7 +289,7 @@ function sync(read) {
     try {
       await openTabs();
       await send();   // first: a slow read must not hold back a save
-      if (read && !(linked() && gymTabs && hooks)) await load();
+      if (read && (!(linked() && gymTabs && hooks) || get("newplan"))) { await load(); hooks?.read(); }
       if (read) { clearTimeout(linkT); linkT = 0; }
       if (read && linked() && gymTabs) await link();
       else if (read) readGym();   // not waited for: it must not hold back a save
@@ -324,7 +325,7 @@ const useSheet = join(async (id, take) => {
     if (take || e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
     say(e.code, e.msg); return false;
   }
-  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", "link"]) del(k); goodAt = 0; data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
+  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", ...get("link") === "no" ? [] : ["link"]]) del(k); goodAt = 0; data.days.clear(); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
   if (was && was !== id) {
     if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
     else { await tidyPhotos(); for (const k of kinds) data[k].clear(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }

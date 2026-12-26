@@ -290,15 +290,15 @@ function totals(d, t) {
 let openRow = "";
 const BIN = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>`;
 const baseOf = x => { const f = x.src !== QUICK && findFood(x.food); return f && sameFood(f, x) ? f : perHundred(x); };
-const stepOf = x => { if (x.src === QUICK) return { one: "serving", g: 1 }; const r = x.src === "My recipe" && Store.find("meals", x.food); if (r && !r.gone && r.serves) return { one: "portion", g: portion(r, 1).g }; const us = Food.units(findFood(x.food) || { name: x.name, src: x.src }); return Food.unitAt(us, x.g) || us[0] || { g: 10 }; };
+const stepOf = x => { if (x.src === QUICK) return { one: "serving", g: 1 }; if (stepped.id === x.id && stepped.g === x.g) return stepped.u; const r = x.src === "My recipe" && Store.find("meals", x.food); if (r && !r.gone && r.serves) return { one: "portion", g: portion(r, 1).g }; const us = Food.units(findFood(x.food) || { name: x.name, src: x.src }); return Food.unitAt(us, x.g) || us[0] || { g: 10 }; };
 const rowTools = x => { const u = stepOf(x), n = Math.round(x.g / u.g * 100) / 100, name = esc(x.name), b = (act, t, say) => `<button type="button" class="tag" data-act="${act}" data-id="${esc(x.id)}" aria-label="${say}: ${name}">${t}</button>`;
   return `<div class="strip" role="group" aria-label="${name}"><button type="button" class="sq" data-act="less" data-id="${esc(x.id)}" aria-label="One less: ${name}"${n > 1 ? "" : ' aria-disabled="true"'}>−</button><b>${u.one ? `${fmt(n)} ${esc(Food.many(n, u.one))}` : `${fmt(x.g)} g`}</b><button type="button" class="sq" data-act="more" data-id="${esc(x.id)}" aria-label="One more: ${name}">+</button><div>${b("change", "Change", "Change")}${b("copyto", "Copy to a day", "Copy to a day")}${b("del", "Delete", "Delete")}</div></div>`; };
-let stepped = {};   // the numbers for 100 g before the first step, so that many steps do not round again and again
+let stepped = {};   // the numbers for 100 g before the first step, so that many steps do not round again and again, and the size that is counted: 2 small tomatoes weigh the same as a large one
 const nutsReady = async x => { if (!generic && /^(uk|usda):/.test(x?.food)) await loadGeneric(); };
 async function stepRow(id, up) {
   await nutsReady(Store.find("log", id)); const x = Store.find("log", id); if (!x || x.gone) return; const u = stepOf(x), n = Math.round(x.g / u.g * 100) / 100, to = up ? Math.floor(n) + 1 : Math.ceil(n) - 1; if (to < 1 || to * u.g > (x.src === QUICK ? 99 : 5000)) return;
   const g = Math.round(to * u.g * 10) / 10; const base = stepped.id === id && stepped.g === x.g && Food.NUTS.every(k => stepped[k] === x[k]) ? stepped.base : baseOf(x), now = Object.assign({}, x, { g }, forGrams(base, g));
-  stepped = Object.assign({}, now, { base }); Store.put("log", now); $("say").textContent = $("view").querySelector(".strip>b")?.textContent || "";
+  stepped = Object.assign({}, now, { base, u }); Store.put("log", now); $("say").textContent = $("view").querySelector(".strip>b")?.textContent || "";
 }
 function delRow(id) {
   const x = Store.find("log", id); if (!x || x.gone) return; openRow = "";

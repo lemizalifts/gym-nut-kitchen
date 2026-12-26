@@ -173,9 +173,9 @@ function units(f) {
   return out;
 }
 const many = (n, one) => n <= 1 || /(\d|\b(medium|large|small|regular|whole|tbsp|tsp))$|s$/.test(one) ? one : one.replace(/(ch|sh|x|ato)$/, "$1e").replace(/([^aeiou])y$/, "$1ie") + "s";
-/* The unit that the grams are a whole or a half number of. A whole number wins: a small turnip is not half a medium one. */
+/* The unit that the grams are a whole or a half number of. For small, medium and large, one wins, then a whole number: a small turnip is not half a medium one. */
 const times = (u, g) => { const n = Math.round(g / u.g * 2) / 2; return n && n <= 20 && Math.abs(n * u.g - g) <= Math.max(.5, g * .01) ? n : 0; };
-const unitAt = (us, g) => us.find(u => times(u, g) >= 1 && times(u, g) % 1 === 0) || us.find(u => times(u, g));
+const unitAt = (us, g) => us[0]?.size && (us.find(u => times(u, g) === 1) || us.find(u => times(u, g) && times(u, g) % 1 === 0)) || us.find(u => times(u, g));
 /* "2 medium slices", else "". Small and large only up to 3: 250 g of strawberries is not "14 large strawberries". */
 function count(f, g) { const all = units(f), u = unitAt(all.filter((u, i) => !u.size || !i || [1, 2, 3].includes(times(u, g))), g), n = u && times(u, g); return u ? `${n % 1 ? (n > 1 ? Math.floor(n) : "") + "½" : n} ${many(n, u.one)}` : ""; }
 /* ---- one question back ----

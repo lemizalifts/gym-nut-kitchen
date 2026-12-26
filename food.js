@@ -147,11 +147,12 @@ const BREAD = ["medium slice", 40, "thick slice", 47], EGG = ["medium egg", 50, 
   [/^bagel, plain/, ["bagel", 85, "bagel thin", 50]], [/^tortilla wrap/, ["wrap", 65, "mini wrap", 30]], [/^crumpets/, ["crumpet", 50]], [/^egg, (boiled|fried|poached|raw|scrambled)|^eggs, chicken, whole, fried/, EGG],
   [/^bacon.* back.*raw$/, ["rasher", 37.5]], [/^bacon.* back/, ["rasher", 25]], [/^sausages, vegetarian/, ["sausage", 40]], [/^sausages.*raw$/, ["sausage", 57]], [/^(pork )?sausages, /, ["sausage", 45]], [/^fish fingers/, ["fish finger", 30]],
   [/^ham$/, ["slice", 15]], [/^oatcakes, plain/, ["oatcake", 12]], [/^cream crackers/, ["cracker", 8]], [/^weetabix/, ["biscuit", 20]], [/^crisps$/, ["bag", 25]], [/^avocado/, ["avocado", 160]],
+  [/^banana$/, ["medium banana", 118]], [/^apple, with skin/, ["medium apple", 182]], [/^orange$/, ["large orange", 184]], [/^baked potato/, ["medium potato", 173]], [/^sweet potato, baked/, ["medium potato", 114]],
   
   [/^(\w+ )?oil$|^oil, /, ["tbsp", 14, "tsp", 4.6]], [/^peanut butter/, ["tbsp", 16]], [/^mayonnaise/, ["tbsp", 14]], [/^honey$/, ["tbsp", 21, "tsp", 7]], [/^sugar(,|$)/, ["tsp", 4]], [/^(whole|skimmed|semi-skimmed|soya|almond|oat) milk/, ["glass", 206]]];
 /* Foods that come in sizes: small, medium, large. USDA SR Legacy, "small", "medium" and "large" of that food (grapefruit: twice the half). null = USDA names no such size. */
 const SIZED = [
-  [/^baked potato|^potatoes, (baked, flesh and skin|(red|russet|white), flesh and skin, baked)/, "potato", 138, 173, 299], [/^potatoes, boiled(, cooked without skin.*)?$/, "potato", 125, 167, 300], [/^potatoes, ((red, )?flesh and skin, raw)/, "potato", 170, 213, 369],
+  [/^baked potato, with skin$|^potatoes, (baked, flesh and skin|(red|russet|white), flesh and skin, baked)/, "potato", 138, 173, 299], [/^potatoes, boiled(, cooked without skin.*)?$/, "potato", 125, 167, 300], [/^potatoes, ((red, )?flesh and skin, raw)/, "potato", 170, 213, 369], [/^potatoes, white, flesh and skin, raw/, "potato", 92, 213, 369],
   [/^sweet potato, (cooked, )?baked/, "potato", 60, 114, 180], [/^bananas?(, raw)?$/, "banana", 101, 118, 136], [/^apple, with skin/, "apple", 149, 182, 223], [/^apples, raw, golden delicious/, "apple", 129, 169, 215], [/^apples, raw, without skin$/, "apple", 132, 161, 216],
   [/^oranges?(, raw, all commercial varieties)?$/, "orange", 96, null, 184], [/^pears?(, with skin|, raw)$/, "pear", 148, 178, 230], [/^pears, raw, red anjou/, "pear", 126, 157, 223], [/^peaches, (yellow, raw|raw, flesh and skin)/, "peach", 130, 150, 175], [/^nectarines, (flesh and skin, )?raw/, "nectarine", 129, 142, 156],
   [/^tangerines, .*raw$/, "tangerine", 76, 88, 120], [/^grapefruit, (flesh only, )?raw/, "grapefruit", 200, 256, 332], [/^figs, (whole green fruit, )?raw/, "fig", 40, 50, 64], [/^strawberries(, raw)?$/, "strawberry", 7, 12, 18],
@@ -162,7 +163,7 @@ const SIZED = [
 const NOBREAD = /crisp|short|ginger|banana|flat|garlic|pudding|crumb|stick|mix|flour|sauce|pit+a|naan|roll|malt|fruit|cheese|sandwich|soup|thin|bun|butter|crumpet|onion|mozz|pesto|pizza|piadina|mayo| on |with bread/, NOEGG = /scotch|mini|creme|picnic|quail|duck|noodle|mayo|white|yolks?$|cooked|bites|choc|liquid|salad|custard|pot|omelette|hard|boiled|spinach|plant/;
 function units(f) {
   const name = plain(f.name), out = [], add = l => { for (let i = 0; i < l.length; i += 2) if (!out.some(u => u.g === l[i + 1])) out.push({ one: l[i], g: l[i + 1] }); };
-  const sized = !f.code && !f.own && SIZED.find(s => s[0].test(name));   // the usual size first: medium
+  const sized = /^(UK|USDA)$/.test(f.src) && SIZED.find(s => s[0].test(name));   // the usual size first: medium
   if (sized) return ["medium", "large", "small"].map(size => ({ one: `${size} ${sized[1]}`, g: sized[{ small: 2, medium: 3, large: 4 }[size]], size })).filter(u => u.g);
   const own = f.porG > 0 && /^\s*(\d+(?:\.\d+)?|½|half an?|an?|one)?\s*([^,(\d][^,(]*)/i.exec(f.por || "1 portion"), n = own && (/^(½|half)/i.test(own[1]) ? .5 : parseFloat(own[1]) || 1);
   const mine = !own ? [] : /^(m?g|mcg|gm|grs?|gs|gram\w*|k?cal|kj|[mcdk]?ls?)\b/i.test(own[2]) || f.porG / n < .05 ? ["serving", f.porG] : [own[2].trim().toLowerCase().replace(...n > 1 ? [/([^s])s$/, "$1"] : ["", ""]), Math.round(f.porG / n * 10) / 10];
@@ -172,8 +173,11 @@ function units(f) {
   return out;
 }
 const many = (n, one) => n <= 1 || /(\d|\b(medium|large|small|regular|whole|tbsp|tsp))$|s$/.test(one) ? one : one.replace(/(ch|sh|x|ato)$/, "$1e").replace(/([^aeiou])y$/, "$1ie") + "s";
-/* "2 medium slices" when the grams are a whole or a half number of a unit, else "". */
-function count(f, g) { for (const [i, u] of units(f).entries()) { const n = Math.round(g / u.g * 2) / 2; if (n && !(u.size && i && n % 1) && n <= 20 && Math.abs(n * u.g - g) <= Math.max(.5, g * .01)) return `${n % 1 ? (n > 1 ? Math.floor(n) : "") + "½" : n} ${many(n, u.one)}`; } return ""; }
+/* The unit that the grams are a whole or a half number of. A whole number wins: a small turnip is not half a medium one. */
+const times = (u, g) => { const n = Math.round(g / u.g * 2) / 2; return n && n <= 20 && Math.abs(n * u.g - g) <= Math.max(.5, g * .01) ? n : 0; };
+const unitAt = (us, g) => us.find(u => times(u, g) >= 1 && times(u, g) % 1 === 0) || us.find(u => times(u, g));
+/* "2 medium slices", else "". Small and large only up to 3: 250 g of strawberries is not "14 large strawberries". */
+function count(f, g) { const all = units(f), u = unitAt(all.filter((u, i) => !u.size || !i || [1, 2, 3].includes(times(u, g))), g), n = u && times(u, g); return u ? `${n % 1 ? (n > 1 ? Math.floor(n) : "") + "½" : n} ${many(n, u.one)}` : ""; }
 /* ---- one question back ----
    [the words typed, the question, answer, what the name holds, ...]. The first question that still splits the foods is asked, so what the food is comes before raw or cooked. */
 const RAW = /\b(raw|uncooked|unprepared|unheated)\b|, dr(y|ied)\b(?! heat)|\b(dry|dried)$/, COOKED = /^(?!.*\b(raw|uncooked|unprepared|unheated)\b).*\b(cooked|boiled|grilled|roast(ed)?|baked|fried|stewed|braised|broiled|steamed|microwaved|poached|scrambled|casseroled|simmered|rotisserie|barbecued|heated|chargrilled)\b/;
@@ -275,5 +279,5 @@ function meal(line, find, all = []) {
 }
 /* What 30 g of protein costs, the cheapest first. */
 const byProtein = list => list.map(x => ({ x, g: 3000 / x.p, cost: x.pay / x.g * 3000 / x.p, kcal: x.kcal == null ? null : x.kcal * 30 / x.p })).sort((a, b) => a.cost - b.cost || (a.x.name < b.x.name ? -1 : 1));
-globalThis.Food = { byProtein, spell, MICRO, microNeed, micros, shopping, toBuy, tickOff, ask, meal, NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
+globalThis.Food = { byProtein, spell, MICRO, microNeed, micros, shopping, toBuy, tickOff, ask, meal, NUTS, numIn, forGrams, total, share, search, pack, branded, worldwide, keys, shard, SHARDS, BLOCK, units, unitAt, count, many, fromBrand: row1, fromRow, iso, addDays, ageOn };
 })();

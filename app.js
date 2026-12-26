@@ -133,7 +133,7 @@ const isDue = p => addDays(p.day, Plan.EVERY) <= today() && kgToday() != null;
 /* Calories typed with no food behind them. The row needs grams, so it has 1, and the screens show the words. */
 const QUICK = "Quick add", LATER = "Not named yet", named = d => onDay(d).filter(x => x.src !== LATER), unnamed = d => onDay(d).filter(x => x.src === LATER);
 const servings = n => `${fmt(n)} serving${n === 1 ? "" : "s"}`;   // a Quick add has no weight: its "grams" are servings
-const gramsText = x => { if (x.src === QUICK) return [x.g > 1 ? servings(x.g) : "", x.name === QUICK ? "" : QUICK].filter(Boolean).join(" · "); if (x.src === LATER) return "Tap to name it"; const n = x.src !== "Hand guess" && Food.count(Store.find("foods", x.food) || { name: x.name }, x.g); return (n ? esc(n) + " · " : "") + fmt(x.g) + "\u00a0g"; };
+const gramsText = x => { if (x.src === QUICK) return [x.g > 1 ? servings(x.g) : "", x.name === QUICK ? "" : QUICK].filter(Boolean).join(" · "); if (x.src === LATER) return "Tap to name it"; const n = x.src !== "Hand guess" && Food.count(Store.find("foods", x.food) || { name: x.name, src: x.src }, x.g); return (n ? esc(n) + " · " : "") + fmt(x.g) + "\u00a0g"; };
 const kcalText = x => numbers() && x.kcal != null ? `<span class="k">${fmt(x.kcal)} kcal</span>` : "";
 
 /* ---- foods ---- */
@@ -152,7 +152,7 @@ function recent() {
   }
   return out;
 }
-const foodRow = f => { const g = startG(f), t = forGrams(f, g), n = inMeal(f), size = gramsText({ food: f.id, name: f.name, g }); return `<div class="r fr"><button type="button" class="item" data-act="pick" data-id="${esc(f.id)}" aria-label="${esc(f.name)}, ${size}${numsSay(t)}"><span>${esc(f.name)}<small>${size}${f.src === Brand.SRC ? "" : ` · ${esc(f.src)}`}</small></span>${nums(t)}</button><button class="sq${n ? " in" : ""}" type="button" data-act="addnow" data-id="${esc(f.id)}" aria-label="Add ${esc(f.name)}, ${size}${n ? `. ${n} in ${meal}` : ""}">${n || "+"}</button></div>`; };
+const foodRow = f => { const g = startG(f), t = forGrams(f, g), n = inMeal(f), size = gramsText({ food: f.id, name: f.name, src: f.src, g }); return `<div class="r fr"><button type="button" class="item" data-act="pick" data-id="${esc(f.id)}" aria-label="${esc(f.name)}, ${size}${numsSay(t)}"><span>${esc(f.name)}<small>${size}${f.src === Brand.SRC ? "" : ` · ${esc(f.src)}`}</small></span>${nums(t)}</button><button class="sq${n ? " in" : ""}" type="button" data-act="addnow" data-id="${esc(f.id)}" aria-label="Add ${esc(f.name)}, ${size}${n ? `. ${n} in ${meal}` : ""}">${n || "+"}</button></div>`; };
 /* The person's own photo of a food or a saved meal. A packet goes by its barcode: it gets a new id when it is logged. */
 const foodPho = f => f.code ? "code:" + f.code : f.id, mealPho = x => "meal:" + x.id;
 const phoBtn = id => { const url = Store.photos.get(id); return url ? `<button class="pho" type="button" id="pho" aria-label="Change the photo"><img src="${esc(url)}" alt="Your photo"><span>${CAM}</span></button>` : `<button class="btn alt full" type="button" id="pho" style="margin-top:10px">${CAM} Add photo</button>`; };
@@ -175,7 +175,7 @@ function photo(id, name, back, food) {
 /* A food as a picture. No photo: the name on a colour. */
 const pics = () => Store.get("pics", false);
 function foodTile(f, i) {
-  const g = startG(f), t = forGrams(f, g), n = inMeal(f), size = gramsText({ food: f.id, name: f.name, g }), id = esc(f.id), name = esc(f.name), my = Store.photos.get(foodPho(f)), kind = !my && Pics.picOf(f), src = my ? esc(my) : kind && `pics/${kind}.webp`;
+  const g = startG(f), t = forGrams(f, g), n = inMeal(f), size = gramsText({ food: f.id, name: f.name, src: f.src, g }), id = esc(f.id), name = esc(f.name), my = Store.photos.get(foodPho(f)), kind = !my && Pics.picOf(f), src = my ? esc(my) : kind && `pics/${kind}.webp`;
   return `<div class="fp" style="--sc:var(--c${i % 4})"><button type="button" class="item" data-act="pick" data-id="${id}" aria-label="${name}, ${size}${numsSay(t)}"><span class="ph" aria-hidden="true"><b>${esc(f.name.split(",")[0])}</b>${src ? `<img src="${src}" alt="" loading="lazy" decoding="async" width="360" height="256">` : ""}</span><span class="nm">${name}<small>${size}${f.src === Brand.SRC ? "" : ` · ${esc(f.src)}`}</small></span>${numbers() ? `<span class="nn">${COLS.map(([k, l]) => `<span><b>${whole(t[k])}${plus(t, k)}</b> <small>${l.toLowerCase()}</small></span>`).join("")}</span>` : ""}</button><button class="sq${n ? " in" : ""}" type="button" data-act="addnow" data-id="${id}" aria-label="Add ${name}, ${size}${n ? `. ${n} in ${meal}` : ""}">${n || "+"}</button>${src ? "" : `<button class="addp" type="button" data-act="photo" data-id="${id}" aria-label="Add a photo of ${name}">${CAM}</button>`}</div>`;
 }
 const viewHead = t => `<div class="vh"><h2 class="cap">${t}</h2><div class="vw" role="group" aria-label="Show foods as">${[["List", `<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>`], ["Pictures", `<path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/>`]].map(([l, d], i) => `<button type="button" data-act="view" data-id="${["list", "pics"][i]}" aria-label="${l}" aria-pressed="${pics() === !!i}">${icon(d)}</button>`).join("")}</div></div>`;
@@ -290,7 +290,7 @@ function totals(d, t) {
 let openRow = "";
 const BIN = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>`;
 const baseOf = x => { const f = x.src !== QUICK && findFood(x.food); return f && sameFood(f, x) ? f : perHundred(x); };
-const stepOf = x => { if (x.src === QUICK) return { one: "serving", g: 1 }; const r = x.src === "My recipe" && Store.find("meals", x.food); if (r && !r.gone && r.serves) return { one: "portion", g: portion(r, 1).g }; return Food.units(findFood(x.food) || { name: x.name })[0] || { g: 10 }; };
+const stepOf = x => { if (x.src === QUICK) return { one: "serving", g: 1 }; const r = x.src === "My recipe" && Store.find("meals", x.food); if (r && !r.gone && r.serves) return { one: "portion", g: portion(r, 1).g }; const us = Food.units(findFood(x.food) || { name: x.name, src: x.src }); return Food.unitAt(us, x.g) || us[0] || { g: 10 }; };
 const rowTools = x => { const u = stepOf(x), n = Math.round(x.g / u.g * 100) / 100, name = esc(x.name), b = (act, t, say) => `<button type="button" class="tag" data-act="${act}" data-id="${esc(x.id)}" aria-label="${say}: ${name}">${t}</button>`;
   return `<div class="strip" role="group" aria-label="${name}"><button type="button" class="sq" data-act="less" data-id="${esc(x.id)}" aria-label="One less: ${name}"${n > 1 ? "" : ' aria-disabled="true"'}>−</button><b>${u.one ? `${fmt(n)} ${esc(Food.many(n, u.one))}` : `${fmt(x.g)} g`}</b><button type="button" class="sq" data-act="more" data-id="${esc(x.id)}" aria-label="One more: ${name}">+</button><div>${b("change", "Change", "Change")}${b("copyto", "Copy to a day", "Copy to a day")}${b("del", "Delete", "Delete")}</div></div>`; };
 let stepped = {};   // the numbers for 100 g before the first step, so that many steps do not round again and again
@@ -739,7 +739,7 @@ function amount(food, entry, back) {
   const d = day;   // the day on the screen now, also when the person finishes after midnight
   const us = Food.units(food); let g = back?.g ? back.g : entry ? entry.g : food.lastG || food.porG || us[0]?.g || 100, m = back ? back.m : entry ? entry.meal : meal;
   const sizeOf = x => /^(small|medium|large) /.exec(x.one)?.[1], sized = us.length > 1 && us.every(sizeOf);
-  let u = us.find(x => Food.count({ name: "", porG: x.g }, g)) || us[0];
+  let u = Food.unitAt(us, g) || us[0];
   const many = () => { if (!u) return; const n = numIn($("amt").value); $("n").value = n > 0 ? Math.round(n / u.g * 100) / 100 : ""; for (const x of $("f").querySelectorAll("[data-u]")) x.setAttribute("aria-pressed", us[x.dataset.u] === u); };
   const setN = n => { $("amt").value = n > 0 ? Math.round(n * u.g * 10) / 10 : ""; draw(); scale(n * u.g); };
   const sizes = sizesOf(food, entry), sizeSay = g => g ? `${fmt(g)} g${numbers() ? ` · ${whole(forGrams(food, g).kcal)} kcal` : ""}` : "Type it once"; let packG = 0;

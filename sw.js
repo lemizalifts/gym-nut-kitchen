@@ -2,7 +2,7 @@
    versions. A new version is downloaded in the background and shows the next time the app opens.
    BUILD is made from the files (node tools/stamp.js). The download is kept only when it matches, so a Wi-Fi login page or a
    half-finished release is never installed. */
-const BUILD = "76532894bd2b";
+const BUILD = "fcf0fee44308";
 const CACHE = "kitchen-" + BUILD;
 const PICS = "kitchen-pics-2112ae96a4e3";   // the food photos seen on this device, also made by stamp.js: a changed photo starts a new cache
 const SHELL = ["index.html", "privacy.html", "app.css", "config.js", "food.js", "pics.js", "link.js", "store.js", "share.js", "brand.js", "plan.js", "home.js", "fx.js", "onboard.js", "onboard.css", "app.js", "vendor/zxing.min.js", "foods.json", "micro.json", "manifest.webmanifest",

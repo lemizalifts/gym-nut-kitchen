@@ -6,9 +6,13 @@ globalThis.Fx = (() => {
   const gone = (a, e) => a.finished.then(() => e.remove(), () => e.remove());
 
   /* The amount as a scale that you pull. The browser scrolls it, so it glides as the rest of the phone does. */
-  Fx.ruler = (host, max, mark, pull) => {
-    const PX = 6, step = max > 1000 ? 100 : 50; let mine = false;
-    host.innerHTML = `<div class="sc" tabindex="-1"><div class="in2"><div class="tk" style="width:${max * PX}px">${Array.from({ length: max / step + 1 }, (_, i) => i * step).filter(g => !mark || Math.abs(g - mark.g) * PX > 24 + mark.one.length * 4).map(g => `<b style="left:${g * PX}px">${g}</b>`).join("")}${mark ? `<b class="pot" style="left:${mark.g * PX}px">${mark.text}</b>` : ""}</div></div></div>`;
+  Fx.ruler = (host, max, marks, pull) => {
+    /* The names of the sizes, or S M L when they do not fit side by side. When that does not fit either, only the usual one, which is the first. */
+    const PX = 6, fits = xs => xs.every((a, i) => xs.every((b, k) => k <= i || Math.abs(a.g - b.g) * PX > 26 + (a.text.length + b.text.length) * (a.text.length > 1 ? 4 : 0))), short = marks.map(m => ({ ...m, text: m.text[0].toUpperCase() }));
+    marks = fits(marks) ? marks : marks.every(m => m.size) && fits(short) ? short : marks.slice(0, 1);
+    const step = max > 1000 ? 100 : 50; let mine = false;
+    host.innerHTML = `<div class="sc" tabindex="-1"><div class="in2"><div class="tk" style="width:${max * PX}px">${Array.from({ length: max / step + 1 }, (_, i) => i * step).filter(g => marks.every(m => Math.abs(g - m.g) * PX > 24 + m.text.length * 4)).map(g => `<b style="left:${g * PX}px">${g}</b>`).join("")}${marks.map(m => `<b class="pot" style="left:${m.g * PX}px"></b>`).join("")}</div></div></div>`;
+    host.querySelectorAll(".pot").forEach((e, i) => { e.textContent = marks[i].text; });
     const sc = host.firstElementChild;
     for (const t of ["pointerdown", "touchstart", "wheel"]) sc.addEventListener(t, () => { mine = true; }, { passive: true });
     sc.onscroll = () => { if (mine) pull(Math.max(1, Math.min(max, Math.round(sc.scrollLeft / PX)))); };

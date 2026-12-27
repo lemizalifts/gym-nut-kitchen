@@ -16,7 +16,7 @@
 3023290008362	Nestlé Ferme & fondant Chocolat	87	3.8	14.4	1.4	1		125
 3023290091111	Siggi's Skyr fraise	89	9	8.9	1.9	0.2		
 3029330001553	Jacquet Muffins Complet	265	9	43	4.9	6.6		61.3
-3036810207589	GB FOODS FRANCE Whole grain mustard	176	6.9	9.4	10	0.1		10
+3036810207589	Maille Whole grain mustard	176	6.9	9.4	10	0.1		10
 3036815424424	Royco velouté 12 légumes	24	0.4	4.2	0.5	0.4		200
 3038350015006	Ebro Foods Spaghetti qualité supérieure 500g	361	12	72	2	3.6		
 3038352357005	PANZANI Semoule fine qualité supérieure 500g	365	13	72	2	3.6		
@@ -219,7 +219,7 @@
 3250391282456	Bouton d'or OLIVES VERTES DÉNOYAUTÉES bocal 160g	149	1.1	0.8	15	3.1		25
 3250391345342	Paturages Creme legere uht 18% mg semi epaisse bq 3x20cl	197	2.6	6.2	18	0		
 3250392489502	Artenay Bars Barres de céréales à la figue x6	366	5.3	70	5.7	6.9		21
-3250392858865	Intermarché Lait 1/2 ecreme uht bio bq 1l merci!	46	3.3	4.8	1.6	0		
+3250392858865	Intermarché Lait 1/2 ecreme uht bio bq 1l merci!	47	3.3	4.8	1.6	0.5		
 3250393472367	Ivoria Beurre de cacahuètes CRUNCHY - 350g	599	26	12	47	12		
 3254381048350	CRISTALINE Eau de Source au jus de fruits PECHE 50cl	13	0	3.1	0	0		
 3254550047658	Isigny Ste Mère Fromage frais vanille	134	6.3	11.8	7.3	0		
@@ -351,7 +351,7 @@
 20419813	Crownfield granola SOULFUL CHOCOLATE	450	9.9	63.4	15.9	6.9	0.667 cup	62
 20492632	Crownfield Breakfast Biscuits Chocolate	484	7	65	20	4		50.6
 20706999	Sondey Cookies trois chocolats	510	5.9	59.1	27.1	0.3		25
-3017800501658	D'aucy MAÏS Croquant	89	2.9	12	2.4	3.8		
+3017800501658	D'Aucy MAÏS Croquant	89	2.9	12	2.4	3.8		
 3019089045151	Petit Navire Super Salade Boulgour, Tuna, Gentiles And Basil	194	10	12	11	3.7		
 3023290234839	Nestlé Yaourt au lait entier nature La laitière en pots de verre	66	3.2	3.7	3.8	0		125
 3032220061377	Tranches Burger' Cheddar & Emmental Président 20 Tranches	229	13	4.5	17	0		
@@ -406,7 +406,7 @@
 3276558440996	Carrefour Banane	91	1.1	19.7	0.3	2.7		
 3278692500802	MALO Emprésuré vanille	99	5.4	17	1	0		
 3279231182008	La Fermière YAOURT onctueux crème de marrons	139	2.8	16	7.2			
-3297760097051	Charles & Alice Pommes Framboises x2	55	0.5	13	0.5	1.6		
+3297760097051	Charles & Alice Pommes Framboises x2	48	0.5	13.2	0.5	2.2		
 3302740100611	Fleury Michon Chili façon mexicaine	103	5	16	1.5	2.6		300
 3307131002208	Jardin Bio étic Vinaigre de cidre	23	0	0.6	0.1	0		
 3329770087767	Yoplait Yaourt brassé et probiotiques nature	65	4	4.1	3.2			
@@ -515,7 +515,7 @@
 8711327611924	Magnum mini ALMOND	348	4.7	32	22	1.1		44.3
 8719200050136	Flora Margarina 100% vegetal con aceite de oliva	360	1.7	0.5	40			10
 8720182473813	Amora Mayonnaise Street Mayo Flacon Souple 398g	700	1.2	1.7	77	0.5		15
-8801043157742	Nongshim Kimchi Ramen	426	8.1	67	14	0		120
+8801043157742	Nongshim Kimchi Ramen	427	9.6	68	13			120
 8901058017687	maggi	384	8.2	59.4	12.5			70
 9000331607917	Manner Neapolitaner Schnitten лісовий горіх	485	5.6	65	22			7
 9002515601926	Pago Fruit du Dragon Goyave	44	0.5	10	0.5			
@@ -530,7 +530,7 @@
 26065571	Cancoillotte IGP - Pays Gourmand	155	14	0.5	11	0		50
 3017800003558	Petits pois extra fins et carottes d'aucy 530g	58	4	8.3	0	4.3		
 3033491350955	Danone Activia Saveur Vanille	92	3.6	12.6	3.1	0		125
-3036810230464	GB FOODS FRANCE Maille Vinaigre de Xérès Réserve 50cl	24	0.5	0.5	0	0		
+3036810230464	Maille Vinaigre de Xérès Réserve 50cl	24	0.5	0.5	0	0		
 3036811367749	Liebig Légumes et vermicelles	35	1.1	4.6	1.1	1.1		300
 3038359011429	Panzani sauce tomate cuisinee nat 650g f12	58	1.5	7.9	2	1.3		
 3039824100358	Vivien Paille Lentilles vertes cello	328	25	45	1.8	16		60
@@ -644,7 +644,7 @@
 5201037509107	Delta milk μπλέ Δέλτα γαλα οικογενειακο	63	3.2	4.6	3.5			250
 5201168715217	DODONI Strained yoghurt 2% fat	68	9.5	2.9	2			
 5201673001058	Karamolegkos Wheat And Rye Sliced Bread	250	11	39.6	4	6		24.3
-5410041066005	Tuc Paprika	495	7.8	63	23	2.5		
+5410041066005	Tuc Paprika	481	8	63	23	3.1		
 5410126832570	LOTUS Gaufre de Liège Chocolat au lait 363g (7x1p)	458	5.2	55	24	1.9		51.8
 5411188137368	alpro skyr style + proteína exótico	84	5.2	8.4	3	1.2		
 56002980	Pedras Limão	30	0	7.6	0			
@@ -692,7 +692,7 @@
 0096619533602	Kirkland Signature Organic Quinoa	395	13.3	66.7	6.7	6.7	0.25 cup	45
 0675625371189	One Degree Organic Foods Sprouted Rolled Oats	385	13.5	65.4	6.7	11.5	0.5 cup	52
 0772643307784	MAG Mayonnaise classique	667	1.3	0	73.3	0		15
-0811130034083	Nurri Vanilla Milk Shake	46	9.2	0.6	0.8	0	1 can	325.3
+0811130034083	Nurri nurii Vanilla Milkshake	48	9.6	0.6	0.8	0	1 can	325.3
 20005702	Alesto Cruspies Paprika	561	15	44	35	4.8		30
 20078539	Pilos Cream Spread	322	3	6.9	31.4	0		
 20229108	Freeway Cola Zero	1	0.1	0.1	0.1			250
@@ -761,7 +761,7 @@
 3330720258083	Lucien Georgelin Orange Citron Pamplemousse	198	0.5	48	0.5	0		
 3336972103058	Vico Chips Saveur Barbecue	511	5.8	46	33	5		30
 3366321051877	ST HUBERT OMEGA 470 g doux	468	0	0	52	0		10
-3367651001891	Daunat Les minis maxi moelleux poulet emmental	257	12	29	10			130
+3367651001891	Daunat Les minis maxi moelleux poulet emmental	257	12	29	10	3.8		130
 3380380094989	Pleniday Sablés choco avoine	475	7.5	60.9	20.8	6.9		
 3412290027686	Paysan Breton Beurre	744	0.8	0.6	82	0		
 3415581114713	Häagen-Dazs Salted Caramel	261	4	28.1	14.7	0.3		
@@ -874,7 +874,7 @@
 0769503575469	Marsa السردين بصلصة الطماطم	239	26.2	1.2	14.5	0.2		
 0815863021501	Ascent 100% Whey Native Whey Protein Blend	387	78.1	9.4	3.1	3.1	1 rounded scoop	32
 0856312002757	Fairlife Nonfat Ultra-Filtered Milk	33	5.4	2.5	0	0		240
-0856312002771	fairlife 2% Reduced Fat Ultra-filtered Milk	120	13	6	4.5	0		240
+0856312002771	fairlife 2% Reduced Fat Ultra-filtered Milk	50	5.4	2.5	1.9	0	1 cup	240
 20036126	Favorina Spiced biscuits	472	5.9	68	19	0		24
 20040482	Petits Pois Carottes Extra-fins, Boîte De 800 Grammes, Marque Freshona	52	2.8	7	0.5	4.1	1 can	530
 20052713	Belbake Amandes Décortiquées	645	24.2	5.4	56	11.2		
@@ -911,7 +911,7 @@
 3250390000518	Bouton d'or Huile de colza	900	0	0	100	0		10
 3250390115151	Bouton d'or Moutarde à l'ancienne 350 gr	142	7.2	3	9.8	6.6		
 3250390663270	Bouton d'Or Vinaigre balsamique de Modène	147	0.7	31.8	0.6	0.5		
-3250390841210	Bouton d'or Tortilla chips nature	485	6.4	66.5	20.6	4		
+3250390841210	Bouton d'Or Tortilla chips nature	485	6.4	66.5	20.6	4		
 3250391162246	Itinéraire des Saveurs Tortilla Chips Nature	503	7.4	62	24	4.8		
 3250391468881	Monique Ranou PATE FEUILLETEE BIO 230g	364	6.4	39	20	1.4		38
 3250391737130	Chabrior P'tit beurre chocolat noir	511	7.1	60	26	4.3		25
@@ -999,7 +999,7 @@
 4021700900021	kosta nippon	533	5.6	59	30			12.5
 4056489255000	chef sélect Lidl Pâte feuilletée	398	5.7	39.1	22.4	3.4		
 4056489610762	Kania Ketchup	99	1.5	22	0.1	1		
-4056489617822	Vitasia Mie noodles	361	11.1	74.8	1.2	3.1		
+4056489617822	Vitasia Mie noodles	361	11.1	74.8	1.2	3.1		62.5
 4056489822424	Lidl White Chocolate Crisp Protein Bar	379	50	24	13	0		45
 4056489955023	Envia Grießpudding Zimt	84	7.8	9.4	1.5	0.3		200
 4070757008822	Bio+ Rice Cakes Sea Salt	389	8	82	2.5	3		8
@@ -1234,7 +1234,7 @@
 5411188128601	alpro SKYR ALTERNATIVE VANILLE	77	5.1	6.8	2.9	1.1		400
 5411188138334	alpro Lemon cheesecake flavour aus Soja	71	3.7	8.7	2.1	0.8		
 5449000255426	Fuzetea Fuze Tea	1	0	0	0			
-5601312510123	Continente Equilíbrio Iogurte estilo Grego	55	5.3	3.9	2	0		125
+5601312510123	Continente Equilíbrio Iogurte estilo Grego	55	5.3	3.9	2	0		120
 5900617015723	Sante Muesli bar Cranberry & Raspberry	433	3.7	72	13	2.6		40
 6111259347625	Pickers picker milk chocolate hazelnuts	524	4.8	61.9	28.6	0		21
 6132004000022	LA BELLE 220da La Belle Margarine 500g	752	0.3	0.8	83	0		
@@ -1646,7 +1646,7 @@
 3760269310254	Good Goût Biscuits tout ronds à la vanille	444	6.7	73.5	13.2	2.1		20
 3760278866520	Ethiquable Chocolat instantané en poudre	403	11	56	11	20		
 3800202810363	Клас Олио Златно Добруджанско олио	828	0	0	92	0		
-3800207820930	Боженци Bulgarian Yogurt 3.6%	65	3.6	4.5	3.6			
+3800207820930	Боженци Bulgarian Yogurt 3.6%	65	3.6	4.5	3.6	0		
 4003586101310	funny-frisch Chipsfrisch ungarisch	533	6.1	49	33	4.5		30
 4008258120002	Seeberger Roasted luxury nut mix, not salted	633	23	11	54	0.9		10
 40084015	Ferrero Duplo Einzelriegel	551	6.1	56	33			18.2
@@ -1802,7 +1802,7 @@
 3248830688846	WW Rigatoni au chèvre et épinards à la crème	120	5	18	2.9	1.1		280
 3250390503170	Bouton d'or Gressins au sésame	475	16	51	22	4.3		
 3250390600848	Chabrior Extra Moelleux complet 500g	249	10	41	3.4	7.4		42
-3250390751670	Itinéraire des Saveurs Guacamole	159	2.4	3.8	14	4.2		30
+3250390751670	Itinéraire des Saveurs Guacamole PREMIUM - 180g	162	1.5	3.2	15	4.1		30
 3250391503698	Chabrior Petits pains grillés nature / au froment	398	10	74	6.4	2.9		38
 3250392719227	Bouton d'or Mayonnaise biologique à la moutarde de Dijon - 235g	714	1.8	1.2	78	0		15
 3250392804800	Chabrior Spéculoos	478	5.9	72	18	2.2		16.8
@@ -1933,7 +1933,7 @@
 5900020006226	Nestlé NESTLE CHOKELLA Céréales 350g	415	6.8	73.2	9.3	5.4		30
 5900020023797	CEREAL PARTNERS POLAND TORUŃ-PACIFIC Sp. z o.o. NESTLE CORN FLAKES Glutenfree Ce	382	7.4	82.9	1.4	4.2		30
 5941000024229	Corn Puffs Star W Cascaval 90G 1 / 20 1.6KG / Box	528	4.3	54	32	3.9		
-5997523317218	nissin Cup noodles chiken	81	2.1	9.6	3.5			350
+5997523317218	nissin Cup noodles chicken	81	2.1	9.6	3.5			350
 6111024001974	Cristal Huile de table équilibrée	900	0	0	100	0		3
 6111126001810	CHERGUI Brassé Ananas	107	3.5	18	2.8			
 6111126005412	chergui Yaourt brassé Bulgare	82	4.6	9	3			
@@ -2018,7 +2018,7 @@
 20763886	Snack Day Vegetable crisps	525	4.7	40	36	11		
 20840822	LIDL (Confiture) Fraises d'Aquitaine	194	0.5	48	0.5	3.6	1 cookie	28
 20917289	Milbona Fettarmer Kefir mild	45	3.4	4.4	1.5	0		250
-3017800516959	D'Aucy Tajine de légumes aux épices douces	63	1.9	7.1	2.4	2.7		
+3017800516959	Tajine de légumes aux épices douces d'aucy 380g	63	1.9	7.1	2.4	2.7		
 3017800517635	Lentilles, tomates, petits légumes et basilic Bien Inspirés d'aucy 400g	65	3.6	7.5	1.7	2.6		
 3023290032282	Siggi's Skyr 0% nature	52	9.5	3.5	0			140
 3036811367992	Liebig Veloute de tomates	36	0.9	6.5	0.6	0.5		

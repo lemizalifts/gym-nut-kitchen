@@ -1,50 +1,3 @@
-8001100067834	Balocco Colomba Gocciolotta	415	7.7	47	21			
-8001100068862	Balocco Panettone	385	7.3	54	15			
-8001100070568	Balocco Saccottelli	467	6.7	67	20	3.3		
-8001113080684	Beniamino Tortini con gocce di cioccolato	532	7.6	62	28	2.2		
-8001115000147	Medusa Filets d'anchois frits	262	15	10	18			
-8001115047128	Medusa Filetti di Sgombro grigliato	262	24	0.1	18			
-8001120009104	Coop Filetti di Nasello atlantico surgelati	75	14	0	2.1	0		
-8001120009951	Coop Prosciutto cotto	144	19	1.3	7	0		50
-8001120010803	Coop burro	756	0	0.6	84	0		10
-8001120011343	Origine Coop Polpa di pomodoro italiano	21	1.4	3.3	0.2	1		
-8001120013910	Tonno Coop O.o.g 620	382	22.1	0	32.6			
-8001120015068	Coop Olio extra vergine di oliva Terra di Bari DOP	824	0	0	91.6	0		
-8001120023858	Coop Tonno a pinne gialle	369	18.1	0	33			
-8001120200815	Coop Amaretti	432	7	78	9.5	3		
-8001120448019	Coop Preparato di frutta con ciliegia di Vignola IGP	154	0.8	35	0			
-8001120448057	Coop Confettura albicocche	247	0.3	60	0.1	0.8		
-8001120448064	Coop Confettura di fragole	246	0.2	60	0.1	1		
-8001120448439	Coop Aranciata Zero	7	0	1.7	0	0		
-8001120448750	Coop Porridge Cioccolato Fondente e Banana	448	14	45	22	9.2		
-8001120448798	Coop Barretta di cerali soffiati	403	6.3	71	9.7	3		
-8001120449085	Coop Prosciutto di Parma	266	27	0.4	16	0		
-8001120449177	Vivi Verde Salsa pomodorino ciliegino	43	1.2	7.1	0.9	1.5		
-8001120449214	Coop Pesto con peperoni e grana padano dop	254	4.4	5.7	23	3.5		
-8001120449979	Vivi Verde Bio zucchero	400	0	100	0	0		
-8001120450074	Coop Yogurt intero caffè	104	3.3	15	3.4	0		
-8001120450487	Fagottini all'albicocca coop	399	7.6	57	15	2		50
-8001120589248	Coop Effervescente naturale	320	0	66	0	0		
-8001120589361	Vivi Verde Casarecce di farro	351	12	69	2.1	4.3		
-8001120589507	Coop Riso nero integrale	353	7.6	73	2.7	3.4		
-8001120589576	Coop Farina di grano tenero	337	11	68	1.5	3.5		
-8001120589606	Coop Farina di ceci	346	19	48	5.7	14		
-8001120593597	Coop Gelato FiorFiore Nocciola	222	4.4	24	11	2.4		
-8001120593634	Coop Gelato menta e cioccolato	222	4	24	12	3		
-8001120593641	Coop Gelato Vaniglia bourbon	199	3.5	24	9.5			
-8001120594242	Coop Yogurt greco mirtillo magro	92	7.6	14	0	0.4		170
-8001120594297	Coop Yogurt greko magro ananas	92	7.6	14	0	0		
-8001120594303	Coop Yogurt greco intero cocco	132	6.8	13	5.4	0		
-8001120594778	Coop Würstel di Pollo e Tacchino	148	14	2.9	8.1	0		
-8001120594808	Coop Formaggino	201	14	5.8	14	0		
-8001120595072	Coop Crocchette Di Patate Prefritte Surgelate	172	2.5	26	5.9			
-8001120596772	Coop Patatine Classiche 160g	531	6.2	50	33	4.4		
-8001120598431	Coop Triangolini con riso e piselli	406	12	69	8.1	5.2		80
-8001120598837	Coop Primo sale	204	13	3.3	16			
-8001120599490	Coop Lenticchie	332	23	51	1	14		
-8001120599520	Coop Farro perlato	365	15	67	2.5	6.8		
-8001120601131	Coop GRANA PADANO DOP	398	33	0	29	0		
-8001120602800	Coop The Limone (senza zuccheri)	1	0	0	0	0		
 8001120653949	Coop Ratatouille di Verdure	55	1.1	4.6	3.2	1.6		
 8001120654014	Coop frollini di farro con cioccolato	496	8.8	66.4	20			12.5
 8001120654052	Dado da brodo vegetale	247	4.2	40	5.6	10		9
@@ -485,7 +438,7 @@
 8001585004188	Balconi Viennese	356	4	56.5	12.3			
 8001585006090	Balconi Ciocco magia	388	5.8	55	16			280
 8001585008025	Balconi mini roll albaricoque	302	4.5	65	2.5			
-8001585008049	Leader Price Mini Rolls Fragola	304	4.2	65.1	2.7	1.6		
+8001585008049	Balconi Mini Rolls Fragola	304	4.2	65.1	2.7			
 8001585008186	Balconi Wafer Cubes Hazelnuts	520	6.2	62	27	0	7 wafer	30
 8001585008780	Balconi Wafers cubi	517	6.7	62	26.2			
 8001585010011	Balconi Wafers	510	5.7	63	25	2.6		
@@ -715,7 +668,7 @@
 8002200106027	Caffe kimbodeciso	1	0.2	0.3	0			
 8002200155100	Kimbo Cafe Macinato Fresco 250GR	11	1.1	1.4	0.1			
 8002210111295	Frì Max	825	0	0	92			
-8002210113107	Sagra Olio di semi di girasole	826	0	0	92	0		
+8002210113107	Sagra Olio di semi di girasole	826	0	0	92			
 8002210117532	Filippo Berio Olio extra vergine di oliva	822	0	0	91.3	0		
 8002210127807	Filippo berio Huile d'olive extra vierge	822	0	0	91.3	0		
 8002213006079	Almaverde Bio Farina di avena integrale	368	13	60	7	6.5		
@@ -831,7 +784,7 @@
 8002330032784	Esselunga Burger A Base Soia	203	16	8.2	11	3.7		
 8002330033057	Esselunga Latte Di Avena Vegetale Senza Zuccheri	25	0	4	0.8			200
 8002330033903	Esselunga Tortine Mele	412	4.9	50.7	20.3	2.2		46
-8002330034115	esselunga	119	1.9	14	5.7	1.6		25
+8002330034115	esselunga	476	7.6	56	22.8	6.4		25
 8002330034191	Esselunga Frollini Integrali Gocce Di Cioccolato E Cacao	488	8.3	61	22	6	1 biscotto	9.5
 8002330034702	ESSELUNGA AFFETTATO GUSTO PROSCIUTTO CRUDO 100% VEGETALE	246	31	15	6.9			
 8002330034740	Esselunga Polpettine Vegetali Surgelate	231	17	16	10	4		
@@ -1920,7 +1873,7 @@
 8005360003540	Fini Le Conserve Della Nonne - pesto de peperoni	143	0.5	7.9	12	1		
 8005360006787	Fini Pesto - Crema di asparagi	163	2.5	3.6	15			
 8005377005926	Yogurt intero bianco	70	3.9	4.6	4			
-8005380010832	baileys cream cakes	438	5.6	46.8	25	1.6		39
+8005380010832	Baileys Irish Cream Cakes	438	5.6	46.8	25	1.6		39
 8005380030175	Freddi Swiss Roll Tiramisu' GR 300	401	4.7	55.9	17.4			
 80053866	Monini Anfora	828	0	0	92			
 8005391302162	Campagna baked beans	80	5	11	0	4.4		400
@@ -2046,3 +1999,50 @@
 8006165405812	Casa Rinaldi Grissini	413	11	68	10			
 8006183009597	Dream Fruit Semi di zucca	571	30	2.7	47	8.5		10
 80061915	Crastan Digestivo effervescente	32	0	6.6	0	0		
+8006210920062	Baroni Cruschetto	456	8.2	69	15	5.9		
+8006222300333	Alberto Poiatti Anelli siciliani	356	12	73	1.5	2.6		
+8006222300418	Alberto Poiatti Penne Rigate No. 41 1kg	359	12	73	1.5	2.6		80
+8006222300548	Pasta Alberto poiatti	359	12	73	1.5	2.6		
+8006280060057	Pop Corn	372	8.4	56	10.3	11		
+8006280600673	Bio Select Fagioli borlotti	99	7.5	12	0.6	8.2		
+8006280610269	Select Ceci	125	6.7	16.8	2.2			
+8006290511129	Santagata	0	0	0	0	0		
+8006290800063	Ferrarelle Natía	0	0	0	0	0		
+8006290804511	Vita Snella le Linfe	1	0	0.2	0			
+8006290807246	Ferrarelle limonata	44	0	9.7	0	0		
+8006363017541	Bialetti Espressokaffee Gusto Dolce Merken	0	0	0	0			
+8006380211779	NOVI Cioccolato Fondente Extra Amaro 72% di cacao a ridotto contenuto di zuccher	578	6.6	43.6	46	18.6		
+8006380212301	Novi Cioccolato bianco	590	6.5	51	40	0		
+8006380213209	Novi Gianduja	581	6.6	46	40	2.7		4.2
+8006380213438	Novi cioccolato al latte	557	7.5	53.3	34.4			
+8006380230077	novi Fondentenero	582	8.1	32.2	45			4.8
+8006380234150	Novi Cuadro assortito	586	9.4	40	42	4.3		
+8006380331088	Novi Ovetti assortiti	590	6.8	46.8	41.2			
+8006380331149	Novi Ovetti cremino	592	8.4	42.1	42.4	3.3		
+8006380331507	Novi Ovetti Assortiti	575	7	50	38			7.5
+8006380334256	Novi Various Chocolate Pralines with Hazelnut Paste	586	8.2	44	41			10
+8006434600153	Bettini Fettucce	350	13	70	1.5			
+8006440013008	Noci brasiliane sgusciate	656	14.3	12.2	66.4	7.5		
+8006450018055	Ambrosoli Miele	329	0.4	80.6	0			
+8006450029037	Ambrosoli Classiche al miele	374	0.1	93.5	0	0		
+8006460000507	Delicius Fillet Do Alici	305	18.3	2.8	24.5	0	1 tin	50
+8006460010636	Delicius Filetti di alici in olio di oliva	222	28.9	0	11.8	4.2		
+8006460010841	Delicius Cantabrico filetti di alici in olio di oliva	172	26.3	0	6.4			
+8006460022011	Delicious Cuor di Sgombro	158	20.4	0	8.6			
+8006460022028	Delicius Cour Di Sgombro Naturale	108	21.4	0	2.5			
+8006460022356	Delicius Sgombro al naturale	130	24.7	0	3.5	0		63
+8006460022370	Grigliati Delic Filetti di Sgombro all'olio di oliva	252	23.8	10	17.4			
+8006460022400	Delicius Filetti di sgombro grigliati	205	24.1	0	12.1	0.3		
+8006460104069	Filets d'anchois	172	26.3	0	6.4			
+8006473028604	Amadori Arrosto di fesa di tacchino	98	19	3.2	1			
+8006473029496	Amadori Hamburger	144	17	5	6.2	0		
+8006473900634	Amadori Polpettine Ricetta Classica	206	15	5.1	14	0.2		
+8006473903437	Amadori Gran Burger con filetti di pollo in croccante panatura di riso	205	13	18	9			
+8006473904830	Amadori Polpettone gran gusto	114	18	2.3	3.7	0		
+8006473905561	Amadori Печени пикантни пилешки крилца	229	23	2.7	14			
+8006473905998	Amadori Le Birbe Veggy	265	9.5	16	17	5.2		
+8006515001220	Voltan Ravioli alla carne	201	6.8	31	4.6	4.1		
+8006515011267	Voltan Tortelloni ricotta e spinaci	180	6	30	3.7	1.4		70
+8006515023505	Pastificio Canaletto Gnocchi di Patate	138	3	30	0.3			
+8006515610323	Voltan Ravioli tomates rôties et burrata	281	8.5	27	15	2.2		250
+8006515610330	Voltan Ravioli chèvre et oignons rouges caramélisés	247	8.5	31	9.4	2.2		

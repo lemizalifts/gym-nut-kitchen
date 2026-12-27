@@ -1,15 +1,3 @@
-4337256489027	ja! Weizen Tortillas	315	7.7	55	6	3.9	8 tortillas	496
-4337256505468	REWE Bio Reiswaffeln	381	8.5	79	2.7	3.4		7.5
-4337256561419	REWE frei von Milch	65	3.4	4.8	3.6	0		
-4337256561563	REWE Bio Penne Vollkorn	350	12	67	2.2	7		
-4337256564359	REWE Bio +vegan No Muhh Drink	47	1	2.5	3.5	0.6		
-4337256566391	REWE Bio Hafer Cookies Zartbitter	494	7.5	60	24	6.3		20
-4337256570312	ja! Pekannusskerne	729	11	4.4	72	9.6		
-4337256585651	REWE Beste Wahl Raspelschokolade dunkel	535	7.5	45	34			
-4337256609258	REWE Bio Choco Crunchy - Cereal	430	10	66	12	8.8		
-4337256642453	REWE Beste Wahl Chocolate Cream Cookies	509	4.2	58	28	2.7		
-4337256647076	Rewe Fruchtaufschnitt Cranberry-Kirsch	330	3.4	71	2.2	6.5		
-4337256652858	ja! Kokosmilch	178	1.5	1.9	18	1.3		
 4337256678278	REWE MEDJOUL DATTELN	296	2.3	67	0.5	7		
 4337256684422	ja! Thunfisch Filets in eigenem Saft	99	24	0	0.3	0		150
 4337256717885	Rewe Hummus Harissa	217	6.8	14	14	5.5		
@@ -895,7 +883,7 @@
 6130234000676	Fleurial زبدة	721	0.2	0	80	0		
 6130234004957	cevital Mayonnaise	651	0.9	2.2	71			
 6130576000099	Ain Bouglez	0	0	0	0			
-6130646005870	Danone Oikos danon	101	3.7	7.1	6.4			
+6130646005870	Danone Oikos Grecque (Fraise)	101	3.7	7.1	6.4			
 6130695111126	Hamoud Boualem Boisson gazeuse	41	0.1	10.2	0	0		
 6130743016762	7UP Seven up	44	0	11	0	0		
 6130760001529	Soummam 25da Soumame mamzouj	95	2.7	14.7	2.9	0		
@@ -912,9 +900,9 @@
 6133561000036	Ifren eau	0	0	0	0	0		
 6134261000180	la vache qui rit L’original	209	7.5	7.5	16			
 6134261001255	La vache qui rit فرماج لافاش كيري	208	7	7.5	16.5			
-6135129000304	B'S Qaada	412	5	57.2	17.9	2.4		
+6135129000304	QAÂDA BRUT (BISCUITERIE SAI) BRUT Plain Cereal Biscuits 170g	403	8.5	61.4	8.1	2.1		
 6135129000403	qaadaa choco bars	477	6.2	51.5	27.4			
-6135129000441	Qaada Brut milk chocolate	555	8.7	52.5	18.7	2.6		
+6135129000441	QAÂDA BRUT (BISCUITERIE SAI) BRUT Cereal Biscuits Coated with Milk Chocolate 14	555	8.7	52.5	18.7	2.6		
 6151100052186	Hollandia Sweetened Yoghurt Drink	74	1.7	11	0.7			
 6156000264042	mr v 75cl	0	0	0	0	0		
 6186000015573	AROMATE Mayonnaise	393	1	7	42	0		25
@@ -941,7 +929,7 @@
 6194003804544	délice blendy	119	2.6	16.9	4.5			
 6194003804582	Danone Danao	42	0.5	10	0	0		250
 6194004612025	Randa Pâtes Spaghetti 2	350	12.5	72	1.6	3.6		500
-6194005454143	Saida Maestro Aura	546	6	57	32	2		
+6194005454143	Maestro Aura	546	6	57	32	2		
 6194007880063	Diva Pur • 100% Jus d’Orange	44	0.7	10.6	0.1			
 6194012403042	Dat cha Dattes Deglet Nour de Tunisie	290	2.7	65	0.4	8		
 6194017506700	Le Moulin Tahina	646	25.3	13	60			
@@ -1079,7 +1067,7 @@
 7610036413113	Villars Caramelised Blond Chocolate	570	7.7	53	35	0		
 7610055102012	Birra Moretti	37	0.3	2.8	0.5			
 7610095005007	Fach 6 chips nature	532	6	50	33	5.9		30
-7610095008503	vaya Beetroot Waffles	341	14.1	67.6	2.4	8.8		17
+7610095008503	vaya Beetroot Waffles	337	14	72	2.3	6.7		17
 7610095128805	Zweifel Poulet im Chörbli	534	5.9	50	34	5.5		30
 7610097111188	Rivella Rot Original	37	0	9	0			
 7610100527289	Nestlé Hirz Yog. 0% Nature 180G	46	5.1	4.7	0.1	1.1		180
@@ -1165,6 +1153,7 @@
 7613287093394	Maggi Gemüsebrühe	5	0.1	0.6	0.2	0.1		
 7613287109514	Nestlé Lion Snack Size	487	4.6	67.1	21.9	1.3		30
 7613287248510	Nestlé Planted Based Not Milk	50	3.4	3.2	2.3			
+7613287476678	Nestlé CINI MINIS CHURROS	393	7.6	75.6	5.5	5.3		30
 7613287598967	Signature chocolate STARBUCKS Signature chocolat 70% 300g	79	4.5	8	2.7	1.8		212
 7613287756565	Nestlé Lion chocolate bar (duo)	487	5	66.8	21.9	1.3		
 7613287757906	Nestlé Lion	488	5	66.7	21.9	1.2		42
@@ -1259,7 +1248,7 @@
 7622202287893	Philadelphia Queso Crema Con Queso De Cabra	144	7.2	6.3	10	0.3		30
 7622202290428	Cadbary Dairy Milk Silk Roast Almond	560	9.7	52.7	35.2	6.5		20
 7622202292569	Barni With Chocolate	407	6.3	60	16	1		30
-7622202305221	Milka Biscoff Alpine milk chocolate with Lotus Biscoff biscuit crumble	529	6.2	59	29	2.1	24 piece	90
+7622202305221	Milka Biscoff Alpine milk chocolate with Lotus Biscoff biscuit crumble	529	6.2	59	29	2.1		15
 7622202330704	Oreo chocolat	471	5.1	71	18	2		
 7622202352805	7 Days 7622202352805	446	12	64	15	3.4		
 7622202394256	Mondelez Шоколадови Бонбони Suchard	536	6.2	58	31	2		6.5
@@ -1546,7 +1535,7 @@
 8002590042745	MiSURA Crackers	409	13	59	11	12		38
 8002590077150	Misura Natura ricca	451	15	63	14	6.4		
 8002590092481	Colussi 8002590092481	433	9.6	74	9.6	5.8		10.4
-8002670005738	Granarolo Ricottine	100	8.5	3.5	5.8			
+8002670005738	Granarolo Ricottine	98	7.5	3.5	6			
 8002670009330	Granarolo High Protein Ricotta	95	8.5	4	5			
 8002670172164	Granarolo Panna da cucina	206	2.6	4	20	1.4		
 8002790086051	Eurovo Rustiche da galline allevate senza l'uso di antibiotici uova	128	12	0.5	8.7			
@@ -1591,7 +1580,7 @@
 8003170104686	SAPORI & IDEE CONAD GRISSINI CON Farina Integrale, Semi di Sesamo, Lino e Papave	489	15	60	19	11		
 8003170107106	Conad Bevanda vegetale a base di avena	33	0.4	4.4	1.5	0.1		
 8003180009971	OraSì Latte di Soia senza zuccheri	35	3.3	0.7	2	0.3		1000
-8003294531214	ASdoMAR Le buone idee filetti di sgombro grigliati al	165	25	0	4.5			
+8003294531214	ASdoMAR mackerel fillets grilled in brine	146	25	0	5.1			
 8003294531566	ASdoMAR Filetti di sgombro all'olio di oliva	379	16	0	35	0		
 8003340005089	Lindt nocciole	561	9.2	52	33	4.8		
 8003340095356	Lindt Lindor	624	4.8	43	47			
@@ -1954,7 +1943,7 @@
 8410090030344	CALVO DISTRIBUCION ALIMENTARIA S.L.U. Atún claro al natural	107	24	0	1.2	0		
 8410090031549	Calvo Tuna steak in water	76	18	0.7	0.2	0		112
 8410090450128	Calvo Sardinas en aceite de oliva bajo en sal	323	18	0	28	0		
-8410095042847	Helios Tomate triturado natural	31	1.5	4.5	0.4	1.6		
+8410095042847	Helios Tomate Triturado	31	1.5	4.5	0.4	1.5		
 8410095043189	Helios Mayonesa tradicional	602	1.1	3.2	65	0		
 8410095507001	Helios Confitura natural de melocotón con de fruta y	244	0.4	60	0.1	0.9		
 8410100022208	Eko Miel y Jalea Real	342	5.8	79.1	0.3			
@@ -2046,3 +2035,14 @@
 8410728700106	Lanjarón, botella	0	0	0	0			1000
 8410749000421	Vichy VCH Barcelona	0	0	0	0	0		
 8410764001069	Pontutoke Tortilla de Patatas con Cebolla	162	5.3	13	9.4	2.2		
+8410843135098	Elpozo Pechuga de pavo lonchas finas sin grasa sin lactosa Family	75	17	0.5	0.5			10
+8410973583363	Joaquim Albertí Panceta	488	16	2	46	0.9		
+8411090310573	Mahou cerveza sin falke	20	0.5	4.3	0			330
+8411092701133	Nestlé Nestea	19	0	4.5	0			330
+8411192040156	Galletas Big Cookies Asinez	418	4.7	56	19	1.7		
+8411273001854	Clavileño Cacao 85	571	11	22	49	0		
+8411320284964	Ortiz Thon Blanc Germon Naturel	126	27	0	2	0		
+8411327722018	Mahou Cerveza rubia sin alcohol	25	0.2	4.6	0	0		330
+8411414010240	Boer	528	4	62	29			
+8411414012510	Florbú Cookilate	471	5.9	65	20	3.5		
+8411414015412	Florbu Florbú digestive oats choc	451	7.6	56	23			

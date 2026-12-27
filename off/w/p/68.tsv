@@ -1,26 +1,3 @@
-3270160850983	Picard Tapenade aux olives noires	288	2.2	3.2	29	3.3		
-3270160851133	Picard Mélange apéritif noix de cajou noisettes amandes	648	19	11	56			
-3270160854639	Picard Amandes enrobées de chocolat au lait	570	12	42	39	4.8		
-3270160854714	Picard Croûtons nature	535	7.8	53	32	4.2		
-3270160855032	Chips au sel de Guerande	288	1.3	11.9	25.8	1.3		
-3270160855100	Picard Tuiles goût barbecue	512	4.2	59	28	3.7		
-3270160855551	Picard Tartelettes au citron	427	4.8	73	13	1.2		13.8
-3270160855568	Picard 4 lunettes fraise bio	443	5.3	70	15	2.7		50
-3270160857609	Picard 12 coeurs guimauve au chocolat noir	407	4.7	72.4	10.7			
-3270160859009	Picard Biscuits Petit Beurre au chocolat au lait	502	7.5	62	25	2.4		
-3270160859108	Picard Des biscuits avec des mots d'amour	479	6.2	67	20	2.3		
-3270160859344	Picard Biscuits meringués aux noisettes et chocolat au lait	503	8.9	63	23	2.5		
-3270160860548	Picard Boulettes Lentilles Corail, Nouilles de Riz aux Légumes Sauce Cacahuète	136	8.1	13	4.7	5.4		350
-3270160860951	Picard Canard, écrasée de pommes de terre et patates douces	145	7.4	9	8.5	1.7		310
-3270160861002	Picard Poulet mariné à la tomate et au basilic, pappardelles au fromage	123	10	10	4.3	1.9		350
-3270160861361	Picard Singapore chicken	99	4.5	17	1.7	1		
-3270160861774	Picard Tartiflette	133	5.8	8.7	8	1.5		
-3270160861910	Picard Canard confit, écrasé de pommes de terre aux échalottes	131	8.6	10	5.8	1.7		350
-3270160861934	Picard Lasagnes	117	6.9	12	4.4	1.9		
-3270160862061	Picard Sauce à la Thaïlandaise Curry Coco	204	2.1	6.8	19	1		
-3270160862078	Picard Sushi	158	5.9	25	3.2	2.4		
-3270160862252	Picard Tortelloni alla Ricotta	177	6.8	14	10	1.6		300
-3270160862276	Picard Moqueca de crevettes et riz cuisiné	109	5.2	14	3.4	0.6		
 3270160862450	Picard Filet de lotte du cap, saint-jacques et crevettes	96	11	2.4	4.6	0.8		
 3270160862948	Picard Purée pommes de terre jambon emmental, sauce ketchup	116	6.1	9.4	5.7	1.7		
 3270160863204	Picard Céviche de dorade-sebaste	85	11	2.9	3.1	0.6		
@@ -1904,6 +1881,7 @@
 3412290093537	Crémière de France Camembert au Lait Pasteurisé (23 % MG)	287	19	1	23	0		
 3412940100035	Senfas Mes Tarti Délis Provençale	174	2.1	10	14	1		
 3412940200322	senfas Crème de noisettes 700g	691	18	5.7	64	11		
+3412940200803	Senfas Gomasio	554	16.2	11.7	45.5	10.8		
 3412940201435	Tarti délis	237	2.3	10.2	20	2.3		
 3412940900536	SENFAS Veg' gras	367	6.6	9	33.5	1.6		
 3413160003533	Ferme Collet Yaourt sur lit de caramel et pointe de sel	115	4.1	15	4.3			150
@@ -2046,3 +2024,25 @@
 3426328201504	Le petit versaillais Crème dessert Chocolat	139	4.6	19.3	4.8	0		
 3426434000206	Poisson, aiglefin	74	17	1.3	1			110
 3428200387023	Flamby	98	2.8	20	0.8	0.1		
+3428271120017	Lactel Lait	45	3.2	4.8	1.5			
+3428271200047	Lactel Max au lait saveur fraise	46	2.1	7.2	1			
+3428271250028	Lait	46	3.3	4.8	1.5	0		
+3428271930050	Lactalis Consommation Hors Foyer (L.C.H.F.) Lait	46	3.2	4.8	1.5	0		
+3428272000059	Lactel Lait pasteurisé 1/2 écrémé	46	3.2	4.8	1.5	0		
+3428273090035	Lactel Lait Matin léger	8	0.6	1	0.2	0		1000
+3428273190278	Lactel caffe latte cappuccino	75	3.3	9.7	2.6			
+3428273200236	Lait note d’amande	43	3.3	4.8	1.2			
+3428273250101	Proteines de lait	76	6	11	1			
+3428273940125	Lactel Demi-Écrémé avec Vitamine D	46	3.3	4.8	1.5	0		250
+3428274170026	Lactel Caffè Latte Classico	74	3.1	7.7	3.4	0		220
+3428274180124	Lactel 50cl demi-ecreme	46	3.3	4.8	1.5	0		500
+3428420008692	Erhard Creme glacée miel de France	204	3.4	25	10			
+3428420008715	Erhard Pomme verre de France	135	0.5	33	0.5	1.4		
+3428420009231	ERHARD Sorbet plein fruit artisanal - Abricot rouge du Roussillon	109	0.6	26	0.5	1.4		
+3428420012163	Erhard Sorbet fraise verveine citron	123	0.5	27	1.2			
+3428420012248	Erhard Yaourt mangue passion	182	2.6	30	5.9	0.5		
+3428420019827	Erhard Sorbet	103	0.5	25	0.5	1.4		
+3428420019889	Erhard Glace a l'armaniac	219	4.5	23	11			
+3428420019902	What the french	217	5.4	23	11			
+3428420022049	Erhard Crème glaçée café de Colombie	180	4.6	27	5.1	4.2		
+3428420022254	Erhard Sorbet myrtille	130	0.5	30	0.5	2.6		

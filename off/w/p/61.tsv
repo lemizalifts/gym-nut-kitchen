@@ -1,21 +1,3 @@
-8019730053356	MD miele acacia	314	0.4	78	0			
-8019730053950	MD Spremuta	47	0.7	11	0			
-8019730056791	MD Semi di Girasole	649	21	20	52			
-8019730057347	MD Cioccolato Svizzero Le Bon	582	6.7	43	41			
-8019730059006	MD Olio Extra Vergine Di Oliva	824	0	0	91.6			
-8019730064352	MD Riso soffiato al naturale	379	7.1	85	1.1			
-8019730065816	MD Bio snack di riso con farcitura di cioccolato alla nocciola	453	6.1	72.2	15.2	1.9		
-8019730079387	MD Gallette di mais	380	11	77	2.2	4		
-8019730079424	Bio Snack di mais	430	6	75.3	11.2			
-8019730079967	Del Zoppo Bresaola della valtellina IGP	165	34	0.5	3	0		
-8019730087955	MD Cuori di Filetto di merluzzo	77	18	0	0.7			
-8019730091471	MD Kalos Yogurt Greco	80	8.1	12	0			
-8019730098104	MD Arrosto di tacchino	89	15	3.3	1.8			
-8019730102627	Poseidon Tonno all'olio d'oliva	325	16	0	29			
-8019730104294	Buona Spesa Parmigiano reggiano dop	402	32	0	30	0		
-8019730105802	MD prosciutto	156	20	1	8			
-8019757101108	La Marchesa Ricotta di Bufala	165	6.9	3.8	13.5			
-8020170007816	Tossini Focacia italiana	273	5.1	37	11.2	2.1		
 8020542113015	Limmi succo di limone	28	0.3	6.7	0.1	0.4		
 8020542569614	MaySoy Salsa Teriyaki	188	5.2	41.2	0.3			
 8020819000338	Pedrazzoli Turkey Ham	104	21	0	2.3			
@@ -87,7 +69,7 @@
 80292319	montana Jambonet	193	11	4	14			
 8029404003662	Fetta spa tondy's mais	396	7.7	87	1.3			6
 8029454004817	TARALLI Biscuits salés cuits au four	452	8.2	71.2	14.6	1.5		
-8029633003471	Riso Scotti CIOCCOeRISO CocoDream	133	1.1	15.2	7.3	0.8		25
+8029633003471	Riso Scotti CIOCCOeRISO CocoDream	532	4.4	60.8	29.2	3.2		25
 8029633003907	Scotti Croccante alle arachidi con sesamo e riso soffiato	513	13.8	55.2	25	6		30
 8029689022976	Bio Gustiamo Coeur d’artichaud	66	2.8	3.2	2.8	8.2		
 8029689025922	Bio Gustiamo Olives à la provençale	260	1.7	7.6	24	4.6		
@@ -124,7 +106,7 @@
 8032610380731	De Mori Grissini	206	7.8	41	0.7	3		
 8032625480259	Terraepane Original Rice drink imp	59	0.2	12	1.1	0.2		
 8032625480471	International Food ViviCosi ALMOND DRINK imp	17	0.4	0.9	1.3	0.5		
-8032625480518	ViviCosí Nocciola Cacao	58	0.9	9.1	2.3			
+8032625480518	ViviCosí Nocciola Cacao	58	0.9	9.1	2.3			280
 8032638240024	I migliori formaggi grattugiati freschi	368	32	0	26			
 8032706790550	Gusto Etna Pâte à tartiner pistache	573	8.9	47	38			
 8032715245706	Orto d'Autore Preparato di arance	140	1	37	0.5			
@@ -177,6 +159,7 @@
 8033837720034	Rosso Gargano Pomodorini di Puglia	26	1.5	4.3	0	1.3		
 8033837720775	Rossogargano Passata di puglia	33	1.7	5.4	0	1.5		
 8033837724001	Rosso Gargano Pomodoro di Puglia Basilico	44	2.2	5.5	1.1	1.4		
+8033903052182	Drink energy	4	0	0	0	0		250
 8033954330598	Masseria del Vicario Crème de tomates séchées	232	2.4	42.5	7	7.6		
 8034034470067	Polesani Sesamo	468	14	56	20	4.1		55
 8034034470098	Bertoncello Polesani Olio D'oliva GR.200	425	12.5	66.9	11.2	6.3		
@@ -684,7 +667,7 @@
 8410525116728	Fini Neon Bears	323	6	78	0	0		
 8410525116780	Fini Anneaux Fraise S / Gluten	334	4.5	79	0	0		
 8410525116803	Fini Jelly crocodiles	326	6.5	75	0			
-8410525119019	Fini, Gummy Candy	110	1	27	0	0	5 pieces	35
+8410525119019	Fini, Gummy Candy	314	2.9	77.1	0	0	5 pieces	35
 8410525122903	Fini jelly teeth	312	4	74	0			
 8410525125959	Fini Holiday Ursos Com Açucar100gr	334	5.5	78	0			
 8410525150364	Fini Galaxy mix	359	1.5	86	1			
@@ -780,7 +763,7 @@
 8410843129707	Bien Star Pechuga de Pavo	71	16	0.5	0.5			
 8410843129738	ElPozo pechuga pavo	72	14.5	2.3	0.5			
 8410843129868	Auchan Collection Pechuga de pavo asada	83	17	1.7	0.9			
-8410843130758	El Pozo Crunchy chiken	220	15.9	16.6	9.6			
+8410843130758	El Pozo Crunchy chicken	220	15.9	16.6	9.6			
 8410843131076	Elpozo Pechuga de pollo	91	21	0.5	0.5			
 8410843137726	Dia Jamón cocido extra	98	18.5	0.3	2.5			225
 8410843137832	Dia Jamón cocido extra sabor ahumado	105	18.5	1	3			
@@ -2046,3 +2029,20 @@
 8594012797314	Giana Okurky uhorky 6-9cm	36	1.2	7.9	0.5			
 8594014630015	Hobžovy Strážnické brambůrky jemně solené	544	6	49	36			30
 8594014993158	Vest Makovky	437	6.1	58	19			
+8594017140900	Emco Mysli na zdraví křupavé ořechy	435	10	51	20	6.5		45
+8594017144588	EMCO Ovsené vločky s vlákninou	354	14	55	5.1	16		30
+8594017144816	Emco Mysli Oat cookie	475	9.5	56	22	8.3		
+8594019882389	Chocolat	558	1	54.7	34.4	6.8		
+8594021040869	Krajči Пържени хрупкави картофи чушка	596	6.5	49	42			
+8594025573073	Cerea Baton owsiany falapjack peanut	454	11	47	23			60
+8594052748321	K-Classic Gouda	346	24	0	28			
+8594068261029	Bombus Energy Raw Energy Maracuja & Coconut bar	396	3.9	46.7	18.6	13.2		50
+8594068261906	bombus Raw Energy	366	3.6	53.2	13.2			
+8594068262415	Bombus Protein 30 cocoa and coconut	401	30	35	18	7.7		50
+8594068262439	Bombus Bambus proteinová tyčinka	403	30	34	18	7		50
+8594068262828	Bombus Fruit gummies	352	1	75	2	7.6		35
+8594068263832	Bombus Crunchy Protein Raspberry Protein Bar	389	25	41	16	7.3		50
+8594070563166	Carrefour Sirop d'érable	272	10	66	0.5	10		189
+8594070792368	Carrefour BIO Croustillant nature	426	8	68	12	9.3		
+8594071006327	Carrefour Chocolat noir dessert	496	6.4	50	20	9.4		
+8594071014179	Carrefour BIO Tartines croustillantes au seigle	350	10	66	1.8	15		26.1

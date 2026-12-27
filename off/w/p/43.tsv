@@ -1,20 +1,3 @@
-26043081	Aldi Haricots Verts, Extra Fins	26	1.4	2.7	0.5	2.4		110
-26044118	L'olivaé Olives farcies à la pâte d'anchois	87	0	22	0			5
-26045504	Regalo Tapenade noire	262	2.2	2.4	26	5		20
-26046532	BISTRO VITE Sandwich Poulet Roti Salade	191	8.6	23	6.6	3.3		145
-26048222	Golden Seafood Filet de saumon	211	19	0	15	0		125
-26048611	Ursi Coupe À La Liégeoise	186	3.9	20	9.7	1.4		
-26048871	Les Doris Petites sardines au thym et au citron	289	18	0	24	0.8		
-26049120	La table d'Adrien Delbos Boudin Blanc au lait frais de Normandie	213	9	5.6	16.6	0		125
-26049656	Isaura Assortiment de chocolats	556	5.7	53	35	3.3		
-26050263	Milsani Fruits 0%	48	4.5	6.1	0.5	0.5		125
-26051734	Simplement Bon & Bio Jus de pomme et de rhubarbe	41	0.5	9.4	0.5	0.2		
-26053295	Golden Seafood Filet de colin d'Alaska	75	17	0	0.8	0		
-26054834	Pays Gourmand Beaufort au lait cru	415	26	1.3	34	0		
-26055121	Boulgour aux pois chiches et haricots rouges	172	3	24	6.9	4.3		
-26056357	Mes P'tits Secrets Palmier les malins plaisirs	537	5.7	60	30	2.2		
-26063591	Les Délices d'Augustin Poulet basquaise au piment d'Espelette	118	8.9	4.7	7	0.7		
-26064192	LE CAVALIER (Aldi) Comté Rapé au lait cru	410	26	0.5	34	0.5		
 26064437	Aldi Bouillon de poulet	206	15	18	8.2			12
 26064567	Conquérant Les Croquins fromage fondu et gressins	299	11	25	17	0		35
 26064833	milsa Yaourt de Savoie	102	3.3	15	3.2	0		
@@ -433,7 +416,6 @@
 3073781169065	Nurishh Spread Nature	223	7	4	18.5	6.1		30
 3073781190960	Kiri Spreadable Cream Cheese	306	9.6	2.4	28.8			16.7
 3073781194463	Kiri Fromage frais	305	9	2	29			
-3073781194500	Kiri	50	1.5	0.3	4.7			16.3
 3073781194524	Fromage Kiribati x12	305	9	2	29			16.7
 3073781195835	La vache qui rit Preparation à base de fromage fondu	228	11.5	6	17.5			
 3073781217490	Quesitos Babybel Rico En Proteina	240	26	0.1	15.5			20
@@ -1113,7 +1095,7 @@
 3250390118503	Saint Eloi Carottes extra fines - 4/4	27	0.6	4.5	0.2	2.5		132
 3250390137115	Saint Eloi Bouton d'or pom' sautées	113	2.2	18.7	3.3	1.7		
 3250390165477	Ivoria Tablette bloc chocolat au lait aux amandes caramélisées pointe de sel - 2	540	8.8	55	31	2.8		20
-3250390188513	Paquito Ananas en morceaux	46	0	11	0	0.8		135
+3250390188513	Paquito Ananas en morceaux	55	0.4	13	0	0.7		135
 3250390190295	Monique ranou Ranou Scsse Courbe	411	28	2.7	32	0		
 3250390224259	Intermarché LAIT CHOCOLATE BQ 6X20CL - P'tits Prods	51	3.5	8.2	0.5	0		200
 3250390244868	Bouton d'or Sauce hollandaise 32g	163	1.6	5.6	14.7	0.7		
@@ -1354,6 +1336,7 @@
 3250393479786	Paquito Smoothie super fruit grenade	45	0.3	9.1	0.5	1.2		150
 3250393483363	Monique Ranou Blanc de dinde	104	22	1.1	1.3	0		40
 3250393483578	Itinéraire de nos Régions Chips de sarrasin au sel de Guérande	546	9.5	48	34	5.1		30
+3250399883570	Intermarché Pommes de terre Grenailles	81	1.8	16.8	0.3	1.8		
 3250399915578	L'aube des champs (Intermarché) Pomme de terre	81	1.8	16.7	0.3	1.8		
 3250552511500	Ermitage Le petit Brie	375	18	1	33			
 3251516193008	EntreMont Pasta Verde	197	7.5	21	8.9			
@@ -1389,7 +1372,7 @@
 3254560033412	Auchan Petit beurre tablette chocolat au lait-noisette	503	7.2	64	24	3		18.8
 3254560035300	Auchan Génoise chocolat noir orange	384	3	69	10	2		25
 3254560044487	Auchan Petit Beurre Tablette Chocolat au Lait	503	6.6	66	23	2.8		18.8
-3254560075528	Auchan Choucroute garnie au vin blanc	347	17	8	25	10		400
+3254560075528	Auchan Choucroute garnie au vin blanc	87	4.3	2	6.3	2.5		400
 3254560182301	Auchan Rosette x12	390	26	1.8	31	0.5		30
 3254560217553	Auchan Nem porc	214	6	22	11			
 3254560272835	Auchan Manteiga Beurre Demi-Sel	731	1.1	0.5	80.5	0		10
@@ -1698,7 +1681,7 @@
 3256229860247	Ananas en morceaux au jus d'ananas, 245g	51	0.5	12	0.5	0.7		
 3256477039457	Maison Larzul Escargots de Bourgogne	89	16.8	2.1	1.5			
 3256540000247	Pasquier Pains au lait x 10	365	9.3	55	13			
-3256540001893	Pasquier Pitch choco barre	162	2.9	21	7			38.8
+3256540001893	Pasquier Pitch choco barre	418	7.5	54.1	18			38.8
 3256540002937	Pasquier Brioche tressée Bio tranchée x 11 tranches	352	8.2	53	12	2.1		
 3256540010857	BRIOCHE PASQUIER 8 pitch beignets goût chocolat	409	5.3	48	21			43.8
 3256540034419	Pasquier Pitch a la confiture de fraise	330	5.4	56.2	9.2	0		34
@@ -2046,3 +2029,20 @@
 3266191074238	La Vie Claire Seitan pané	287	17.5	19	15.3	2		
 3266191074320	La Vie Claire Veggie Mini	269	31	3.7	15	3.8		
 3266191080895	La vie claire Corn flakes nature	387	7	86	0.9	6.4		
+3266191081021	La Vie Claire Pétales fruits rouges	372	12	70	2.3	12		
+3266191081083	La Vie Claire Granola aux graines	433	13	56	15	10		
+3266191081229	La Vie Claire Les craquines matine biscuitée	365	9.7	75	1.7	5.3		
+3266191085630	La Vie Claire Mini Cakes Aux Pépites De Chocolat	412	5.6	49	21	2.9		35
+3266191085968	La Vie Claire Barchoc choco lait	513	7.2	59	27			
+3266191089317	La Vie Claire Crème entiere fluide	294	2.4	3.5	30			
+3266191090078	La Vie Claire Boisson riz noisettes	71	0.7	10	3	0.6		
+3266191090085	La Vie Claire Boisson à l'avoine Bio	46	0.5	8	1.2	0.8		
+3266191095240	La Vie Claire Boisson Cajou sans sucres	49	1.1	2.5	3.5	1.5		
+3266191099934	La Vie Claire Cassoni aubergine gorgonzola noix	238	9	26	10	3.7		
+3266191100883	La Vie Claire Beurre de cacahuète crunchy	647	29	11	53	4.7		
+3266191101354	La Vie Claire Lentilles Vertes Cuisinées	67	4	6.7	1.9	3.1		
+3266191102962	La Vie Claire Confiture cassis allégée	170	0.9	37	0.6	3.8		12
+3266191103044	La Vie Claire Confiture allégée fruits rouges	152	0.9	36	0.2	1.8		
+3266191104102	La Vie Claire Chocolat noir 85% aux éclats d'orange	576	10	22	48	17		
+3266191105338	La Vie Claire Ravioli chevre ciboulette	252	9.9	39	5.9	1.9		
+3266191106212	La Vie Claire Chocolat dessert noir 60%	545	6.5	41	38	8.5		

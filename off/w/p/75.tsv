@@ -1,27 +1,3 @@
-4750109159562	Smiltene Piena spēks vaniļas	74	9	7.8	0.7		1 bottle	460
-4750121154149	Herkulss Whole grain oats	368	12.5	58.7	7	10		50
-4750121833556	Granola 3 types of chocolate	479	8.4	68	18	5.9		
-4750127000662	Long Chips Mashed Potato Snack Shish Kebab	533	7	61	29			
-4750127300700	Longchips Mashed Potato Snack Wasabi Flavor	533	6.9	61	29			75
-4750133732113	Draugu salmiņi saldie	268	8.1	55.2	1.1			
-4750163007113	Mario CRUNCH KRAUKŠĶĪGI KUBIŅI	417	8.9	80	6	2.8		
-4750170005027	RGK Сосиски из телятины	149	14	1.7	9.6			
-4750536003339	Pauze Peanuts Roasted&Honey	569	21	37	37	2		
-4750616001651	Brīvais vilnis Lielās šprotes eļļā	271	16	0	23			
-4751001585336	Riga Gold Smoked Sardines in Oil	333	16.5	0	29			
-4751001585954	Riga Gold Cod Liver	630	4.4	0	68	0	1 tin	121
-4751003926762	Arnold Sørensen Makrelen Filets Provence	99	13	3.8	3.4			125
-4751003926779	Arnold Sørensen Makrelen Filets In Tomatensauce	120	18	2.4	4.1			125
-4751005703569	Amberfish Smoked Sprats in Vegetable Oil	356	17	0	32			
-4751007730020	Kaija Atlantijas sardīnes eļļā	205	12.1	0	17.4			
-4751007739849	Fish Peas Fishly Flakes	73	14	0.6	1.2			
-4751017403396	Banga Дроб от треска	587	4.8	0.9	63.8	0.1		
-4751017404072	Banga Cod liver with bay leaf and black pepper	494	5.4	1.7	52.6			
-4751018890225	Seed crackers	430	14.6	8.3	38	7		
-4751018891857	The Beginnings Almond Cocoa Cookies	477	7.6	43.7	29.4	3.6		60
-4751018892564	flapjack protein	447	20	46	23	5		60
-4751022360448	Milzu Organic Bio Rye	348	9.6	71.1	2.8	10.5		30
-4751023310121	Fudo Sweet Chilli Sauce	144	0	36	0			
 4751028310188	Pophouse Salt Popcorn	530	7.7	44.4	33.8	8.8	1 bag	50
 4751028310614	POPHOUSE Sweet Popcorn Rainbow	432	4.1	81	9.4	3.4		130
 4751036540324	The beginnings Flap jack soft caramel	453	6	56	22	6		60
@@ -45,7 +21,7 @@
 4770123214603	Ruta Greenz Fruit Snacks Raspberry	289	2.7	64.8	0.7	9.1		8.9
 4770135203015	Suslavičiaus garstycius suslav	156	6.9	18	5.5			
 4770135205743	Felix Feliksas česnako padažas	300	0.5	10	29		1 porcijoje	31
-4770135206801	Suslavičiaus pomidoru pada/as	85	1.4	19	0			
+4770135206801	Suslavičiaus pomidoru padažas	85	1.4	19	0	1.4		
 4770135217005	Suslavičiaus Klasikinis Pomidorų Kečupas	80	1.1	18	0			
 4770139152487	OBELIŲ oil	827	0	0	92			
 4770140195466	Ustukiu Malunas Ryžių trapučiai	354	8.8	76.7	1	1.4		
@@ -101,7 +77,7 @@
 4770299402569	PROTEIN M QUARK BAR vanilla flavour	286	25.5	15.1	14.8			40
 4770299402583	Protein M Quark Bar Strawberry flavour	274	25	16.9	14.2			
 4770299402620	Cheerafa Cheesestrings	296	26.8	0.6	20.8	0.1		80
-4770299402675	Dobilas Ekologiškas Pienas 2.5%	55	3.2	4.8	2.5			
+4770299402675	Dobilas Organic milk 2.5 % fat	55	3.2	4.8	2.5			
 4770299404006	Cheerafa Happy Twist Peelable Cheese Sticks	296	26.7	0.5	20.8			20
 4770301229603	Smetoniška Smetoniska gira	28	0.2	6.9	0			
 4770301236588	Volfas-Engelman Radler 0% Raspberry Non-Alcoholic Fassbrause	27	0.1	6.7	0	0		500
@@ -445,7 +421,6 @@
 5000128648752	Coop Co-op Lemon & Lime Sparkling Water 1ltr	1	0	0	0			
 5000128780933	Co Op Smooth peanut butter	618	25	12	50	8.3		
 5000128953993	Coop Triple Chocolate Cookies	473	6.2	63	21	4	1 cookie	25
-5000129316582	Co-op Cornflake Cluster Bites	46	0.7	7	1.7	0.5	1 cluster	10
 5000129357615	Coop Italian Menu Tomato Sauce	43	1.6	7.2	0.6	1.2		125
 5000137179612	Jacob's Crean crackers	442	9.9	67.2	14.2	3.1		
 5000157065186	Heinz Geinez Spaghetti Hoops	106	3.4	21.3	0.5			
@@ -480,7 +455,7 @@
 5000159558976	Twix Ice Cream	281	2.8	34	15			43.1
 5000159560542	Mars snickers 4+1	490	8.7	60	23			50
 5000159560894	Lidl Minis (Snickers)	490	8.7	60	23			18
-5000159563253	Mars Incorporated Twix	123	1.1	16	5.9			25
+5000159563253	Mars Incorporated Twix	492	4.4	64	23.6			25
 5000159605045	milky way 5 pieces	447	3.7	71	16		1 bar	21.5
 5000159607353	Snickers Lód	274	4.1	26	17			91
 5000159609333	Twix Hazelnut	491	4.3	65.2	23.9		1 piece	23
@@ -514,7 +489,6 @@
 5000243800714	Nescafé Capsules NESCAFE DOLCE GUSTO Coco 12 capsules	464	5.9	64.9	18.5	6.1		180
 5000289933605	Gordons Gin alkoholfrei 0,0	12	0	0	0			50
 5000291027163	Tanqueray alchol free with tonic	3	0	0	0	0		250
-5000328016672	Walkers Wotsits	82	0	7.6	5.3	0		
 5000328111865	Snack a Jacks Sour Cream & Chive Flavour Crispy Rice and Corn Snack	409	7.8	78.4	7.6			
 5000328111940	Snack a Jacks Sweet Chili Flavour Crispy Rice And Corn Snacks 23g	406	7	77	7.8	1.3		23
 5000328530215	Walkers Monster Munch Roast Beef Snacks	493	7	59	25	1.7		
@@ -621,7 +595,7 @@
 5013665111955	Whole earth Crunchy Peanut Butter	636	27.7	7.4	54.3	6.7		
 5013665116578	Whole Earth Crema de cacahuete	592	29.4	11.5	45.7	7.4		
 5013803000035	Eat natural Super granola protein packed	512	18.4	34.3	32.1	6.5		50
-5013803001278	Eat Natural Prosport - barre cacahuètes 🥜et caramel salé	223	11.7	14.1	12.8	2.4		45
+5013803001278	Eat Natural Prosport - barre cacahuètes 🥜et caramel salé	496	26	31.3	28.4	5.3		45
 5013803666545	Eat natural Toasted Muesli, ciné fruit	428	12.7	47.8	22	6.7		
 5014271370422	St. Dalfour Durazno	218	0.5	53	0.5	1		20
 5014271795331	St Dalfour Dalfour Imperial Pear High Fruit Content Spread	200	0.1	50	0.1	1.5		
@@ -662,7 +636,7 @@
 5021991943775	Clipper Infusion à froid	1	0.1	0	0	0		
 5022032126898	Whittard Sticky Toffee Pudding	455	4	77	14			
 5022111041937	McGhee's Caramel Shortcake	489	5	52	29	1		60
-5022235008069	Gazebo Indian Selection Onion Bhaji	158	3.5	11.5	10.2	5.8	1 bhaji	40
+5022235008069	Gazebo Indian Selection Onion Bhaji	158	3.5	11.5	10.2	5.7	1 bhaji	40
 5022313998190	Naked Mango machine	52	0.3	13	0			
 5022374058987	45g Maple & Toasted Pecan GRANOLA	407	8.9	55.6	16	6.6		45
 5022569083039	GranoVita Mock Duck	111	14.7	2.1	3.2			
@@ -903,7 +877,6 @@
 5059697713323	Tesco Free From TESCO freeFROM GLUTEN free WHEAT free SEA SALT & C	448	7.9	67.3	14.7	6.3		
 5059883097497	MYPROTEIN Impact Protein Bar Fudge Brownie	364	31.3	31.3	13.3	13.4		64
 5059883118123	Myprotein Impact Whey Protein Unflavoured	380	76.7	6	6.3			30
-5060008860056	Gourmet Crunch Thai Sweet Chilli Cassava Crisps	75	0.5	15	1.4			
 5060024150087	Pilchard Works Cornish Pilchard Fillets	205	22	0.5	13		1 pack	70
 5060027070344	Island Bakery Organics Chocolate Lime Biscuits	515	5.7	57	29	4.3		
 5060036011505	Strawberry fruit string	335	7.1	74.2	0.2	2		
@@ -1043,7 +1016,7 @@
 5060811382493	Grenade Proteinriegel Cookie Dough	350	35	31	13	4.5		60
 5060811384763	Grenade Oreo White	387	34	33	17	1.5		60
 5060811385654	Grenade High Protein, Low Sugar	358	36	33	13	4.5		
-5060868952328	YUMSU Sriracha Hot Chilli Sauce	84	1	20	0			15
+5060868952328	YUMSU Sriracha Hot Chilli Sauce	84	1	20	0	1		15
 5060895748567	Nalu Botanical	18	0	4.7	0			250
 5060896625348	Monster Енергийна напитка	44	0	11	0	0		500
 5060896626321	Monster The Doctor	70	0	17	0	0		500
@@ -1542,7 +1515,7 @@
 5214001318292	Nutree Bars Melomakarono	372	9.3	42	16	11		60
 5214001318728	Nutree Bars Cinnamon Roll	354	20.1	44.8	9.3	10.1		
 52276712	Burger King Patatas fritas (medianas)	297	3.5	34.5	13			116
-5280329964886	Equia Oat crackers Thyme	120	3	21	2	2		30
+5280329964886	Equia Oat crackers Thyme	400	10	70	6.7	6.7		30
 5281009138573	Castania Peanuts + Cranberry & Seeds	487	15.8	55.3	23.7	14.5		38
 5281010121113	Custard Poudre	346	0	86	0			
 5281021001114	Bonjus, Jus D'ananas Dans Une Pyramide 180ml	86	0.5	20.5	0			
@@ -2046,3 +2019,30 @@
 5400141277050	Boni Choco Crispies	518	6.5	62	27	1.1		
 5400141277449	Boni Huile de sésame	900	0	0	100	0		10
 5400141277531	Boni Sauce bolognaise bio	73	5.7	8.5	1.7			
+5400141277685	BONI Betterave rouge	34	1	5.8	0.5	1.5		
+5400141278545	boni Groente-Macédoine de légumes	39	2.7	4.9	0.5			
+5400141278958	Boni zoete Maïs doux	69	2.5	11	1.2	3.1		
+5400141282085	Boni Hosties acidulées	349	0.5	87	0.5			
+5400141282375	Boni Pilchards	200	16	1.3	14			
+5400141285437	Boni Farfalle	358	13	72	1.5	3		
+5400141286151	Boni Choco'biscuit	484	5.4	69	20			
+5400141286557	Boni Selection Mayonnaise aux œufs recette belge	728	1	1	80	0.5		
+5400141289961	Boni Sauce loempia	188	0.5	47	0			
+5400141289992	Boni Zoetzure saus	142	0.5	35	0	0		
+5400141291865	Colruyt Jambon de ferme magistral	106	20	1	2.5	0.5		30
+5400141293647	Boni Crème épaisse	169	2.8	5.7	15			
+5400141293937	Boni Selection Fromage frais goût vanille	110	6.4	13	3.8			
+5400141296617	Boni boisson tonic 50cl btl	37	0	9.2	0	0		
+5400141298567	Everyday Emmental Cheese	363	27	0	29	0		
+5400141298932	Colruyt Jambon a l'os Magistral	155	20	0.7	8	0		
+5400141302035	Boni Sprinkle cake	445	4.5	61	20			
+5400141303537	everyday Petit-pois	46	2.8	5.9	0.5			
+5400141304497	Boni Ribble Chips	527	6.1	54	31	4.1		
+5400141316216	Boni Hand Cooked Chips Rosemary	491	6.6	60	24			
+5400141319460	Everyday Filet de poulet aux fines herbes	130	17	2.8	5.6	0		200
+5400141320022	Boni lardons	273	17	0.5	23	0		
+5400141321821	Boni Vermicelles chocolat au lait	455	6.2	72	15			
+5400141322026	Boni Pate a taerindr choco - noir	563	3.6	51	37	4.7		
+5400141322088	Boni Pâte Speculoos Crunchy	563	3.8	61	33	0.9		
+5400141322354	boni Jambon Forêt Noire	208	24	1	12			
+5400141323528	Colruyt Pain blanc	244	7.2	50	1.4	1.5		

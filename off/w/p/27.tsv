@@ -1,14 +1,3 @@
-6130426001245	Biscuits à base de blé sur digestif ELWAFI	467	6.2	70	18			
-6130433000026	Candia. 9000 Candia le lait 500ml	50	3	4.5	1			
-6130494000010	Vichy Ben Haroun	10	0	0	0.2	0		
-6130646002954	Activia fraise	90	3.2	13.9	2.4			
-6130760002984	soummam Actif +	96	3.3	14.1	2.9	0		
-6130760002991	Soummam Soumame acti plus	96	3.3	14.1	2.9	0		
-6130760003004	Acti+	95	3.3	14.1	2.9			
-6130760003011	Soummam Acti +	87	3.3	12	2.9			
-6130760007217	Soummam greek yogurt peach	135	3.2	16.7	6.2			
-6130816010048	RICAMAR Premium Thon entier à l'huile végétale	198	29.1	0	8.2	0		
-6132011100395	Lu Croustille	530	4.5	60	30	2.1		
 6132014300013	Dattes	304	1.9	68.8	0.3	9.3		
 6132108100086	Flacon d'avoine - coeur de céréale	364	14.2	55.1	6.9	12.3		
 6132175403677	Bifa Celebrity Twin	513	9.5	52.6	30.4		1 sando	50
@@ -70,7 +59,7 @@
 7311070032161	Pågen Javisst	294	9.3	46	6.6	6		
 7311870010963	Arla Bregott Ekologiskt Normalsaltat	633	0.3	0.4	70			
 7313840049263	ALBAÖL - schwedische Rapsöl-Zubereitung mit Buttergeschmack 750ml (1 x 750ml Fla	900	0	0	100			
-7315122109580	IKEA Refäng	132	8.1	13	4.5			
+7315122109580	IKEA Vegetable Sausages (Refräng)	132	8.1	13	4.5			
 7318690033141	ICA Digestive Kex	479	6.3	66	20	3		15
 7318690129905	ICA i❤️eco JORDNÖTSSMÖR CRUNCHY MED HAVSSALT	617	28	11	50	7.3		
 7318690133025	ICA mellan MJÖLK dryck	40	3.6	3	1.5			
@@ -269,7 +258,7 @@
 7622210776167	Oreo Choc'o Brownie Flavour	469	6.1	66	19	3.7		156
 7622210776327	Lu Prince Vanielle smaak rol	470	5.1	73	17	2.3		
 7622210820129	LULU La barquette chocolat	488	7	62	23	1.9		
-7622210883155	pavlidi ugeias 70%	165	2.7	9.6	12	4.2		30
+7622210883155	pavlidi ugeias 70%	550	9	32	40	14		30
 7622210953889	Milka brownie	552	6.7	51	35			
 7622210999412	Milka alune seckani lesnik	537	7.1	54	32	2.5		
 7622300424695	Milka mliječna	530	6.3	59	29			
@@ -322,7 +311,7 @@
 7790070336316	Matarazzo Tallarín N°5	257	9	50	0.8			
 7790387015324	Mananita Yerba Mate	60	0	12	0			50
 7790580538002	Arcor presto pronta	340	7	78	0			
-7790742324108	La Serenisima Finlandia Más Liviano	39	2.7	1.6	2.4	0		30
+7790742324108	La Serenisima Finlandia Más Liviano	130	9	5.3	8	0		30
 7790742333605	La Serenísima leche cero lactosa	40	3	4.8	1		1 vaso	200
 7791337009660	Ser PRO+ Sabor Natural Ser PRO+ Batido Sabor Natural	76	8.6	8	1.1			175
 7792180001665	Cañuelas Aceite de girasol	7	0	0	0.8	0		
@@ -341,7 +330,7 @@
 7894000050034	Hellmann's Maionese	308	0.8	6.7	30.8	0	1 tbsp	12
 7896002360326	Pullman Pão De Forma	250	8.8	48	2.6	2.6		50
 7896036090244	CARGILL BRASIL Óleo De Soja Tipo 1	828	0	0	92	0		13
-7898215157403	Nestlé Leite Integral	59	3.1	4.4	3.2	0		200
+7898215157403	Nestlé Leite Integral	59	3.1	4.4	4.4	0		200
 8000050027844	STAR il mio brodo di pollo	2	0.5	0.5	0	0		250
 8000070016699	carte noire 80 sticks carte noire	1	0.2	0.3	0	0		1.8
 8000070018877	Lavazza lavaza	334	25	0	26			
@@ -373,6 +362,7 @@
 8000500416693	Tic Tac Chlorophylle Goût menthe verte	398	0.1	97.2	0.6			
 8000500418512	Ferrero Schokobons crispy	528	7.5	59.5	28.5			5.6
 8000500436967	Crêpe nutella	370	7	49.6	15.6	7.6		40
+8000500443576	Kinder Ice Cream	354	6.6	35.2	20.4		1 piece	62
 8000500457979	FULFIL Chocolate Peanut & Caramel	366	35	30	15	6		55
 8000500465776	EAT NATURAL Granola Protein with almonds, coconut & pumpkin seeds	506	19.1	38	29.1	9.6		45
 8000590113106	Campiello Le dolcezze dell'aurora	489	6.2	65	22	3		
@@ -765,7 +755,7 @@
 8410069021540	GALLO PLUMAS	344	12	68	2	3		
 8410069021557	Gallo Spaghetti n° 3	344	12	67.5	2	3		80
 8410076474759	Old El Paso Mini Tortillas 220g	293	8.9	52.1	5	1.4		28
-8410076475626	Old El Paso Tortilla	122	3.7	21.7	2.1	0.7		41
+8410076475626	Old El Paso Tortilla	298	9	52.9	5.1	1.7		41
 8410076483065	Old El Paso Tortilla chips Fajita	485	8	59.1	22.6	6.5		
 8410076600455	Nature Valley CRUNCHY PACK	465	8.7	64.3	17.8	6.4		210
 8410076801371	Nature valley crunchy oats and roasted almond	471	9	66.7	20.7	6.2		42
@@ -1060,7 +1050,7 @@
 8480010194623	Eroski Queso natural para untar	238	5.5	3	23	0.1		50
 8480010200744	Eroski Galletas tripo espelta bio	446	11	67	14	4		
 8480010216837	EROSKI S.COOP. Muesli bio frutas y frutos secos	362	11	59	6.9	9.9		33
-8480010283006	EROSKI Aros de avena Crujientes	121	3.9	20	2	2.9		30
+8480010283006	EROSKI Aros de avena Crujientes	403	13	66.7	6.7	9.7		30
 8480012012666	eliges Digestive Chocolate	498	6	63	24	3.2		15
 8480012043608	Eliges Pal de molde integral	250	10.1	41.7	4.2	7.3		28.8
 8480017002976	Dia Miel de flores	325	0.4	80.8	0	0		
@@ -1443,13 +1433,14 @@
 9310881910369	Darrell Lea Licorice	321	3	72.4	1.4	1.3		25
 9310885115852	Mayver's Smunchy Protein Peanut Butter	670	32	13	42.1	9.1		20
 9310885116095	Mayver's Dark Roasted Peanut Butter, Crunchy	567	25	13.5	49	8	1 tblspoon	20
-9311493003388	Bundaberg Ginger Beer	163	0.5	40.1	0.5	5.5		375
+9311493003388	Bundaberg Ginger Beer	43	0.1	10.7	0.1	1.5		375
 9316401202464	Bhuja Original Mix	470	17.7	43.7	23.3	7.3		30
 9319133334465	Carman's Protein Bar - Salted Dark Choc & Almond	0	0	0	0	0		40
 9319133334670	Carman's Classic Fruit & Nut Muesli	460	12.2	52.9	20	10.4		45
 9326666610416	Sunsol Low Sugar Natural Muesli almond, cashew macadamia & walnut	438	13.2	48	19.2	10.2		50
 9341650000578	Vitasoy Soy Milk Protein Plus	52	4.2	2	3	0.4		250
 9341650001599	Vitasoy Oat Milky	42	0.5	5.2	2	0.6		250
+9342866000482	Monster Zero Ultra	3	0	1.4	0	0		500
 9352042002582	Simply Nuts Natural Peanut Butter	614	27.7	9.5	50.9	8.2	1 tablespoon	22
 9415077125586	pams SMOOTH PEANUT BUTTER	645	30	7.2	52.3	7.6		20
 9555022300023	Mamee Oriental Noodles curry flavour	83	2	9.2	4.1	0.5		85
@@ -1499,7 +1490,6 @@
 0018944001021	Elmhurst MILKED ALMONDS UNSWEETENED	55	2.1	1.3	4.6	0		236.6
 0020100000199	Beach Cliff Sardines served in Louisiana Hot Sauce	113	13.2	2.8	9.4	0	1 can	106
 0021000026272	Kraft macaroni & cheese sauce mix	379	12.1	69	6	1.7	1 package	58
-0021000026876	Kraft Real Mayo Creamy & Smooth	692	0	0	76.9	0		13
 0021000052288	Kraft Original Barbecue Sauce	167	0	38.9	0	0	2 tbsp	36
 0021000055531	Kraft Mac & Cheese	357	12.9	70	2.9	2.9		70
 0021000300471	Breakstone's COTTAGE CHEESE SMALL CURD	88	11.1	6	2.1	0.9	0.5 cup	117
@@ -1534,7 +1524,7 @@
 0028400314138	Smartfood WHITE CHEDDAR FLAVORED POPCORN	571	10.7	53.6	35.7	7.1		28
 0028400331548	Lay's Baked Original	471	7.5	69.7	16.9	3.8		53.1
 0028400372190	Lay's Kettle Cooked Original Sea Salt	536	7.1	60.7	32.1	3.6		28
-0028400517744	Ruffles CHEDDAR & SOUR CREAM FLAVORED	571	7.1	53.6	35.7	3.6	11 chips	28
+0028400517744	Ruffles CHEDDAR & SOUR CREAM FLAVORED	571	7.1	53.6	35.7	3.6		28
 0028400517980	Tostitos Crispy Rounds	536	7.1	64.3	25	3.6		28
 0028400689656	Frito Lay SunChips Fiber Southwestern Queso	464	10.7	64.3	21.4	10.7	14 chips	28
 0028400768528	Funyuns Onion Flavored Rings	464	7.1	67.9	21.4	3.6	13 pieces	28
@@ -1563,7 +1553,7 @@
 0034000052127	Hershey's Hershey’s Cocoa في ١٠٠ غرام 409 سعرة حرارية	409	19.6	57.9	11	33.2		
 0034000146802	HERSHEY'S SPECIAL DARK chocolate chips	467	6.5	52	29.3	6.7	1 tbsp	15
 0034000441099	Reese's Peanut butter cups	509	10.9	52.8	29.2			
-0034000939848	Reese's minis	508	8.3	60	26			90
+0034000939848	Reese's minis	535	8.2	60	29			90
 0034361474187	Light and free Skyr light et free	56	10.3	3.4	0.1			200
 0034800002001	King Oscar Wild Caught Sardines in Extra Virgin Olive Oil	271	18.8	0	21.2	0	1 can drained	85
 0034856003755	Welch's Fruit Snacks	318	4.5	72.7	0	0		22
@@ -1580,7 +1570,7 @@
 0037600807449	Hormel Mary Kitchen Corned Beef Hash Homestyle	161	7.2	9.7	10.2	0.8		236
 0038000184932	Pringles - Original	518	4.7	59.8	28.9	2.9		
 0038000222719	Frosted Strawberry Pop-Tarts	385	4.2	74	8.3	1	2 pastries	96
-0038000357213	Nutrigrain Nutri Grain Blueberry	130	2	25	3.5	2	1 bar	37
+0038000357213	Nutrigrain Nutri Grain Blueberry	351	5.4	67.6	9.5	5.4	1 bar	37
 00385527	Trader Joe's Honey O's Sweetened Whole Grain Oats Cereal with Honey	390	7.3	82.9	4.9	4.9	1.25 cup	41
 0038900001438	Dole Pineapple Slices	53	0.9	13.2	0	0.9	2 slices	114
 0038900012472	Dole Ananas	58	0	13	0	1		
@@ -1637,7 +1627,7 @@
 0048121959449	Thomas' Cinnamon Swirl Bagels	294	10.6	57.6	1.8	3.5		85
 0048500205549	Tropicana Orange Juice	48	0.8	10.8	0	0	1 cup	250
 0048500206034	Tropicana 100% Orange Juice	150	2	35	0	0.3		
-0048867223347	JuanToni's Tortilla Chips	536	3.5	56.4	35.3	7.1		28.3
+0048867223347	JuanToni's Tortilla Chips	536	3.6	57.1	35.7	7.1		28
 00488754	Trader Joe's 77% Cacao Dark Chocolate Bar	520	8	40	40	16	2 squares	25
 0049200045503	Domino Premium Pure Cane Granulated Sugar	375	0	100	0	0		8
 0050400751163	Ball Park Hot Dog Buns	280	8	50	3	2	1 bun	50
@@ -1697,7 +1687,7 @@
 00621243	Trader Joe's Pasture Raised Large Brown Eggs	140	12	0	10	0	1 egg	50
 0062781700029	Gelda Gold Basmati Rice	356	8.9	80	0	2.2		
 0062847610637	Redpath Golden Yellow Sugar	375	0	100	0			
-0064042006529	Leclerc Celebration 🇨🇦 45% Dk Chocolate, Celebration Butter Cookies	150	2	21	7	1		30
+0064042006529	Leclerc Celebration 🇨🇦 45% Dk Chocolate, Celebration Butter Cookies	500	6.7	70	23.3	3.3		30
 0064100589940	Kellogs Céréales rice krispies	393	7.1	89.3	0	0		28
 0064144030217	ConAgra Original cooking spray	792	0	21	79	0		
 0064200010122	Catelli Garden Select Six Vegetable Recipe Tomato & Basil	40	0.8	7.2	1.2	1.6		125
@@ -1715,7 +1705,7 @@
 0067311030119	Oasis 10 VEGETABLE COCKTAIL	23	0.7	4.7	0	0.7		300
 0068000001137	Hershey's Cookies 'N' Creme	512	4.7	65.1	25.6		1 bar	43
 0068100895902	PHILADELPHIA LIGHT CREAM CHEESE	200	10	6.7	15	0	2 tbspoons	30
-0068200148540	Lactantia Ultrapur	170	20	4.4	5	0		250
+0068200148540	Lactantia Ultrapur	68	8	1.8	2	0		250
 0068270189009	Maple Gold Sirop d’érable origine Canada	270	0	67	0	0		
 00683883	Trader Joe's GRAINLESS GRANOLA	567	15	31.7	46.7	11.7		60
 0068400014294	Lipton Chicken Noodle	333	9.5	71.4	2.4	4.8	0.25 pouch	21
@@ -1870,7 +1860,7 @@
 0196633939937	Kirkland Signature Texas Raw Unfiltered Honey	286	0	81	0	0	1 tbsp	21
 0196633942395	Kirkland Signature Breakfast Sandwich	277	13.1	24.1	14.6	0.7	1 sandwich	137
 0259440301301	Soy Croc Tofou au Comté	200	18	3.5	12	3.2		
-0305730514262	Centrum Silver Men 50+	382	73.5	11.8	4.4	2.9		34
+0305730514262	Centrum Silver Men 50+	0	0	2.9	0	0		
 03431801	Hershey's Syrup Delicious Strawberry Flavor	263	0	63.2	0		1 tbsp	19
 04124498	Martinelli's 100% pure apple juice from US grown fresh apples	61	0.3	14.5	0	0		
 0484691900052	Terra etica Chocolat noir 85% Madagascar	619	11	24	51	11		
@@ -1929,21 +1919,20 @@
 0736798700029	Good Foods Organic Avocado Mash	161	1.8	8.9	14.3	7.1		56
 0737628011506	THAI KITCHEN coconut milk unsweetened	150	1.3	1.3	15	0		80
 0737628011605	THAI KITCHEN lite coconut milk	50	0	1	5	0		79.9
-0739907000010	P.A.N PRE-COOKED WHITE CORN MEAL	110	2	24	1	2	3 tbsp	30
+0739907000010	P.A.N PRE-COOKED WHITE CORN MEAL	367	6.7	80	3.3	6.7	3 tbsp	30
 0742365007071	Horizon Organic Grassfed Whole Milk	71	3.3	5.4	3.8	0		240
 0742365232954	Horizon Organic Half and Half Ultra-Pasteurized	133	3.3	3.3	10	0		30
 0742906325800	Dahi Whole Milk Yogurt	82	4.7	7.1	3.5	0	0.75 cup	170
 0746935622275	Khushboo Basmati	345	8.5	78	0.5	2.4		
 0747479000611	Rao's Homemade Pizza	75	1.7	5	5	1.7		60
 0748485100401	century tuna (p) 155g	179	12.5	3.6	12.5	0		56
-0748927052404	Optimum Nutrition Gold standard 100% whey	110	24	2	1			31
+0748927052404	Optimum Nutrition Gold standard 100% whey	355	77.4	6.5	3.2			31
 0748927068856	Optimum Nutrition 100% Gold Standard Whey	406	75	9.4	6.3	0	1 scoop	32
 0749826306742	Pure protein Protein bar	380	40	32	12	2	1 bar	50
 0750515017429	My.san fita crackers (r) 30g	477	6.7	70	20	3.3		30
 0757528048082	Takis Fuego Fiesta Size Tortilla Chips	500	7.1	56.4	28.2	3.5	12 pieces	28
 0759283673219	BOCA All American Veggie Burgers	155	19.7	9.9	6.3	5.6	1 burger	71
 0761720951033	Fleischmann's Canada Corn Starch	375	0	87.5	0			
-0761720989951	Fleischmann's Canada Corn Starch	30	0	7	0	0.8	1 tbsp	8
 0764439790252	La boulangère Toastiligne complet	226	10	39	1.9	6.2		
 0769503575124	Garcia Canned Tuna Steak	176	33.1	0.9	4.4			
 0770333221327	Fontaine Spinach dip	367	1.3	6.7	36.7	0		
@@ -1980,7 +1969,7 @@
 0818290010124	Chobani flip Peanut Butter Cup	141	7.5	17.5	4.5	0	1 container	128
 0818290010735	Chobani S’more S’mores	125	7.8	16.4	2.7	0.8	1 pot	128
 0818290012739	Chobani Greek Yogurt Coconut Blended	93	8	10.7	3	0.7	1 container	150
-0818290015488	Chobani Coffee Creamer Caramel Macchiato	233	0	33.3	10		1 tbsp	15
+0818290015488	Chobani Coffee Creamer Caramel Macchiato	233	0	33.3	10			15
 0818290018304	Chona ni Yogur	40	8	3.3	0	0		150
 0818290018311	Chobani ZeroSugar Blueberry Flavored	40	8	3.3	0	0		150
 0818290018687	Chobani Zero Sugar Strawberry Cheesecake	40	8	0.7	0	0	1 container	150
@@ -2001,7 +1990,7 @@
 0850006883059	Bachan's Japanese Barbecue Sauce	184	0	42.1	0	0		19
 0850013716814	That's it. Mini Fruit Bars	250	0	60	0	10		
 0850043157410	JIMMYBAR! CHOCOLATE PEANUT BUTTER	397	34.5	34.5	13.8	1.7	1 bar	58
-0850044112098	CATALINA CRUNCH Blueberry Muffin Protein Cereal	361	27.8	44.4	13.9	16.7		36
+0850044112098	CATALINA CRUNCH Blueberry Muffin Protein Cereal	361	27.8	44.4	13.9	16.7	0.5 cup	36
 0850046582004	Mezcla Pistachio Chocolate	400	27.5	52.5	12.5	7.5	1 bar	40
 0850047220387	nutrail nut granola HONEY NUT	533	13.3	30	46.7	10		30
 0850221001344	High Meadow Organic Half & Half	133	3.3	3.3	11.7			30
@@ -2046,3 +2035,14 @@
 0877693004475	PRANA Overnight Chia with Oats - berry fairy-petits fruits	400	10	72	9	12	0.333 cup	50
 0882469091306	COOPER FARMS HERB ROASTED TURKEY BREAST COATED WITH SEASONINGS	107	21.4	1.8	0.9	0		56
 0884912378118	Post Raisin Bran imp	322	8.5	78	1.7	10.2	1 cup	59
+0887725000252	Electrolit Electrolyte Beverage	21	0	5	0		1 bottle	625
+0888313914906	Nathan's Famous Skinless Beef Franks	326	11.6	2.3	27.9	0	1 frank	43
+0888849006649	Quest Protein Chips Ranch Flavored	438	59.4	15.6	15.6	3.1		32
+0888849009954	QUEST Tortilla Style Protein Chips Loaded Taco Flavored	438	59.4	15.6	15.6	3.1	1 bag	32
+0888849011308	Quest Peanut Butter Cups	476	26.2	31	35.7	9.5	2 cup	42
+0889392003628	CELSIUS Sparkling Watermelon	3	0	0	0.2		12 fl oz	355
+0889568000031	Real COCO Organic Pure Coconut Water	15	0	3.8	0	0		240
+0898999000992	Vita Coco Organic Coconut Water	13	0	3.3	0	0	8 fl oz	240
+0899197910205	Sandwich rillettes du mans - Boulangerie Angr	249	7.9	30.8	9.9	0		260
+1200101499102	Ocean Spray Cranberry BIO	40	0	10.2	0			200
+1210002002868	Tropicana multi vitamines ananas goyave citron vert	43	0	11	0	0		

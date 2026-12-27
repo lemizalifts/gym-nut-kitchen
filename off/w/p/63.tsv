@@ -1,22 +1,3 @@
-0009542015190	Lindt Lindor assorted chocolate truffles	639	5.6	41.7	50	2.8	3 balls	36
-0009800000524	Kinder Egg	550	10	60	30		1 egg	20
-0009800001026	Tic Tac Freshmints	0	0	0	0			
-0009800125609	Ferrero Squares	548	9.7	45.2	35.5	3.2	3 pieces	31
-0010300333241	Emerald Calories cashews roasted and salted	571	17.1	28.6	45.7	5.7	1 package	17.5
-0010700088130	Good and plenty	367	1.7	90	0		25 pieces	30
-0010978890039	Rummo Gluten Free Spaghetti	357	7.1	78.6	1.8	3.6		56
-0011110008107	The Kroger Co. Sparkling Seltzer Water	0	0	0	0	0		354.9
-0011110016492	Kroger Natural Creamy Peanut Butter	594	25	21.9	50	9.4	2 tbsp	32
-0011110019479	Simple Truth Organic Coconut water	18	0	4.2	0			330
-0011110022813	Simple Truth Whole grain plan, lentils, brown rice, and ancient grains	216	8.8	36.8	3.2	8		125
-0011110024695	simple truth WALNUTS HALVES & PIECES	667	16.7	13.3	66.7	6.7		30
-0011110028051	simple truth organic 100% Whole Grain Quick Cook Instant Oats	375	12.5	67.5	6.3	10		40
-0011110032423	ketchup	88	0	23.5	0			17
-0011110047946	The Kroger Co. Mixed nuts	607	17.9	21.4	53.6	7.1		28
-0011110054821	simple truth organic no sugar added ketchup	67	0	13.3	0			
-0011110081629	Simple Truth Balsamic Vinegar	333	0	80	0	0		15
-0011110084859	Kroger White Sandwich Bread	259	7.4	51.9	3.7	3.7		27
-0011110092656	Simple Truth Toasted Oats	385	12.8	76.9	6.4	7.7		39
 0011110101419	Simple Truth Organic Spreadable Butter	900	0	0	100	0		
 0011110104977	Simple truth Peanut butter	563	18.8	34.4	43.8	6.3		32
 0011110108296	Pure Truth Organic Strained Greek Nonfat Yogurt Vanilla Bean	82	9.4	10.6	0		0.667 cup	170
@@ -174,7 +155,7 @@
 0014800582260	Mott's 100% juice from concentrate	0	0	0	0		1 tsp	5
 0015000048303	Gerber Lil’ Crunchies	500	0	57.1	28.6		16 pieces	7
 0015000070007	Gerber Rice Single Grain Cereal (Supported Sitter)	400	6.7	80	3.3	0		15
-0015000070212	Gerber Organic Oatmeal Cereal	59	2	10	1	1		15
+0015000070212	Gerber Organic Oatmeal Cereal	393	13.3	66.7	6.7	6.7		15
 0015100000072	Creamette Elbow Macaroni	357	12.5	75	1.8	3.6		56
 0015292207013	Morey’s Marinated Wild Pink Salmon	176	16.9	1.4	12	0.7		142
 0015300014060	Rice A Roni Cilantro Lime Rice with zesty cilantro lime seasoning	190	4	44	0.5	1		56.7
@@ -410,7 +391,7 @@
 0025000136429	Simply Mango Juice Drink	42	0	11	0	0.2		236.6
 0025155057051	DEVOUR WHITE CHEDDAR MAC & CHEESE WITH BACON	209	9.4	17.4	11.2	0.9		340
 0025293001220	Silk Coconut Milk	29	0	2.5	1.9	0		240
-0025293002180	Silk Almond	24	0.4	3.2	1	0.4		250
+0025293002180	Silk Almond	10	0.2	1.3	0.4	0.2		250
 0025293002449	Silk Coconut Unsweetened	18	0.2	0.4	1.8	0	1 tasse	250
 0025293002753	Silk Cashew Milk	10	0.4	0.4	0.6	0		240
 0025293003606	Silk Bebida de Almendras	25	0.4	3.3	1	0		
@@ -484,7 +465,6 @@
 0028400070942	Lay's French Onion Dip	200	3	1.9	15.2	3	2 tbsp	33
 0028400077903	Frito-Lay Multigrain scoops dipping	500	7.1	67.9	21.4	3.6	12 chip	28
 0028400079167	Grandma's Chocolate Chip Cookies	485	2.9	65.7	20	0	1 cookie	35
-0028400310444	Lay's Sour Cream & Onion Flavored	160	2	15	10	1		28
 0028400366724	Frito BAR-B-Q FLAVORED CORN CHIPS	571	7.1	57.1	35.7	3.6		
 0028400421393	Smartfood White Cheddar Flavored Popcorn	565	7.1	49.4	35.3	0	1 package	14.1
 0028400564656	Stacy's Pita Chips Multigrain	464	10.7	67.9	17.9	7.1		28
@@ -637,7 +617,7 @@
 0036416257110	Maître Jean Pierre Spécial mie complet	264	11	42	4.3	6.5		
 0036423350002	Foska, Oats	375	12.5	67.5	7.5	10		40
 0036602311954	Ricola Cough suppressant throat drops honey lemon with echinacea	0	0	0	0	0		
-0036632019912	OIKOS TRIPLE ZERO Cherry flavored	60	10	4.7	0	0	1 container	150
+0036632019912	OIKOS TRIPLE ZERO Cherry flavored	60	10	4	0	0	1 container	150
 0036632020161	OIKOS BLENDED GREEK YOGURT	60	10	4.7	0	0	1 container	150
 0036632020796	Oikos Vanilla Bean Blended Greek Yogurt	67	9.3	9.3	0	0		150
 0036632024237	OIKOS Protein Shake	309	54.5	14.5	6.4	9.1		55
@@ -972,7 +952,7 @@
 0044115403028	Cedar's Organic Mediterranean Hommus with Toppings	286	7.1	10.7	25	3.6	2 tbsp	28
 0044115403219	CEDAR'S HOT HONEY ORGANIC HOMMUS	286	7.1	17.9	21.4	3.6	2 tbsp	28
 0044276088232	Protein pudding Winky	90	10.1	17.2	2	1	1 pudding cup	99
-0044300110120	Rosarita Refried Beans	80	4	11.2	2	3.2	0.5 cup	125
+0044300110120	Rosarita Refried Beans	80	4	11.2	1.2	3.2		125
 0044400112505	GORTON'S CRISPY BATTERED FISH PORTIONS	224	8.6	15.5	13.8	1.7		58
 0044500201703	Hillshire Farm HARD SALAMI	429	21.4	3.6	35.7	0	5 slices	28
 0044500201963	Hillshire Farm Ultra Thin Honey Ham Water Added	125	16.1	7.1	4.5			56
@@ -1082,7 +1062,7 @@
 0051000005625	Campbell's Chunky Savory Chicken with White & Wild Rice Soup	108	5.4	17.9	1.5	0.8		240
 0051000011510	Campbell's Condensed Vegetarian Vegetable Soup	67	2.5	14.2	0.4	2.5		120
 0051000021076	Campbell's condensed soup chicken	25	0.8	0	2.5	0		120
-0051000024213	Swanson broth beef	20	0.9	0.4	0	0		240
+0051000024213	Swanson broth beef	8	0.4	0.2	0	0		240
 0051000050441	Prego sauces vegetable	50	1.7	9.2	0.8	1.7		120
 0051000058874	Campbell's Tomato Soup	70	1.7	15	1.3	0.8		120
 0051000062765	Hungry-Man Boneless Fried Chicken	167	5.9	17.4	8.1	1.5	1 package	454
@@ -1129,7 +1109,6 @@
 0052000047066	Gatorade Zero Cool Blue	10	0	1	0			
 0052000048186	Gatorade	22	0	6.1	0			
 0052000050608	Propel	3	0	0	0			
-0052000051179	Muscle Milk Protein Shake	51	9.7	2.7	0.5	1.4	1 bottle	414
 0052000051933	Genuine Muscle Milk Zero Sugar	48	7.6	2.7	1.4	1.5		330
 0052000054903	Gatorade Water	0	0	0	0		12 fl oz	360
 0052000066081	Gatorlyte Electrolyte Beverage	8	0	2	0	0	1 bottle	591
@@ -1142,7 +1121,7 @@
 0052000506402	Propel Kiwi strawberry electrolyte water beverage	0	0	0	0		1 bottle	500
 0052066001804	Vermicelle Riz Brun 200G	360	8	78	3			
 0052100746029	Mccormick Sea salt grinder	0	0	0	0	0		
-00521482	Trader Joe's Vegetable Fried Rice	153	3.8	28.3	1.6	1.9		159
+00521482	Trader Joe's Vegetable Fried Rice	153	4.5	35.3	1.5	1.9	1 package	400
 0052159013004	Stonyfield Organic PROTEIN SMOOTHIE	61	3.4	9.5	1	0		
 0052159701079	Stonyfield Organic STRAWBERRY BEET BERRY	101	5	12	3.5			99
 0052159701147	Stonyfield Organic YoBaby Strawberry Yogurt w/ Probiotics	100	4	12	4	0		
@@ -1299,7 +1278,7 @@
 0058089005058	Érabliere du Moulin Biscuits Feuille Erable	483	3.4	75.9	17.2			
 0058200001723	Barilla Pan Bauletto Bianco	275	8.5	48.4	3.9	4.5		400
 0058300006994	Old El Paso Soft Tortillas	320	8	56	8	2	2 tortilla	50
-0058300060170	Old El Paso Tacos Coquilles Croustillantes	469	5.4	59.2	27	3.6	3 shell	32
+0058300060170	Old El Paso Tacos Coquilles Croustillantes	469	5.4	59.2	27	3.6	3 shells	32
 0058300131856	Old El Paso Ensemble à Tacos Tout Plat, Tout Plein	300	4	44	12	6		50
 0058300461960	Old El Paso Soft Taco Dinner Kit	260	6	45	6	2		
 0058300462189	Old El Paso HARD TACO	260	6	45	6	2	3 shells	63
@@ -1313,11 +1292,11 @@
 0058449410225	Nature's Path Frosted Wildberry Acai Toaster Pastries	404	5.8	73.1	9.6	1.9	2 pastries	104
 0058449450030	Nature's Path Organic Maple Nut Instant Oatmeal	420	10	76	8	8	1 packet	50
 0058449450658	Nature’s Path Gluten Free Homestyle Instant Oatmeal	170	6	30	2.5	4		40
-0058449771524	Nature's Path Sunrise Crunchy Maple	367	6.7	83.3	3.3	1.2		
+0058449771524	Nature's Path Sunrise Crunchy Maple	367	6.7	83.3	3.3	6		
 0058449771753	Nature's Path Heritage Crunch Cereal	418	10.9	80	5.5	10.9	0.75 cup	55
 0058449772057	Nature's Path Sunrise Crunchy Honey Organic Cereal	375	5	87.5	3.8	10		40
 0058449772071	Nature's Path Sunrise Crunchy Cinnamon	375	7.5	87.5	3.8	10	1 cup	40
-0058496352776	Twix	124	1.1	16	6	0.3	1 bar	50
+0058496352776	Twix	248	2.2	32	12	0.6	1 bar	50
 0058496424893	Mars Canada Snickers : Bites	463	9.8	61	22	2.4		41
 0058496434212	Mars Snickers Snack Size	471	5.9	58.8	23.5	2.9	1 bar	17
 0058496434236	Snack Size Mars	450	5	70	17.5	0		40
@@ -1365,7 +1344,7 @@
 0059749882811	Irresistible Basil Pesto	387	2.7	2.7	41.3	1.3		
 0059749894418	Selection Beurre d'arachide Smooth Crémeux	90	3	4	7	1		15
 0059749897655	Selection While Wheat Tortilla	293	9.3	49.3	8	5.3	1 tortilla	75
-0059749897877	Selection Olive manzanilla	25	0.1	0	2.5	0	4 olives	14
+0059749897877	Selection Olive manzanilla	179	0.7	0	17.9	0	4 olives	14
 0059749902755	Selection Arachides grillees a sec	620	26	20	48			
 0059749930048	Irrésistibles Sirop d'Érable Foncé	366	0	90	0			60
 0059749954167	Selection Cream Cheese Product	300	10	10	23.3	0	2 tbsp	30
@@ -1424,7 +1403,7 @@
 0060383091224	President's Choice TORTILLAS SPINACH	297	9.4	53.1	7	6.3		64
 0060383095987	Presidents Choice Spinach And Cheese Pasta Sauce	48	1.6	8	2	2.4		125
 0060383098292	No Name rotini	365	11.8	78.8	1.8	4.7		85
-0060383127008	President's Choice Cinnamon Bread with Raisins	278	6.7	55.6	5	2.2		90
+0060383127008	President's Choice Cinnamon Bread with Raisins	278	5.6	55.6	5	2.2		90
 0060383128838	No Name / Sans Nom • Loblaws Instant Hot Chocolate Mix.	429	2.9	82.9	10	2.9		35
 0060383131906	President's Choice couscous whole wheat	356	15	72.5	1.3	7.5		40
 0060383159900	No Name one-minute oats	350	12.5	67.5	6.3	4		40
@@ -1488,7 +1467,7 @@
 0061077778445	POM Tortillas	265	8.8	44.1	7.4	5.9	1 tortilla	34
 0061077856310	Bon Marin Whole West Toast	209	10.5	41.9	1.7	4.7	2 tranches	86
 0061100007177	Rana Beef And Short Rib Lasagna	160	10	12.5	7.5	1.5	1 cup	200
-0061148179164	Prague Cannery Tuscany-Style Minestrone	60	2.4	10.4	1.2	2	1 tasse	250
+0061148179164	Prague Cannery Tuscany-Style Minestrone	56	2.4	9.6	1	2	1 tasse	250
 0061200000603	Cadbury Caramilk	480	6	62	26	2		50
 0061200017755	Cadbury Mini Eggs	500	4.8	69	23.8	2.4	17 eggs	42
 0061200018769	Cadbury mr. Big	500	2	68	24	2	1 tablette	50
@@ -1510,7 +1489,7 @@
 0061763068782	High Liner Haddock Traditional	159	13.2	13.2	5.4	0	1.0 fillet	129
 0061763069468	High Liner Sole Poivre au Citron	159	13.8	12.3	6.5	0.7	1 fillet	138
 0062020000095	Ferrero Milk Chocolate Sweets	605	7.9	44.7	42.1	5.3	3 pieces	38
-0062020001849	Nutella	100	1	11	6	1		19
+0062020001849	Nutella	526	5.3	57.9	31.6	5.3		19
 0062020006035	Tic Tac Strawberry & Cream	10	0	2	0			2
 0062020008015	Ferrero Rocher 70% Cacao Hazelnut	611	8.1	35.5	46.3	2		36
 0062020023742	Kinder bueno mini	563	9.4	50	37.5	3.1	6 pieces	32
@@ -1643,7 +1622,7 @@
 0065684138821	Liberte Pumpkin & Spices Yogourt	130	2.6	13.9	7.8	0	0.5 cup	115
 0065684139446	Liberte Plain Yogurt 2pks	61	5.2	4.3	2.2	0	0.5 cup	115
 0065684155286	Liberté Strawberry	130	2.9	12.6	7.4	0		175
-0065700100269	Beatrice Homogenized milk 3.25% M.F.	160	9	12	8	0		240
+0065700100269	Beatrice Homogenized milk 3.25% M.F.	67	3.8	5	3.3	0		240
 0065912004539	Mott's Garden Cocktail	24	0.4	4.8	0	2		250
 0065912009022	Mott's Mott’s Piña colada	142	0	34.2	0			
 0065912581030	Jus de citron	0	0	0	0			
@@ -1659,7 +1638,6 @@
 0066188013409	jell-o Poudre pour gelée aux cerises	400	5	90	0	0		85
 0066200032500	Club House Bacon Flavoured Bits	429	42.9	28.6	14.3	14.3		7
 00662932	Trader Joe's Lemony Arugula Basil Salad Kit	150	4	7	14	2		
-0066479002921	Clearly Canadian Sparkling Water Beverage Variety Pack	102	0	25.6	0	0		
 00664936	Trader Joe's Olive & Herbs Mixed Nuts	567	16.7	26.7	50	6.7		30
 00666558	Trader Joe's PINEAPPLE JUICE	45	0.4	10.9	0	0.2		
 0066701001012	St-Hubert Sauce à sandwich hot chicken	15	0.3	3	0			
@@ -1748,7 +1726,7 @@
 0068892400803	nuts to you Almond Butter	633	20	20	60	13.3	1 tbsp	15
 0068892809316	Beurre d’amandes	633	20	20	60			30
 00689816	Marks & Spencer Plain Naans	268	7.2	48	4.6	3.1		
-0069000149027	Pepsi Mini	100	0	26	0	0		222
+0069000149027	Pepsi Mini	45	0	11.7	0	0		222
 0069000149041	Pepsico Pepsi diet	0	0	0	0			222
 0069000155011	Cherry Bubly	0	0	0	0	0	1 can	355
 0069000159347	Apple Bubly	0	0	0	0	0	1 can	355
@@ -1789,7 +1767,7 @@
 0070303022092	Season Mackerel Fillets in 100% Olive Oil	153	23.5	0	7.1	0	0.5 cup	85
 0070312098743	Dates paste	287	3.3	68	0.2			
 00703789	Trader Joe's Avocado oil spray	378	4.3	52.6	16.7	1.4		
-0070404004706	Pompeian Extra Virgin Olive Oil Robust	120	0	0	14	0		15
+0070404004706	Pompeian Extra Virgin Olive Oil Robust	800	0	0	93.3	0		15
 0070404008902	Pompeian Simply Light Taste Olive Oil	800	0	0	93.3	0		15
 0070462035988	Swedish Fish Soft & Chewy Candy	367	0	90	0		5 pieces	30
 0070462082517	Sourpatch Sour Patch Kids Watermelon	375	0	90.6	0		9 pieces	32
@@ -1854,12 +1832,12 @@
 0071100000375	Primevere Primevère Bio doux	495	0	0	55	0		
 0071100213850	Hidden Valley Ranch Homestyle Seasoning Dressing & Dip Mix	4	0	1	0			
 0071106250866	STAGG CHILI SILVERADO Beef Chili with Beans	96	6.6	10.1	3.3	2.6	1 can	425
-0071146002319	Calbee HARVEST SNAPS Baked Black Bean Snacks Sweet & Spicy Mango Chile Lime	140	4	16	6	3	22 pieces	28
+0071146002319	Calbee HARVEST SNAPS Baked Black Bean Snacks Sweet & Spicy Mango Chile Lime	500	14.3	57.1	21.4	10.7	22 pieces	28
 0071146002463	Harvest Snaps Caesar Crispy Baked Veggie Snacks	464	17.9	57.1	17.9	14.3	22 pieces	28
 0071146002487	Harvest Snaps Baked Green Pea Snacks Black Pepper	464	17.9	57.1	17.9	14.3	22 pieces	28
 0071146005785	Harvest Snaps Baked Green Pea Snacks Lightly Salted	474	17.5	57.9	19.3	14	1 bag	57
 0071146012028	Calbee Harvest Snaps	459	17.6	56.4	17.6	14.1	22 pieces	28.3
-00712392	Leinens Love Bakery Bread	356	6.7	57.8	11.1	0	1 slice	45
+00712392	Trader Joe's Braided & Sliced Brioche Bread	356	6.7	57.8	11.1	0	1 slice	45
 0071300000083	New World Pasta Company No. 8 Spaghetti Pasta	357	12.5	75	1.8	3.6		56
 0071319000302	Schwebel's Sweet Harvest Wheat Bread	259	10.5	49.1	3.5	3.5	2 slice	57
 00713238	Trader Joe's Organic Cacio e Pepe Puffs Cheese & Pepper Corn & Rice Snacks	500	6.7	53.3	30	0		30
@@ -2006,7 +1984,7 @@
 0074682200300	R.W. Knudsen Organic Carrot, Ginger And Turmeric Juice	33	0.8	7.1	0	0.8	8 oza	240
 0074683005935	Skinnygirl Honey Dijon	33	0	6.7	0	6.7		30
 0074714085523	Croutons	429	14.3	71.4	14.3	0	2 tbsp	7
-0074714088463	Mrs. Cubbison's CHEDDAR CRISPS	40	3	1	2.5	0	6 crisps	7
+0074714088463	Mrs. Cubbison's CHEDDAR CRISPS	571	42.9	14.3	35.7	0	6 crisps	7
 0074780000703	Perrier Carbonated mineral water	0	0	0	0	0	1 bottle	500
 0074780426701	Maison Perrier Sparkling Water - Perrier	0	0	0	0		1 can	330
 0074880020021	S&B Wasabi Paste Tube	300	0	40	10	7.2	1 tsp	5
@@ -2044,5 +2022,27 @@
 00759304	Trader Joe's Lemon PESTO Sauce	450	6.7	10	41.7	3.3	0.25 cup	60
 0076057002069	Village Hearth Cottage Sourdough	265	8.8	50	1.5	2.9	1 slice	34
 0076150232097	ACT II Xtreme Butter Microwave Popcorn	444	5.9	52.9	26.5	8.8		34
+0076183003282	snapple apple	42	0	10.1	0			236.6
 0076183643570	snapple peach tea	4	0	0	0		12 oza	355
 00762625	Trader Joe's Rosatella Pasta Sauce	144	2.4	6.4	11.2	1.6		125
+0076301000155	Apple & Eve Fruit Punch 4 Juice Blend From Concentrate With Added Ingredients	45	0	11	0		6.75 oza	200
+0076301223004	Apple & Eve 100% Juice	45	0	11	0			200
+0076314611201	Emergen-C Juicy Cherry Flavored Fizzy Drink Mix	357	2.6	84.6	7.7	2.6		39
+0076397037103	Whole pinto beans with jalapeno peppers	64	3.6	12.7	0	0.9		110
+0076397105116	La Costeña NACHOS PICKLED JALAPEÑO PEPPERS	33	0.3	2.6	0.2	1		
+0076406021604	Jumex Guava Nectar Guava Nectar	42	0	10.5	0	0.9	11.3 fl oz	335
+0076410901190	Lance Toast Chee sandwich crackers	500	10.7	57.1	25	3.6	1.0 pack	28
+0076410906157	Lance Toasty Peanut Butter Sandwich Crackers	500	11.1	58.3	25	2.8	1.0 pack	36
+0076410906164	Lance Captain's Wafers sandwich crackers	487	7.7	56.4	25.6	0		39
+0076410906171	Lance Nekot Peanut Butter Sandwich Crackers	500	8.3	68.8	22.9	2.1	1 pack	49
+00764391	Trader Joe's Kosher dill pickle chips	0	0	0	0	0		28
+00764728	Trader Joe's Roasted Red Pepper Hummus	179	3.6	14.3	12.5	3.6	2 tbsp	28
+00765138	Trader Joe's Organic Brown Sugar	375	0	100	0	0	2 tsp	8
+00765367	Trader Joe's Calamari pieces in olive oil	138	21.3	0	5.6	0	1 can	80
+0076580221777	Loacker Tortina Mini	556	7.4	51.9	33.3	3.7	3 units	27
+00767101	Trader Joe's Organic Midnight Moo Chocolate Syrup	282	2.6	66.7	0	2.6		39
+0076808000320	Barilla Farfalle Pesto Pasta Salad	339	17.9	67.9	1.8	8.9		56
+0076808004007	Barilla Gluten Free Spaghetti	353	5.9	78.8	1.8	3.5		85
+0076808007879	Barilla Rustic Basil Pesto	317	5	6.7	30	1.7		60
+0076808011098	Barilla Ditali Pasta	353	12.9	74.1	1.8	5.9		
+0076808012484	Barilla PROTEIN+ RIGATONI	339	17.9	67.9	1.8	3.6		56

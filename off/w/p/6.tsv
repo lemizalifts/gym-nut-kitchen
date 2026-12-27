@@ -1,3 +1,4 @@
+3013160600055	SAVEUR AUTHENTIK Vinaigrette	479	1.3	0	52	0.8		
 3017239003952	Tramier Olives noires à la grecque dénoyautées	316	1.5	1.4	31	6.1		
 3017800078662	D'aucy PETITS POIS	80	5.2	11	0.6	5.1		
 3017800230510	Ratatouille à la niçoise d'aucy 750g	44	1.2	4.5	1.9	2.3		
@@ -133,7 +134,7 @@
 3347430022491	Moulin des Moines Carrés d’epeautre	474	7.6	59	22	3.7		
 3350031493454	Monoprix Craquelins au son d'avoine	420	14	58	12	12		20
 3365623040046	Les Mouettes d'Arvor Filets de maquereaux au vin blanc Muscadet et aux aromates	143	13	0.5	12			
-3375220201726	Galibier Les Mini Bûchettes Nature	521	31	3	43			8
+3375220201726	Galibier Les Mini Bûchettes Nature	521	31	3	43	0.2		8
 3375640002156	Maison Rivière Cassoulet de Castelnaudary	155	11	7	8.5	4		840
 3380380060816	Priméal Couscous aux fleurs	350	11.7	69.2	2	4.4		
 3415581154719	Häagen-Dazs Crème glacée cookie dough chip	276	4.2	27.2	16.5	0.5		
@@ -489,7 +490,7 @@
 3123349014761	Boss PET 1L JOKER LE FRUIT POMME	45	0	10	0	0.3		
 3123937111025	Entremont Dégustation fromage affineur entreront dégustation	347	26	0.5	27	0		150
 3154230050667	Herta Allumettes de Bacon	106	19	0.8	3	0		50
-3154230817642	Herta Dès de jambon nature à l'étouffée	99	18	0.9	2.6	0.5		
+3154230817642	Herta Dés de jambon nature à l'étouffée	99	18	0.9	2.6	0.5		
 3159470204429	Kellogg's Spécial K Barres Croustillantes fruits rouges	387	6	68	8.2	9.9		21.5
 3165950083019	Saupiquet Filets de maquereaux Vin blanc et aromates	154	11	0.7	12	0		
 3175681204232	Cereal Bio Pain grillé Campanel	387	11	71	4.2	6.8		
@@ -640,7 +641,7 @@
 3560070572922	CMI (Carrefour Marchandises Internationales) Crème Fleurette entière	294	2.4	3.3	30	0.5		15
 3560070586073	Carrefour BIO Lait entier bio	65	3.3	4.8	3.6	0		1000
 3560070636471	Carrefour Nems Poulet	156	6.4	18	5.9	2		70
-3560070801138	Carrefour Extra Thon blanc au naturel	118	25	0	1.8	0		56
+3560070801138	Carrefour Thon blanc au naturel	118	25	0	1.8	0		56
 3560070825905	Carrefour Mélange 3 Quinoa	357	14	58	6.1	7		
 3560070847945	Carrefour Yaourt Nature 0% Mat. Gr.	38	4.5	4.5	0			125
 3560070918126	Carrefour BIO Sauce provençale	64	1.6	7.2	2.6	2.5		
@@ -949,7 +950,7 @@
 0044000028282	belVita Crunchy Blueberry Breakfast Biscuits	460	6	72	16	4	4 biscuit	50
 0051500241776	Jif Peanut Butter	576	21.2	24.2	48.5	6.1	2 tbsp	33
 0055577105405	QUIRKER HARVEST CRUNCH ORIGINAL	450	10	68	17	8		50
-0068200325118	siggi's skyr aux ingrédients simples	52	10.4	3.5	0	7	0.5 cup	115
+0068200325118	siggi's simple ingredient skyr	52	10.4	3.5	0	0	0.5 cup	115
 0072945601345	Sara Lee 100% Whole Wheat Bread	310	11.5	44.2	3.8	5.8	1 slice	26
 0072945601369	Sara Lee Honey Wheat Bread	269	7.7	50	3.8	3.8	1 slice	26
 0073420016142	Daisy Sour Cream Pure & Natural	200	3.3	3.3	16.7	0		30
@@ -990,7 +991,7 @@
 3017769149854	Lulu l’Ourson Gout Tout Chocolat	389	5.5	58	15	2.3		30
 3017800007761	D'aucy FLAGEOLETS Extra Fins	87	5.4	12	0.6	5.9		
 3017800075838	Carottes en rondelles d'aucy 240g	25	0.8	4	0.1	2.4		
-3017800512005	D'Aucy Haricots noirs cuisson vapeur	102	6.9	12	1.3	7.1		
+3017800512005	Haricots noirs Cuisson vapeur d'aucy cart.2x130g	109	7	13	1.4	8		
 3023260032038	lou perac Tranches de brebis	383	21.5	0	33	0		120
 3023260034537	Salakis	272	15.7	0.8	22.8	0		
 3023290169940	Nestlé Riz au lait Rhum Raisins	147	2.6	27	2.9	0.3		115
@@ -1363,12 +1364,12 @@
 5060194792285	SAITAKU Miso Soup with wakame seaweed	91	7.4	4.3	3.6	7.5		
 5200100942513	ΒΙΟΛΑΝΤΑ Zero Cookies Cocoa	489	7	56.8	28.5	4.2		17
 5200106872432	Κουκάκη Κεφιρ μπανανα βρωμη μελι	61	2.9	8.5	1.7			330
-5201004050717	Παπαδοπούλου Speculoos καραμελωμένα μπισκότα	35	0.4	6	1.3	0.1		7.8
+5201004050717	Παπαδοπούλου Speculoos καραμελωμένα μπισκότα	449	5.1	76.9	16.7	1.3		7.8
 5201004058379	Παπαδόπουλος Kritsinia	467	14	52	21	7.2		
 5201037713122	DELTA VITALINE MOUSSE	74	10	5	1.6			200
 5201054001318	ΦΑΓΕ Total	93	9	3	5			
 5201066003003	Κύκνος Τομάτες τριμμένες	31	1.6	5.3	0.1	2.6		
-5201168515138	Authentic Greek yoghurt 8%	113	7.4	2.8	8			
+5201168515138	Authentic Greek yoghurt 8%	113	7.4	2.8	8	0.3		
 5201485000034	Κρις Κρις Kris Kris σταρένιο σίκαλη	257	9.6	44	3.8	4.2		
 5201673005490	Karamolegos Paxamas Rusk with Carob	400	12.1	59.9	11.2	6.3		20
 5201673005605	Καραμολέγκος Paxamas Barley Rusk	331	13.7	64.2	1.5	6.2		
@@ -1403,6 +1404,7 @@
 5941355000220	Albalact unt masa 65%.	587	0.2	0.4	65	0		
 5949026106394	Solevita Colagen Shot	17	3.8	0	0	0		150
 6046000010810	Casamancaise Casamançaise	0	0	0	0	0		1000
+6111017030073	aiguebelle Sweeties Mini	462	4.7	72.7	16.8			
 6111021021005	Aicha Tomate	117	4.6	23.7	0.4	3		4
 6111028001819	Bel Kiri 34+2	233	10	3.5	20			15
 6111032008705	Danone p'tit dan up	83	2.8	12	2.5			130
@@ -1657,7 +1659,7 @@
 3250391343133	Monique Ranou Mon gourmand, jambon découenné dégraissé	107	21	0.5	2.3	0		40
 3250391422593	Fiorini Spaghetti Blé Complet	349	13.4	65	2.3	7.1		
 3250391546039	Fiorini Sauce Tomates Olives	81	1.4	4.7	5.7	2.7		
-3250391684779	Monique Ranou QUENELLE NATURE (6x40g) 240g	217	5.9	14.5	14.7	1		
+3250391684779	Monique Ranou QUENELLE NATURE (6x40g) 240g	217	6.3	16	14	1.1		
 3250391799879	Intermarché Printendre - Fromage ail et fines herbes	237	5.8	3.3	23	1.5		16.7
 3250392349264	Bouton d'Or SHAKER Vinaigrette légère huile d'olive et tomates séchées	328	1	8.6	32	1		
 3250392366919	Itineraire de nos regions SPAETZLE 400g	166	5.7	24	4.8	1.8		133
@@ -1826,7 +1828,7 @@
 3596710461004	Auchan Yaourt à la grecque	97	3	3.4	7.9	0.5		150
 3596710464739	Auchan BIO Crackers 3 graines Tournesol, sésame et lin	450	14	48	20	11		25
 3596710467815	Auchan Houmous - aux pois chiches	309	8	9.7	25	6.7		30
-3596710470150	Auchan Filets de maquereaux zestes de citron et olives	286	12	2	26	0.5		
+3596710470150	Auchan Filets de maquereaux blancs zestes de citron et olives	230	16	2.2	17	1		
 3596710494156	Auchan Muesli croustillant bio fruits secs	436	8.4	64	15	6.7		40
 3596710532643	Auchan EMINCES VEGETAUX BLE et POIS	153	22	4	4.8	2.9		
 3599741006534	Findus Eminces poireaux a la creme	62	1.7	4.8	3.6	1.7		112.5
@@ -1876,7 +1878,7 @@
 4008164726794	la délicieuse Tartinade poivrons piquants	357	4.9	4.8	35	2.6		
 4008164726800	la délicieuse Tartinade mangue curry	407	5.5	8.1	38	2.6		
 4008577006186	Coppenrath & Wiese Dinkel-Brötchen	309	12	43	8.6			70
-40193168	Exquisa Der Sahnige Kräuter	235	5.5	3.2	22	1		
+40193168	Exquisa Der Sahnige Kräuter	235	5.5	3.2	22	0.9		
 4040328033096	SuntatBaktat Ayran - Boisson rafraîchissante au yaourt à la façon turque	39	2.1	3	2.1	0.9		250
 4047247990158	Aldi Cottage Cheese	103	12	2.7	4.6	0.3		
 4056489037019	Crownfield Special Flakes Chocolat	402	8.7	74.9	5.8	7.7		
@@ -1926,7 +1928,7 @@
 5200106870049	Κουκάκη Choco Milk	105	3.5	14.7	3.6			
 5200132753880	Nutri Valley Rice Crackers From Corn	380	6.7	84	1.3	3		7.6
 5201004066848	Παπαδοπούλου Γερμανικό τύπου ολικής άλεσης	144	5.3	25.2	1.4	4.7		63
-5201004146748	Παπαδοπούλου Digestive maxi bar	205	2.5	33	6.2	1.7		50
+5201004146748	Παπαδοπούλου Digestive maxi bar	410	5	66	12.4	3.4		50
 5201004541444	Papadopoulous Petit-beurre	454	8.4	70	15	2.8		
 5201054017128	Yogurt greco FAGE 2%	70	9.9	3	2			
 5201059017444	Fytro Muesli	359	7.1	73	2.7	10		
@@ -1996,8 +1998,8 @@
 7623186463235	Migros BIO Feta	292	15	1.7	25	0.5		
 8000070032835	Lavazza Il Mattino	397	14.4	40.2	15.4	19.8		
 8000500025857	Kinder Bueno (x3)	572	8.6	49.5	37.3	5.1		21.5
-8000500269206	Ferrero Bonbons Kinder Schokobons Chocolat Au Lait - 350g	33	0.5	3	2.1			5.8
-8000500290484	Ferrero Kinder Bueno White	571	8.5	53	35.9	1.7		19.5
+8000500269206	Ferrero Bonbons Kinder Schokobons Chocolat Au Lait - 350g	569	8.6	51.7	36.2			5.8
+8000500290484	Ferrero Kinder Bueno White	571	8.5	53	35.9			19.5
 8001091002821	Germinal Oat Biscuits	442	8.4	65	15	6.8		50
 8001120024022	Coop frollini ai cereali	484	6.8	64	21	6.2		
 8001120450425	Coop CREMA DI ARACHIDI	645	24	13	54	6		
@@ -2044,5 +2046,3 @@
 8424465903799	Europastry redondo cristal	228	7.3	43.3	2.3	5.2		60
 8435177059322	Auchan Cacahuètes grillées non salées	622	27	9.3	51	8.9		25
 8435324003727	Comercial Logística Calamocha Jamón Serrano	251	33.3	0.5	12.8	0		8.5
-8437011503626	delibreads 6 Plain Flour Wraps	307	8.3	53	6.9	4.2		78
-8437022182575	FABRICA DE JAEN SL Dinosaurus	467	5.9	71	17	3.3		

@@ -1,20 +1,3 @@
-4337185518782	Classic Joghurt mild straciatella	133	3.5	17	5.7	0.5		200
-4337185523779	K-Classic Schokolade Alpenvollmilch	539	6.9	55	32	1.6		
-4337185525438	K-Classic Milk	48	3.4	4.9	1.5			1000
-4337185529160	K-Classic Joghurt mild	70	4.5	5.2	3.5	0.1		125
-4337185533259	K-Classic Joghurt mild 1,5%	64	5.4	6.7	1.5	1.5		125
-4337185547072	Ja! Gnocchi nach italienischer Art	144	2.8	31	1.8	2.6		200
-4337185555329	K-Classic Brotaufstrich Linse	378	7.2	16	31	2.9		
-4337185567322	K-Classic Joghurt-Erzeugnis nach Griechischer Art	53	3.3	3.4	2	0.4		
-4337185588372	Kaufland Chocolate cookies American style with dark and milk chocolate	502	7	58	26	4.1		
-4337185593215	K Classic Choco Happs	366	9.6	70	4.3	4.5		30
-4337185596513	Compliment Haselnuss Törtchen	504	5.1	63	25	3.2		
-4337185603020	K Classic Kalifornische Pistazien	624	25	9.3	52	9.9		
-4337185626128	Emmental Kaufland	394	31	0	30	0		
-4337185637681	K-Bio Rote Bete Saft	29	0.5	6.9	0.5	0.5		
-4337185657948	Kaufland Classic Nuss-Frucht Mix	482	12	40	29	6.1		
-4337185667978	K-take it veggie Organic Oats Vanilla Drink	39	0.5	6.8	1.2	0.5		200
-4337185689383	K Favorites Dijon Senf	152	6.9	3.9	11	3.2		
 4337185689925	K-Classic Thunfischfilets	105	24	0	0.9	0.5		
 4337185708282	Doppelkeks mit kakaocreme	471	5.4	69	19			
 4337185726590	K-Classic coffee whitener	550	1.6	62	33			
@@ -61,7 +44,7 @@
 4337256193061	ja! Krautsalat	84	0.6	12	3.5	2.4		
 4337256194716	Ja! Delikatess Fleischsalat	256	4.1	7.3	23.1			
 4337256207379	Rewe Frische Vollmilch	67	3.3	4.8	3.8			
-4337256212359	ja! Thunfisch Filets in eigenem Saft	106	24.3	0	1	0.8	1 can	150
+4337256212359	ja! Thunfisch Filets in eigenem Saft	120	28	0	0.8	0.8	1 can	150
 4337256221504	REWE Bio Bio Natives Olivenöl Extra	828	0	0	92			
 4337256237611	ja! Weizen Tortillas	308	8.8	55	4.9	4.4		
 4337256250146	Rewe XXL Pizzateig	276	7.8	47	5			
@@ -130,7 +113,7 @@
 4337256659482	ja! Gurkentopf Süss-Sauer	27	0.7	4.5	0.5	1.1		
 4337256660334	ja! Gouda jung	344	23	0	28			
 4337256665247	REWE Beste Wahl Gemüsepfanne Italienische Art	41	1.8	4.9	1			250
-4337256678681	REWE frei von Gnocchi (glutenfrei)	158	1.8	36	0.5	1.2		200
+4337256678681	REWE Gnocchi (glutenfrei)	158	1.8	36	0.5	1.2		200
 4337256685603	Berglandmilch eGen Ayran	39	1.9	3.3	2	0		
 4337256695084	ja! Popcorn karamellisiert	409	3.5	83	5.9	4.9		
 4337256723398	Ja! Pflanzen Margarine	720	0	0	80	0		
@@ -173,7 +156,7 @@
 4337256914338	ja! SPEISE-QUARK	66	12	4.1	0.5	0		
 4337256914741	Frei von Softwaffeln	440	4.9	53	23	0.5		
 4337256928939	REWE Bio Passierte Tomaten	27	1.8	3.8	0	1		
-4337256934213	Rewe bio Käse	350	23	0.5	29	0		20
+4337256934213	Rewe bio Käse	353	23	0.5	29	0		20
 4337256936620	REWE Bio + vegan Mandel Drink ohne Zucker	16	0.7	0	1.4	0.5		
 4337256949361	ja! Erdnüsse	606	22	18	48	6.4		
 4337256951685	Rewe Bio Gouda	344	23	0	28	0		
@@ -328,7 +311,7 @@
 4770266185747	Yes Sunflower Seeds Roasted & Spiced Striped	272	11	12	20			1
 4770269041040	Uriga Glaistytas varškės sūrelis su aguonomis	372	11	29	23			50
 4770299046381	Pik-nik	294	26.7	0.5	20.8		8 cheese stick	160
-4770299046398	Pik-Nik Fresh Peelable Cheese Sticks	296	26.7	0.5	20.8		1 stick	20
+4770299046398	Pik-Nik Fresh Peelable Cheese Sticks	296	26.7	0.5	20.8	0	1 stick	20
 4770299046756	Magija Cbipk	395	10	34	24			45
 4770299398329	Žemaitijos pienas surio lazdelė	291	25	0.6	21			20
 4770299398336	Głodniaki Paluszki Serowe	299	27	0.5	21	0		
@@ -529,7 +512,7 @@
 5053990167579	Pringles Ketchup	519	6.2	54	30	4		
 5053990182596	Pringles Thai Style Green Curry	527	6.3	56	30	3.8		30
 5053990183197	Pringles Hot Fiery Paprika Flavour	524	6.5	55	30	4.2		30
-5053990195183	Pringles Canadian Style Sweet & Smoky BBQ Flavour	521	5.4	55	30	1.7		
+5053990195183	Pringles Canadian Style Sweet & Smoky BBQ Flavour	521	5.4	55	30	1.2		
 5055534306529	My Proteine Flavdrops Vanille	0	0	0	0	0.1		
 5055534342848	MYPROTEIN Protein light bar Almond Vanilla	330	30	4.7	13	37		65
 5055953902456	Twinings Pure Green Tea	4	0	0	0	0		
@@ -622,7 +605,6 @@
 5060853641084	Bio & Me Kefir Vanilla Yoghurt & Blueberry Granola	145	6	20.8	4.8	2.8		
 5060884851780	TRIP Mindful Blend Elderflower Mint Lightly Sparkling Magnesium & Botanicals	8	0	1.9	0		1 can	330
 5060896624877	Monster Energy Monster Ultra Gold	2	0	1.1	0			500
-5060925290738	Huel Black Edition Ready-to-drink, Chocolate	400	35	30	17	7	1 bottle	500
 5060947541924	Monster Energy Monster Ultra Golden Pineapple	2	0.5	1.1	0	0		500
 5060961650657	Born Winner Овесено блокче с орехи	468	6.7	60	22	1.3		
 5060961650770	Born Winner Flapjack Banana	437	6.2	62.2	17.8	1.1		90
@@ -730,6 +712,7 @@
 5201168915709	Dodono Cottage Cheese	92	11	3	4			
 5201182004243	Olympos Halva Bites	561	12	41	37	5.4		
 5201182019360	Χαλβάς Σοκολατα Υγείας & Αλμυρή Καραμέλα	499	11	42	31	6.4		
+5201193120130	Melissa Σιμιγδάλι χοντρό	354	11	74	1			
 5201231004545	Χρυσή Ζύμη I Love Croissants	379	9.6	33.8	22.5	1.4		75
 5201262001445	Μπάρμπα Στάθης Πατάτες Country	150	2.2	24.8	4.7	1.9		
 5201262800024	Μπαρμπαδταθης Ντομάτα Στον Τρίφτη	28	1.2	4.9	0.3			
@@ -1644,7 +1627,7 @@
 5711953026096	Starbucks ستار بوكس شوكولاتة	33	2.9	10	1.6	0		
 5711953051258	Starbucks Hazelnut Macchiato	61	2.9	8.7	1.6	0	1.0 can	220
 5711953058677	Cheasy Skyr Skovbær	55	8.2	4.5	0.2	0.4		
-5711953106286	Arla BUKO Jalapeño	177	7.2	3.8	15	0		
+5711953106286	Arla BUKO Jalapeño	177	7.2	3.8	15	0.1		
 5711953152191	Arla Kaergarden Ungesalzen	652	0.5	0.6	72			
 5711953158483	Arla GARLIC & HERBS LACTOFREE FRESH CHEESE	190	8	4.1	16			
 5711953158506	Arla Herbs & Spices	189	7.7	4.1	16			
@@ -2046,3 +2029,20 @@
 5942204003034	Pepsi Twist Lămâie	44	0	11	0			330
 5942204003980	pepsi mango	1	0	0	0	0		
 5942204005878	Ice Tea Green Lipton 500ml	10	0	2.3	0			250
+5942207000184	Frutti Fresh - Tutti Frutti	34	0.5	8.2	0.5			
+5942207011678	frutti fresh	45	0	11.2	0	0		
+5942219000059	Borsec, regina apelor minerale apă minerală, natura carbogozoasă	0	0	0	0	0		1000
+5942289000713	Tedi T	54	0.4	12.5	0.1	1.2		
+5942289004841	Eau a la pomme	18	4.4	4.4	0	0		
+5942289006173	Tymbark Ananas	20	0.5	4.9	0.5			
+5942321000176	Fanta madness 2.5	34	0	8.4	0	0		
+5942321000343	Schweppes bitter lemon	37	0	8.9	0	0		
+5942321000534	cappy grapfruit 1.5	20	0	4.5	0	0		
+5942321002224	Coca-Cola 5942321002224	0	0	0	0	0		
+5942321002286	Coca Cola Fanta Portocale 1.5l	43	0	10.5	0			
+5942325002282	Timbark	20	0.5	4.9	0.5			
+5942325002305	TYMBARK PIERSICĂ Tibark	21	0.5	4.9	0.5			
+5942328200012	Vitamin aqua	18	0	4.2	0			
+5942328200364	Pop cola PopCola zero	1	0	0	0	0		
+5942328202184	Pop Cola Botanical Zero indulcit cu stevie	1	0	0	0	0		
+5948539410035	5948539410035	455	6.4	70	16	2.7		

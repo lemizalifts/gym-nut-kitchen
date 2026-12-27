@@ -1,18 +1,3 @@
-4056489523178	Merivio Robiola	320	6.7	1.3	32			
-4056489524311	Lidl Farina di grano tenero tipo 1	335	11	68	1.2	4		
-4056489526643	Milbona Quarktraum	52	8.7	3.6	0.2	0.6		
-4056489527794	Lidl Solevita Orangensaft	42	0.7	9	0	0.2		250
-4056489529712	Vemondo Tofu Plain	127	12	2.3	7.5	1		
-4056489530305	Toque du chef Tajine de bœuf légumes du soleil	144	5.4	16	6.2			
-4056489537960	Dulano Selection/LIDL Prosciutto Cotto	116	20	2	3			
-4056489538479	Golden Sun Bio Grüne Tellerlinsen	312	24.3	39	1.6	22		
-4056489541073	Νώμα Ρύζι Γλασέ	342	7	76	0.9			
-4056489545392	Snack Day Patatas onduladas	574	6	52	37	0		
-4056489545477	Snack Day Tiras de maíz sabor barbacoa	536	7	55	31	3.7		
-4056489546450	Crownfield Premium Granola Super Berry Müsli	441	10.2	62.7	15	7.2		
-4056489550563	Chef Select Hummus basil pesto	309	7.3	10.7	25	6		50
-4056489554813	Lidl Buche de chèvre	279	18	0.5	23	0.5		
-4056489554882	Belbake Pistachios	624	26.9	3.4	54	8.6		
 4056489558101	Crownfield Haferflocken Bio Haferflocken kernig	371	13.2	59.5	6.7	9.7		40
 4056489563563	Envia Yaourt sucrés sur lit aux fruits	93	3	13.6	2.8	0.3		
 4056489563891	Toque du Chef Gratin dauphinois	129	3.6	10.8	7.7	1		
@@ -610,7 +595,6 @@
 4068706929441	Passata	27	1.3	4.9	0.5	1.3		
 4068706948046	Asia Green Garden UDON NOODLES SOY-GINGER	148	4.3	28.8	1.2	2.2		
 4068706970177	Muffins	430	5.8	50	22	2.7		
-4068706997495	Aldi Miel de Flores	330	0	85	0			20
 4069365109793	Finest Bakery Croissants	393	7.5	44	20			40
 4069365159231	Cucina Pesto Genovese	491	3.3	6.2	50			
 4069365194362	Aldi Trüffel-Mayo vegan	484	0.4	7.5	49.9			
@@ -624,7 +608,7 @@
 4069365879108	Wonnemeyer Mediterrane Creme - Scharfer Grieche	365	13.1	3.4	32	0.4		
 4069365879115	Wonnemeyer Mediterrane Creme - Weißer Grieche	375	12.9	2.2	34.9	0.1		
 4069365978504	Simple Nature Aldi Organic Chickpeas	98	4.9	15.6	1.6	3.3		122
-4069366154143	Elevation Clear Whey Protein Powder	357	78.6	3.6	0	0		28
+4069366154143	Elevation Clear Whey Protein Powder	357	78.6	3.6	0	0	1 scoop	28
 4069384000026	Mowi Losos Teriyaki	147	5.4	21.1	4.2			
 4070308015347	ja! NOUGAT BUTE	486	7	63	22	3.2		
 4070308040318	DE-VAU-GE Kokos Drink Mit Bio-reis	23	0.5	2.5	1.3	0.5		
@@ -757,7 +741,7 @@
 4103840033507	Kaufland Take It Veggie Veganer Sojagurt Natur	46	4.2	2.1	2.2	0.7		
 4104060000041	Andechser Natur Bio Jogurt mild Erdbeere	95	3.7	13.4	2.9	2.2		
 4104060011245	Andechser Natur Jogurt mild Natur	75	4.6	5.7	3.8			
-4104060025631	Andechser Natur Bio-Sahne Pudding - Vanille	151	2.8	15.1	8.8	1.3		150
+4104060025631	Andechser Natur Bio-Sahne Pudding - Vanille	151	2.8	15.1	8.8	0.8		150
 4104060026669	Andechser Laif fermenté Bio - vanille	91	4	11.3	3.3	1.3		
 4104060031946	Andechser Natur Sahnejoghurt griechischer Art	116	3	3.4	10	0		125
 4104420013308	Alnatura Hirseflocken	363	11	69	3.9	3.8		
@@ -1086,7 +1070,7 @@
 4316268583978	Beste Ernte Sauerkirschen	64	0.9	14	0.1	0.8		
 4316268586825	Korn Mühle Netto Extra Zarte Haferflocken	372	13.5	58.7	7	10		
 4316268590655	Kornmühle Premium Knusper-Früchtemüsli - Multi-Frucht	434	8.9	65.9	13.4	7.3		
-4316268602587	Korn Mühle Obstriegel Cranberry & Kirsche	320	3.3	67	2.3	10		30
+4316268602587	Kornmühle Obstriegel Cranberry & Kirsche	320	3.3	67	2.3	10		30
 4316268604871	Gutes Land Maasdamer	346	25.4	0.1	27.1	0		300
 4316268606738	Kornmühle Pumpernickel Roggenvollkornbrot	213	5.5	40	1.2	9.9		
 4316268621175	Netto Fettarmer Joghurt Mild	47	4.2	3.4	1.8			500
@@ -1422,7 +1406,7 @@
 4400139000838	Werder Tomaten Ketchup	92	1.6	20	0.2			
 4600080322106	РотФронт вафли Коровка вкус Топлёное молоко	520	5	62	28			18
 4600300088867	Алёнка Alenka Milk Chocolate	540	7	56	32	2.3		
-4600300098552	Красный Октябрь Алёнка	540	5.5	59	31	2.4		75
+4600300098552	Красный Октябрь Алёнка karicni	540	5.5	59	31	2.4		75
 4600605034514	Биойогурт Персик-малина без сахара АктиБио	52	3	6.7	1.5			260
 4600699503910	Слобода Майонез 67 % Провансаль 800	613	0.4	2.1	67			25
 4601347002212	Коломенское Батон нарезной в нарезке	260	7.5	51	3	5.2		18.3
@@ -1697,7 +1681,7 @@
 5200300107057	Bioagros Organic broken flaxseed	534	18	29	42	27.3		
 5200326100544	Activia Yoghurt Strawberry200gr	92	4.9	13.8	2			200
 5200350607262	Ikos adamadina Orange biscuits	456	9	63	20	5.8		20
-5201002002893	Κουβερτούρα σε νιφάδες Γιώτης	550	5	48	36			12
+5201002002893	Κουβερτούρα σε νιφάδες Γιώτης	550	5	48	36	0		12
 5201002003142	Yiotis Κουβερτούρα Γάλακτος	556	6.4	52	34.4			25
 5201002510930	Flan caraméliser	120	0.1	21	2.6	2.9		
 5201004031297	Papadopoulos Petit Beure With Fresh Chocolate And Orange	486	7.7	63	22	4.5		11.1
@@ -2046,3 +2030,19 @@
 5410438047808	Joyvalle Griesmeel Pudding	141	3.8	17	6.5	0.6		
 5410441990061	Bambix Biscuits nounours au miel	428	5.5	68	15	0		
 5410459000011	Aubel Original Jambon à l'Os supérieur	145	23	0.7	5.6	0.5		37.5
+5410471111009	JULES DESTROOPER Galettes fines au beurre	415	5.1	65	15	2.3		
+5410471916895	Jules Destrooper Galettes fines au beurre	478	6.4	71	18			13
+5410522556605	CALLEBAUT Poleva horká 54,5 %	551	5.1	46	36.6	8.1		
+5410558231019	Lotus Kempische wafels	475	6.4	63.7	21.4	1.4		
+5410658912214	Regular	1	0.1	0	0	0		
+5410673004444	Ben's Original ORIGINAL-LANGKORN-REIS RIZ LONG GRAIN	155	3.3	34	0.5	0.8		
+5410673731159	Uncle Ben's Riz Basmati	346	9.3	74.7	1	1.1		62.5
+5410724600342	fitaform pain intégral	250	10.4	47.2	0.8	6		
+5410792108351	creapan Crepes	240	5.6	28.5	11.2			68
+5410803520042	Colona Mayonnaise	764	1.4	0.4	84	0		
+5410803520066	Sauce Hannibal Colona Tube	524	2.1	14.7	50.8			
+5410803520110	Colona Sauce Marocaine	626	1.6	6.1	66.1	0.2		
+5410942104158	Passendale classic	353	23	0	29	0		
+5411123905458	Le Regal Chatar Pikante Worst	240	11	4	20	0		50
+5411153010153	Délio Kip curry bel	347	10	4.8	32	0.6		
+5411153015141	DELIO Chicky Curry	300	8.9	8.2	26	2		

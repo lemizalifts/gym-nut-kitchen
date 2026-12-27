@@ -1,19 +1,3 @@
-3560071245375	Carrefour Brasses sur lit de fruits	95	3.2	12	3.8			
-3560071253615	Carrefour Velouté de tomates	28	0.8	3.8	0.8	1.3		
-3560071255282	Carrefour Coq au vin	97	7.9	6.7	4.2	0.5		
-3560071257156	Carrefour Haricots blancs	81	5.7	11	0.5	5.3		
-3560071260415	Carrefour Duo Kaonuts	573	2.4	57	37	1.1		
-3560071261597	Carrefour BIO 4 BAIES Moulin	320	12.5	43	5.2	25.8		
-3560071264697	Carrefour BIO Pomme Vanille Sans sucres ajoutés*	58	0	12	0.6	1.3		
-3560071266059	Carrefour BIO Cookies pépites de chocolat et quinoa	476	8.1	61	21	4.9		14.6
-3560071267148	Carrefour BIO Thé noir Earl Grey	1	0.1	0.2	0	0		
-3560071268565	Carrefour Mini saucisses sèches à croquer	476	27	2.3	40	0		
-3560071270193	Carrefour BIO Crêpes Emmental	143	8.5	16	4.8	0.8		
-3560071351861	Carrefour BIO Chocolat au lait	542	5.9	59	31	1.6		
-3560071371364	Carrefour Amandes decortiquées	615	26	4.8	52	12		200
-3560071376116	Classic Épinards - Spinazie en branches - blaadjes	31	3.6	1.6	0.5	2.9		
-3560071400569	Carrefour 20 œufs frais de poules élevées en plein air	140	13	0.5	9.8			
-3560071413767	Carrefour BIO chocolat puur 70%	567	10	36	41	8.3		
 3560071417963	Carrefour Classic Beurre extra fin doux	744	0.8	0.6	82			
 3560071418168	Carrefour BIO Nectar d'abricot	50	0	11	0	0		
 3560071418267	Carrefour Crevettes nordiques	82	18	0	1.1	0		
@@ -321,7 +305,7 @@
 3580288101998	Conti Penne rigate	359	13	72	1.5	2.5		
 3582810868126	gaia earl grey vert	15	0.2	2.8	0.1	0.7		
 3583787200001	Decathlon Protein Bar	422	25	45	15	5		40
-3583787291511	Decathlon Recovery Protein Bar	236	20	26	5.9	2.3		60
+3583787291511	Decathlon Recovery Protein Bar	393	33.3	43.3	9.8	3.8		60
 3583787370087	Decathlon Energy almond bar with honney and banana	441	7.9	58	19	3.2		
 3583787370650	DÉCATHLON FORCLAZ Riz Et Poulet Au Curry	426	23	50	14	3.3		
 3584386022049	Bipia Piment d'espelette AOP BIO	340	14	23	11	37		
@@ -361,7 +345,7 @@
 3596710371709	Auchan Lentilles corail	322	23	48	1.5	12		50
 3596710388134	Auchan Galettes Bretonnesspécialité de Pont-Aven	512	6	65	25	1.5		33
 3596710388141	Auchan Palets Bretons spécialité de Pont-Aven	525	6.4	59	29	1.4		33
-3596710388165	Auchan Biscuits normands aux pommes à la crème d'Isigny	94	1	12.5	4.4			19
+3596710388165	Auchan Biscuits normands aux pommes à la crème d'Isigny	495	5.3	65.8	23.2			19
 3596710389933	Auchan Haricots Rouges	102	8.4	12	0.8	6.6		125
 3596710391806	Auchan Bûche aux laits de vache et de chèvre70% vache - 30% chèvre	313	17	0.5	27	0		30
 3596710396047	Auchan Tomates Entières Pelees	22	1	4	0.5	0.7		
@@ -1365,6 +1349,7 @@
 4025839043208	SachsenMilch Unsere Haltbare Vollmilch	64	3.5	4.7	3.5			
 4026584143250	Soto Médaillons d'épinards et gouda, panés	213	7.4	25	8	2.7		
 4026813150073	Natural Cool Mini hash browns	197	2.8	20	11	3.2		
+4029679520028	Powerbar 30% Protein+	338	31	31	7	14		55
 4029679680388	Premier Protein HIGH PROTEIN BAR	345	50	25	9			40
 4030387760866	Sarotti Mild 85%	655	7.5	15	60			
 4030800086344	K-CLASSIC Tomaten Ketchup light	41	1.6	6.3	0.5	17		30
@@ -1620,7 +1605,7 @@
 4056489627005	Italiamo Parmigiano Reggiano Cashews	569	16	28	43			
 4056489630616	Vemondo (Lidl) vegane Burger-Patties	270	17	5.8	19	4.1		113.5
 4056489631330	Nixe Tuna Beans salad	208	9.2	6.7	15	4.1	1 can	160
-4056489631408	Milbona Mozzarella Di Búfala Campaña DOP	256	14	0.6	22		1 embalagem	125
+4056489631408	Milbona Mozzarella Di Búfala Campaña DOP	256	14	0.6	22			125
 4056489631514	Vitasia Dim Sum with Salmon and Avocado	225	9.5	32.1	5.8	3.5		
 4056489631712	Milbona Mozzarella Di buffala Campara AOP	262	13	0.7	23			125
 4056489634874	Lidl Zumo exprimido	16	0.7	3	0.1			
@@ -1681,7 +1666,7 @@
 4056489800613	Solevita Zumo Exprimido de Manzana	42	0.1	10.1	0.1	0.2		
 4056489814757	Solevita Smoothie	59	0.7	12.5	0	0.8		250
 4056489816126	Freshona Bio Apfelmus	57	0.3	12.5	0.1	1.4		
-4056489825692	Combino Spaghetti	359	12	72	1.9	3		30
+4056489825692	Combino Spaghetti	359	12	72	1.9	3		60
 4056489826675	Lidl Veganer Aufschnitt Mortadella-Art	81	3.7	4.3	4.7	3.4		11.4
 4056489826705	Lidl Veganer Aufschnitt mit Grillgemüse	76	3.5	3.3	4.5	4		11.4
 4056489837893	Tastino Corn And Buckwheat Cakes	391	8.2	82.1	2.3	1.9	18 cake	120
@@ -2046,3 +2031,18 @@
 4070308045795	Ja! Doppelkeks	466	5.6	68	19	2.5		
 4070308049274	REWE Körniger Frischkäse LEICHT	72	13	4	0.5	0		
 4070308052632	Rewe Bio Pflanzlich Kokos Natur	94	0.7	5.6	7.5	0.6		
+4070308066400	REWE Bio Mandelmus Braun	595	21	9.1	50	13	1 pot	250
+4070308068794	Peaceful Delicious Tempeh Sesam-Knoblauch	189	19	9.1	9.8	6.2		
+4070308074238	Rewe Bio Hähnchen-Lyoner	230	13	1	19	1		
+4070308113524	Brüggen Dinkel Crunchy	446	11	69	13	6.7		
+4070308129839	Rewe Burger Patties	203	15	8	13	3		113.5
+4070308150017	REWE Bio Linsen Waffeln mit Meersalz	378	25	70	2.2	11	1 waffel	8
+4070757027236	MILSANI Yoghurt mild 3,5%	66	4.5	4.1	3.5	0		125
+4070757038058	Aldi Cappuccino Choco	35	0.8	5.5	1	0.5		
+4070757049887	CUCINA MINI PINSA	269	9	45.4	4.9	3.6		130
+4070757051460	Sun Snacks Hummus Chips Sea Salt	498	7.8	49	29	5		
+4070757052887	Framboise Allégée	138	0.8	30	0.6	3		
+4070757057790	El Horno Panadería (Aldi) Pan crujiente multisemillas	463	12	57.1	17.1	10.3		17.5
+4070757063395	Dattes deglet Nour	303	2.3	68	0.5	8.9		
+4070757084031	Choceur Chocolat dessert 64% corsé	538	9.1	40	36	10		
+4070757134217	Aldi Milk hazelnut creme	549	8.8	52	34	0.5		

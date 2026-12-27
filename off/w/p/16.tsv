@@ -9,7 +9,7 @@
 20851965	Milbona Shyr drink	53	7.4	4.9	0.2			330
 20871765	Italiamo Pâte à tartiner aux noisettes et cacao	554	6.2	53.4	34.4	3.2		15
 20883324	Mitsikeli Eau mineral	0	0	0	0	0		
-20892302	fin CARRE Mogyi csoki Milk Chocolate with Whole Hazelnuts	575	7.8	48.5	37.9			
+20892302	fin CARRE Mogyi csoki Milk Chocolate with Whole Hazelnuts	575	8.4	47.9	38.2	3.1		
 20912529	Rivercote All Butter Chive & Onion Twists	503	11	57	25	3.3		30
 20918569	Alpenfest style Jambonneau	124	18	1.8	5			
 20930714	EridanousLidl Dés de fromage aux olives	556	7.8	0.8	58			375
@@ -70,6 +70,7 @@
 3023290037928	Nestlé Flamby chocolat	126	3.4	19	3.8	0.9		
 3023290050408	le viennois Viennois L'Original chocolat 4x100 g et café 4x100 g	147	3	17.7	7	0		
 3023290072097	Nestlé Lindahls Protein Stracciatella	99	16	6.5	1	0.1		160
+3023290086025	Nestlé nestle	46	6.8	4	0.1			
 3023290165379	Nestlé Le Petit Pot de Crème au Caramel (Offre Découverte) 4 Pots	176	4.4	20.8	8.6	0		
 3023290169957	Nestlé La Laitière Riz au lait Vanille	142	2.8	25.4	3.2	0.1		115
 3023290170892	Nestlé La Laitière riz au lait vanille x4	142	2.8	25.4	3.2	0.1		
@@ -1515,7 +1516,7 @@
 4335619307001	Lidl Dubai Style Chocolate Spread	540	6.9	52	33	3.7		
 4335619332836	Crownfield Barres gourmandes arachide amande noisette noix de cajou raisin	509	14.5	38	31.9	6.3		
 4335619334311	Crownfield Meglio croccante original	459	9.3	61.7	17.9	6.9		
-4335619340923	Les Triangles Fondants	221	11.5	6	17	0		
+4335619340923	Lidl Les Triangles Fondants	221	11.5	6	17	0		
 4335619342699	Lidl Quatre quarts	457	5.8	47	25	0.6		
 4335619344211	Milbona Fromage A Tartiner HIGH PROTEIN	91	10	3.1	4	0.5		
 4335619384903	Lidl PISTACHIOS ROASTED & SALTED	631	20.2	15.9	53.1	4.2		500
@@ -1716,7 +1717,7 @@
 5601312515937	Fruits from the woods, Frozen	47	0.9	7.1	0.4	5.7		
 5601314225476	Vitalis Agua Mineral Natural	0	0	0	0	0		
 5601363001847	Lay's Originais	520	6.2	53.3	31.1	4.9		45
-5601363014199	Mix Ups Sabor Queso	505	6.3	59	26	3		
+5601363014199	Mix Ups	505	6.3	59	26	3		
 5602132656015	Serramel Mel de Rosmaninho	304	0	82	0			
 5602477828344	Condi Pectina	319	3	65	0.4	22		
 5602527034244	Queijos Santiago Requeijão Cabra	125	11	4.3	6.9			
@@ -1770,7 +1771,7 @@
 5941192112292	PRESIDENT Cottage Cheese Lactose free	68	9.8	2.2	2.2			180
 5941194000740	098127 krek. croco sunka	508	8.3	60	25.4	2.6		25
 5941238005311	Hochland Telemea de vaca	280	13	0.7	25			
-5941238100047	Hochland Branza topita	220	12	4.8	17			17.5
+5941238100047	Hochland Branza topita	220	12	4.8	17	0		17.5
 5941300003085	Boromir caise	371	7.2	55.2	13.5			
 5941588005672	Biscuiți cu unt	441	8.8	71	13			
 5941768000015	Sly Tableta Amăruie fără zaharuri cu îndulcitor	464	5.9	45.8	33.9	9.4		
@@ -2045,4 +2046,3 @@
 80024040	Star Peperoni & Noci	350	3.7	6.4	34	1.6		15
 8002470000476	Carapelli Olio extravergine d'oliva ORO Verde	821	0	0	91	0		15
 8002470031920	Bertolli Olivenöl Cucina neutral	821	0	0	91			
-8002590017514	Colussi Crackers huile d'olive et romarin	435	11	69	12	3.5		

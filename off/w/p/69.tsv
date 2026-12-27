@@ -1,25 +1,3 @@
-3428271120017	Lactel Lait	45	3.2	4.8	1.5			
-3428271200047	Lactel Max au lait saveur fraise	46	2.1	7.2	1			
-3428271250028	Lait	46	3.3	4.8	1.5	0		
-3428271930050	Lactalis Consommation Hors Foyer (L.C.H.F.) Lait	46	3.2	4.8	1.5	0		
-3428272000059	Lactel Lait pasteurisé 1/2 écrémé	46	3.2	4.8	1.5	0		
-3428273090035	Lactel Lait Matin léger	8	0.6	1	0.2	0		1000
-3428273190278	Lactel caffe latte cappuccino	75	3.3	9.7	2.6			
-3428273200236	Lait note d’amande	43	3.3	4.8	1.2			
-3428273250101	Proteines de lait	76	6	11	1			
-3428273940125	Lactel Demi-Écrémé avec Vitamine D	46	3.3	4.8	1.5	0		250
-3428274170026	Lactel Caffè Latte Classico	74	3.1	7.7	3.4	0		220
-3428274180124	Lactel 50cl demi-ecreme	46	3.3	4.8	1.5	0		500
-3428420008692	Erhard Creme glacée miel de France	204	3.4	25	10			
-3428420008715	Erhard Pomme verre de France	135	0.5	33	0.5	1.4		
-3428420009231	ERHARD Sorbet plein fruit artisanal - Abricot rouge du Roussillon	109	0.6	26	0.5	1.4		
-3428420012163	Erhard Sorbet fraise verveine citron	123	0.5	27	1.2			
-3428420012248	Erhard Yaourt mangue passion	182	2.6	30	5.9	0.5		
-3428420019827	Erhard Sorbet	103	0.5	25	0.5	1.4		
-3428420019889	Erhard Glace a l'armaniac	219	4.5	23	11			
-3428420019902	What the french	217	5.4	23	11			
-3428420022049	Erhard Crème glaçée café de Colombie	180	4.6	27	5.1	4.2		
-3428420022254	Erhard Sorbet myrtille	130	0.5	30	0.5	2.6		
 3428420022421	Erhard Crème glacée chocolat	211	4.5	23	11	2.8		
 3428420024838	Atelier Erhard Bûche citron yuzu & sakura	189	3.7	31	5.2	2.7		
 3428881224303	Radis Noir Artichaut Bio - 20 Ampoules - Super Diet	1	0	0	0	0		15
@@ -247,7 +225,7 @@
 3453020023011	Frais Embal Filets de queue saumon	223	19.8	0.6	15.7			200
 3453020024049	MAELSTRÖM Pavé de saumon avec peau	223	19.8	0.6	15.7	0		
 3454770000383	Avon & Ragobert Terrine de campagne aux cèpes	250	15	1	20	0		
-3454840007243	YOgourmand Mixe bio fraise	87	3.6	11.6	3			
+3454840007243	YOgourmand Mixe bio fraise	87	3.6	11.6	3	0.2		
 3454840010410	Yo Gourmand Yaourt bio vache nature	66	3.5	5	3.5	0		
 3454840010649	Yaourt brassé framboise	87	3.1	12.8	2.6	1.9		
 3456290000003	Nescafé Cappuccino	31	0.7	5.5	0.6	0.3		
@@ -847,7 +825,7 @@
 3560070459186	Carrefour BIO Saucisses de volaille bio	136	19	0.7	6.2			
 3560070464135	Carrefour Filet de Cabillaud	80	18	0	0.9	0.1		
 3560070477012	Carrefour Olives à la Provençale	171	1.4	1	17	4.2		
-3560070479641	Carrefour Intenso	397	14.4	40.2	15.4	19.8		
+3560070479641	Carrefour Intenso	341	13.9	20.3	13.9	39.7		
 3560070482726	Carrefour Terrine de lapin	235	16	2.8	18	0.5		
 3560070484386	Carrefour BIO Légumes pour potage	33	1.8	4.1	0.3	3.5		
 3560070484478	Carrefour Potiron en cubes	37	1	8	0	0.7		
@@ -1121,6 +1099,7 @@
 3560071460488	Carrefour Jambon de Bayonne Frotté au Piment d'Espelette	243	31	0.6	13	0.6		
 3560071460792	Reflets de France Jambon cuit supérieur Au piment d'Espelette AOP	164	21	0.5	8.8	0		
 3560071462987	Carrefour Tortilla fromage	472	6.6	64	20	4		
+3560071463632	Carrefour Velouté Poireaux et Pommes de terre	29	0.6	5.1	0.5	0.8		
 3560071463984	Carrefour Champignons de Paris A LA CRÈME FRAÎCHE	58	2.1	3.1	3.8	1.3		
 3560071464790	Carrefour Mini Cups Vanille Fraise Vanille Chocolat	160	1.4	25	5.7	0.5		
 3560071467456	Esprit de Fête Délice de plaisir	544	6.4	54	33	2.4		
@@ -1737,7 +1716,7 @@
 3580288088053	Carottes râpées BIO	32	0.5	5	0.5	1.9		
 3580288089920	Chips au sel marin de Guérande	551	7.2	46	36	1.1		
 3580288090650	Lasagne n 191	348	12	71	1.1	3		
-3580288091022	Thon albacore	99	24	0.5	0.5			
+3580288091022	Thon albacore	99	24	0.5	0.5	0		
 3580288091299	Chips gout cheddar & onion	482	7.7	47	27			
 3580288092241	Agidra Velouté 10 Légumes	38	0.6	6.4	1	0.4		
 3580288092258	AGIDRA Velouté de potiron	36	0.5	4.9	1.4	0.8		
@@ -1902,7 +1881,7 @@
 3596710343096	Auchan Allumettes nature	196	17	0.6	14	0.5		
 3596710343492	Auchan Mozzarella Maxi	235	17	1.3	18	0		62.5
 3596710344246	Auchan Knacks	294	12	1.2	27			55
-3596710346547	AUCHAN MMM Sauce tomate parmigiano	197	3.1	5.8	17	4		
+3596710346547	Auchan Gourmet Sauce tomate parmigiano	197	3.1	5.8	17	4		
 3596710346981	Auchan Macédoine de légumes	36	3.5	3.6	0.5	3		132
 3596710351114	Auchan Brillat-Savarin affiné	386	10	1	38	0		33
 3596710353576	Auchan Spécialité de viande séchée	248	43	1	8.2	0		30
@@ -2046,3 +2025,24 @@
 3596710462988	Auchan Pomme châtaigne	121	0.6	27	0.6	2.4		
 3596710463787	Auchan Riz long grain incollable	350	7	77	1.1	2		60
 3596710464401	Auchan CHEDDAR	393	24	0.5	33	0		20
+3596710464524	Auchan Falafels	215	6.4	14	13	6.1		
+3596710464555	Auchan Pizza Fruits de MerMoules, crevettes, calmars	196	9.7	23	6.8	1.9		200
+3596710464678	Auchan Pêches demi-fruit au sirop léger	56	0.5	13	0.5	1.2		135
+3596710466047	Auchan Bio BIO*OEUFS PLEIN AIRSOLIDAIRES pour soutenir nos producteurs*issus de 	140	13	0.5	9.8	0.5		113
+3596710466108	Auchan Beurre mouléDemi-sel	734	0.6	0.7	81	0		10
+3596710466894	Auchan Les mini tranches de saumon fumé au bois de hêtre	198	23	0.5	12	0.5		
+3596710467136	Auchan saumon fumé Norvège fumé au bois de hêtre - salage traditionnel	188	22	0.5	11	0.5		35
+3596710468676	Auchan Crêpe jambon fromage	117	6.4	18	2	0.9		
+3596710468683	Auchan 6 Crêpes jambon Emmental	117	6.4	18	2	0.9		
+3596710468744	Auchan Epis de maïs	52	1.5	9	0.5	2.5		30
+3596710469178	Auchan AGAR-AGAR	29	0.5	6.3	0	0.5		
+3596710470068	Auchan Haricots beurre extra-fins déjà cuit	33	2	3.7	0.5	4.4		150
+3596710470242	Auchan Sucre vanillé bio	404	0.5	99	0.5	0.5		7.5
+3596710470389	Auchan Vanille Macadamia	358	3.6	36	22	1		67.9
+3596710470884	Auchan BIOComté	410	26	0	34	0		20
+3596710471560	Auchan Instant gourmand - goyave et fruit du dragon - Teneur en fruits : 25% min	44	0.5	10	0.5	0.6		150
+3596710472048	Auchan Boudins blancs	305	9.2	2.2	29	0.5		125
+3596710472611	Auchan Huile d'Olive Vierge Extra origine Grèce	900	0.5	0.5	100	0.5		
+3596710472833	Auchan sans sucres ajoutés * POMME PECHE*conformément à la réglementation.Contie	56	0.5	12	0.5	1.5		
+3596710472987	Auchan Yaourts à la grecque citron	127	2.4	14	7	0.5		150
+3596710473717	Auchan Câpres au vinaigre BIO	23	2	0.6	0.5	4.2		

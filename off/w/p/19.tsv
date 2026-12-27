@@ -1,6 +1,3 @@
-3254566557745	Auchan Colin d'Alaska pané	198	11	20	7.8	1.2		
-3254691590365	Pressade bio tropical	40	0	9.2	0	0		
-3255691001004	Rochefontaine Asperges blanches miniatures	16	2	1.3	0	1.6		
 3255691008263	Rochefontaine Ratatouille Provencale Bio	92	1	5.6	6.8	2		
 3256220041850	Thé vert nature	1	0.1	0	0	0		
 3256220054386	Tuiles saveur crème oignon sans gluten, tubo 170g	493	4.6	61	25	4.2		
@@ -100,9 +97,9 @@
 3256229801929	Petit Beurre tablette chocolat lait noisette	499	6.8	64	23	3		
 3256229802148	Sablés nappés au chocolat au lait, étui 200g	493	7	67	21	3.1		
 3256229806931	Poires demi-fruits au sirop léger, boîte 1/2 225g	66	0.5	14	0.5	2.6		
-3256229807112	Biscuits P'tits fourrés au chocolat - 225g	95	1.7	12	4.5	0.8		19
+3256229807112	Biscuits P'tits fourrés au chocolat - 225g	500	8.9	63.2	23.7	4.2		19
 3256540002500	Pasquier Ptit Sandwitch façon Bretzel Céréales et Pavot x 6	338	8.5	52	11	3.5		45
-3256549998606	pitch	159	2.9	20	7.1	1.8		37.5
+3256549998606	pitch	424	7.7	53.3	18.9	4.8		37.5
 3256830007574	McCain Patatas bravas	111	2.7	20	1.7	2.6		
 3258561020341	Belle France Palets bretons	519	5.5	60.6	27.9	1.5		
 3258561220840	Belle France A la tomate	144	17.5	1	7.7	0.5		95
@@ -924,7 +921,7 @@
 3770006003264	Les Fruits Détendus Granola Coco - Amande	387	10	61.9	12	7.4		40
 3770006250057	Belsia Chips artisanales de beauce	440	6.5	38	28	1.3		
 3770008009875	Funky Veggie Les fourrés beurre de cacahuète	470	13	56	17	4.3		40
-3770008133396	jules et Louise Chips traditionnelles	168	2.8	18.2	9.3			35
+3770008133396	jules et Louise Chips traditionnelles	480	8	52	26.6			35
 3770008500723	Go Nuts Almond butter	629	25.1	8.6	53			
 3770011009404	MoRice Dessert Végétal Sarrasin Praliné	160	2.6	16	9.2	1.2		
 3770011955305	L'AUTHENTIQUE La chips mazingarbe	544	5.9	52.2	33.8	3.6		
@@ -1050,7 +1047,7 @@
 4006040065296	Rapunzel Peppermint	398	0	99.5	0	1.2		
 4006040209973	Rapunzel Melkesjokolade m/crisp	550	8.8	53	34	1.6		
 4006795818154	La Perla Sardinen (Sardinella Lemuru) in Öl	208	22	3	12	0		
-4006922000407	Hawesta Heringsfilets Tomaten-Creme	214	11.5	3.6	17	0.3		
+4006922000407	Hawesta Heringsfilets -Tomaten-Creme	214	11.5	3.6	17	0.3		
 4006952006943	Coppenrath zuckerfrei Wiener Sandringe	456	5.2	64	24	4.5		
 4007993016885	Milka Chocolate- Vanille Ice Cream	412	4.2	46	23	1.5	1 cone	17.5
 4008258147009	Seeberger Kokoschips	690	8.4	5	67			
@@ -1381,7 +1378,7 @@
 4104420094987	Alnatura Soy milk	41	3.6	2	2.1	0.5		
 4104420180338	Alnatura Basis Müsli	373	13	55	8.8	11		
 4104420233447	Alnatura Soja Quark Quarkalternative	53	5.7	0.5	3.3	0.5		
-4104420234857	Allnatura Tomatenstücke	25	1.3	4.1	0.5	1.7		
+4104420234857	Alnatura Tomatenstücke	25	1.3	4.1	0.5	1.7		
 4104420235540	Alnatura Grissini Olivenöl	423	11	71	9.4	5		
 4104420235960	Alnatura Rapsöl nativ	828	0.5	0.5	92	0.5		
 4104420239012	Alnatura Streichcreme Curry Mango Papaya	356	5.3	7.7	33	3.6		
@@ -1422,7 +1419,7 @@
 4311501466094	GUT&GÜNSTIG CHOCO DRINK Kakaohaltiges Getränkepulver	378	4.5	79.9	3.1	6.3		12
 4311501636183	Edeka Knuspermüsli Beeren	418	8	63.3	12.8	9		
 4311501668153	Edeka Bio Körniger Frischkäse Halbfettstufe	97	11	3	4.5			
-4311501671788	GUT & GÜNSTIG Körnige Frischkäse-Zubereitung	73	12	5	0.5			200
+4311501671788	GUT&GÜNSTIG Körnige Frischkäse-Zubereitung	73	12	5	0.5			200
 4311501685006	Gut & Günstig Erdnuss Creme (creamy)	628	23.9	14.3	51.1	7.3		
 4311596458097	GUT&GÜNSTIG Walnusskerne	730	15.8	4.3	71.2	4.5		
 4316268592901	Gutes Land Joghurt mild 1,5% Fat	61	5.2	6.3	1.5	2		
@@ -1810,7 +1807,7 @@
 5902620952187	Mr. big mouth Buns burger	273	7.9	50.6	4	2.5		81
 5902884462262	Muesli chocolate blanco y fruta	391	10.4	60.8	9.4			
 5902884465164	One Day More Porridge au chocolat	386	12.5	58.8	8.6	10.9		65
-5904988124565	Coconaut Classic	22	0	5.5	0			320
+5904988124565	Coconaut Classic	22	0	5.5	0	0.3		320
 5905058001052	Pilos Iaurt Grecesc	123	3.7	4.6	10	0		
 5905279248007	Ajinomoto Gyoza-Japanese Chicken & Vegetable Dumplings	126	6.6	18	2.6	1.7		20
 5940541487050	Dellos Напитка с алое вера без захар	0	0	1	0			
@@ -1847,7 +1844,7 @@
 5997523335410	Nissin Denmae Ramen Miso	90	2	11.6	3.7		1 pakkaus	500
 5998400307698	Cerbona	420	5.6	68.5	13	3.4		
 6001008155543	Spar full cream milk	65	2.8	5.2	3.7	5.3		250
-60019578	ALL GOLD TOMATO SAUCE	103	0.6	25	0.6	1.3		16
+60019578	ALL GOLD TOMATO SAUCE	109	0.6	25	0.6	1.3		16
 6091091000196	Nouilles Légumes Apollo	95	2.2	14.2	3.2	0.8		85
 6111031004777	Merendina mini	430	4.4	56	21			
 6111049002055	CAPRICORNE Sardines à l huile végétale	206	21.4	0.5	13.2	0		125
@@ -1904,7 +1901,6 @@
 6191507249420	Vitalait Yaourts aromatisé Banane	91	3.2	13.9	2.6			
 6191507250556	Vitalait Grecos fraise	143	3.4	15.2	7.7			
 6191544100302	Momento Chocolat au lait avec gaufrettes	536	7.1	29.2	29.6	1.9		
-6194003804933	Délice Danon YoPro - Vanille Cookies	53	8	4.7	0.1	0		300
 6194006261771	Sticap Double concentré de tomate	105	5.2	19	0.5	1.7		
 6194017302630	la flamme du cap bon Harissa	62	3.1	7.8	1.4			
 6194029100323	El Manar Sardines de méditerranée à l’huile d’olive vierge	143	11	0	11	0		
@@ -2034,7 +2030,7 @@
 7622202009990	Chipita Chips Rigani (Oregano Crisps)	548	5.7	49	36	3.9		45
 7622202011726	7 Days Croissant Apricot Filling	414	5	49	22	1.7	1 croissant	70
 7622202209550	Milka bubbly Alpine Milk	133	1.5	15	7.3	0.5		
-7622202212772	Triunfo	127	1.7	21	3.8	1.4		33
+7622202212772	Triunfo	385	5.2	63.6	11.5	4.2		33
 7622202262630	Milka hazelnut	552	7.2	52	34	2.9		
 7622202262654	Milka Extra Cocoa	560	7.3	47.3	36	5.3	4 blocks	15
 7622202265693	Milka Choco Cookies	499	6.3	62	25	1.6	2 cookies	27
@@ -2046,3 +2042,7 @@
 7622210078476	Philadelphia Nature	225	5.4	4.3	21	0.2		30
 7622210238894	ΠΑΥΛΙΔΗΣ Dark Chocolate	535	4.3	53.5	32	6.8		25
 7622210547194	Belvita Barre Moelleuse Chocolat Noir & Noisettes	409	5.7	60	15	7.6		40
+7622210598493	Tuc au fromage	501	7.6	63	24	2.1		
+7622210625717	ORO Saiwa ORO SENZA GLUTINE	456	2	83	13	0.6		33
+7622210691217	Belvita Graines et fruits - Framboises et graines de chia	441	8.2	67	14	7.1		45
+7622210778055	LU BETTERFOOD 6+	393	6.8	75	6.7	3		

@@ -1,21 +1,10 @@
-0887725000252	Electrolit Electrolyte Beverage	21	0	5	0		1 bottle	625
-0888313914906	Nathan's Famous Skinless Beef Franks	326	11.6	2.3	27.9	0	1 frank	43
-0888849006649	Quest Protein Chips Ranch Flavored	438	59.4	15.6	15.6	3.1		32
-0888849009954	QUEST Tortilla Style Protein Chips Loaded Taco Flavored	438	59.4	15.6	15.6	3.1	1 bag	32
-0888849011308	Quest Peanut Butter Cups	476	26.2	31	35.7	9.5	2 cup	42
-0889392003628	CELSIUS Sparkling Watermelon	3	0	0	0.2		12 fl oz	355
-0889568000031	Real COCO Organic Pure Coconut Water	15	0	3.8	0	0		240
-0898999000992	Vita Coco Organic Coconut Water	13	0	3.3	0	0	8 fl oz	240
-0899197910205	Sandwich rillettes du mans - Boulangerie Angr	249	7.9	30.8	9.9	0		260
-1200101499102	Ocean Spray Cranberry BIO	40	0	10.2	0			200
-1210002002868	Tropicana multi vitamines ananas goyave citron vert	43	0	11	0	0		
 12701643	Picard Les wedges	118	2.4	18	3.4	2.5		
 1380556517085	Eco Wassy Panela orgánica	375	0.7	98	0	0		
 1404259590005	IKEA Festligt	508	8.3	56	27	1.3		
 1505480590007	IKEA ISKUB Cola flavour	10	0	2.4	0			
 17002783	Banania original	370	5.7	79	2.1	6.4		
 1948202308052	Bab Alagha Blackberry stuffed cake	185	2.5	21	10			40
-19737263	Kirkland Signature Wholesome Grain Loaf	267	9.3	41.3	6.7	4		75
+19737263	Kirkland Signature Wholesome Grain Loaf	267	9.3	41.3	6.7	4	0.077 loaf	75
 2000000216263	Pain batard bucheron	325	50	12	2.7			
 2000000274621	U Bio Baguette aux céréales bio	279	9.7	49	3.7	5.3		50
 2000000286617	super U Pain nordique	327	13	49	7.5	5.1		
@@ -116,7 +105,7 @@
 20244910	A Minha Padaria Vital menü	400	11	70	10			
 20246518	Milbona Manteiga doce	744	1	0.5	82	0		10
 20247737	Pink lady Pommes Cripps Pink	62	0.5	13.8	0.5	1.3		200
-20247850	LIDL Paprika rot	37	1.1	6	0.3	3.2		
+20247850	REWE Cremoso Vollmilch	34	1.1	6	0.3	3.2		
 20254254	Gelatelli Crisp ‘N’ Cake Stracciatella	319	3.9	37.3	16.9	1.3		62
 20259488	Dulano Bratwürste	277	14.1	1	24	0		
 20259990	LIDL Lovely cherry	430	3	50.5	19	7.5		
@@ -793,7 +782,6 @@
 3245413812261	Carrefour Liégeois café	130	2.8	17	5.4	0.5		
 3245414144705	Carrefour Classic Carrefour Wheat French Pancake with Cheese	134	7	18	3.6	0.9		
 3245414198067	Carrefour Pavé au poivre	374	22	2.6	31	0		33
-3245414249950	Carrefour Classico	0	0	0	0	19.8		
 3245414510128	Carrefour Chèvre Chaud Prêt à dorer	319	14	13	23	1.9		50
 3245414575967	Carrefour Gnocchi à poêler	140	3	30	0.6	2.2		150
 3245415141093	Carrefour 320G Beignet Chocolat X 4 Blis	389	7.5	46	18	3.3		
@@ -875,7 +863,7 @@
 3250391134205	Monique Ranou Saumon et torsades - sauce à l'oseille	132	8.8	11	5.6	1.4		300
 3250391156429	Monique ranou EMINCES NATURE ALLEGES EN MG 2x80g RANOU	120	21.1	2.1	3	0		40
 3250391161812	Netto Lentilles vertes	332	25	49	1.4	12		
-3250391194209	Altho Chips saveur barbecue	518	6.3	56	29	4		30
+3250391194209	Bouton d'Or Chips saveur barbecue	527	5.8	54	31	4.3		30
 3250391201327	Volaé Cordon bleu de poulet 400g	222	13	15.4	11.7	1.7		
 3250391224647	Pâturages P'TITE PATURETTE CHOCO LAIT 6X70G - P'tits Prods	108	2.7	18	2.8	0.2		70
 3250391333837	Paturages Emmental des lp 150g	376	27	1.1	29	0		
@@ -1399,7 +1387,7 @@
 3270160588961	Picard 9 petits canelés	290	6	60	2.7	0.6		30
 3270160593255	Picard Champignons de Paris en persillade surgelés	51	1.3	0.5	4.3	0.7		225
 3270160602476	Picard Ribs côtes de carré de porc marinés	202	17	3.6	13	0.9		500
-3270160608843	Picard Viande hachée pur boeuf prête à cuisiner	208	20	0	14	0		
+3270160608843	Picard Haché pur boeuf prêt à cuisiner bio, France	208	18	0	15	0		
 3270160609598	Picard 4 BROCHETTES DE POULET — Mariné Tex-Mex	97	18	2.5	1.8	0.5		
 3270160615025	Picard Crème glacée réglisse	189	2.4	22	10	0.5		140
 3270160661855	Picard Tarte citron meringuée	337	4.9	49	13	1		80
@@ -2046,3 +2034,15 @@
 3560070845644	Reflets de France Saint - Nectaire laitier AOP	332	21	1.1	27			
 3560070853434	Carrefour Sauce salade légère à l'huile d'Olive et au Citron	169	0	4.7	16	1.6		15
 3560070894222	Carrefour Classic Cherry Syrup	313	0	77	0	0		25
+3560070900077	Carrefour PÊCHE	87	0.7	20	0	1.6		
+3560070900596	Carrefour Le Beurre de Baratte Demi-sel	726	0.8	0.8	80	1.3		
+3560070911301	Carrefour Compote pomme banane allégée en sucre*	69	0.5	15	0.5	2		
+3560070914739	Carrefour Gâteau Marbré au Chocolat & aux Œufs Frais	444	5.5	49	26	1.7		30
+3560070931019	Carrefour BIO Fromages frais aux fruits	100	7	12	2.6	0.5		50
+3560070939022	CARREFOUR FRANCE Crakeo	492	5.9	66	22	3		22
+3560070940028	Carrefour Rôti sup VPF	111	20	1	3	0.2		180
+3560070944026	Carrefour Pomme 100% Pur Jus	42	0.5	10	0.5	0.5		200
+3560070954339	Carrefour Brie	351	17	1	31	1.8		33
+3560070959716	Carrefour Pâte brisée	347	7	45	15	1.8		38
+3560070983216	Carrefour Meringués Coco	550	8.9	47	35	5.3	1 biscuit	5
+3560071010164	Carrefour Chorizo	382	22	1.3	32	1		

@@ -1,7 +1,7 @@
 3770028156351	Rebelle Bouteille rose et bleue	156	6.2	6.8	0.5	52		10
 4001724039112	Dr. Oetker Pizza Mozzarella	202	10	22.9	7.2	2.6		355
 4008400163826	Ferrero Rocher x 16	603	8.2	44.4	42.7	4.8		12.5
-4014400932959	Storck Toffifee White Chocolate	541	6.4	55.9	32.7			8.3
+4014400932959	Storck Toffifee	541	11.1	55.6	27.8			8.3
 4056489007173	Maître Jean Pierre Pain de mie	273	7.8	51	3.7	2.4		37.5
 4056489495369	envia Crème légère liquide	143	3.2	4.4	12.4	0.2		200
 5201050111042	Kalas Jódozott görög tengeri só	0	0	0	0	0		
@@ -55,7 +55,7 @@
 3184670007808	Rians La crème brûlée	247	3.7	17	19	0.8		
 3229820134642	Bjorg Soja cuisine fluide	175	3.1	4.3	16	0.7		
 3242271000755	Sodebo XtremBox - Tomato And Mozzarella	160	6.6	19	5.9	2		400
-3250392423360	Chabrior Flocons d'avoine complète BIO 500g	150	4.4	25.4	2.4	4.4		40
+3250392423360	Chabrior Flocons d'avoine complète BIO 500g	375	11	63.5	6	11		40
 3250392727109	Chabrior Forme & nature 440g	385	8.3	82	1.6	4.8		30
 3256220268363	U Chocolat noir 72 % de cacao	575	8.5	33	43	11		10
 3256221094428	Petits pains grillés au blé complet - paquet 400g	410	10	66	10.4	6.3		37
@@ -112,7 +112,7 @@
 3302740100598	Fleury Michon Lasagnes Végé Bolognaise	113	5.8	11	4.9	1		300
 3366321055516	St Hubert l'original	477	0	0	53	0		
 3392590205765	Croustipate Pâte à pizza	249	7.3	47	1.3	1.8		
-3533636760002	Candia Le Lait sans Lactose Léger, doux & digeste	41	3.3	4.8	1			
+3533636760002	Candia Le Lait sans Lactose Léger, doux & digeste	41	3.3	4.8	1	0		
 3560070972180	Carrefour Sardines SS Huile Citron Basilic	170	20	1.2	10	0		95
 3560071549787	Carrefour BIO Sirop d'agave	313	0	80	0.5	0.5		
 3564700841150	Marque Repère Falafels vegetal	218	6.5	16	13	6.3		
@@ -280,7 +280,6 @@
 3700214612125	Alter Eco Noir quinoa soufflé	533	5.9	51	32	8.6		
 3760020509316	Jardin Bio étic Tire-bouchons semi-complets	357	12.3	71	1.6	4.9		
 4056489526865	Crownfield Muesli Crunchy Chocolat au lait	471	8.9	60.5	20.1	6.2		
-5449000214843	Coca-Cola Cherry	142	0	35	0	0		330
 8052575092074	Natu Beurre de Cacahuètes	642	24	6.2	56	7.7		
 8410066118090	HEINZ	76	1.1	9.3	3.5	0.8		
 8480000094926	MERCADONA Muesli 50% frutas y frutos secos	367	6.8	60	9.3	7.8		45
@@ -394,7 +393,7 @@
 20638757	Saladinettes Coleslaw	124	0.9	7.9	7.7	2.4		500
 3019081241582	Petit Navire Filet de maquereaux grillés nature	233	20	0	17	0		110
 3021769505619	Pom'potes sans sucres ajoutés	56	0.5	11	0.5	1.3		90
-3023290050378	Nestlé Viennois L'original chocolat 4 x 100 g	157	3.1	17.3	8.2	1.5		
+3023290050378	Nestlé Viennois L'original chocolat 4 x 100 g	157	3.1	17.3	8.2	1.2		
 3036811368029	Liebig Velouté de 12 legumes	42	0.7	5.2	1.9	0.7		250
 3038359011450	Panzani Provençale	48	1.2	6.3	1.8	1.1		
 3116740033899	Lutti guimauve chocolat	386	5.2	69	10			
@@ -700,7 +699,7 @@
 8076802085912	Barilla PIPE RIGATE N°91	359	13	71	2	3		80
 8076809512077	Mulino Bianco Fette Integrali	386	13.6	60.2	8	12.5		8.8
 8076809517966	Mulino Bianco Pan Bauletto Grano Duro	254	8.7	45	3.2	5	1 fetta	25
-8412674005021	arluy Megachok	111	1.2	17	4.1	1		25
+8412674005021	arluy Megachok	444	4.8	68	16.4	4		25
 8423352100143	Avena	47	1.6	8.2	0.7	0.7		200
 8480000212566	MERCADONA NATURAL	52	10	3.1	0.5	0		120
 8480000838865	Hacendado 100% Integral Familiar	248	8.7	41	3.8	7.5	1 slices	32
@@ -748,7 +747,7 @@
 6130433000019	Candia Le Lait	45	3	4.5	1.5	0		
 6430056289885	Celsius Boisson Pétillante Fraise Fruit De La Passion	3	0	0	0			
 7622202369896	Granola Kango	527	5.5	57	30	2.8		
-7622210416667	LU Pain grillé Pelletier	389	12	72	4.8	0.9		20
+7622210416667	LU Pain grillé Pelletier	389	12	72	4.8	4.4		20
 8002270666667	Nestlé SANPELLEGRINO Momenti boisson gazeuse aromatisée clémentine pêche 33cl	11	0	2.2	0	0		330
 8410179003498	Tramier Optima 1L	900	0	0	100	0		
 8437020396011	FRANUI Framboos melkchocolade	358	5.2	35	22	1.2		25
@@ -911,8 +910,8 @@
 8007270127903	Costa d'Oro Huile d'olive vierge extra non filtrée	819	0	0	91	0		20
 8076809582179	Mulino Bianco pan bauletto	278	11	42	5.9	6		25
 8480000137388	MERCADONA cacahuete en polvo desgrasado / amendoim em pó magro	417	46.7	21	13.2	13.3		30
-8710100126402	CRUNCHY TOASTED CEREAL CLUSTERS WITH A MIXTURE OF NUTS	462	8.5	57	19	10		45
-8712566361601	AMORA SAUCE SAMOURAÏ	266	0.9	7.1	26	0.5		15
+8710100126402	Quaker CRUNCHY TOASTED CEREAL CLUSTERS WITH A MIXTURE OF NUTS	462	8.5	57	19	10		45
+8712566361601	Amora SAUCE SAMOURAÏ	266	0.9	7.1	26	0.5		15
 8719200254619	Planta Fin Margarine tartine & cuisson	531	0.5	0.5	59			5
 8720608025657	Lipton Thé vert menthe intense menthe verte & menthe poivrée	4	0.5	0.5	0.5			
 8858135003135	Real Thai Crème de coco Premium Saveur	215	1.6	4.8	21	8.6		
@@ -945,7 +944,7 @@
 3256224235781	Magasins U Yaourt nature à la grecque 4x150g	102	2.9	3.5	8.5	0.5		150
 3256228482341	Fromage Blanc Nature 3,0% matières grasses	74	7.3	4.3	3	0.5		
 3270160726080	Picard Aiguillettes de poulet à la moutarde et au citron, écrasée de pommes de t	79	6.9	6.2	2.6	1.6		350
-3270160860234	Picard Saumon en croûte d'amande	473	28	44	20	4.6		350
+3270160860234	Picard Saumon en croûte d'amande	135	8	13	5.6	1.3		350
 3270160883790	Picard Cordons Bleus	207	16	14	9.7	1		
 3270190127512	Carrefour BIO Confiture de fraises	242	0	58	0	2.4		
 3281780868814	Pierre Martinet Taboulé aux 5 légumes	151	3.9	20	5.6	2.5		
@@ -970,7 +969,7 @@
 5030765018748	Lightbody Délices au Caramel	505	5.3	58	28			
 5201024010463	Tasty Foudounia	504	16	49	26	6.3		
 5201673006947	Κατσέλης Sandwich	255	9.3	45.5	2.9	4.8		30
-5411188115458	alpro CHOCOLATE FLAVOUR	61	3.1	7.9	1.8	0.9		160
+5411188115458	alpro CHOCOLATE FLAVOUR	38	1.9	4.9	1.1	0.6		160
 5900512300108	MLEKOVITA Butter	746	1	1	82	4.3		
 6065757697105	Fleury Michon Blanc de poulet	103	21	0.5	1.9	0		40
 6111242102552	Jaouda Dessert gourmand choco	233	3.3	31.7	10	1.7		60
@@ -1058,7 +1057,7 @@
 8424790111005	EL PASTORET DE LA SEGARRA S.L. Kéfir	65	3.4	3.8	3.8			
 8480000138484	MERCADONA Bebida de arroz y avellana	50	0.6	6.9	2.1	0.4		
 8480000171511	Hacendado Tomate Frito	77	1.5	11.6	3.5	1.5		210
-8710100127300	Cruesli Chocolate	455	8.1	57	19	10		45
+8710100127300	Quaker Cruesli Chocolate	455	8.1	57	19	10		45
 8712100441660	Maille Vinaigre Balsamique de Modène 25 cl	171	1.3	34	0.5	0.5		
 8720608005383	Éléphant gingembre citron	0	0	0	0	0		1.7
 0894700010137	chobani Greek Yogurt Nonfat Plain	53	9.5	4	0	0		170
@@ -1108,7 +1107,7 @@
 6111250472500	Tomato Frito Sauce tomate Bol bol	73	1.3	8.7	3.3	1.4		
 6132500711040	Cebon El Mordjene Crème De Noisettes Grillées	550	8	54.4	32.8	2.4		
 6221007032540	Nestlé Cerelac	440	15	71.2	10	2.5		
-7300400111119	essa sesame gallette buone	433	12	64.3	10	6		15
+7300400111119	essa sesame gallette buone	409	11	62	11	7		15
 7613039830727	MAGGI Fond de Veau - Boîte 110g	9	0.5	2	0.5	0.5		3
 8076809571487	Mulino Bianco Buongrano	418	9.2	63	16	8.7	1 biscotto	8.5
 8076809578264	Barilla Pesto con Peperoncino	441	3	13	41	4		
@@ -1248,7 +1247,7 @@
 8480000171122	MERCADONA Fritada Pisto	92	1.3	10.4	4.7	1.1		380
 8480000233592	Hacendado Pan de molde blanco natural rústico	265	9.1	47	4.5	1.2		39.3
 20043384	Nixe Filets de Maquereaux vin blanc & aromates	97	15	0.6	3.7	0.5		90
-20047900	Potato Wedges seasoned	131	2.1	20.8	3.9	2.2		200
+20047900	Lidl Potato Wedges seasoned	127	2.2	21	3.3	2.3		200
 20427627	Atlantic 2 panes au cabillaud	215	10.6	18.1	10.6	2.1		
 20664459	Milbona Feta	290	16.2	0.2	24.6	0		
 20681999	Envia Petits Suisses	137	9.1	3.8	9.5			60
@@ -1349,7 +1348,7 @@
 3270720090088	Daco Bello Formule équilibre	448	11	53	21	4.9		
 3302740103599	Fleury Michon Bâtonnets, crabe	83	5.6	8.3	3	0.1		75
 3329770063273	YoplaitYop Yaourt à boire sucré aromatisé	65	3	10.4	0.8	0		150
-3329770083622	YOPLAIT Skyr Noix de Coco	84	8.1	10	0.8	2		
+3329770083622	YOPLAIT Skyr Noix de Coco	84	8.1	10	0.8	0.8		
 3341430551432	Thon entier à l'huile	231	25.8	0	14.2	0		
 3367651002881	Daunat Poulet rôti crudités mayonnaise légère	239	8.7	29.1	9.6	0.7		230
 3456300008494	Léa Nature Jardin Bio Puree de sésame - Tahin - Bio	675	24	2.9	61	9.1		
@@ -1452,7 +1451,7 @@
 3564706617490	Marque Repère Barres de céréales Fruits Rouges	381	6.4	72	6.4	5.1		21
 3700342358322	Nature de Breton Beurre doux traditionnel	743	0.7	0.6	82			
 3760121210227	Biocoop Poudre cacao pur	328	25	19	11	28		250
-4000177211311	CAPRI-SUN. Capri-Sun Tropical	21	0	5	0	0		200
+4000177211311	CAPRI-SUN. Capri-Sun Tropical	33	0	5	0			200
 4008400290126	Ferrero Kinder Pingui	450	7	37.8	29.7	4.2		30
 4070757075558	Trader Joe's Peanut Butter	608	30	12	47	8.2		15
 4335619267725	Sportyfeel Whey Protein Vanilla	377	79	4.5	4.4	1.6		15
@@ -1735,7 +1734,7 @@
 3800205877325	Mandel Bruschette Chips Sour Cream & Onion	453	9.1	71	14	3.3		
 4032277000038	Wheaty vége'tranches fumées	234	27	2.9	12	1.6		
 4068263048739	Aldi Dark 85% Cocoa	604	11	20	50	14		25
-4104420231658	Alnatura Linsen Waffeln	360	27	58	1	5.4		7
+4104420231658	Alnatura Linsen Waffeln	360	27	58	1	5.4		
 4335619178403	Toque du chef Carottes Râpées Assaisonnées	71	0.9	6.3	4	3		
 4335619215047	Vergers Gourmands Compote de pommes bio	71	0.2	16	0	2.2		
 4335619337817	Vemondo Almond Drink plant-based	15	0.5	0.5	1.1	0.5		200
@@ -1873,7 +1872,7 @@
 3259011142132	Soy Tempeh	179	19	0.5	9.4	8.1		
 3263670126617	Connétable Sardine à la tomate et à l'huile d'olive	147	18	2.4	6.9	1.8		
 3273220082089	Sojasun Fruits Mixés Abricot Goyave - Dessert Végétal	76	3.7	10.3	2.1	0		
-3273220540855	Vrai Yaourt nature chèvre	77	4.6	3.5	4.9			125
+3273220540855	Vrai Yaourt nature chèvre	77	4.6	3.5	4.9	0		125
 3281780052701	Pierre Martinet Mon Coleslaw - Chou blanc et carottes	109	0.9	7.9	7.7	2.4		
 3341430490380	TAM Tuna in vegetable oil	145	29.6	0.2	2.8	0		
 3341430551449	TAM THON - Oil	231	25.8	0	14.2	0		52
@@ -2046,3 +2045,4 @@
 3045320008920	Bonne Maman Confiture châtaigne	245	0.7	57	0.9	3		
 3046920042765	Lindt Lindor negro	617	4.7	41	47			10
 3083680613583	Cassegrain Haricots Blancs préparés 1/2	98	6.5	14	0.6	5.7		125
+3083681127409	Bonduelle Maïs Bio Français SSA 1/4 x2	80	2.2	13	1.4	3.1		140

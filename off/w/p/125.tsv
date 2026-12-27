@@ -1,3 +1,43 @@
+0041790602265	Bertolli mild extra virgin canada	800	0	0	90			10
+0041795000738	Joyva Corp. Chocolate Covered Jell Rings	414	3.5	72.4	13.8	0	2 pieces	29
+0041798000131	Safie Sweet pickled beets	89	0	21.4	0	0		
+0041800000012	Welch's, fruit juice cocktail, grape	250	0	63.3	0		2 oza	60
+0041800201952	Welch's Juice Cocktail	20	0	4.9	0	0		236.6
+0041800203338	Welch's Tropical Punch	2	0	2	0			236.6
+0041800203406	Welch’s Zero Sugar Black Cherry Juice	4	0	0.8	0		8 fl 	240
+0041800271009	Welch's 100% juice	55	0.4	13.9	0		8 fl oz	236.6
+0041800273508	Welch's Peach medley	42	0	10.4	0			
+0041800286003	Welch's Concord grape juice	42	0	10	0	0		
+0041800301966	Welchs	40	0	10.1	0			
+0041800302642	Welch's Passion Fruit	51	0	13.2	0	0	10 oza	296
+0041800348008	Welch's Orange pineapple juice	44	0	11.2	0		10 oza	296
+0041800377350	Welchs Welch tp	3	0	0.7	0		1 bottle	295
+0041800377367	Welch's Concord Grape No Sugar	3	0	0.7	0			295
+0041800401260	Welch's Cocktail fruit juice	62	0	15.4	0		8 oza	240
+0041800401284	Welch's mango twist fruit cocktail blend	46	0	11.7	0		8 flower ounce	240
+0041800501519	Welch's Concord Grape Jam	250	0	65	0			20
+0041800715008	Welch's Sparkling White Grape	46	0	11.7	0	0		240
+0041820069754	Crema de leche	500	0	50	25	0		
+0041820816976	Borden Cremora	500	0	100	0	0		
+0041820818840	Nalley Spicy petite dill pickles	4	0	3.6	0			
+0041820820041	Nalley Hamburger Dill	0	0	0	0			
+0041820823233	Homestyle Oatmeal Raisin Soft Baked Cookies	400	4	72	12	4	1 cookie	25
+0041844000023	Makabi Half-salted butter	725	0.7	0.5	80			
+0041900072841	TruMoo CHOCOLATE lowfat milk	63	3.3	10	1	0		240
+0041900074494	Dean Foods Company 1% lowfat milk	75	3.3	13.3	1	0		240
+0041900074968	TruMoo Chocolate whole milk	88	3.3	10.4	3.3	0		240
+0041900075170	TruMoo Chocolate whole milk	92	3.3	12.1	3.3	0		240
+0041900076528	Meadow Gold Whole Milk	64	3.4	5.1	3.4	0	1 carton	236
+0041900077143	Oak Fams Fat Free Milk	40	3.5	5.8	0	0		236
+0041900079123	Dean's Country Fresh Lehigh valley dairy pure half & half ultra-pasturized	133	3.3	3.3	10	0	2 tbsp	30
+0041900079499	Dean Foods Company Ultra-Pasteurized Half & Half	133	3.3	3.3	10	0	2 tbsp	30
+0041900080303	Ready Leaf Sweet Tea	33	0	8.8	0	0		236.6
+0041900091217	Dairy Pure Lactose Free 1% Lowfat Milk	47	3.4	5.5	1.1	0	1 container	236
+0041953004752	Lavazza - Qualita Rossa Ground Coffee	4	0.4	0.8	0			250
+0041990201008	Carbonated water	0	0	0	0			
+0042024546553	Jacobs Kyllingkraft redusert	42	9.3	0.9	0.1	0		
+0042100001785	Lidl Bio-Fruchtjoghurt Mild Mango-Vanille	102	4.1	14.5	3.1			
+0042200003528	Shasta Twist	33	0	0.6	0		8 oza	240
 0042200004129	Shasta orange	42	0	10.6	0	0		
 0042200004457	Shasta Ginger Ale	30	0	7.2	0		1 can	237
 0042200004556	Diet Shasta	0	0	0	0			
@@ -749,7 +789,7 @@
 0049000006209	Coca-Cola REFRESCO CARBONATADO SABOR ORIGINAL	210	0	53	0	0		
 0049000007251	Mello Yello Citrus Flavored Soda	48	0	13.2	0	0		355
 0049000012590	Coca-Cola 3 Liters	39	0	10.8	0			
-0049000019162	Fanta orange	46	0	12.5	0		1 bottle	591
+0049000019162	Fanta orange	270	0	74	0		1 bottle	591
 0049000023855	Barq's Root Beer	45	0	12.4	0			355
 0049000023923	Barq's Root Beer	40	0	10.9	0			591
 0049000026207	Fanta Strawberry	46	0	12.7	0	0		
@@ -1517,7 +1557,8 @@
 0055325002291	Ensure PROTEIN MAX SHAKE FRAPPÉ Chocolate	45	9.1	1.8	0.5			
 0055325002321	Ensure Protein Max Shake	45	9.1	1.8	0.5	0.6		330
 0055325004042	Ensure Plus Calories Strawberry Natural & Artificial Flavours Nutritional Supple	149	5.5	21.3	4.7	0	1 bottle	235
-0055325004127	Ensure Regular	102	3.8	15.3	2.6			235
+0055325004127	Ensure Regular	240	9	36	6			235
+0055325004141	Ensure Regular	102	3.8	15.3	2.6	0	1 bottle	235
 0055325007517	Abbott Ensure	151	6	21.7	4.7			235
 0055325025214	Abbott Similac	515	10	58	27			
 0055325572541	Ensure	96	5.1	13.2	2.6			
@@ -2005,44 +2046,3 @@
 0057271162722	Gatorade Cool Blue	25	0	6.5	0	0		
 0057271163088	Gatorade Zero Sugar Fruit Punch	1	0	0.3	0	0		
 0057271163200	Muscle Milk Protein	41	6	2.7	1.2	1.4	1 bottle	414
-0057271163392	Gatorade Strawberry Kiwi Electrolyte Beverage	8	0	2.4	0	0	1 bottle	591
-0057271163415	Gatorade Cherry Lime Electrolyte Beverage	10	0	2.4	0	0	1 bottle	591
-0057271163460	G Fit Watermelon Strawberry Electrolyte Beverage	3	0	0.5	0	0		375
-0057271163545	G Zero Cool Blue Electrolyte Beverage	1	0	0.3	0	0		375
-0057271164924	Gatorade Zero Apple Burst	1	0	0	0			355
-0057271165044	Gatorade Punch Glacial	24	0	5.9	0		1 bottle	591
-0057316141859	Honey Garlic Sauce	283	0.8	68.3	0	0		
-0057316153333	co-op centsibles butter salted	700	0	0	80			
-0057316178770	CO-OP GOLD Pure Honey	300	0	85	0	0		
-0057356350457	Summ! (Fine Choice Foods) Pork Lumpia	264	9.7	25	15.3	2.8	2 pieces	72
-0057356768269	Summ! Bao Buns	263	10	38.8	7.5	1.3	2 morceaux	80
-0057391400254	Naan	330	8	50	10			
-0057393600621	Harvest BBQ Wieners	289	12	4.8	25.3			
-0057393700598	HARVEST FARMER'S SAUSAGE	270	19	1	21	0		
-00574389	Trader Joe's Dark Pumpernickel Tuscan Pane	229	8.3	45.8	0	2.1	1 slice	48
-0057459573005	Poitrine de dinde cuite Olymel	100	16.7	0	3.3		4 tranches	52
-0057459573012	OLYMEL Black Forest Smoked Turkey Breast	100	16.7	0	3.3		3 slices	60
-0057459959830	Olymel Lean Ground pork	220	19	0	15	0		
-0057483527852	Au Pain Croissant Loaf	395	9.3	48.8	18.6			
-0057498010325	Central Dairies Partly Skimmed Milk 2%	52	3.6	4.8	2			
-00575522	Trader Joe's Organic Roasted Teriyaki Seaweed Snack	600	10	20	40	10		5
-0057576120533	AMO ESSERE Veg Mini burger con semi di zucca e lino	294	16	10	14	6.1		
-0057600516028	Escargots	82	14.5	3.6	0.9			
-0057664003915	Lucky Elephant Pink Candy Popcorn	400	2.9	70	12.9	0	1 unit	70
-0057664006183	Super stack potatoes	536	7.1	50	35.7	0		
-0057700014554	Maynards Watermelon Sour Patch Kids	367	3.3	90	0	3.3	13 piece	30
-0057700015193	Maynards Sour Patch Kids Heads	359	0	89.7	0	0		39
-0057700017340	Trident vibes	174	0	43.5	0			
-0057700017838	Sour Patch Kids Sour Cherry Blasters	375	0	90	0	0	9 pieces	40
-0057700019306	Maynard’s Fuzzy Peach Blend	375	0	90	0	0	9 pieces	40
-0057700215029	Maynards Original Gummies	325	5	75	0	0		40
-0057700215036	Maynards Sour Cherry Blasters Sour Patch Kids	375	0	90	0	0		40
-0057700215050	Maynards Swedish Berries	341	0.2	85.4	0		11 berries	41
-0057700215876	Maynard’s Maynards Fuzzy peach	359	0	89.1	0		1 sachet	64
-0057700225608	Trident Gomme	4	0	1	0			
-0057726001194	Island Farms 2% Partly Skimmed Milk	52	3.6	5.2	2	0		250
-0057726001293	Island Farm Fat-free Skim Milk	36	3.6	4.8	0.1	0		250
-0057726001347	Island Farm Half and Half Cream	133	2.7	6.7	10			15
-00577335	Trader Joe's Shrimp Seafood Burgers	99	13	1	4	1	1 burger	91
-0057802123000	La Cocina Ranch Flavour Tortilla Chips	540	8	60	30	0	40 chips	50
-0057802153601	La Cocina Thick Cut Tortilla Chips	540	6	60	30	6	30 chips	50

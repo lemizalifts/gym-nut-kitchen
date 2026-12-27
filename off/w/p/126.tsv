@@ -1,3 +1,44 @@
+0057271163392	Gatorade Strawberry Kiwi Electrolyte Beverage	8	0	2.4	0	0	1 bottle	591
+0057271163415	Gatorade Cherry Lime Electrolyte Beverage	10	0	2.4	0	0	1 bottle	591
+0057271163460	G Fit Watermelon Strawberry Electrolyte Beverage	3	0	0.5	0	0		375
+0057271163545	G Zero Cool Blue Electrolyte Beverage	1	0	0.3	0	0		375
+0057271164924	Gatorade Zero Apple Burst	1	0	0	0			355
+0057271165044	Gatorade Punch Glacial	24	0	5.9	0		1 bottle	591
+0057316141859	Honey Garlic Sauce	283	0.8	68.3	0	0		
+0057316153333	co-op centsibles butter salted	700	0	0	80			
+0057316178770	CO-OP GOLD Pure Honey	300	0	85	0	0		
+0057356350457	Summ! (Fine Choice Foods) Pork Lumpia	264	9.7	25	15.3	2.8	2 pieces	72
+0057356768269	Summ! Bao Buns	263	10	38.8	7.5	1.3	2 morceaux	80
+0057391400254	Naan	330	8	50	10			
+0057393600621	Harvest BBQ Wieners	289	12	4.8	25.3			
+0057393700598	HARVEST FARMER'S SAUSAGE	270	19	1	21	0		
+00574389	Trader Joe's Dark Pumpernickel Tuscan Pane	229	8.3	45.8	0	2.1	1 slice	48
+0057459573005	Poitrine de dinde cuite Olymel	100	16.7	0	3.3		4 tranches	52
+0057459573012	OLYMEL Black Forest Smoked Turkey Breast	100	16.7	0	3.3		3 slices	60
+0057459959830	Olymel Lean Ground pork	220	19	0	15	0		
+0057483527852	Au Pain Croissant Loaf	395	9.3	48.8	18.6			
+0057498010325	Central Dairies Partly Skimmed Milk 2%	52	3.6	4.8	2			
+00575522	Trader Joe's Organic Roasted Teriyaki Seaweed Snack	600	10	20	40	10		5
+0057576120533	AMO ESSERE Veg Mini burger con semi di zucca e lino	294	16	10	14	6.1		
+0057600516028	Escargots	82	14.5	3.6	0.9			
+0057664003915	Lucky Elephant Pink Candy Popcorn	400	2.9	70	12.9	0	1 unit	70
+0057664006183	Super stack potatoes	536	7.1	50	35.7	0		
+0057700014554	Maynards Watermelon Sour Patch Kids	367	3.3	90	0	3.3	13 piece	30
+0057700015193	Maynards Sour Patch Kids Heads	359	0	89.7	0	0		39
+0057700017340	Trident vibes	174	0	43.5	0			
+0057700017838	Sour Patch Kids Sour Cherry Blasters	375	0	90	0	0	9 pieces	40
+0057700019306	Maynard’s Fuzzy Peach Blend	375	0	90	0	0	9 pieces	40
+0057700215029	Maynards Original Gummies	325	5	75	0	0		40
+0057700215036	Maynards Sour Cherry Blasters Sour Patch Kids	375	0	90	0	0		40
+0057700215050	Maynards Swedish Berries	341	0.2	85.4	0		11 berries	41
+0057700215876	Maynard’s Maynards Fuzzy peach	359	0	89.1	0		1 sachet	64
+0057700225608	Trident Gomme	4	0	1	0			
+0057726001194	Island Farms 2% Partly Skimmed Milk	52	3.6	5.2	2	0		250
+0057726001293	Island Farm Fat-free Skim Milk	36	3.6	4.8	0.1	0		250
+0057726001347	Island Farm Half and Half Cream	133	2.7	6.7	10			15
+00577335	Trader Joe's Shrimp Seafood Burgers	99	13	1	4	1	1 burger	91
+0057802123000	La Cocina Ranch Flavour Tortilla Chips	540	8	60	30	0	40 chips	50
+0057802153601	La Cocina Thick Cut Tortilla Chips	540	6	60	30	6	30 chips	50
 00578127	Trader Joe's Ghosts & Bats Crispy Potato Snacks	464	3.6	57.1	28.6	3.6	30 chips	28
 0057836000018	Pepppers	25	0.8	4.6	0.3	1.5		50
 0057836000681	Sunset Sweet and seedless lollipeppers	45	2	5.9	0	2		85
@@ -267,11 +308,12 @@
 0059600010346	Minute Maid Fruit Punch	2	0	0.4	0	0		250
 0059600023940	Minute Maid Five Alive Citrus	48	0.4	12	0			
 0059600038289	Minute Maid Zero Sugar Pineapple	2	0	0.4	0		1 cup	250
-0059600038524	Simply Lemonade	48	0	12	0			250
+0059600038524	Simply Lemonade	120	0.1	30	0			250
 0059600048141	Minute Maid Apple Juice	48	0.2	11.6	0	0		250
 0059600060235	Simply Orange Orange Juice Lots Of Pulp	48	0.8	11.2	0	0.4		250
 0059600060266	Simply apply pomme	44	0.1	11.2	0	0.2		
 0059600060556	Minute Maid Peach Mango Real Fruit Beverage	40	0	11.2	0	0		250
+0059600060785	Simply lemonade	48	0.1	12.4	0			
 0059600070166	Fruitopia Fruit Integration	36	0	9.2	0	0		250
 0059608008000	Oakrun Farm Bakery Crumpets Plain Nature	191	6.4	38.3	2.1	2.1	1 crumpet	47
 0059608014964	Gateau au citron et yogourt grec	350	5	50	15			
@@ -1225,6 +1267,7 @@
 0062067385612	Corona Sunbrew	17	0.3	3.7	0		1 bottle	354.9
 0062067547874	Michelob ultra	25	0.3	0.8	0			
 0062100000335	Canada Dry Ginger Ale	40	0	10	0	0		222
+0062100001233	canada dry ginger ale	130	0	32	0			335
 0062100002193	Canada Dry Raspberry Lemonade Ginger Ale	37	0	9.9	0		1 can	355
 0062100002223	Canada Dry Zero Sugar Raspberry Lemonade Ginger Ale	2	0	0	0	0	1 bottle	500
 0062136039217	Savoiardi Lady Fingers	367	6.7	76.7	3.3	3.3	4 cookies	30
@@ -1666,7 +1709,7 @@
 0064947140038	Wonder White Hamburger	263	9.8	51	3.9	2	1 bun	51
 0065000116113	Carnation Mélange à chocolat chaud	360	4	84	8	4		
 0065000133615	Gerber Oat Banana & Mango	429	10.7	67.9	12.5	7.1		28
-0065000133981	Nestlé Hot Chocolate - Marshmellow	100	1	21	2	1		25
+0065000133981	Nestlé Hot Chocolate - Marshmellow	400	4	84	8	4		25
 0065000138160	Gerber Multigrain Oatmeal & Fruit	429	12.5	64.3	16.1	3.6		
 00650564	Trader Joe's Cookies	450	5	67.5	20	2.5	1 cookie	40
 0065100006048	maquereaux grillés Saupiquet natures	206	18	0	15			
@@ -2003,46 +2046,3 @@
 0067311062899	Oasis Green Activ Smoothie	44	0.4	10.4	0	0.4		250
 0067311083443	Oasis 100% pure orange juice avec pulpe	44	0.8	11.2	0			
 0067311141273	OASIS Apple calcium	43	0	10.7	0	0		300
-0067311151869	Jus pommes canneberge	40	0	10	0			
-0067311186151	oasis raspberry lemonade 1.5L	38	0	9.6	0			240
-0067311191315	Jus orange sanguine canne berger grenade	44	0.4	10.8	0	0		
-0067311193067	Oasis Pause santé	48	0.4	11.2	0	0	1 tasse	250
-0067311268130	Del Monte Peach Nectar	52	0	13.2	0	0		
-0067311338147	Oasis Tropical Fruits Juice	20	0	5.2	0			250
-0067311340072	Rougemont Fruit Punch Boxed Juice	35	0	8.5	0	0	1 box	200
-0067311615958	Fresh n Pure Peach Mango Carrot 100% Juice	44	0.4	10.4	0			250
-0067311635598	Lassonde Industries watermelon dragon fruit refreshing fruit juice beverage	40	0	9.6	0	0		250
-0067312002672	Voortman Bakery Strawberry Wafers	520	3.7	63	29.6			
-0067312002832	Voortman Bakery Chocolate Chip	454	4.6	67.3	19.6	3.1		19
-0067312002962	Voortman Wafers	481	3.7	66.7	29.6	0	3 wafers	27
-0067312004447	Voortman Valery Chaussons aux fraises	400	4	68	14	4		25
-0067312005123	Voortman Bakery Chocolate Wafers	500	3.3	73.3	23.3	3.3	3 wafers	30
-0067312005192	Voortman, wafers, orange cremes	500	3.9	65.4	26.9	0	3 cookies	26
-0067312005512	Voortman Bakery Shortbread Cookies zero sugar	480	5.3	63.2	26.3	0	1 cookie	20
-0067312005642	Voortman Bakery almonette cookies	500	6.7	60	26.7	3.3	2 cookies	30
-0067312050659	Voortman bakery Mini vanilla wafers	0	1	0	3	0		29
-0067400000108	Agropur Signature Brie Notre-Dame	300	20	3.3	23.3			
-0067400021417	Altegro Cheddar Cheese	233	33.3	3.3	8.3	0		30
-0067400021448	Allegro	220	35	3	8			
-0067400611571	Agropur Brie Normandie Double Crème	333	20	3.3	30			
-0067400820027	Gouda fumé	400	23.3	3.3	33.3	0		
-0067400821277	Gustav Garlic & Herbs Cheddar	400	26.7	3.3	33.3	0	1 cube de	30
-0067486103007	Amaranthe	400	15.6	66.7	6.7			
-00674904	Trader Joe's GRILLED CHICKEN BREAST WITH RIB MEAT	118	25	1.2	1.2	1.2		84
-0067535502096	Icy Squares	545	9.1	45.5	45.5	9.1		
-0067535802165	Regal Creamy Caramels	400	3.3	80	6.7	0		30
-00675567	Trader Joe's Mild Cheddar cheese snack sticks	417	25	4.2	33.3	0		24
-00675666	Marks & Spencer Treats	357	0.4	86.3	1.1			
-00675864	Marks & Spencer Scotisch Bread	540	4.9	59	29.6	2.2		
-00676007	Trader Joe's Kibbeh	192	13.5	19.2	6.7	1.9	1 meatball	52
-0067603101060	Byblos Bakery Byblos Style Pita Bread Pockets	260	12	52	2	6	1 pita	50
-00676229	Trader Joe's Sea Salt & Nibs Dark Chocolate	600	8	48	40			
-00677059	Trader Joe's Seasoned Popcorn	467	6.7	50	30	6.7		28
-0067714000016	Maple Lodge Farms Chicken Wieners	211	13.2	5.3	15.8		1 weiner	38
-0067714004588	Zabiha Halal BREAKFAST CHICKEN STRIPS	167	14.3	0	11.9	0		21
-0067714007343	Zabiha Halal frankfurter de Francfort	222	13.3	5.6	16.7		1 link	90
-0067714007640	Maple Lodge Farms Spicy Ultimate Chicken Frankfurters	189	15.6	3.3	12.2	0		90
-00677493	Organic Roasted Teriyaki Seaweed Snack	600	20	20	40	20		
-0067799017916	Nova Eggs	152	12.4	1	10.5	0		105
-0067800000050	Sunfower oil	800	0	0	90	0		
-0067800000678	Unico Balsamic Vinegar of Modena	10	0.1	2	0			15

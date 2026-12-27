@@ -1606,7 +1606,7 @@ const ACT = {
   find() { aimToday(); fan(false); if (route !== "food") { q = ""; history.pushState(null, "", "#food"); go(); } $("q").focus(); },
   fanGo(b) { fan(false); if (b.dataset.go === "quick") { aimToday(); quick(); } else location.hash = "#meals"; },
   week() { weekOpen = !weekOpen; render(true); }, goday(b) { if (b.dataset.d > today()) return; day = b.dataset.d; if (route === "today") render(true); else location.hash = "#today"; }, brands: findBrands,
-  getbrands() { ukTried = 0; loadBrands(); keepWorld(true); toast(worldPart === 1 ? "All branded foods are on this device." : "The download goes on while the app is open. It is about 50 MB, one time."); },
+  getbrands() { Store.set("nobrands", null); ukTried = 0; loadBrands(); keepWorld(true); toast(worldPart === 1 ? "All branded foods are on this device." : "The download goes on while the app is open. It is about 50 MB, one time."); },
   copyday() { const xs = named(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   build() { aimToday(); buildMeal(); }, pot(b) { pot(b.dataset.id); }, eatone(b) { eatOne(b.dataset.id); }, potout(b) { takeOut(b.dataset.id); },
   homeadd: homeAdd, sharehome: shareHome, homeedit(b) { const x = atHome().find(y => y.id === b.dataset.id); if (x) homeEdit(x); }, homeout(b) { homeOut(b.dataset.id); }, makehome: makeHome, idea(b) { idea(+b.dataset.id); }, ideas() { allIdeas = !allIdeas; render(true); },

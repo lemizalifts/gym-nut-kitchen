@@ -1,3 +1,20 @@
+00740449	Trader Joe's Organic Yellow corn tortilla chip rounds	536	7.1	63.5	24.7	7.1		28.3
+00740876	Trader Joe's Double Chocolate Wafer Cookies	500	6.7	60	26.7	3.3	7 cookies	30
+0074117051019	Joseph's Lavash Flatbread	179	16.1	19.6	5.4	5.4	1 flatbread	56
+00742115	Trader Joe's Organic Roasted Red Pepper and Almond Pesto Sauce	127	3.3	3.3	10	3.3	14 cup	60
+0074305020162	Bragg Organic extra virgin olive oil	800	0	0	86.7	0		15
+0074305200014	Bragg Apple Cide Vinegar	0	0	0	0	0		
+0074338004177	Sabrett Skinless Beef Frankfurters	300	12	0	28	0	1 frank	50
+0074401310419	RiceSelect Brown Texmati Long Grain Basmati Rice	378	6.7	75.6	3.3	4.4		45
+0074401734222	RiceSelect Tri-Color Quinoa	378	13.3	66.7	5.6	11.1	0.25 cup	45
+0074401910411	Rice Select Arborio Rice	356	6.7	80	0	0	0.25 cup	45
+0074570013104	Häagen-Dazs Haagen dazs ice cream bars	346	4.9	27.2	23.5	1.2	1 bar	81
+0074570023103	Häagen-Dazs chocolate dark chocolate ice cream bars	341	4.9	26.8	24.4	2.4	1 bar	78
+0074570080052	Häagen-Dazs Ice Cream, Mint Chip	275	3.9	24.5	17.7	1		102
+0074570084005	Häagen-Dazs Chocolate chip ice cream	294	4.9	25.5	18.6	2	0.667 cup	135
+0074570650583	Häagen-Dazs caramel cone ice cream	296	3.7	28.1	18.5	0		135
+0074570651405	Häagen-Dazs Green Tea Ice Cream	234	3.9	19.5	16.4	0	0.666 cup	128
+0074570950034	Häagen-Dazs Pistachio Ice Cream	273	5.5	20.3	18.8	0.8	0.67 cup	128
 0074653308905	Jack's ORIGINAL THIN CHEESE	229	11.5	27	8.9	1.3	1 pizza	393
 0074683000060	Maple Grove Farms Of Vermont Belgian Waffle Mix	342	7.9	79	0	1.3	0.25 cup	38
 0074683005911	Skinnygirl Balsamic Vinaigrette	17	0	3.3	0	0	1 bottle	30
@@ -1002,7 +1019,7 @@
 0853584002249	Canyon Bakehouse Whole Grain Heritage Style Bread	256	4.7	48.8	5.8	2.3	1 slice	42
 0853665005541	Mary's Gone Crackers Super Seed Rosemary	467	16.7	56.7	20	10	12 crackers	30
 0853762002870	Drizzilicious Peppermint Bites	429	0	75	16.1	3.6	28 pieces	28
-0853883003008	C2O Coconut Water	16	0	3.8	0	0		240
+0853883003008	C2O Coconut Water	38	0	9.2	0	0		240
 0853883003022	C2O Coconut Water with Pulp	42	0.8	9.2	0	0.8		120
 0853883003114	C2O Coconut Water	21	0	5	0	0.3		240
 0853883006252	ithaca hummus classic	321	7.1	17.9	17.9	7.1	2 tbsp	28
@@ -2029,20 +2046,3 @@
 24088022	flor de navidad Cacahuetes con chocolate negro	570	13.5	40.9	37.6			
 24088121	Milsani Yogurt Natural Sin Lactosa	73	4.1	5	3.8			
 24088169	El Horno de Aldi Palmeritas de hojaldre	540	4.8	60	32	1.6	1 bolacha	11
-24089609	Fish Fingers	179	12	15	7.9			
-24092715	Gutbio Aceite de coco virgen biológico	899	0.1	0.1	99.9			
-24095150	Golden Bridge Farelo de Trigo	338	13.6	46.6	4.4	28.8		30
-24100038	Ondina Filetti di acciughe in olio d'oliva	527	22	0.8	49	0		44
-24100502	Robiola	271	6.7	3.2	26			
-24100571	Frutta Snack Mela e Frutti di Bosco	302	0.8	67	0.6			
-24100663	Cremoso Extra	140	4.9	16.5	5.6	0.6		
-24101073	Land Kefir	99	3.7	12	4	0.2		150
-24101196	Land Skyr caffè	86	7.8	13	0.3	0		
-24102605	Amo Essere Barrette Sesamo	481	8.1	65	20	4.4		
-24103282	Patè ai carciofi	234	2	3.9	23	3.7		
-24103381	Amoessere bio Olio di Cocco	828	0	0	92	0		
-24104401	Milfina Smetana za stepanje	317	2	3	33	0		
-24144827	Mühlenhof Hinterkochschinken	105	21	0.5	2			
-2450927453508	Mâche salade eco+	21	2	1.3	0.4			125
-24518529	Mühlenhof Hähnchenbrustfilet	105	21	0.6	2			
-24521475	Penny Deutsche Markenbutter	743	0.7	0.6	82	0		

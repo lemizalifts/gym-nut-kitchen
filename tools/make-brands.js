@@ -11,13 +11,13 @@ for (let a = 65; a < 91; a++) for (let b = 65; b < 91; b++) { const c = String.f
 const THIN = 20000;   // a country with few scanned products also gets products that nobody scanned, up to this number
 const rows = [], world = []; let at = null;
 const portionName = s => { const m = /^\s*(\d+(?:\.\d+)?|½|half an?|a|one)\s+([a-z][a-z -]{2,22}?)\s*(?:\(|=|,|$)/i.exec(s || ""); return m && !/^(g|grams?|ml|serving|portion|litres?|oz)\b/i.test(m[2]) ? `${m[1]} ${m[2]}`.toLowerCase() : ""; };
-/* Products with the same words in the name. When the numbers of one fit the others only after they are worked out from its serving, they were the numbers of one serving. Under 60 kcal two of the others must agree: one can be the sugar-free drink of the same name. */
+/* Products with the same words in the name. When the numbers of one fit the others only after they are worked out from its serving, they were the numbers of one serving. Only small servings: with a large one, the twin itself is often the wrong one. */
 function twins(all) {
   const near = (a, b) => ["kcal", "p", "c", "f"].every(k => Math.abs(a[k] - b[k]) <= Math.max(k === "kcal" ? 8 : 1, b[k] * .08)), sets = new Map();
   for (const r of all) { const k = [...new Set(Food.keys(r[1].split("\t", 2)[1]))].sort().join(" "); sets.has(k) ? sets.get(k).push(r) : sets.set(k, [r]); }
   let n = 0; for (const set of sets.values()) if (set.length > 1) { const fs = set.map(r => Food.fromBrand(r[1])); set.forEach((r, i) => {
-    const f = fs[i]; if (!(f.porG <= 60 || f.porG >= 160) || f.kcal < 20) return; const x = Brand.per100(f), others = fs.filter(o => o !== f);
-    if (Brand.odd(Brand.dryFix(Object.assign({}, x), "")) || others.some(o => near(f, o)) || others.filter(o => near(x, o)).length < (x.kcal < 60 ? 2 : 1)) return;
+    const f = fs[i]; if (!(f.porG <= 60) || f.kcal < 20) return; const x = Brand.per100(f), others = fs.filter(o => o !== f);
+    if (Brand.odd(Brand.dryFix(Object.assign({}, x), "")) || others.some(o => near(f, o)) || !others.some(o => near(x, o))) return;
     const c = r[1].split("\t"); c.splice(2, 5, x.kcal, x.p, x.c, x.f, x.fib ?? ""); r[1] = c.join("\t"); n++; if (process.env.SAY) console.error([f.name, f.kcal, x.kcal, f.porG].join(" | ")); }); }
   console.log(n, "products had the numbers of one serving, by their twins");
 }

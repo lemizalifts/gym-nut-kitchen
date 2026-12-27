@@ -1,3 +1,27 @@
+0027000500118	Hunt's Pasta Sauce Garlic & Herb	28	0.6	4.5	0	0.6	0.5 cup	125
+0027000520116	Orville Redenbacher's Gourmet Popping Corn Tender White Popcorn	485	6.1	48.5	33.3	6.1	4 cups	33
+0027000523841	Orville Redenbacher's smart pop! Butter	324	10.8	70.3	5.4	10.8	3 tbsp	37
+0027000554180	Snack Pack Chocolate Pudding	111	1	22.2	2	1	1 pudding cup	99
+0027000612262	Wesson Vegetable Ool	800	0	0	93.3			
+0027000690659	Canola Oil	800	0	0	93.3	0		
+0027000867044	Hunt's Hickory BBQ Sauce	159	0.9	38.3	0.2			
+0027000872321	Wendy’s chili P	111	6.8	10.4	4.7	2.8		425
+0027086371664	Don Miguel Chicken & Cheese Mini Tacos	253	10.1	29.1	11.4	2.5		79
+0027086734155	MEGAMEX FOODS Flautas	275	12.7	28.2	12	0.7	2 flautas	142
+0027271103032	Organic real french vinaigrette dressing	434	0	0	48.3	0	2 tbsp	29
+0027271103049	Organic honey ginger vinaigrette dressing	355	0	22.6	32.3	0	2 tbsp	31
+0027271115288	BRIANNAS Dijon Honey Mustard Dressing	452	3.2	19.4	38.7	3.2	2 tbsp	31
+0027271121401	Avocado Oil Dressing	433	0	6.7	43.3	0		
+0027271121418	Brianna’s Avocado Oil Balsamic Vinaigrette	655	0	3.4	69	0		29
+0027331000493	La Banderita White Corn Tortillas	173	3.8	36.5	1.9	3.8	2 tortillas	52
+0027331010041	La Banderita Corn Tortillas	212	3.8	44.2	1.9	3.8		52
+0027331320515	La Banderita Comalera Birria Spiced Corn Tortillas	205	2.3	34.1	5.7	4.5	2 tortillas	44
+0027400800733	Texas Roadhouse Honey Cinnamon Whipped Buttery Spread	667	0	11.1	66.7	0		9
+00274722	Comme J’aime Blanquette de Volaille et son Riz	109	6.8	15.3	2.2	0.5		285
+0027541346015	Peak Promise Protein Shake Chocolate	46	8.5	1.4	0.7	1	1 bottle	414
+0027568021070	Tropical Queso de Freir	250	21.4	14.3	12.5	0		28
+0027800062700	Keebler Soft Batch	469	3.1	65.6	21.9	3.1		32
+0027800065978	Keebler Classic Sandies Shortbread	160	2	20	9	0		31
 0027800066449	Mother's Mighty Dynamite Dinosaurs Cookies	533	3.3	66.7	26.7	3.3	8 cookies	30
 0027800073324	Keebler Sugar Cones	385	7.7	84.6	3.8		1 cone	13
 0027815020788	Clerics Andouille smoked sausage	339	10.7	1.8	30.4	0		56
@@ -412,7 +436,7 @@
 0036632077653	Silk Creamer, Unsweetened Vanilla Almond	100	0	0	10	0		
 0036632078735	Silk Almond Mocha Creamer	200	0	33.3	6.7	0		
 0036632078964	International Delight Manhattan Hazelnut Mocha Creamer	100	0	6.7	6.7	0		
-0036632079480	STŌK Cold Brew Coffee	11	0.4	1.8	0.3	0		360
+0036632079480	STŌK Cold Brew Coffee	39	1.4	6.4	1	0		360
 0036632079749	International Delight Pistachio Latte	250	0	35.7	10.7		1.0 thsp	14
 0036632080653	Stock Cold brew coffee	15	0	3	0	0		360
 0036632081919	Oikos Protein Shake Mocha Latte	51	8.5	2.8	1.1	1.7	1 bottle	355
@@ -857,7 +881,7 @@
 0041570152027	Blue Diamond Almonds and cashews	607	17.9	32.1	46.4	7.1		28
 0041570158005	Blue Diamond Almonds Ketchup Flavored	620	20	20	54	10	0.333 cup	50
 0041570158418	Blue diamond Thin dipped chocolate almonds	567	16.7	36.7	43.3	10	19 pieces	30
-0041570165348	Blue Diamond Almonds Almond Milk	19	0.3	0.9	1.8	0.2		240
+0041570165348	Blue Diamond Almonds Almond Milk	46	0.8	2.1	4.2	0.4		240
 0041573580001	Private Selection Roasted garlic hummus	233	6.7	20	15	3.3		30
 00415965	Sainsbury's Toffee and vanilla cones	286	2.9	40.8	12.2	0.8		63
 0041600580332	Maoam MaoMixx	409	1.5	84	7.8		1 bag	250
@@ -1297,6 +1321,7 @@
 00507844	Trader Joe's Cowboy Caviar Corn, Black Bean & Pepper Salsa	78	3.1	18.8	0	3.1	2 tbsp	32
 00509527	Marks & Spencers Marinated Garlic, Lemon & Parsley King Prawns	89	16.4	0.8	2.1	0.5		140
 00509534	Trader Joe's Honey Roasted Peanuts	633	23.3	23.3	46.7	6.7		30
+0051000000200	V8 Original 100% Vegetable Juice	18	0.6	3.7	0	0.6		163
 0051000001733	étoile d'or Emmental français	369	27	0.5	29	0		
 0051000005243	Campbell's Chunky New England Clam Chowder	81	2.5	7.3	4.6	0.8		480
 0051000005878	Campbell's CHUNKY HEARTY BEAN AND HAM WITH NATURAL SMOKE FLAVOR	142	7.1	25	1.5	5		240
@@ -1458,6 +1483,7 @@
 00535298	Trader Joe's Alkaline	0	0	0	0	0		360
 0053600164344	Desi Natural Desi dahi	82	4.7	7.1	3.5			170
 00536271	Trader Joe's Brown rice spaghetti pasta	357	7.1	76.8	2.7	3.6	1 cup	56
+00536660	Sainsbury’s British baby potatoes	116	3.2	23.8	0.4	3.2		175
 00537438	Trader Joe's Balsamic Vinegar of Modena	267	0	60	0	0		15
 0053800631073	Lindsay Organic Large California Black Ripe Pitted Olives	133	0	6.7	10	6.7	4 olives	15
 00538350	Trader Joe's Artisan French Bread	250	7.1	51.8	0.9	1.8		56
@@ -1967,7 +1993,7 @@
 0060383118068	No Name Sœur cream crème sure 14%	50	1	2	4			
 0060383119898	No Name Original Pasta Sauce	56	1.6	14.4	0	3.2		125
 0060383124717	President's Choice Mayonnaise	100	0.1	0	11			
-0060383126476	No Name Hot chocolate	150	1	29	3.5	1		35
+0060383126476	No Name Hot chocolate	429	2.9	82.9	10	2.9		35
 0060383126841	PC DOUBLE CREAM BRIE CHEESE	379	17.2	3.4	31	0		29
 0060383134013	Presidents Choice Loads of sour cream & onion rippled potato chips	500	8	58	28	4		50
 0060383147211	President's Choice Just almonds	600	20	20	53.3	6.7		15
@@ -2020,29 +2046,3 @@
 0060383789336	President's Choice Mango & Lime Medium Salsa	50	0.8	13.3	0	1.7	4 tbsp	60
 0060383859374	MENU Bleu Pois Chiches	88	4.8	14.4	1.6	3.2		125
 0060383859398	Blue Menu White Kidney Beans	64	5.6	12	0			
-0060383859404	Blue Menu Black Beans	72	4.8	14.4	0.4	5.6		125
-0060383867553	President's Choice Feta cheese in brine	300	20	0	23.3			
-0060383869113	President's Choice Sirop Chocolat	110	1	25	0	1		
-0060383878016	Suraj NAAN	270	9	50	6	2		
-0060383982133	Sans nom original snack crackers	467	6.7	70	16.7	3.3		30
-0060383982492	President Chocolate Hazelnut Flavour Rolled Wafers	480	4	76	18	4	2 wafers	25
-0060383985035	No Name Vinaigrette ranch	467	1	6.7	46.7			
-0060383985462	No name Pure olive oil	800	0	0	90			
-0060383985615	President's Choice Marinara	64	1.6	8.8	3.2	1.6		125
-0060383985745	President's Choice Cold-Pressed Extra Virgin Avocado Oil	800	0	0	90			10
-0060383985912	President's Choice Pure Fancy Molasses	300	1	75	0	0		20
-0060383988159	Simple Truth Classic Marshmallows	357	3.6	82.1	0		4 pieces	28
-0060383992460	No Name all dressed potato chips	520	6	56	30	2		50
-0060383993177	No Name cinnamon	5	1	1	1			
-0060383993542	President's Choice Honey Mustard	200	4	40	0	0		5
-0060383996086	President's Choice Arrowroot Biscuits	469	6.3	75	15.6			
-0060383998639	President's Choice Dark Chocolate with Almonds	575	12.5	47.5	37.5	7.5		40
-0060410001318	Sun Chips Multigrains Garden Salsa Chips	475	7.5	65	22.5	7.5	1 package	40
-0060410001776	Miss Vickie’s Original Chips	525	7.5	57.5	32.5	5	1 package	40
-0060410001783	Miss Vickie's Sea Salt & Malt Vinegar Flavour Kettle Cooked Potato Chips	525	7.5	57.5	30	5	1 pack	40
-0060410009710	Lay's Salt & Vinegar Flavoured Potato Chips	536	7.1	50	35.7	3.6		28
-0060410016930	Lay's Classic Potato Chips 66g Pack	561	6.1	54.5	36.4	4.5		66
-0060410020654	Miss Vickie's Sweet Chili & Sour Cream Flavour Kettle Cooked Potato Chips	500	8.3	58.3	29.2	4.2	1 package	24
-0060410026625	Tostitos Mango Salsa	67	0	13.3	0	3.3		30
-0060410026663	Lay's Original Potato Chips	560	6	52	36	4	47 chips	50
-0060410046760	Miss Vickie's Lime & Black Pepper	520	8	58	30			

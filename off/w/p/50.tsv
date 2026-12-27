@@ -1,3 +1,18 @@
+8718104461055	O2 Life Water apple kiwi	11	0	2.8	0		1 bottle	750
+8718104461284	O2 life peach	12	0	2.8	0	0		750
+8718114782638	Calvé Salsa rosa	472	1.2	10	47			
+8718114813028	Knorr Carbonara	113	3.9	7.3	7.5	0.5		
+8718114824468	Knorr Rahm-Champignons	60	3.1	3.2	3.8	1.3		300
+8718144570458	Top Taste Oignons Croustillants (Crispy Onions)	590	6	42	44	0		
+8718164547898	Sèna Queso de vaca	261	18.1	2.3	19.9			
+8718166007949	Melkunie Protein Chocolate Shake	73	8.1	6.3	1.2			250
+8718166008373	Melkunie Breaker Breaker zero aardbei	64	3.2	6.7	3			200
+8718166011014	Arla Biologisch volle melk	64	3.3	4.6	3.6	0		
+8718166012110	Arla Halfvolle Melk Drank	38	3.4	2.6	1.5			
+8718215836445	leev Lovely Lentil Natural	366	27.1	58.2	1.6	5.1		7.7
+8718226322234	Maaza mango	46	0	10.8	0			
+8718247351275	Firat Lahmacun	227	8.8	32.1	6.5	2.4		
+8718247442546	Grissini piccoli	449	13	64	15			
 8718247442713	Deli Di Paolo Grissini corti olijfofie	415	13	73	6.9	8		
 8718247991976	Boerderij Zeezout Chips	467	7.5	54.9	24.5	4.7		30
 8718265538269	Albert Heijn AH Biologisch Hazelnootpasta	573	5.6	52	37	4.7		
@@ -622,6 +637,7 @@
 9120128134911	Waterdrop Thé glacé pêche	1	0	0	0	0		
 9120132067168	Waterdrop Microdrink Microdrink Framboise Fleur de Sureau	1	0	0	0	0		
 9120134227362	Waterdrop Lemon Citroen	1	0	0	0			
+9180001830019	mucki whey Protein	53	8	4.5	0.2	0		500
 9180001830088	Mucki Protein 40g Vanille	48	8	3.5	0			500
 9180007870316	Steiner's Fusilli Lower Carb High Protein	295	26	1	8.1	57		
 9300462340869	John West Sardines in Spring Water	202	18.5	1	14.3	0		75
@@ -920,6 +936,7 @@
 0014500020994	BIRDS EYE SUPER SWEET Corn	118	3.2	17.9	2.6	2.1		95
 0014500023452	BIRDS EYE cheesy broccoli	82	3.8	4.6	2.3	2.3		131
 0014800000108	Mott's Applesauce Apple	80	0	19.5	0	0.9	1 container	113
+0014800000320	Mott's Apple juice	50	0	12.1	0			240
 0014800000399	Mott's 100% Juice Apple	50	0	12.1	0		8 oza	240
 0014800318203	Mott's for Tots Apple Juice Beverage	25	0	6.7	0	0.1		240
 0014800646085	Hawaiian Punch Fruit Juicy Red Natural & Artificial Fruit Punch Flavored Juice D	17	0	4.6	0		8 oza	240
@@ -1287,7 +1304,7 @@
 0041335000860	KEN'S Steak House Ranch Dressing, Topping & Spread	467	0	6.7	50	0	2 tbsp	30
 0041335001683	KEN'S Steak House Sweet Vidalia Onion Dressing	265	0	32.4	14.7	0		34
 0041335001768	KEN'S Steak House Creamy Caesar Dressing	586	3.4	3.4	62.1	0.1		29
-0041383090295	Lactaid Whole Milk	67	3.3	5.4	3.3	0		240
+0041383090295	Lactaid Whole Milk	160	8	13	8	0		240
 0041383090714	Lactaid 1% Lowfat Milk	46	3.3	5.4	1	0	1 cup	240
 0041387371260	4C Parmesan Romano Grated Cheese	500	40	0	30	0	1 tbsp	5
 0041390008009	Kikkoman tamari soy sauce gf	19	2.4	1.6	0	0		
@@ -2029,20 +2046,3 @@
 0074027001906	Mw Polar Kipper snacks smoked boneless herring fillets	173	14.7	0	12	0	1 can	75
 0074030000033	Galbani Italian Style Mozzarella Cheese	300	20	3.3	23.3	0		30
 0074030000651	Galbani Whole Milk Low Moisture Mozzarella Cheese	300	20	3.3	23.3	0	1 onz	30
-00740449	Trader Joe's Organic Yellow corn tortilla chip rounds	536	7.1	63.5	24.7	7.1		28.3
-00740876	Trader Joe's Double Chocolate Wafer Cookies	500	6.7	60	26.7	3.3	7 cookies	30
-0074117051019	Joseph's Lavash Flatbread	179	16.1	19.6	5.4	5.4	1 flatbread	56
-00742115	Trader Joe's Organic Roasted Red Pepper and Almond Pesto Sauce	127	3.3	3.3	10	3.3	14 cup	60
-0074305020162	Bragg Organic extra virgin olive oil	800	0	0	86.7	0		15
-0074305200014	Bragg Apple Cide Vinegar	0	0	0	0	0		
-0074338004177	Sabrett Skinless Beef Frankfurters	300	12	0	28	0	1 frank	50
-0074401310419	RiceSelect Brown Texmati Long Grain Basmati Rice	378	6.7	75.6	3.3	4.4		45
-0074401734222	RiceSelect Tri-Color Quinoa	378	13.3	66.7	5.6	11.1	0.25 cup	45
-0074401910411	Rice Select Arborio Rice	356	6.7	80	0	0	0.25 cup	45
-0074570013104	Häagen-Dazs Haagen dazs ice cream bars	346	4.9	27.2	23.5	1.2	1 bar	81
-0074570023103	Häagen-Dazs chocolate dark chocolate ice cream bars	341	4.9	26.8	24.4	2.4	1 bar	78
-0074570080052	Häagen-Dazs Ice Cream, Mint Chip	275	3.9	24.5	17.7	1		102
-0074570084005	Häagen-Dazs Chocolate chip ice cream	294	4.9	25.5	18.6	2	0.667 cup	135
-0074570650583	Häagen-Dazs caramel cone ice cream	296	3.7	28.1	18.5	0		135
-0074570651405	Häagen-Dazs Green Tea Ice Cream	234	3.9	19.5	16.4	0	0.666 cup	128
-0074570950034	Häagen-Dazs Pistachio Ice Cream	273	5.5	20.3	18.8	0.8	0.67 cup	128

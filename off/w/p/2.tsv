@@ -346,6 +346,7 @@
 8714100880128	Légumes Bio	6	0.5	0.8	0.5	0.5		250
 8722700202387	Amora Moutarde Douce Flacon Souple 260g	198	5.2	5.7	16	2.1		10
 9002490208592	Red Bull Sans Sucre	3	0	0	0	0		250
+0009800895007	Nutella	540	5.4	59.5	29.7	2.7		37
 20245900	Solevita Jus d'orange sans pulpe	42	0.7	9	0.1	0.3		
 20331245	Maître jean-Pierre Spécial mie Nature	335	6.7	75	0.2	4.1		
 20350376	Lidl Filets de Maquereaux sauce tomate & basilic	159	13	2.2	11	0		169
@@ -422,7 +423,7 @@
 7622202024054	Belin Triangolini	483	10	59	22	4.3		
 7622202326646	LU La Galette Chocolat	444	8	70	14	4.2	1 packet	18.8
 8000500273883	Ferrero Kinder Cards Family-Pack 20days	510	11.5	55.9	26.3	2.1		225.6
-8000500290392	Ferrero Barre Chocolatée Kinder Bueno Chocolat au Lait	572	8.6	49.5	37.3	4.7		21.5
+8000500290392	Ferrero Barre Chocolatée Kinder Bueno Chocolat au Lait	572	8.6	49.5	37.3	4.5		21.5
 8002352305002	Damiano Tahin purée de sésame bio	666	24.2	4.1	60	6.2		
 8002590077044	MISURA Privolat - Biscotti Miele Millefiori	452	8.1	73	13	4.5		8.3
 8402001019807	MERCADONA agua de coco	20	0	5	0	0.3		150
@@ -471,11 +472,11 @@
 3263670235616	Phare d'Eckmühl Filet de maquereaux au citron bio et basilic bio	203	18	1.3	14	0.1		75
 3268350120091	Le Moulin du Pivert Pain grillé à la farine complète	376	11	69	4.5	7.5		
 3270160101245	Picard Boulettes vegetariennes a la sauce cajun	163	9.4	15	6.1	5.1		400
-3270160817221	picard Poulet sauce citron vert et coriandre, purée de patate douce	122	5	11	5.2	0.9		300
+3270160817221	picard Poulet sauce citron vert et coriandre, purée de patate douce	114	5	11	5.2	0.9		300
 3270160861606	Picard Buddha Bowl	137	6.4	16	4.3	4.6		350
 3273220539903	Vrai Yaourt Nature Brebis	78	4.5	4	4.9			125
 3273220541401	Vrai Brebis Frais Bio	196	11	2.5	16	0		
-3297760097969	Charles & Alice Pomme Banane Vanille	69	0.7	15	0.4	1.4		97
+3297760097969	Charles & Alice Pomme Banane Vanille	72	0.5	19.2	0.5	2.2		97
 3302740047121	Fleury Michon Jambon cuit de qualité supérieure	115	22	0.4	2.8			40
 3302740100604	Fleury Michon Hachis végé parmentier	101	5.2	10	4.1	1.6		300
 3302740104077	Fleury Michon Le Supérieur à l’Étouffée Sans Couenne	115	22	0.5	2.8			35
@@ -631,7 +632,7 @@
 4068706894350	Golden Bridge HIGH PROTEIN CRUNCHY MUESLI	443	29	46	17	6.2		50
 4260744952133	nu3 Vegan Protein chocolate flavour	390	71	5.3	8.3			30
 4335619096431	LIDL Soja Classic	46	4.2	2.1	2.2	0.7		125
-5038862134590	innocent Jus - Tutti Frutti	67	0.7	16	0.1	0.6		150
+5038862134590	innocent Jus - Tutti Frutti	67	0.7	16	0.1	0.7		150
 5201004023360	Papadopoulos Caprice Delicious Wafer Rolls with Hazelnut and Cocoa Cream 3,80	477	7.4	67	19	4.3		7.2
 5201004354822	Παπαδοπούλου Granola Bar	431	10.2	56.2	19.3	9.5	2 bars	42
 5201057012113	Pavlidou Παυλίδης υγείας	525	4.4	54.5	30.5	6.9		
@@ -753,10 +754,10 @@
 3700214610190	Alter Eco Noir Pérou dessert	549	3.9	56	33	6.1		
 3760049795639	La Boulangère 4 pains panini 300g	258	7.6	49	2.9	2.9		75
 3760341070564	Taureau Ailé Riz Parfumé	353	8.1	78	0.8	0.9		
-3760381260543	Mousline Purée	65	2	11.4	1	0.9		193.8
+3760381260543	Mousline Purée	65	2	11.4	1	0.9		50
 3770018078762	La Vie Tofu à Pôeler	155	15	7.5	7	1.1		
 3770028156412	Rebelle Crocodiles acidulés	159	6.2	7.5	0.5	53		
-3770037280153	C4 Energy	17	0.5	4.2	0.5	0		
+3770037280153	Ciao Energy C4 Energy	17	0.5	4.2	0.5	0		
 3800233070033	Rice UP! Brown Rice Cakes	393	9.8	78	3.9	3		28
 4002359018855	Suzi Wan Nouilles Ramène Natures	155	4.9	28	2	2		150
 40144450	Storck Knoppers Orzechowy	531	8.4	52.2	31.6			40
@@ -947,7 +948,7 @@
 3033492140371	Danone Proteiné zeo mg	47	6.7	4.8	0.1			
 3036815431156	Liebig Mouliné de 12 légumes	37	0.8	5.4	1.1	1.2		300
 3073781141429	Kiri Greek style	208	7.5	4	18	0		
-3073781216486	Babybel	243	26	0.1	15.5			22
+3073781216486	Babybel	243	26	0.1	15.5	0		22
 3083681066852	Bonduelle Purée Délice	42	1.2	6.4	1	1.4		150
 3088542500254	Maple Joe Ahornsiroop	268	0	67	0	0		
 3088545004018	Family Michaud Acacia Honey	320	0	80	0			
@@ -974,7 +975,7 @@
 3250393004827	Regain Tartines craquantes sarrasin bio	370	12	73	2.6	3.8		
 3256226080853	U Galette de mais	379	8.9	76	2.8	6.6		12.5
 3256228975812	U Cacao maigre bio	100	7.2	8.8	3.4	3		160
-3256229266582	U Galettes de riz complet 130g	30	0.6	6.2	0.5	0.5		7.6
+3256229266582	U Galettes de riz complet 130g	395	7.9	81.6	6.6	6.6		7.6
 3256229954182	La fraise sans sucres ajoutés	129	0.5	28	0.5	7.3		
 3270160403417	Picard Galettes au Sarrasin Saint-Jacques, Échalote, Persil	141	9.2	16	4.2	2.2		125
 3270160688609	Picard Velouté châtaigne potimarron huile de noisette	79	1.4	11	3.2	1.2		250
@@ -1041,7 +1042,7 @@
 6111032009429	Danone max	51	1.3	9.2	1			
 6111037002753	Familia EN001494	535	6.1	54	32	3.7		
 6111184001173	EL BARAKA Confiture de fraises	246	0.5	61.3	0.2			
-6111266960350	fromage perly 64p	260	10	5	22			
+6111266960350	fromage perty 64p	260	10	5	22			
 7340001800623	Barebells PROTEIN BAR COOKIES&CREAM	353	37	31	12	5.1		55
 7622201691028	saiwa Oro integrale 5 cereali	423	10	68	11	6		
 7622202257124	milka Alpenmilch	539	6.5	57	31	2.3	1 sor	15
@@ -1093,7 +1094,7 @@
 3165440002919	Tipiak Couscous moyen	361	13	72	1.8	3.7		200
 3168930173229	Doritos Chips Goût Sour Cream	477	6.1	62	22	5.6		
 3218930313023	Paysan Breton - 12 Crêpes	356	8	60	9	1.6		30.8
-3228022910023	PRÉSIDENT unt president 200 grame	740	0.7	1	82	0		
+3228022910023	PRÉSIDENT unt president 200 grame	745	0.7	1	82	0		25
 3229820804231	Bjorg Croustillant fibres	406	8.2	63	11	11		60
 3240931549514	Lustucru Gnocchi à poêler extra moelleux	179	4.8	33	2.6	2		150
 3242271001813	Sodebo SALAD & Compagnie OSLO Riz Duo de Saumon Lentilles Sauce à l'échalote	210	5.8	23	9.9	2.6		
@@ -1286,7 +1287,7 @@
 3599740007266	Findus Tranches panées de Cabillaud MSC	177	14	15	6.5	1		102
 3606520597821	Campagne de france Yaourt nature	42	3.5	5	0.9	0		125
 3608580006633	Andros Dessert fruitier Pomme Châtaigne	128	0.5	30	0.3	1.8		
-3662072156336	InShape Nutrition Whey Protéine Chocolat	392	74	10	4.7	4.1		30
+3662072156336	InShape Nutrition Whey Protéine Chocolat	392	74	10	4.7	4.1		
 3700157500701	Maison Colibri La madeleine noisette	493	6.5	52	30	1.2		
 3760020502218	Karéléa Petit Beurre Nature sans sucres	442	7.7	68	18	5.2		20
 3760094310238	A&O Mes chips bio pois chiches	493	8.8	54	26	4.7		25
@@ -1484,7 +1485,7 @@
 20064440	Milbona Cream Cheese Spread	222	6.1	3	20.5			
 20132170	Lidl Speculoos	471	5.4	71	18	1.8		25
 20431488	Combino Pastasauce alla Calabrese	84	2.6	5.9	5.1	1.9		
-20561338	Freshona Kokosnuss Milch fettreduziert	134	0.6	1.2	14	0.6		800
+20561338	Freshona Kokosnuss Milch fettreduziert	127	0.9	1.1	13.2	0.6		400
 3011360007438	Knorr Soupe Saveur Poule au Pot	24	0.7	4.2	0.5	0.5		
 3029330003526	Jacquet Crousti Moelleux Nature Sans Sucres Ajoutés 730g	255	8.7	46	3.2	3.5		60.8
 3038359004582	Panzani Bolognaise	82	4.5	6.9	3.7	1.5		
@@ -1506,7 +1507,7 @@
 3192200002117	Champomy L'original - Jus de pomme pétillant	46	0	11.5	0	0.2		200
 3229820805429	Bjorg FLOCONS 5 CÉRÉALES	348	10	64	3.8	10		60
 3242274700058	Sodebo Pasta Salade Poulet Rôti Caesar	170	8.8	13	8.8	1.9		250
-3245390206077	Reflets de France Sablés aux pommes	495	5.3	64	24	2.4		
+3245390206077	Reflets de France Sablés aux pommes	495	5.3	66.4	24	2.4	1 packet	42
 3245412933066	Carrefour GRISSINI LIGHT* Sésame	444	17	56	16	5.3		25
 3250390303794	Monique ranou PATE FEUILLETEE PUR BEURRE 230g	366	6	42	20	1.8		38
 3250390576600	Paquito Jus de pomme à base de concentré	40	0	10	0	0		150
@@ -1622,7 +1623,7 @@
 20941130	Bellarom Cappuccino	40	1.2	6.6	0.9	0.3		150
 26020013	Riden Sel de table fin	0	0	0	0	0		
 3017239004911	Tramier Olives vertes	163	1	0.5	17	2.8		
-3017800501108	D'aucy 2x130g pois chiches sv	116	6.9	15	2.1	4.8		
+3017800501108	D'Aucy 2x130g pois chiches sv	116	6.9	15	2.1	4.8		
 3019081235604	Petit navire Emietté de Thon le mariné Citron & Thym	226	25	0	14	0		
 3019081238391	Petit Navire Tartinades de thon, tomates séchées et thym	152	14	6	7.7	0.4		
 3033491579738	Danone Velouté aux bons fruits mixés	94	3.4	13.4	2.9			125
@@ -1672,7 +1673,7 @@
 3302740101076	Fleury Michon Allumettes vege haricots rouges	145	13.1	7.3	6	5.1		75
 3336971609018	Vico Curly	463	11	56	20	4.8		30
 3347761000663	Banane de Guadeloupe & Martinique Bananes	93	1.2	20.5	0.3	3		
-3367651000061	Daunat Sandwich Jambon Emmental	227	11	26	8.2		1 sandwich	160
+3367651000061	Daunat Sandwich Jambon Emmental	227	11	26	8.2			160
 3396411229213	Evernat Biscuits Croquants Avoine Chocolat	458	8.1	62	18	7.6		
 3421557910067	Terres et cereales Flakes d'épeautre	376	15	67	2.6	11		40
 3422440006409	Florette Purée de pommes de terre	97	2.3	12	4	1.2		200
@@ -1737,7 +1738,7 @@
 6111249960964	Excelo Capri choco	504	4.4	71	22			45
 6111250478205	OCEANOS Mackerel fillets	142	21.3	0.4	5.7	0		
 6130760003189	Soummam Soumam Fat Partly Removed	44	3	4.8	1.5	0		250
-7622202257759	Chocolate Milka leite 250G	539	6.5	57	31	2.3	4 pieces	27.8
+7622202257759	Milka 100% ALPINE MILK Chocolat au Lait, 100% au Lait CH	539	6.5	57	31	2.3	4 pieces	27.8
 8001100070551	Balocco Fagottini	467	7.2	67	18	4	1 cookie	15
 8005110005381	Mutti Tomatenmark	96	4.2	17	0.2	1.2		
 8076809572828	Mulino Bianco Tarallucci mb 350g int. eu	467	7	70	17	3		9.3
@@ -1919,7 +1920,7 @@
 3036811367985	Liebig Velouté de poireaux et pommes de terre	32	0.6	4.3	1.2	0.6		250
 3038359001208	PANZANI PESTO	331	4.2	7.3	31	1.6		
 3038359011498	Panzani Basilic	53	1.6	7.1	1.7	1.6		
-3073781110890	Apéricube Cocktail 48C	244	12	5	19.5			15.6
+3073781110890	Apéricube Cocktail 48C	243	12	5	19.5			15.6
 3083681081695	Bonduelle Cole slaw	135	1	7	11	2		320
 3083681124668	Bonduelle Piémontaise jambon tomate fraîche	132	4	6.8	9.6	1.4		320
 3083681178609	Cassegrain Taboule csg legumes grilles 250g	175	5	21	7	4		250
@@ -1935,7 +1936,7 @@
 3181232220286	Charal Steaks hachés	126	20	0	5	0		130
 3188720000146	Le trésor des dieux Sardines à l'huile d'olive	236	23.3	0	15.5	0		
 3229820181349	Tanoshi Soupe Miso Tofu	18	1.2	1.7	0.6	0.4		180.3
-3229820783017	Tien Shan Nouilles de blé instantanées saveur poulet	76	1.3	11	2.9	0.4		
+3229820783017	Tanoshi Nouilles en soupe saveur POULET	76	1.3	11	2.9	0.4		
 3229820786353	Bjorg Torsades blé & épeautre bio	348	12	69	1.5	5		
 3240931548388	Lustucru ravioli extra boeuf 300g	268	9.8	40	7.1	2.3		
 3245414098756	Carrefour Fromage Blanc nature	71	6.5	4.5	3	0.1		
@@ -2045,4 +2046,3 @@
 8414472104333	ESGIR S.L. Mix Choco con Cereales Integrales	383	9.3	76	3.8	4.9		40
 8480000093776	MERCADONA Cereales De Chocolate Y Avellana	442	6.7	67	15	4.9		
 8480000125446	MERCADONA Choco Gotas Negro	501	6	59	25	7.6		15
-8480000141576	MERCADONA Galletas rellenas con crema de cacao (46%)	485	6.5	70.4	20.8	5		26

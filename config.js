@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.29.0",
+  version: "0.29.1",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
-  brands: "2026-12-22", brandBlocks: 667,
+  brands: "2026-12-27", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].
   notes: [
+    ["0.29.1", "2026-12-27", ["Branded foods: some had the numbers of one serving in place of the numbers for 100 g, so every amount came out too low or too high. They are corrected. The list of brands downloads again, about 50 MB. Days you logged stay as they are."]],
     ["0.29.0", "2026-12-26", ["Fruit, vegetables and other foods that come in sizes have small, medium and large marks on the scale. Tap a size to go to it."]],
     ["0.28.2", "2026-12-25", ["Progress, search and Add stay fast when you have years of food."]],
     ["0.28.1", "2026-12-25", [["adult", "Shared kitchen: Undo after you name an \"Ate something\" entry now gives the grams back, and a second phone does not take a deleted amount off again."]]],

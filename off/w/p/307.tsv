@@ -1,336 +1,3 @@
-3270160860678	Picard Gnocchis al Gorgonzola	164	5.3	24	4.6	1.8		
-3270160860708	Picard Pâtes au saumon et aux poireaux, sauce ricotta citron	131	6.3	15	4.9	1.4		300
-3270160860715	Picard Bouchées de cabillaud Panées et Riz Pilaf	175	4.4	21	7.9	0.9		
-3270160860739	Picard Poulet a la basquaise et riz	109	5.7	17	2	0.9		400
-3270160860746	Picard Saint Jacques risotto aux morilles	116	7	16	2.4			
-3270160860777	Picard Gratin de Poulet au Maroilles AOP	168	10	8.3	10	0.6		330
-3270160860814	Picard Chapon Rôti, Purée de Panais aux Noisettes et Poêlée de Noël	150	8.6	11	7.5	2.1		350
-3270160860821	Picard Ma sauce à la truffe brumale 1 %	169	1.1	4.2	16	0.6		
-3270160860838	Picard 2 Corolles de Daurade Royale et Sauce au Chablis, Julienne de Légumes	142	8.3	3	10	1.3		225
-3270160860845	Picard Filet de lotte du cap	112	11	2.6	6.3	0.6		
-3270160860852	Picard Homard, crevettes et saint-jacques	106	9.3	3.3	6.2	0.9		
-3270160860869	Picard Coquillettes à la Truffe Blanche 1% et Mini Boudins Blanc	196	5.4	19	11	1		300
-3270160860883	Picard Blanquette de Volaille et riz cuisiné aux petits oignons	128	7.9	12	5.3	1		350
-3270160860890	Picard Wok de Saumon, Nouilles et Légumes, Sauce Teriyaki	101	8.1	11	2.6	1.4		
-3270160860913	Picard Brochettes de Poulet, Boulghour et Compotée de Légumes, Jus Citronné	135	10	11	5.2	1.6		350
-3270160860920	Picard Pâtes Orecchiette au Fromage de Chèvre et au Miel, Pignons de Pin	144	6	19	4.7	1.4		350
-3270160860937	Picard Boeuf polenta crémeuse légumes grillés	127	6.7	10	6.3	1.3		310
-3270160860944	Picard Crevettes Risotto fondue d'épinards	136	6.2	16	5.2	1.7		
-3270160860975	Picard Poêlée de gambas duo de riz et légumes	108	6.8	15	2.1	1.5		350
-3270160861064	Picard Gratin de pâtes poulet	130	8.5	12	5.1	2		
-3270160861095	Picard Tajine de poulet aux abricots, semoule aux épices	151	7.4	22	3.4	1.2		400
-3270160861118	Picard Formule express Festive Volaille rôtie, écrasée de pomme de terre aux cèp	117	5.3	11	5.9	0.4		300
-3270160861132	Picard Chapon sauce aux marrons et aux fruits secs	126	13	6.7	4.8			
-3270160861156	Picard Feuilletés epinard fromage	259	7.9	27	12	2.5		
-3270160861163	Picard Falafels legumes et semoule façon coucous	116	3.6	15	3.9	3.2		
-3270160861170	Picard Pintade rôtie, écrasée de potimarron aux noix	121	9.9	7.1	6	0.5		
-3270160861194	Picard Tartiflette au reblochon de Savoie AOP	204	7.6	13	13	2.2		350
-3270160861279	Picard Spaghetti Alle Vongole	149	5.1	20	5.3	1		
-3270160861286	Picard Poulet, polenta à la tomate et au basilic, sauce au gorgonzola	119	7.7	11	4.9	0.9		
-3270160861354	Picard 8 Onigiri aux légumes Bouchées à base de riz et de légumes	136	2.8	25	2.3	1.8		
-3270160861415	Picard Sandwich naan poulet jalfrezi	179	11	25	3.6	3		150
-3270160861484	Picard Patate douce grillée, boulghour, légumes verts, chèvre, sauce aux herbes 	110	5.2	15	2.8	2.7		350
-3270160861491	Picard Poulet Rendang et Riz Cuisiné	151	7.5	16.3	6	1.3		350
-3270160861538	Picard Bucattini à l'Amatriciana	187	6.8	15	11			
-3270160861545	Picard Rigatoni alla Gricia	208	6.8	21	11	0.6		
-3270160861569	Picard Lasagne ai carciofi	137	4	13	7.1			
-3270160861583	Picard Courgette farcie, riz, sauce à la tomate	108	4.4	12	3.3	2.9		350
-3270160861675	Picard Baba ganouj	125	4.8	2.2	10	4.1		
-3270160861705	Picard Moussaka a la libanaise	133	1.7	5.2	11	3.3		
-3270160861743	Picard Tortilla espagnole aux oignons	138	4.1	20	4	1.1		
-3270160861811	Picard Soupe de courge, poulet et lait de coco	92	3.6	5.9	5.7	1.2		300
-3270160861859	Picard Gratin de coquilettes au blé complet	113	4.5	12	4.7	2.5		350
-3270160861897	Picard Fruits de mer sauce chardonnay	98	11	3	4.6			
-3270160861965	Picard Khanom jeeb au poulet et curry	156	8.3	19	4.9			
-3270160861989	Picard Khanom tan	204	2	33	6.8			
-3270160862016	Picard Langue de bœuf sauce piquante	148	6	6	11			
-3270160862030	Picard Assortiment de 12 sushi au saumon	164	7.5	22	4.8	1.5		
-3270160862054	Picard Assortiment de 4 mets indiens	170	3.7	33	2.5			
-3270160862085	Picard Bouchées masala vadai avec chutney de mangue	255	9.6	20	13	7.5		
-3270160862115	Picard Poutine	200	7	18	11			
-3270160862146	Picard Riz, crevettes à l'indienne	97	4.7	12.5	2.8	1.7		
-3270160862177	Picard Salade Céréales mangue avocat baies de goji, sauce citronnée	115	4	17	2.7			
-3270160862184	Picard Crevettes et riz sauté aux légumes asiatiques	119	5.2	16	3.5	0.9		
-3270160862191	Picard Colin d'Alaska risotto aux légumes verts coco et citron vert	116	5.5	17	2.6			
-3270160862238	Picard Spaghetti alla Puttanesca	120	3.3	17	3.7	2		300
-3270160862269	Picard Casarecce Gorgonzola Prosciutto crudo e pistacchi	179	7.1	21	7	1.1		
-3270160862306	Picard Saumon au lait de coco et cumin, pomme de terre et patate douce, légumes 	84	6.8	5.7	3.4	2.1		350
-3270160862320	Picard Manchins de poulet de chimichurri	206	19	3	13			
-3270160862375	Picard Cassoulet au canard confit et saucisse de Toulouse	150	13	4.8	7.6	4.8		
-3270160862399	Picard Soupe chorba au poulet	59	5.7	5.1	1.3	2.3		
-3270160862405	Picard Poulet à la savoyarde	98	6.6	8.8	3.9	0.9		300
-3270160862467	Picard Pintade sauce aux morilles et au Montbazillac	110	16	1.5	4.3	1.3		
-3270160862504	Picard 8 siu mai aux crevettes	150	8.6	18	4.4	2.1		
-3270160862528	Picard Tofu, Riz, Légumes et ananas sauce aigre douce	133	3.7	23	2.8	1.1		350
-3270160862573	POUREKIA	362	7	58	11	2.2		
-3270160862580	Chapon	127	13	4.4	5.9	1.3		
-3270160862610	Picard Mini gyoza	193	6.1	27	6	2.7		
-3270160862634	Picard Asari ramen	64	2.6	10	1.1	2.1		
-3270160862658	Picard Mezze Penne à la Sicilienne tomate, aubergine, fromage	109	3.8	17	2.2			
-3270160862733	Picard Sandwich Chawarma	185	7.7	22	7.1			
-3270160862740	Picard Orecchiette alle cime di rapa	166	8.4	22	4.8	1.6		
-3270160862764	Strozzapreti alla trapanese	242	5.5	20	15	2.9		
-3270160862818	Picard Gnocchi burro e salvia	171	4.2	20	7.9			
-3270160862825	Picard Risotto alla Milanese	164	3.4	20	7.9	0.5		300
-3270160862849	Picard Linguine con nero di seppia e frutti di mare	144	6.4	17	5.2			
-3270160862856	Picard Ravioli mascarpone e basilico	142	5	13	7.5			
-3270160862894	Picard Wonton au poulet sauce chili et riz	116	5.8	16	3.2	1.1		
-3270160862900	Picard Clafoutis aux poireaux, saumon et chèvre	111	8	7.1	5.1	2.5		220
-3270160862955	Picard Bouchées façon larb chicken	218	11	21	9.9	1.8		
-3270160863068	Picard Spaghetti e polpette	128	7.6	13	4.4	3.3		300
-3270160863105	Picard Soupe udon tofu et bouillon au miso	63	2.9	8.8	1.4	1.7		
-3270160863112	Picard Gnocchi alla sorrentina	124	4.4	16	4.3	1.7		300
-3270160863167	Quindim flan à la noix de coco	375	5.6	32	25	2.6		
-3270160863181	Fugazzeta	229	11	20	11	2.5		
-3270160863198	Picard Tortilla bowl	186	4.1	19	9.7	4.1		
-3270160863259	Jalape~nos au cream cheese	237	5.1	23	13	1.9		
-3270160863280	Picard 8 taquitos au poulet	230	9.2	21	12	3.1		
-3270160863303	Picard Ceviche de dorade-sébaste	89	12	2.6	3.3	0.5		
-3270160863310	Picard Sandwichs façon arepa	232	9.5	27	8.9	2.9		180
-3270160863327	PICARD SOPA DE LIMA	228	17	17	10	0.5		
-3270160863334	Boulettes de viandes	232	14	3.7	18	0.8		
-3270160863341	Picard 2 alfajores dulce de leche	420	6.7	60	17	0.8		
-3270160863358	Bâtonnets cassis coco acai	152	2.3	26	4.4	0.5		50
-3270160863365	Dadinhos de tapioca au fromage	272	9.8	23	15	1.4		
-3270160863464	Picard Lasagne funghi e zucca	140	5.4	15	6.3	1.4		250
-3270160863495	Picard Assortiment de pâtisseries à l’orientale	485	13	46	27			
-3270160863518	Picard Lotte du Cap	86	9.9	2.8	3.7	0.8		200
-3270160863556	Picard Risotto à la truffe blanche d'été	161	3	21.3	6.9	0.6		250
-3270160863631	Picard Gnocchis au pesto et tomates marinées	159	4.6	19.6	6.4	2.4		300
-3270160863709	Picard Aji de Gallina	118	7.4	14	3.6	0.9		350
-3270160863716	Picard Poulet sauce teriyaki et riz au sesame	119	5.9	19.6	1.8	0.6		300
-3270160863723	Picard Tiropita	240	8.8	27	11	1.2		
-3270160863730	Moudardara	175	8.9	17	6	9.3		
-3270160863747	Picard 8 mini kebbe (Recette du Liban)	253	6.2	25	13	7.5		
-3270160863792	Kunefe	306	11	38	13	0.5		
-3270160863891	Picard Boulettes de boeuf sauce barbecue et potatoes	148	5.4	18	6.5	2.3		300
-3270160863907	Picard Marinade du soleil	334	0.9	1.1	36	0.8		
-3270160864072	Poêlée de Pommes de terres	133	5.1	14	5.9	2.2		
-3270160864126	Picard Pâtes au poulet et aux champignons	126	8.5	15.6	3.1	1		300
-3270160864188	Picard Ravioli	235	5.3	31	8.9	4.7		
-3270160864225	Picard Ho mok pla et riz	188	8	28	4.6	2		350
-3270160864263	Picard 8 Zheng Jirou Jiao au Poulet	125	6.1	18	2.9	1		
-3270160864317	Picard Bonheur khot aux crevettes	220	5.9	20	12	3.7		
-3270160864386	Picard Pâtes aux poulets et légumes à la provençale	125	7	12.2	5	1.8		350
-3270160864430	Picard Sauce à la Japonaise Soja - Sésame	107	1.9	6.4	8	1.2		
-3270160864454	Picard Sauce à la pâte de sésame	214	7.4	8.1	16			
-3270160864461	Picard Risotto aux Saint-Jacques, petits légumes, sauce citronnée	115	4.9	12.8	4.7	1		350
-3270160864515	Picard Bouchees a l halloumi	332	19	18	20	1.4		
-3270160864546	Picard Pâtes aux 2 saumons, légumes, sauce au fromage ail et fines herbes, surge	142	7.3	12.8	6.7	0.5		350
-3270160864584	Picard Ravioli a la courge butternut	118	4.1	13	5.1	2.1		300
-3270160864744	Picard Colin d'Alaska sauce aux herbes	88	11	2.6	3.7	0.5		
-3270160864836	Picard Volaille sauxe morilles	108	14	3.7	4.1	0.5		
-3270160864843	Picard Écrasé de pommes de terre aux marrons	90	1.6	11	4	1.4		
-3270160864850	Picard Légumes anciens sauce sirop d’erable	80	1.3	8.9	3.7	3.3		120
-3270160864881	Picard Lasagnes saumon poireaux	134	6.7	10.9	6.6	1.8		350
-3270160864980	Picard Kebab Bowl	130	5.5	11	6.4	2.8		
-3270160865031	Picard Pâtes au poulet et légumes du soleil	127	7.1	13.3	4.6	2.1		350
-3270160865093	Picard Trofie al pesto	224	6.1	26	10	1.7		300
-3270160865154	Picard Bâtonnet façon pina colada	186	1.1	30	6.7	0.5		
-3270160865307	Picard Fondant de volaille aux champignons	104	6	6.7	5.5	1.9		
-3270160865482	Picard Churros peruanos Churro roulé, cœur cacao	336	7.8	50	11.4	2.2		50
-3270160865512	Picard Fond cuisiné volaille boeif	56	4.9	5.1	1.6			
-3270160865628	Picard Boudin blanc aux morilles	128	3.6	8.2	8.5	2.1		
-3270160866021	Cuisine Évasion 12 Empanadas	279	7.7	33.2	12.3	2.8		
-3270160866069	Picard 8 Jumeokbap	225	3.7	31	9.1			
-3270160866106	Picard 8 Xiu Mai au poulet	189	9.8	16.7	8.8	1.9		
-3270160866144	Picard Poulet sauce au tamarin et riz cuisiné	165	8	22	5.1	0.5		350
-3270160866151	Picard Poulet Sauce Curry Vert et riz au lait de coco	158	7.2	17	6.5	1.3		350
-3270160866168	Picard Perles de Tapioca et Lait de Coco	195	1.6	16	14	1		120
-3270160866199	Picard Saumon, Polenta Crémeuse au Fromage, Compotée de Tomates	123	8.2	7	6.7	1.2		350
-3270160866212	picard 10 pano de queijo	305	9.1	31	16			
-3270160866229	Picard 8 coxinhas au poulet	270	8.1	26	14	2		
-3270160866236	Picard Choripán	287	9.1	26	16			
-3270160866267	Picard Chile relleno	113	5.9	8.2	5.4	4.3		300
-3270160866304	Picard Risotto au vin blanc courge butternut champignons fèves de soja	131	3.7	17	4.9	2.5		
-3270160866328	Picard Chapon rôti écrasé de potimarron champignons et pois gourmands	135	7	6.9	8.5	2		350
-3270160866335	Picard Crevettes st jacques et homard, sauce au Chardonnay	88	8.8	3.5	4.1	1		200
-3270160866366	Picard Saint-Jacques au curry rouge et riz cuisiné	117	5.5	13.1	4.5	1.3		
-3270160866502	Picard Soupe Sundubujjigae	70	2.6	5.8	3.8	1.2		350
-3270160866601	Picard Choucroute de la Mer	58	5.3	3.3	2.2	1.8		350
-3270160866618	Picard Garganelli alla Luciana, surgelati	159	8.2	24	3.3	1.1		300
-3270160866625	Picard Risotto alla stracciatella	195	4.5	18	12			
-3270160866632	Picard Polenta al Parmigiano Reggiano e funghi, surgelata	109	3.4	6.5	7.5			
-3270160866656	Picard Carbonara di pasta gratinata	159	7	15	7.5	0.8		
-3270160866755	Picard Bocados de guacamole	246	3.4	21	16	3.7		
-3270160866762	picard Frites de Yuca	294	0.6	39	15	3		
-3270160866878	Picard Raclette bowl	166	7	11	10	1.9		
-3270160866908	Picard Filet de poulet à la basquaise et riz de Camargue	106	8.5	12	2.5	0.8		
-3270160867066	Picard Brochettes poulet	128	24	2	2.5	0.5		
-3270160867516	Picard Colin pané, écrasée de pomme de terre et sauce tomate	117	5.9	11.5	5	1.5		300
-3270160868001	Picard Chapon Façon Mendiant, Sauce au Foie Gras de Canard	201	14	4.4	14	0.9		
-3270160868261	Picard Parmentier de canard au bloc de foie gras de canard	151	6.7	9.8	9.2	1.1		300
-3270160868421	Picard Fondue d'échalotes	126	2.2	10.6	7	6		
-3270160868766	Picard Panzerotti Ricotta Épinards	194	8.5	27	5.3	2.2		150
-3270160869084	Picard Tarte courgette tomate feta A o p	216	5.3	18	13	2.9		150
-3270160869336	Picard Poulet Chop Suey	98	8.5	10	2.3			
-3270160869596	Picard 8 Gyozas aux Crevettes	158	8.1	21.3	4.3	1.2		
-3270160869671	Picard 8 Cônes aux Crevettes	295	5.5	31.6	15.9	1.8		
-3270160869831	Picard Gratin de Poulet, Écrasée de Pommes de Terre, Châtaignes, Champignons et 	141	7.8	10.3	7.3	1.7		330
-3270160870066	Picard Courgettes en morceaux	15	0.6	2.4	0.5			
-3270160870073	Picard Purée de courge butternut	25	1	2	0	2		
-3270160870134	Picard Haricots verts bio	44	2.5	5.8	0	3.8		
-3270160870141	Picard Mais BIO	89	2.8	13	2.3	1.9		
-3270160870165	Picard Riz complet lentilles vertes quinoa rouge	161	4.9	25	4.1	2.9		
-3270160870189	Picard Trio de quinoa	127	4.9	21	2.2			
-3270160870219	Picard Céréales à la péruvienne	118	4.4	15	3.4	4.5		
-3270160870233	Picard Mélange de Légumes Bio Vapeur	26	1	5.1	0.2	0		
-3270160870325	Picard Asperges blanches	22	1.7	1.7	0.7	1.2		
-3270160870349	Picard Tartelettes aux légumes glacés	138	2.6	16	6.4			
-3270160870493	Picard Gratin de pomme de terre et patate douce	130	4	10.5	7.6	1.9		225
-3270160870592	Picard 2 Moelleux Marron, Panais. Croustillant au marron, écrasée de marron, pur	228	3.3	21	14	4.8		90
-3270160870608	Picard Courgette de Calabre grillées	24	1.5	3.1	0.4	1		
-3270160870615	Picard Fondant champignon et courge	224	4.1	6	20	1.5		70
-3270160870653	Picard Caponata	104	1.6	7.1	7.2	2.4		
-3270160870684	Picard 4 Fondants aux légumes du soleil	162	3.9	9.1	12	15		75
-3270160870738	Picard 4 rosaces de pomme de terre	135	1.9	16	6.6	2		
-3270160870745	Picard Carottes braisées aux oignons roses de Bretagne	50	0.6	6.9	1.8	2.2		
-3270160870776	Picard 8 Bonbons aux légumes	126	3.3	19	3.4	3.6		
-3270160870790	Picard Pommes de pin	234	7.9	12	17	2.3		70
-3270160870806	Picard 4 Effeuillés de pommes de terre à la sarladaise et aux cèpes	106	1.9	14	4.4	2		
-3270160870820	Picard Ecrasé de céleri, pomme de terre et noisette	105	1.4	8.8	6.6	2.6		
-3270160870844	Picard Pommes duchesse	165	2.7	16	9.8	2		
-3270160870882	Picard 4 tartelettes de pomme de terre, champignons de Paris, cèpes	136	3.4	14	7.1	2.4		
-3270160870899	Picard 2 kadaïfs de légumes	194	2.9	24	8.9	3.2		
-3270160870912	Picard Couronne de pommes de terre	163	4.9	11	11	1.4		
-3270160870998	Picard Fondants de pomme de terre au foie gras	189	3.1	17.3	11.5	1.9		
-3270160871483	Picard Polenta au Parmigiano Reggiano surgelée	117	4.5	13.3	4.9	0.9		
-3270160871988	Picard Marrons Entiers	168	2.9	34.1	1.3	4.4		
-3270160872145	Picard Fagots d’asperges vertes bardes de jambon speck	55	8	2	1.7	0		45
-3270160872169	Picard Potato donuts emmental	176	4.7	16	10	2.2		
-3270160872558	Picard 2 Galettes de céréales à la provençale	124	4.1	20.5	2.2	2.8		
-3270160872633	Picard Galettes de Céréales à la Parisienne	146	6.3	19.6	4.2	2.4		
-3270160872893	Picard Gratin de légumes du soleil	91	2.1	5.6	6.2	2.2		220
-3270160872978	Picard Légumes Façon Tajine	91	1.4	7.8	5.4	2.7		200
-3270160873128	Picard Trio de Riz Camarguais Cuisiné Sauce Vierge	134	2.7	23.1	3.1	1.5		150
-3270160873203	Picard Poêlées Festives	80	1.5	10.9	2.8	2.7		
-3270160873562	Picard Poêlée de courge butternut épinards et cranberries	82	1.4	11.8	2.7			
-3270160873579	Picard 4 Mini-Gratins de Pâtes au Fromage	200	7.5	19	10	1.3		110
-3270160873623	Picard Il Était 2 Sapins - Sapin Marron Courge Butternut	184	2.6	17.8	10.3	4.1		90
-3270160873708	Picard Risotto au parmigiano reggiano	127	3.5	20.6	3.2	0.8		200
-3270160873883	Picard Wok de légumes	65	2	5.3	3.3	2.8		
-3270160874057	Wedge tex-mex	172	2.8	18	9.4	2.8		
-3270160874118	Picard 4 flans courgette-comté	173	5.3	5.2	14	1		85
-3270160874231	Picard Mini Gratin Dauphinois À La Truffe Blanche D'été	126	3.7	12	7	1.4		95
-3270160874408	Picard Haricots beurre	35	2.2	4.5	0.5	2.7		
-3270160875368	Picard Carottes en.Batonnet	28	0.8	4.9	0.5	2.7		
-3270160875375	Picard Fettuccine à l'italienne	160	5.3	21	5.3	3.1		125
-3270160875788	Picard 10 Boulettes Courgette, Avoine, Emmental	211	14	12	11	3.5		
-3270160875863	Picard Galettes Végétales à la parisienne	161	16	11	4.9	4.8		
-3270160875948	Picard Galettes vegetales provencale	156	14	11	5.1	4.6		200
-3270160876198	Picard Légumes à la Campagnarde à Rôtir	92	1.9	10	4.3	2.2		
-3270160876471	Picard Bol légumes cuisinés - Courge, butternut, épinard	59	2.5	4.3	3.3	1.4		250
-3270160876488	Picard Trio de légumes surgelé	46	1.7	3.2	2.5	2.2		600
-3270160876518	Picard Pois Croquants	42	2.6	6.2	0.5	3.5		
-3270160876785	Picard Gratin de Pomme de Terre, Duxelle de Cèpe, Marron	116	8.3	10	4.4	1.5		200
-3270160876938	Picard petits pois doux	63	5	5.5	0.9	6.4		
-3270160877263	Picard Haricots verts	35	1.7	4.7	0	4.1		
-3270160877270	Picard Truffade au Cantal A.O.P.	217	7.1	16	13			
-3270160877423	Picard Mélange de légumes pour potage	45	0.8	8.8	0.5			
-3270160877843	Picard 6 mini gratins de pomme de terre	105	2.6	11	5.2			
-3270160878017	Picard Legumes a la bretonne sarrasin grille	58	1.6	6.5	2.7	0.9		
-3270160878185	Picard Courge butternut en morceaux surgelé	17	0.5	3.9	0.5	1		
-3270160878192	Picard Patates douces en morceaux	60	0.5	14	0	2.6		
-3270160878673	Picard Préparation tarte légumes du soleil	110	4	5.8	7.7	1.4		
-3270160878680	Picard Preparationpour vol au vent VOLAILLE	125	7.7	5.6	7.9	0.5		
-3270160878697	Picard Saint Jacques crevette nordique sauce chablis	143	8.2	5	9.8	1		
-3270160880232	Picard 2 tranches foie gras de canard entier	524	8.4	1.7	54	0.5		
-3270160880317	Picard Chapon farci	269	17	2.4	21	0.9		
-3270160880324	Picard Pintade farcie farce aux pommes caramélisées et aux pruneaux	215	17	3.1	15	1.4		
-3270160880331	Picard Rôti de poularde farcie	271	17	2.2	21	1.2		
-3270160880355	Picard Magret De Canard	354	16	1.5	32	0		
-3270160880379	Picard Magret de canard	349	15	3.5	30	0.5		
-3270160880645	Picard Rôti de magret de canard au piment d'Espelette	334	17	0.7	29	0.5		
-3270160881062	Foie gras de canard cru	607	5.9	2.2	64	0.5		
-3270160881130	Picard Foie gras de canard entier du Sud-Ouest au Cognac Fine Champagne et au po	536	7.8	2.8	55	0.2		
-3270160881550	Picard Le classique - Terrine de foie gras de canard du Sud-Ouest	549	7.6	1.9	56.9	0.4		40
-3270160882106	Picard 2 brochettes de maquereau avec peau	126	17	0.7	6	0.9		150
-3270160882205	Picard Pintade Farcie	260	16	4	20	0.1		
-3270160882229	Foie gras canard qualite extra	607	5.9	2.2	64	0.5		
-3270160882236	picard Tripes à la mode de caen	79	15	0.5	2.1	0.5		
-3270160882243	Picard Rôti de porc Orloff	182	23	0.5	9.9	0.5		
-3270160882250	Picard 4 fondants de volaille	148	13	6.7	7.6	1.3		135
-3270160882502	Ribs a la mexicaine	205	17	1.5	15	0.5		
-3270160882625	Picard Magret de canard laqué	296	18	3.4	24			
-3270160882649	Picard Magret de canard	324	15	0.5	29	0.9		
-3270160883875	Picard Cordons bleus de poulet	226	18	15	10			
-3270160883950	Picard Hello America	203	13	19	8.5	0.9		
-3270160884285	Picard 2 cailles farcies farce aux pommes et aux raisins	179	17	4	10	0.9		
-3270160884445	Picard Bouchee de filet de poulet panées	204	20	11	8.7			
-3270160884797	Picard Le Croquant Foie Gras De Canard Du Sud Ouest	517	7.5	4.1	52	1.4		
-3270160886555	Picard Rôtis légumes cheddar	118	3.9	10	6.2	2.4		400
-3270160890095	Picard Mini croissants aperitifs oeufs brouillés emmental bacon	295	11	25	16	3.2		
-3270160890132	Picard Pizza margherita	225	10.1	25.8	8.6	2.5		
-3270160890149	Picard Pizza Diavola	209	11	22	7.9	2.3		
-3270160890187	Picard Pizza Coppa Légumes Burrata	226	9.3	28	8.3	1.9		
-3270160890200	Picard 2 Tourtes Courgette, Fromage de Brebis, Tomate	247	5.8	17	17	4		120
-3270160890224	Picard Sandwich Falafel	223	7.6	26	9.1	4.1		200
-3270160890231	Picard Salade Quinoa Courge Butternut Brebis	155	6.6	16	6.3	4		250
-3270160890262	Picard Pizza Poulet Pepperoni Sauce Barbecue	229	12	28	7.2	1.6		
-3270160890286	Picard 9 mini-sandwichs façon pan bagnat	253	11	28	11	1.9		
-3270160890323	Picard Frusta ai Formaggi	236	11	31	7.2	1.3		150
-3270160890330	Picard Pizza Provolone & Speck	224	17	20	7.8	2.7		
-3270160890361	Picard Houmous	336	8.6	7.3	29	5.6		
-3270160890408	Bretzel Burgard 9 Mini-Burgers	285	11	30	12	4.9		
-3270160890484	Picard Tourbillon de 6 Sapins Apéritifs	157	7.8	6.4	11	2.3		
-3270160890521	Picard Bouchées Apéritives Boudin Blanc aux Morilles	250	8.7	10	19	0.9		
-3270160890552	Picard 2 Lingots aux noix de Saint-Jacques* - surgelés	189	8.3	9.8	12.5	2.1		90
-3270160890576	Picard 2 cassolettes noix de st jacques	139	6	8.5	8.7	1.6		
-3270160890613	Picard Bouchées nachos cheddar	326	14	16	23			
-3270160890620	Picard Pizza 4 fromages vs poulet bacon oignon	217	12	17	11	2.5		
-3270160890637	Picard 9 boutons de rose apéritifs	344	4.4	30	23	1.9		
-3270160890644	Picard Tartelette poireaux, champignons de paris	180	8.5	16	8.5	3		
-3270160890668	Picard Cassolettes collection aux noix de st jacques	123	5.7	6.7	7.8			
-3270160890675	picard 6 huîtres bretonnes traiteur	102	4.7	8.8	5	1.8		90
-3270160890699	Picard Tourte étoilée pintade, cèpes et marrons	259	9.1	22	14			
-3270160890729	Picard Mini gougere	335	16	17	21			
-3270160890736	Picard Petite brioches au homard	258	9.2	30	10			
-3270160890750	Picard Lunes aperitives au bloc de fois gras de canard	444	6.7	17	37			
-3270160890774	Picard Chalet surprise apéritif	261	9.4	22	14			
-3270160890835	Picard Galette mozzarella tomate basilic	199	6.9	18	11	1.9		
-3270160890880	Picard Salad bowl au saumon	103	4.3	9	5	3.1		350
-3270160890903	Picard Crumble de betterave	169	3.5	10	12			90
-3270160890910	Picard 8 mini éclairs salés	314	7.8	15	25			
-3270160890927	Picard Mix Mini Arancini Surgelati	233	7.3	29	9.1			
-3270160890996	Picard Foccacia aux legumes du soleil	204	7.4	19	11			170
-3270160891023	Picard Burger pulled pork	247	12	31	8.2			
-3270160891078	My Pie Chicken pie tourte au poulet, butternut, cacahuète	294	11	22	18	1.9		
-3270160891092	Picard Medaillon saumon farci	193	17	1.5	13			
-3270160891115	Picard Mini-feuilletés Saucisse	280	8.8	20	18	1.1		
-3270160891153	Picard Bol de pain garni	240	8.2	22	13	1.9		
-3270160891160	Picard Chaud froid de pommes de terre au foie gras de canard	229	2.9	11	19			
-3270160891214	Picard 2 coquilles aux noix de saint jacques sauce au sauternes	107	8.9	5.7	5.2	1		260
-3270160891221	Picard Coquilles Saint-Jacques	107	7.9	6.3	5.4			
-3270160891238	Picard Pâté en croute	236	14	9.1	16			
-3270160891252	Picard 12 mini cakes salés	294	14	18.4	17.6			
-3270160891269	Picard Petite barquette à la parmesane	232	10	33	6.8			
-3270160891306	Picard 6 verrines apéritives	277	5.5	16	15	1.8		
-3270160891399	Picard 12 mini croque à la truffe	226	9.3	20	12			
-3270160891412	Picard Montagne apéritives	178	7.4	8.6	12			
-3270160891443	Picard Traineau surprise	267	8	22	16	2.3		
-3270160891450	Picard La fabuleuse forêt	300	9.7	10	24			
-3270160891481	Picard Bâtonnets panés veggie	269	14	23	13			
-3270160891566	Picard BBQ bacon burger	281	13	25	14	1.7		
-3270160891573	Picard Lobster roll	372	9.1	23	27			
-3270160891580	Picard Texan burrito	206	10	18	9.4			
-3270160891689	Picard 12 mini flammekueches	356	6.5	24	26	1.1		
-3270160891719	Picard Mozzarelline al tartufo bianco estivo	223	11	22	9.5	2.4		250
-3270160891757	Picard Burratine affumicate	259	13	1.5	23			
-3270160891801	Picard Bouchées panées au fromage	309	12	21	19	2.5		
-3270160891825	Picard Escargots de Bourgogne	362	8.7	1.1	36	1.2		
-3270160891832	Picard 2 Triangles (Camembert, Oignon confit, Bacon)	256	13	18	14	2.6		
-3270160891887	Picard Pastillas au Poulet et aux Légumes	154	8.1	16.3	5.7	2.8		25
-3270160891894	Picard 2 Entrées au bloc de foie gras de canard🦆 et Fruits Rouges	222	3.8	10	18	2		65
-3270160891900	Picard Part de tarte inédite Champignons Poulet Emmental	277	8.3	17	19	1.4		250
-3270160891917	Picard Croustillants au tourteau	135	4.4	11	8	1.3		90
-3270160891924	Creation Picard Bio 2 Choux aux Gambas	157	7.3	11	9.1	1.6		
-3270160891931	Picard Cassolettes	99	6.2	5.6	5.5	1.3		
-3270160891993	Picard Pizzata	236	8.4	20	13	1.3		
-3270160892006	Picard 2 Galettes, Saucisse, Oignon et Moutarde	187	8.3	17	9.3	1.9		
-3270160892013	Picard Lingots au bloc de foie gras à la pomme et au coing	307	3.5	19	24			
-3270160892051	Picard 8 lollipops apéritives	246	11	19	13	1.7		
-3270160892082	Picard Verrines festives	169	7.9	5.9	12	2.1		
-3270160892105	Picard 28 sandwichs club festifs	247	8.9	21	14			
 3270160892129	Picard Bouquets 4 fromages	236	11	33	6.5	1.9		
 3270160892143	Picard Fritto misto	148	2.2	18	7.1			
 3270160892174	Picard Coffret gourmand salé	303	10	24	18			
@@ -601,7 +268,7 @@
 3270720019966	Daco Bello Assortiment de fruits séchés	266	2.8	61	0.5			
 3270720019980	Daco Bello Assortiment de fruits séchés	268	2.7	62	0			
 3270720020078	daco bello boule de noël	262	2.8	60	1.1	5.6		340
-3270720020931	Daco Bello pixel	374	3	75	6.2	3.3		
+3270720020931	Daco Bello Pixel	361	1.9	78	3.9	2.9		
 3270720020962	Daco Bello Christina	327	3	69	3.7	6.4		
 3270720021211	Daco Bello Lucie Assortiment fruits séchés, de confiseries aromatisées, de fruit	319	2.5	68	2.6	6.8		
 3270720021372	Pistaches grillées sans sel ajouté	631	24	11	53	7.9		
@@ -2046,3 +1713,336 @@
 3273625805634	Cervelle	275	11	1.6	25			
 3273625810720	Brocéliande La Toulouse bien élevée Saucisses de toulouse au jambon	228	17	0.5	17.5	0		
 3273625812076	Cooperl Merguez	255	13	1.3	22			
+3273625812212	Ribs	234	21	1.9	16			
+3273625812441	Madrange Demi palette de porc cuite	150	18	0.7	8.4	0		
+3273625812656	Cooperl Paupiette de porc x4	271	15	0.9	23			
+3273625813042	Saucisses à cuisiner	235	14	2.1	19			
+3273625814131	Madrange Crépinettes de porc	276	14	1	24			125
+3273625814162	Rochambeau Mousse de Canard au porto	408	10	2	40			
+3273625814933	Mousse de foie	372	10	4.3	35			
+3273625815640	Brocéliande Effiloches de porc marinés barbecue	225	21	13	9.9			
+3273625816234	Le Porc Francais Saucisson de Lyon à cuire, COOPERL, France, Barquette	226	14	1.9	18			
+3273625816814	Les lardons fumés	277	14.9	1.8	23.4			
+3273625816913	Le Porc Français Paté de campagne	332	12	3.5	30	0.1		
+3273625817125	Pate de tete	192	11	0.9	16			
+3273625817132	Le Porc Français Mousse de foie	372	10	4.3	35			
+3273625817149	Paté de campagne Qualité supérieur	309	13	3.5	27			
+3273625817156	Le Porc Francais Mouase de foie aux 3 poivres	357	12	3	33	0		
+3273625817163	Cooperl Arc Atlantique Mousse de canard au porto - qualité supérieure	408	10	2	40	0		
+3273625817897	Cooperl Les veritendres Tex Mex	280	14	2.1	24			80
+3273625818689	Tranches fines de poitrine crue	233	19	1	17			
+3273625818696	Cooperl Poitrine Fumée Tranches Fines	233	19	1	17			
+3273625819020	Cooperl 2 saucisses pur porc	251	14	1.5	21			
+3273625819143	Brocéliande Les Panés bien élevés de Porc	135	17	11	2.3			
+3273625819167	Brocéliande Les Panés Bien Élevés de Porc - 2 Escalopes Tomate, Origan	120	18	8	1.5			125
+3273625820255	Cooperl Mousse de canard au porto	125	6	0.9	15			
+3273625821092	Madrange Saucisse brasse au poivre concassé	231	16	1.2	20	0.2		
+3273625822099	Madrange Chair à saucisse au sel de Guérande Label Rouge	236	16	0.5	19			
+3273625823294	Le Porc Francais Pate de campagne	289	13	3	25	0.1		
+3273625823683	grand frais Les darlons fumés	180	19	0.5	11			
+3273625827209	Madrange Saucisse brasse	260	15	0.5	22			
+3273625827223	Madrange Les minis oignons, piment d'Espelette et aux herbes	241	14	1.3	20			
+3273625827230	Madrange Les minis originales, chorizo & aux herbes	253	15	0.9	21			
+3273625827476	Le Cochon.veritable Saucisse fumee au bois de hêtre	278	15	0.6	24	0		90
+3273625827544	Madrange Côtes échine à la mexicaine	168	16	1.3	11			
+3273625827575	Madrange Tranches de poitrine à la Mexicaine	255	16	2.7	20	0		
+3273625827599	Madrange Tranches de filet à la mexicaine	116	20	0.9	3.6	0		
+3273625827612	Madrange Côtes échine à la Texane	171	17	1	11			
+3273625827636	Madrange Tranches de poitrine à la Texane	282	15	1.6	24	0		
+3273625827667	Madrange Côtes échine à la Provençale	152	17	1.1	8.8			
+3273625827674	Côte de porc émincé marinées	152	17	1.1	8.8			
+3273625827698	Madrange Tranches de poitrine à la Provençale	244	14	2	20	0		
+3273625827711	Madrange Tranches de filet à la Provençale	119	20	1.1	3.8	0		
+3273625827971	Saucisses	254	15	1.3	21			
+3273625831053	Merguez	247	14	2.7	20			
+3273625834542	Madrange Les Planchas Saveurs du monde - Amérique Latine	184	17	1.9	12			
+3273625835365	Madrange Véritables merguez Tressées à la main Les Recettes 1924	271	15	1.1	23			75
+3273625838489	Madrange Bouchées au porc et légumes à l'indienne	120	15	3	4.1	6		
+3273625838502	Madrange Recettes au porc et légumes du jardin Ô p’tits légumes	128	15	2.5	5.3	5.1		
+3273625838519	Madrange Saucisse porc et légumes	159	15	2.2	8.9	4.9		
+3273625841076	Madrange Filet mignon de porc fumé au bois deux êtres	133	24	0.5	4	0		
+3273625841786	Pâte de campagne supérieur	306	14	4	26			
+3273625842196	Cooperl Ribs longe de porc marine cuit barbecue	236	21	1.9	16			
+3273625842288	Madrange Andouillettes de qualité supérieure	209	19	1.8	14			125
+3273625844268	Le porc français Allumette nature	180	19	0.5	11			180
+3273625844275	Cooperl Allumettes fumees	180	19	0.5	11			
+3273625845586	Madrange Haché de porc	195	16	0.5	14			110
+3273625851471	Madrange Chipolatas l'originale	260	15	0.5	22			55
+3273625852096	Tripe à la tomate	82	14	1.5	2.2			
+3273625853932	Le Porc Francais Lardons crus fumes	259	15	2.4	21	0		
+3273625858531	Cooperl Lardons crus fumés	271	14	2	23			
+3273625858616	Cooperl Saucisses Fumées Au Bois De Hêtre	278	15	0.5	24	0		
+3273625859620	4 cotes echine de porc epicees provencales	200	17	1.4	14			
+3273625860046	l'atout prix Chair pur porc	277	13	2.2	24	0		
+3273625860084	Madrange Chipolatas aux herbes	235	15	0.9	19			55
+3273625860114	Farce à légumes pur porc	271	14	1.9	23			
+3273625865669	Andouillette de Bretagne	198	22	0.5	12			
+3273625867045	Madrange Les minis saveur chorizo	255	15	1.6	21			
+3273625868417	Saveur & Passion Pâté de campagne	300	13	3.5	26	0.1		
+3273625868424	Saveur & Passion Mousse de foie qualité supérieure	372	10	4.3	35			
+3273625868493	Cooperl Chipolatas	221	14	0.7	18			
+3273625868561	SAVEUR & PASSION Mousse de canard	426	11	2	40			
+3273625868882	Saveur & Passion Mousse de foie aux 3 poivres	361	12	4	33	0.1		
+3273625869070	Madrange Boudin Blanc au Porto	219	12	2.3	18	0.3		
+3273625869599	Le Porc Francais Mini Potée	150	17	0.8	8.8			
+3273625870618	Madrange Tranches de jambon rôti	111	21	1	2.5			75
+3273625871509	Madrange Paupiettes de porc bardées	298	15	0.9	26	0		
+3273625871516	Madrange Paupiettes de porc bardées x6	298	15	0.9	26	0		
+3273625871530	Madrange Paupiettes de porc lardées	234	17	1	18	0		125
+3273625871554	Madrange Paupiettes de porc lardées Paysannes	223	17	0.6	17	0.1		125
+3273625873428	Coopers Ribs Bacon & Oignon	252	20	2.5	18			
+3273625875101	Farce	271	14	1.9	23			
+3273625879932	Madrange Assortiment chipolatas & merguez	260	14	1.6	22			
+3273640000076	Sole Mio Pizza royale	193	9	23.9	6.1			
+3273640000083	Sole Mio Pizza bolognaise, emmental	211	9.2	28.3	7.3			
+3273640000090	Sole Mio Pizza Légumes grillés	183	7.4	28.3	3.9			
+3273640000205	Sole Mio Pizza royale cuite au feu de bois	192	6.7	27	6			
+3273640000236	Sole mio Pizza tartiflette	239	7.9	26.8	10.8			
+3273640000274	Sole Mio Pizza Chorizo Poivron rouge Fromage cuite au feu de bois	238	6.7	27	11.2			
+3273640000304	La Pizza du Moulin Pizza Royale	192	6.7	27	6			
+3273640000311	La pizza du Moulin	212	7.5	28.7	7			
+3273640000373	La Pizza du Moulin Pizza chorizo poivron rouge fromage	238	6.7	27	11.2			
+3273640000502	La Pizza du Moulin Pizza buche de chevre	239	7.5	29.3	9.8			
+3273640000519	Sole Mio La pizza du moulin	205	7.3	31.3	5.2			
+3273640000663	Sole mio Pizza 4 Fromages	237	8.8	27	10			
+3273640000717	Sole Mio Pizza 6 légumes grillés aux saveurs provençales	198	5.3	27	7.6			
+3273640000724	La Pizza du Moulin Pizza Tartiflette	239	7.9	26.8	10.8			
+3273640000786	La Pizza du Moulin Saumon fumé fromage crème liquide	231	7.4	26.4	10.2			
+3273640000793	La Pizza du Moulin Super 600g jambon mozzarella fromage râpé rondelles de tomate	197	8.2	23.2	7.6			
+3273640000892	La Pizza du Moulin Pizza 6 légumes grillés aux saveurs provençales	198	5.3	27	7.6			
+3273640000908	La Pizza Du Moulin Pizza Crémière Lardons, Oignons	219	7.1	27.9	8.4			
+3273640000939	La Pizza du Moulin Bûche de chèvre miel	208	8.4	27.6	7			
+3273640000946	La pizza du moulin Pizza épinard pecorino	225	8.2	24.3	7.4			
+3273640000953	La pizza du moulin Pizza munster lardons	231	9.6	25.3	10.4			
+3273640001127	La pizza du moulin Pizza Fromage	218	8.3	28.8	7.2			
+3273640001134	Pizzas BIO aux légumes cuisinés La Pizza du Moulin	190	6.1	24.1	7.1	0		
+3273640001141	La pizza du moulin Pizza 3 Fromages BIO cuite au feu de bois	222	10.1	25.4	8.3	0		
+3273640001226	Pizza mozzarella pesto	225	7.3	28.8	8.5			
+3273640002216	Sole Mio Pizza 4 fromages	257	8.9	26.7	12.2	0		
+3273640002223	Sole Mio Pizza ravioles	254	9.6	27.8	10.9			
+3273640002230	Sole Mio Pizza champignons & truffes	244	7.2	33	9.1			
+3273640002285	Sole Mio Pizza pecorino	225	8.2	24.3	7.4			
+3273640003213	La Pizza du Moulin 4 fromages d'Italie	250	9.4	27.4	11			
+3273640011201	Sole Mio La pizza du moulin	230	9.9	27.6	8.6			
+3273640020401	Pizza Chèvre	239	7.5	29.3	9.8			
+3273642000500	La Pizza du Moulin Pizza Bûche de chèvre	242	8.2	29.6	9.8			190
+3273670000176	Pain de mie en tranche	301	8.7	50.9	6.1			
+3273670000299	Roger Biscottes	425	21.5	62	9.2	3.7		
+3273670000329	Roger Gressin	420	9.4	78	7.5	2.5		
+3273670001128	Roger Toast Bio	413	10	70.8	10.9			
+3273670001524	Roger Mini croutons	390	12.8	72.6	5.3			
+3273670001531	Crouton Du Poissonnier Le Croûton Du Poissonnier, Mini Croûtons Aux Céréales	390	12.8	72.6	5.3	4.4		
+3273670001586	Roger Petits Croûtons Aixois	413	12.4	63	9.2			
+3273670002149	Aixoise Biscottes	383	10.1	75.9	3.5	3.9		
+3273670002194	Biscottes Roger Biscotte Forméa	413	12.7	69	8.5	4.8		25
+3273670002354	Roger Petit grille aixois	405	10.2	74.1	6.8	3.2		
+3273670002385	Bruschettine tradition ROGER	435	11.8	67.9	12.3	2.9		
+3273670002781	Roger Bruschettine	435	11.8	67.7	12.3	3.1		
+3273670002996	LE CARRE ROGER Huile d'olive	416	11.1	69	9.4			
+3273670003092	Bio Dorées Biscotte bio	407	11.2	71.9	7.1	4.9		
+3273670003108	Bio Dorées Biscotte bio dorée vegan	435	15	63	12	7.5		
+3273670003115	Dorées Baguette Ficelle	427	10	70.8	10.9	4		
+3273670003290	Roger Toast tapenade noire	426	10.5	67.9	11.4			
+3273670003320	Roger Le Toast apero	430	10.7	69.3	11.2	4.4		
+3273670003597	Croûtons nature	408	13	72	6.2			
+3273670004211	Mini croutons	390	12.8	72.6	5.3	4.4		
+3273670004549	Mini toasts au pastis	437	10.7	72	13.2	3.9		
+3273670011288	Roger Le Toast Bio	381	10	72.9	5.5	5.3		
+3273810209261	Petit’soif	360	0	90	0			
+3273894469483	Céreal Bio sablés chocolat noir intense	401	7.1	63	21	5		
+3273904405395	So SOJA	82	3.8	11.8	2.1			
+3273943000025	Pietro castelli Pulpe De Tomates Au Basilic	27	1.4	4.5	0.1	1		
+3273981662988	Cora Brioche tranché	358	7.4	53.4	12.4			
+3274060035006	Eurial Beurre Doux Plaquette	748	0.7	0.5	82.6	0		
+3274060041502	Le Saint Romain	257	16	2.2	20.5	0		
+3274060041908	Agrial Carré 23 %	263	17	1.5	21	0		
+3274060044954	Sans marque Camembert 22% Sans Boîte	257	16	2.2	20.5	0		
+3274060046705	Agrial Coulommiers	275	16	0.5	23			
+3274080005058	Pur jus pomme bio	48	0	12	0	0		
+3274080005096	Notre faisselle fermière	100	5.2	5.1	6.5			
+3274080018645	steff Soda Orange	1	0	0.3	0			
+3274080019642	Steff Soda Citron	1	0	0.3	0			
+3274080020174	Steff Cola	1	0	0.3	0	0		
+3274080201009	Vernière	0	0	0	0			500
+3274360907522	Yoghoustra Yoghourt goût Bulgare	48	4.1	5.2	1.2			
+3274371029008	CPVD FOULON arôme fleur d'oranger	0	0	0	0	0		
+3274371030004	Le Suprême	0	0	0	0			
+3274371089002	Lechampion Flan Saveur Vanille	316	0.5	70.2	0.5			
+3274371090008	Lechampion Flan Parfum Cacao	345	16.8	15.8	15.9			
+3274371091005	Lechampion Préparation pour flan parfum café	321	0.5	73.9	0.5			
+3274371301005	Lechampion Pâte à sucre bleu pastel	390	0.1	87.5	4.8			
+3274371503003	Lechampion Nappage parfum fraise	272	0	68	0			
+3274371508008	Lechampion Nappage fruits des bois	232	1	55.3	0.1	3		
+3274371602003	Amande effilées	579	21	9	50			
+3274371609002	Raisins sec	254	3.4	59.2	0.5			
+3274372070009	Lechampion Colorants alimentaires	0	0	1	0			
+3274372081005	Lechampion Macedoine fruits confits	290	1	72	0.5	1		
+3274372083009	Lechampion Aiguillettes de citron confit	289	0.2	72	0.8	7.2		
+3274440005476	Lima Rice drink	83	0.7	10.7	3.9			
+3274470001479	Cuisinade Lasagnes chèvre épinards	152	6.5	10.9	9	0.6		350
+3274470001486	Cuisinade Lasagnes au saumon	142	6.6	11.9	7.2	1.6		350
+3274470001813	PARTENAIRE CULINAIRE ARGEL Tête de veau sauce gribiche	149	13.1	1.2	10.2	0		
+3274470001844	Brandade de morue	108	4.7	8.5	5.7			
+3274470001868	Langue de bœuf sauce piquante	147	10.8	3.3	9.9			225
+3274470001875	Sveltic Langue de boeuf	153	11	6.3	9.2			
+3274470002162	Poêlée pâtes, courgettes & aubergines	99	2.9	10.7	4.4			
+3274470002179	Poêlée périgourdine	145	5.2	9.8	8.7			
+3274470002346	Filet mignon de porc aux petits légumes et à l'épeautre	110	8.3	7.6	4.7			
+3274470002506	Poêlée de riz et legumes	100	3.3	17	1.5			
+3274470002513	Riz et legumes facon wol aux crevettes	82	3.7	13.4	1.3			
+3274470002544	PARTENAIRE CULINAIRE Purée de brocolis et saumon sauce citron	358	22.1	21.1	18.6	1.9		
+3274470002605	Poulet à la forestière et risoni	147	7.5	16	5.5	1.8		
+3274470002612	Poulet à la marocaine et semoule	137	7	16	4.6			350
+3274470002629	FASTCITY Hachi parmentier	127	6.1	11.2	6.2	1		
+3274470002636	Blanquette de poulet et riz	108	5.2	15.2	2.7	0.8		
+3274470002643	Lasagnes à la bolognaise	130	5.9	13.7	5.5	2.2		
+3274470002667	Spaghetti à la bolognaise Surgelés	146	6.1	16.9	5.7	1.3		
+3274470002698	Lasagnes saumon surgelées	120	4.9	12.8	5.3			
+3274470002742	Blanquette de veau et riz	114	7.3	14	3			
+3274470002797	Grarin choux fleurs	66	2.8	5.7	3.2			
+3274470002834	partenaire culinaire petit pois cuisines aux lardon	118	6.3	9.3	5	5.4		
+3274470002865	Toupargel Lasagnes à la Bolognaise	124	5.6	13	5.1	1.7		
+3274470002940	Sauté de veau marengo et risoni	114	7.3	15.3	2.3			
+3274470002957	Sauté de porc sauce cidre moutarde et ses légumes	83	6.5	8.3	2.3			
+3274470002988	Taboulé	137	4.1	20	4			
+3274470002995	tourparge Risotto aux asperges vertes	121	4.5	17	3.6	1.2		
+3274470003015	tourpargel Risotto aux fruits de mer	118	5.2	17	3.1			
+3274470003053	Paella	102	5.1	15	2.1	1.3		
+3274470003084	Parmentier d'éffiloché de boeuf	155	7.5	13.9	7.4			
+3274470003138	Toupargel Gratin dauphinois	123	3.8	12	6.5	1.2		
+3274480000127	Le Gavot 10 maxi œufs frais	140	12.7	0.3	9.8	0		
+3274480000202	Le Gavot 20 œufs frais	140	12.7	0.3	9.8	0		
+3274480662134	Le Gavot 12 œufs frais	140	12.7	0.3	9.8	0		
+3274480663735	6 œufs bio Le Gavot de poules élevées en plein air issus de l'agriculture biolog	140	12.7	0.3	9.8	0		
+3274480665708	6 Oeufs Extra Frais Le Gavot	140	12.7	0.3	9.8	0		
+3274481000010	Le Gavot 12 oeufs frais	140	12.7	0.3	9.8	0		
+3274481053634	10 œufs bio Le Gavot de poules élevées en plein air issus de l'agriculture biolo	140	12.7	0.3	9.8	0		
+3274481255601	12 œufs Le Gavot datés du jour de ponte	140	12.7	0.3	9.8	0		
+3274481563737	15 œufs Le Gavot de poules élevées en plein air	140	12.7	0.3	9.8	0		
+3274482553638	15 œufs bio Le Gavot de poules élevées en plein air issus de l'agriculture biolo	140	12.7	0.3	9.8	0		
+3274490887121	Beuk kola	48	0	16.9	0			
+3274490887138	KOLA REIZH Black…bulles	49	0	17	0	0		
+3274490887145	Maison Meneau Hibi...bulles	41	0	9.9	0			
+3274490967083	Bella Lula	54	0	13.6	0			
+3274490970052	Sport+ Isotonique Raisin Hibiscus	26	0.2	6.2	0.1	0		
+3274490970236	Meneau Sirop d'Orange au sucre de canne Bio Equitable	37	0	9	0			
+3274490970267	Maison Meneau 50CL Sirop De Canne Nature	42	0	11	0			
+3274490970281	Maison Meneau Sirop Anis	35	0	9	0	0		
+3274490970397	Maison meneau Les sirops bio equitable'	305	0	76	0			
+3274490970441	Meneau Sirop de Pomme au sucre de canne Bio Equitable	295	0	70.7	0	0		1000
+3274490970489	Maison Meneau Iced tea menthe nanah	296	0	74.2	0			
+3274490970670	Citron Presse Specialite Au Citron 1litre	1	0	1	0			
+3274490970687	Concentré à diluer citron menthe	20	0	4.7	0	0		
+3274490970809	Sirop sucre de canne Fraise	328	0	82	0			
+3274490970847	Maison Meneau Pur jus d'orange bio	45	0	10	0	0.3		
+3274490970854	Maison Meneau Jus de pomme	48	0	10	0			
+3274490970878	Maison Meneau Pur jus raisin blanc bio	68	0.2	17	0			
+3274490970984	Maison Meneau Pur Jus De Myrtille Biologique	58	0.9	10.6	0.3	2.4		
+3274490971066	Maison Meneau Grenade Bio	78	0.7	17	0			
+3274490971097	Maison meneau Sirop au sucre de canne - pamplemousse rose	299	0	74.8	0	0		
+3274490971110	Meneau Sirop Rose	321	0	80.4	0			
+3274490971141	Maison meneau Sirop de Thé Vert Pêche au sucre de canne Bio Equitable	35	0	9	0			
+3274490971172	Maison Meneau Sirop d'agave	305	0.1	75	0.1	0		
+3274490971189	Maison meneau Sirop Agave Neutre	49	0	13	0			
+3274490971202	Meneau Sirop D'agave Neutre	310	0	76	0	0		
+3274490971219	Meneau 50CL Sirop D'agave Grenadine	40	0	10	0			
+3274490971226	Sirop De Menthe à L'agave Bio - 50CL ? Meneau	38	0	10	0			
+3274490971257	Meneau Smoothie Ananas-Banane	72	0	18	0	0		
+3274490971264	Maison meneau Epicerie / Boissons / Jus Et Nectar De Fruits Bio	63	0	15.8	0	1.5		
+3274490971301	Maison Meneau Pur jus clémentine bio	19	0	5	0	0		
+3274490971325	Hémisphère sud Pur jus poire bio	46	0	12	0	0		
+3274490971349	Hémisphère Sud Smoithie Mangue Passion	64	0.7	17.3	0	0		
+3274490971851	Meneau Pur Jus De Pomme Biologique	48	0	10	0	0.2		
+3274490971882	Maison meneau Pur Jus De Pamplemousse Rose Biologique	48	0.7	11.3	0			
+3274490971912	Meneau Pur Jus de Raisin Blanc Bio	68	0.2	17	0	0.9		
+3274490972339	Maison Meneau Sirop D'ananas	38	0	10	0	0		
+3274490972346	Meneau Sirop Mandarine	27	0	7	0	0		
+3274490972353	Maison meneau Sirop Fleur De Sureau	297	0	74	0			
+3274490972360	Maison meneau SIROP MENTHE GLACIALE	290	0	72.7	0	0		
+3274490972452	MAISON MENEAU Sirop d'agave bio	286	0	76	0			
+3274490972476	Fizz Limo Bio	34	0	9	0	0		
+3274490972568	Limo	34	0	9	0			
+3274490972599	Fizz glacial	25	0	6	0			
+3274490972780	Fizz bio gingembre	21	0	5	0			
+3274490972803	Maison Meneau Ananas bio	52	0	12.6	0	0		
+3274490972834	Maison Meneau Pur jus carotte bio	32	0.4	7.6	0.1	2.1		
+3274490972865	Meneau Nectar bio d'abricot	60	0	13.4	0			
+3274490972889	Maison Meneau 100% fruits Multi Fruits bio	58	0	13.5	0	0		
+3274490972957	Meneau The vert bio équitable - Menthe	19	0	4.7	0			
+3274490972964	Maison Meneau Thé vert Bio équitable Menthe	19	0	5	0			
+3274490973008	Maison Meneau Thé vert bio équitable	32	0	8	0			
+3274490975811	Maison meneau Nectar Fraise Kiwi	39	0	10	0			
+3274490975859	Maison Meneau Epicerie / Boissons / Jus Et Nectar De Fruits Bio	43	0	10.2	0			
+3274490976238	Menau The vert citron gingembre	29	0	7	0			
+3274490976245	Meneau Thé Vert Bio Equitable Grenade	32	0	8	0			
+3274490976269	Maison Meneau Nectar de Pêche bio	50	0	12	0	1.1		
+3274490976290	Maison Meneau Carotte orange bio	42	0	11	0	0		
+3274490976368	Maison Meneau Sirop de Pêche Abricot au sucre de canne Bio Equitable	284	0	71	0			
+3274490976498	Fizz tonic bio	36	0	9	0			
+3274490976665	Fizz citron bio	35	0	8.6	0			
+3274490976696	Maison meneau Smoothie Bio banane fraise	59	0.5	13.9	0			
+3274490976795	Meneau Sirop de Pomme Poire au sucre de canne Bio Equitable	41	0	10	0			
+3274490976832	Hemisphere Sud The glace Bio	23	0	5.7	0			
+3274490978188	Maison Meneau Thé vert bio équitable pêche	22	0	6	0	0		
+3274490978775	Maison Meneau Nectar Kiwi Bio	43	0	10.2	0			
+3274510004507	Marie dolin Sirop de fruits rouges	349	0	85	0	0		
+3274510004514	Marie dolin Sirop Cassis	43	0	11	0	0.8		
+3274510004545	Marie Dolin SIROP DE FRAMBOISE	346	0	85	0			
+3274510004552	Marie dolin Sirop de fraise	340	0	85	0			12.5
+3274510004576	Marie Dolin Sirop Mandarine	287	0	71	0			
+3274510004637	Sirop d'anis	341	0	85	0			
+3274510004644	Marie dolin Dolin Sirop D Orgeat	345	0	86	0	0		
+3274510004699	Marie dolin Sirop Cerise	351	0.1	86	0			
+3274510004705	Marie Dolin Sirop de Mûre	344	0	86	0			
+3274510004743	Marie dolin Sirop Pamplemo.rose	312	0	77	0			
+3274510004774	Sirop de pomme	42	0	10	0	0		
+3274510008307	Limonade artisanale a l'eau de source du Mont Blanc	35	0	11.8	0.1			
+3274610037627	Panier du boucher	234	15.4	24.4	2.3			
+3274610038624	Bontout	11	1.2	0.2	0.2	0		
+3274610039287	Bontout Cardons Lyonnais	10	1	0.9	0.2			
+3274612014053	Cepes cuisinés à l'huile	84	4.5	1.9	5.9			
+3274612020054	Girolles	16	0	0.1	0.8			
+3274612020290	Sélection Bontout Girolles	16	2.1	0.1	0.8			
+3274612030299	Bontout Grisets	15	3.5	4.1	0.5			
+3274612050297	Bontout Morilles Entieres En Bocal	26	4.2	0.4	0.8			
+3274612080065	Bontout Garniture forestière	9	0.8	0.5	0.2			
+3274612080294	Sélection Bontout Garniture forestière	9	0.8	0.5	0.2	1.8		
+3274613030052	Bontout Sélection Escargots de Bourgogne	80	15.1	2.4	1.1	0.4		
+3274613032063	Bte 1 / 2 Escargots Bourgogne 5 Douzaines Bontout	79	15.1	2.4	1.1	0.4		
+3274613130059	La Dauphinoise Escargots de bourgogne	79	15.1	2.4	1.1	0.4		
+3274613132053	La Dauphinoise Snails	79	15.1	2.4	1.1			
+3274614081268	Bontout Châtaignes Entières à Sec	135	3.9	27.8	0.9			
+3274615000299	BONTOUT Airelles au naturel	42	0	5.9	1			
+3274616010334	Cèpes Extra 40 g	310	32.5	24.5	4.7			
+3274616010341	Bontout Cèpes extra	310	32.5	24.5	4.7			
+3274616010617	Bontout CEPES CLASSÉS	310	32.5	24.5	4.7			
+3274616020333	Bon tout Champignons secs	210	24.1	22.8	4.5			
+3274616060117	Bontout Morilles Extra	22	3.5	4.3	0.4			
+3274616060339	BONTOUT Morilles extra	222	28.9	20	2.9	1.7		
+3274616080221	Bontout Garniture Forestière Champignons secs	234	17	24.4	2.9	1.8		
+3274616080337	Bontout Champignons secs	234	17	24.4	2.9			
+3274616560334	Morilles Extra	296	31	23	3.8	22		
+3274641234019	Le Tech touron catalan aux noisettes	467	6.2	56.8	23.8	4.6		
+3274641234040	Touron catalan	440	5.9	63.6	18			
+3274641234149	Le Tech Touron	502	12.4	49.3	28.3			
+3274641234163	Touron Mazapan Aux Fruits Confits, 200 Grammes, Marque Le Tech	390	4.9	67.7	11			
+3274641245770	Le Tech Gâteaux Les Caprices du Roussillon	475	12	50	25			
+3274641256189	Choconines	438	6.2	57.7	19.5			
+3274641256332	Le Tech Rousquilles fondantes	417	5.1	76.4	10.5			
+3274641256998	MONTECADOS Petit sablés à la cannelle	485	6.4	59	24			
+3274642140166	Boules d'anis	382	0.4	98	0.3			
+3274642210081	Le Tech Mini couronnes à l'abricot	373	5.8	61	11	2.3		
+3274643000155	Le Tech Mini Rousquilles	417	5.1	75.4	10.5			
+3274643000179	Le Tech Mini Croquants Aux Amandes 150GR	378	8	65.8	9.1			
+3274643020399	Gateaux Rousquilles Le Tech, 1kg	417	5.1	76.4	10.5	1.9		
+3274643051904	Le Tech Croquantines aux amandes	410	8.2	57.7	16.3			
+3274643080096	Le Tech Croquants Sud de France Eclats noisettes	385	7.2	65.3	10.6			
+3274643080102	LE TECH Croquants aux raisins	331	6.6	72	1.3	2		
+3274643080126	Le Tech Couronnes à l’anis	375	5.9	61.6	11.6			
+3274643090125	Croquandises	341	5.9	76	1.9			
+3274643100121	Le Tech Malette d'Accueil	398	6.6	67	12			
+3274643110151	Confiserie du Tech Croquants aux amandes	378	8	65.8	9.1			
+3274643120099	Touron noisettes	481	6.1	60	23	3.7		
+3274643130081	Le Tech Coffret Saveurs de la Méditerranée	208	2.9	36	4.9			
+3274643150058	Rousquille	417	5.1	76.4	10.5			
+3274643180031	Le Tech COURONNES CATALANES A L'ABRICOT	445	6.9	68	16	1.6		

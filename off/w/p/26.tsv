@@ -1,7 +1,3 @@
-3596710443789	Auchan Comté râpé	410	26	0.5	34	0		20
-3596710446544	Auchan Crousty 5 Fruits	428	7	64	15	5.3		45
-3596710447374	Auchan Sauce tomate bolognaise	81	3.6	5.7	4.5	1.4		
-3596710447480	Auchan Vinaigre de cidre 5% acidité	23	0	0.6	0.1	0		
 3596710448623	Auchan Vinaigrette ciboulette echalote	474	0.5	3.5	51	0.5		15
 3596710448630	Auchan Vinaigrette vinaigre balsamique	487	0.5	6.9	51	0.5		
 3596710458226	Auchan Fusilli sans gluten	367	6.7	80	1.9	1.3		80
@@ -26,7 +22,7 @@
 3596710486533	Auchan Infusion Saveur Fruits Rouges	1	0.5	0.6	0.5			
 3596710489367	Auchan Tranches panées de colin d'Alaska	193	13	14	9.2	1.3		
 3596710491919	Auchan Filets de maquereaux blancs au vin blanc et aux aromates	90	14	0.5	3.6	0.5		
-3596710491940	Auchan Filets de maquereaux à la catalane	205	12	4.8	15	0.5		
+3596710491940	Auchan Filets de maquereaux blancs à la catalane	154	16	4	8.2	0.5		
 3596710492916	Auchan Bio Nectar de pomme biologique - A base de concentré, Teneur en fruits: 5	35	0.5	8.6	0.5	0.5		150
 3596710494576	Auchan Les frites four extra fines	141	2.3	23	3.9	2.4		150
 3596710494903	Auchan Velouté de carottes et pointe de crème	25	0.5	3.7	0.8	0.7		250
@@ -607,7 +603,7 @@
 4032549000759	Dovgan Plombir Original	219	3.2	25	12	0.1		71
 4033500101577	Frigeo Knusper Puffreis 80G	376	6.2	84	0.8			
 4036303121889	Milram Fresh Sour Cream	241	2.7	3.1	24	1.4		
-4037300104370	Erasco Hühner Nudel-Topf	47	2.2	4.8	2	0.4		400
+4037300104370	Erasco Hühner Nudel-Topf	47	2.2	4.8	2	0.5		400
 4037300108491	1% Kartoffeltopf mit Würstchen	59	1.5	8.5	1.9	1.3		400
 4037400344621	Katjes Pop Mix	346	0.3	84	0.2			
 4037400346274	Katjes Winegums	346	0	85	0.2			
@@ -866,7 +862,7 @@
 4061459747447	Aldi Mozzarella	302	24	2	22			150
 4061459962802	Finest Bakery Feinste Butterwaffeln	478	5.8	75	17	3.1	4 waffeln	40
 4061461010355	Sun Snacks kartoffel chips	532	5.6	51	33			
-4061461231750	Bio Granola - Kerne & Saaten	544	17	33	36	9.9		50
+4061461231750	Bio-Granola - Kerne & Saaten	544	17	33	36	9.9		50
 4061461338619	Savoritz Sourdough Rosemary Crackers	367	10	66.7	5	0		30
 4061461420604	Bio Spaghetti Vollkorn	350	12	67	2.2	7.6		
 4061461516802	Aldi American Cookies Mit Chocolate Chips	497	5.7	59.2	25.5	4		18.8
@@ -909,7 +905,7 @@
 4062300250819	Hipp La Mamma - Lasagnes à la Bolognaise dès 15 mois	85	3.5	9.5	3.4	1.2		
 4062300454101	Hipp Frühstücksringe	378	9.4	76.1	2.5			20
 4063367143137	K-Classic Erdnüsse im Paprika-Knuspermantel	561	15	44	35	4.8		
-4063367283864	K-Classic Консервирана сладка царевица	84	2.6	13	2	1		285
+4063367283864	K-Classic Консервирана сладка царевица	84	2.6	13	2	1		
 4063367288210	Kauflsnd Maiswaffel	384	8	79.5	2.5	3.4		7.6
 4063367410345	take it veggie Veganer Haferdrink	39	0.4	6.2	1.3	1.2		
 4063367507724	K-Classic Kalifornische Pistazien geröstet & gesalzen	614	23.6	7.8	51.6	12.1		
@@ -1052,7 +1048,7 @@
 4099100108897	COUNTRYSIDE CREAMERY Sweet Cream Butter Salted	714	0	0	78.6	0	1 tbsp	14
 4099100112641	Millville Crunchy Granola	382	18.2	61.8	10.9	5.5	0.667 cup	65
 4099100116618	Simply Nature Chocolate Chip Chewy Granola Bars	417	4.2	79.2	8.3	4.2	1 bar	24
-4099100116656	Elevation Whey Protein Blend	170	30	8	2.5	1	1 scoop	49
+4099100116656	Elevation Whey Protein Blend	347	61.2	16.3	5.1	2	1 scoop	49
 4099100118780	Friendly Farms Almond Milk, Original	13	0.4	0.4	1	0		240
 4099100131871	Friendly Farms Lowfat Cottage Cheese Small Curd 2% Milkfat	79	10.6	4.4	2.2	0	0.5 cup	114
 4099100143843	Simply Nature Garlic Hummus	200	7.1	14.3	14.3	0.4		28
@@ -1137,7 +1133,7 @@
 4260380666807	Like Tender Crunch Paprika Style	215	9.2	15	12	5.2		180
 4260390244996	Naduria Protein Vegan Pur, ungesüßt	178	22	16	2.1	4.4		30
 4260402480947	Veganz Soja-Granulat	310	49	11	2.3	7.6		
-4260414150470	Gustavo Gusto Traditionelle Steinofenpizza mit Salami vom Rind	216	11.1	27	6.7	1.8	1 pizza	460
+4260414150470	Gustavo Gusto Traditionelle Steinofenpizza mit Salami vom Rind	216	11	27	6.7	1.8	1 pizza	460
 4260414155888	Gustavo Gusto Diavola	212	8.9	28	6.7	2.3		450
 4260446585431	HE (Y) BITE NATURAL HE (Y) BITE ALMOND & SEA SALT	573	16.3	36.5	42	7.3		40
 4260446586148	Hej natural Crispy Protein Bar crunchy brownie	369	34.4	37.7	14.5	1.4		
@@ -1197,7 +1193,7 @@
 4311501760956	Bauck Hof Dinkel Burger Buns	278	10	42	6.7	5		90
 4311501799130	Edeka Kerniges Roggen Vollkornbrot	198	4.9	37.5	1.1	9.1		56
 4311596410644	GUT&GÜNSTIG Spaghetti Nudeln	368	12	75	1.5	3		250
-4311596410828	GUT&GÜNSTIG Jodsalz	0	0	0	0			
+4311596410828	Edeka Jodsalz	0	0	0	0	0		
 4311596413232	Edeka Pflanzenöl aus Raps	828	0	0	92	0		
 4311596417322	Gut & Günstig Kräuterquark 40% Fett i. Tr.	140	8.5	3.9	9.9			
 4311596421039	GUT&GÜNSTIG Cashewkerne	618	18.5	21.7	50	3.7		
@@ -1284,7 +1280,7 @@
 4335619419940	Chef Select Chicken Nuggets	208	15	17	8.9	0		300
 4335619432291	Lidl Peanut Butter	610	24.7	12	49.7	8.3		30
 4335619461789	Milbona High Protein Quark Pesca-Maracuja	68	12.4	3.5	0.4	0.2	1 vasetto	200
-4335619481138	Deluxe Isländischer Räucherlachs	201	19.3	0	13.8	0		50
+4335619481138	Deluxe Lachsfilet	201	19.3	0	13.8	0		50
 4335896445014	Soltino Roasted salted peanuts	606	24	11	50	8.2		
 4337185051937	ohne Kohlensäure K-Klassic Mineralwasser	0	0	0	0	0		
 4337185332739	K-Classic Óleo reines Sonnenblumenöl	828	0	0	92	0		20
@@ -1380,7 +1376,7 @@
 4779033974409	OMG bubble tea peach	34	0	8.3	0	0		
 4779040221497	ALEO Aloe vera	36	1	9	1	1		
 4792038023026	Cocomi Coconut Cuisine Without Additive	160	1	0.8	17	0		
-4800361061322	Nestlé nestle all purpose cream 250ml	250	2.5	4	25	0		20
+4800361061322	Nestlé nestle apc 250ml	250	2.5	4	25	0		20
 4820001830071	Polyana Kvasova	3	0	0	0	0		
 4820026700113	Halva	579	15.4	35.4	41.7	3.9		
 4820045704109	Молокія Greek Yoghurt, 8.0% fat	107	4	4.7	8			
@@ -1559,7 +1555,7 @@
 5203149001791	Ροδόπη Γάλα Πλήρες	66	3.4	4.7	3.7			
 5203190210043	ΤΡΙΚΚΗ Fresh Milk 1% Light Trikki	41	3.2	4.7	1			
 5203342500237	Apple orange carrots	50	0.4	11.6	0.1	0.5		
-5203927556604	Hungry Not Protein Bar	407	33	38	13	3.1		45
+5203927556604	Hungry Not Protein Bar	412	33	37	14	3.2	1 mpara	45
 5203927863092	SDOUKOS HUNGRY not layered bars 40%	390	40	22	16	9.8		50
 5203967687160	Filentem Ntakaki me krithari olikis	431	12	61.9	13.2	8.4		15
 5203967701781	Φιλεντέμ Παξιμαδοφρυγανιές Χαρούπη	414	10	75	8.2	12.3		15
@@ -2046,3 +2042,7 @@
 6130206200059	Nova	392	5	87.3	2	2		
 6130234000607	cevital Beurre	739	0.2	0	82			
 6130384000809	Amar benamor Cab sauce tomate	58	1.8	7.6	2.3	2		
+6130426001245	Biscuits à base de blé sur digestif ELWAFI	467	6.2	70	18			
+6130433000026	Candia. 9000 Candia le lait 500ml	50	3	4.5	1			
+6130494000010	Vichy Ben Haroun	10	0	0	0.2	0		
+6130646002954	Activia fraise	90	3.2	13.9	2.4			

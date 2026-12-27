@@ -1,7 +1,3 @@
-7350071870334	Gårdshonung Ekologisk Blomster Honung	340	0	83	0			
-7350090451125	Schysst käk pitabröd	250	8.3	50	1	5.1		70
-7350090451422	Schysst käk Mild Kebabsås!	410	0.8	4	45	0.3		
-7350090451439	Schysst käk Vitlök Kebabsås!	440	0.8	3.1	48			16
 7350090451903	Schysst käk djävulssås	100	1.2	15	4			25
 7350090452450	Schysst käk Vegokebab	209	27	4.9	8.1	1.1		350
 7350098476625	DUG Potato Barista milk	43	1.3	2.7	3	0		
@@ -131,14 +127,14 @@
 7501008066263	Kellogg's Original	367	7.1	82	1.2	3.9		
 7501008066270	Special K Original	367	7.1	82	1.2	3.9		
 7501008073759	Kellogg's Corn Flakes	367	6	84	0.8			
-7501011101456	Sabritas Originales	154	2	15	9.5	1		30
+7501011101456	Sabritas Originales	513	6.7	50	31.7	3.3		30
 7501011101678	Pepsi cola Sabritas limon	532	4.9	52.5	33.6	2		
 7501011112254	Sabritas Fritos chorizo y chipotle	514	6.7	53.3	30	3.3		30
 7501011115675	Sabritas Ruffles Queso	488	6.7	50	28.3	3.3		30
 7501011130272	Doritos Xtra Flamin' Hot	484	7.8	57.1	24.9	5.8		30
 7501011131064	Doritos Nacho	467	6.7	60	23.3	6.7		30
 7501011134690	Sabritas Stax BBQ Picante	500	6.7	56.7	26.7	3.3		30
-7501011167735	Doritos Nacho	139	2	16	7	2		30
+7501011167735	Doritos Nacho	463	6.7	53.3	23.3	6.7		30
 7501011176898	SUNBITES Platanitos dulces	489	2.8	65.8	23.8	5		28
 7501013100136	Único Fresco Jugo de Manzana	51	0	12.8	0	0		250
 7501013103267	jumex jumex	80	0	20	1	0		
@@ -1467,7 +1463,7 @@
 7622202328961	Milka Snack Pack Chocolate Hazelnut Pieces	551	7.1	53.3	34.2	3.1		22.5
 7622202329463	Milka Small Chocolate Bar	269	3.3	28.9	15.6			45
 7622202342196	Diary Milk Silk	543	7.6	58.5	31.4			
-7622202345715	Cadbury Heroes	487	4.8	65	23	1.5		
+7622202345715	Cadbury Heroes	487	4.8	65	23	1.5	1 chocolate	10
 7622202352447	Mondelez International Philadelphia Milka	283	6.2	34	13	1.5		
 7622202355967	Milka Milkinis promo 16x	580	4.9	53	38			
 7622202356339	Milka Милка Бисквити Орео крем	516	4.3	61	28			26
@@ -1735,7 +1731,6 @@
 7627534618292	Prix Garantie Frischkorn Mehrbackbrötchen	258	9	47	2.6	5.2		60
 7627534646738	Karma Chickpea Gianduja	101	4	9.9	4.8	1.3		150
 7627534668792	Qualité & Prix Pistaches grillées à sec et salées	599	21	18	47	10		30
-7627534824303	Qualité & Prix High protein cookies crème	73	10	5.1	1.4	0		
 7627534828073	Coop Eier	151	13	0	11	0		
 7627534891909	Yolo Crispy Burger	185	9.2	15	9.2	2.6		
 7627534893439	Coop Pistazien	590	21	18	46	10		
@@ -1778,6 +1773,7 @@
 7627536189387	Qualité prix Siracha	89	0	21	0			
 7627536189622	Naturaplan Compote de pommes bio	52	0	12	0	1.8		360
 7627536200006	Coop Fish Sticks aus Alaska-Seelachsfilets	190	13	14	8.9	0.8		
+7627536234995	Coop naturaplan Dinkelpops	364	16	66	2	9		10
 7627536249326	Tom Best Riz Basmati	349	10	76	0	1		
 7627536299208	Betty Bossi Vegan Saucisses	239	17	3.2	17	2.5		
 7627536364326	PRIX Garantie Hot-Dog Buns	295	9	50	5	3		60
@@ -1793,6 +1789,7 @@
 7627536648952	Betty Rossi Chicken Tikka Masala	153	7.1	19	5	1.7		
 7627536821478	Bio 365 Sugo al basilico	46	1.7	5.2	1.7	1.6		
 7627536981639	Almond cashew Country Riegel - Country	569	18	25	41	14		30
+7627536981684	Coop Nussriegel mit Schokolade und Cranberries	528	13	32	34	21		30
 7627536983671	Karma Spinach Falafel	241	7.8	20	13	6.3		
 7627537076020	Coop Rice Snacks Sour Cream	417	7.4	75	9.1	2.7		80
 7627537167995	Prix garantie Coconut Milk	177	2.1	1.7	18	0		
@@ -2022,7 +2019,6 @@
 7790150101780	Cafe suave la virginia Pack ahorro	296	19.3	42.8	1.1	19		1.5
 7790199604587	Morixe Avena	373	13	63.3	8.3	15		30
 7790199604594	Morixe AVENA INSTANTÁNEA	350	13	56.7	8	11		30
-7790310984192	Doritos Queso 85g	126	1.4	12	8	2.2		
 7790387014310	Yerba Mate Unión Suave X 1 KG.	60	0	12	0			50
 7790398100088	la palulina2 Manteca la paulina 200g	77	0	0	8.4	0		
 7790407031013	Aguila Chocolate Semiamargo	483	6.4	61	24	6.5		21
@@ -2039,10 +2035,14 @@
 7790580567903	Arcor Tomates Peritas	19	0.7	3.5	0	0.6		130
 7790580697303	Arcor Saladix pizza	441	10	66	15			
 7790628102684	mauri Vainillas	343	6.1	73.4	2.7	1		30
-7790742324009	LA SERENISIMA FINLANDIA MÁS LIVIANO	130	9	5.3	8	0		30
 7790742358509	La serenisima Leche con prebioticos	35	3	4.8	0.3	1.5		200
 7790742436207	La Serenísima Leche en Polvo Descremada	360	33	55	0		2.5 cucharas de sopa	20
 7790742625106	La Serenísima Dulce de Leche Clásico	315	7.5	55	7			20
 7790787000432	Ilolay Yogurt Descremado sabor Frutilla	70	7.5	10	0	0		200
 7790787002528	Ilolay Leche	59	3.1	4.8	3	0		200
 7790873000025	TITAN Levadura en copos	160	21.1	13.4	2.3	11.4		35
+7790895009846	Cepita del Valle durazno delicioso	47	6	12	0	0.2		
+7790895067617	Coca-Cola sin azúcares	0	0	0	0	0		200
+7790895649806	Ades Leche de Almendras	25	0.4	3.3	1.1	0	1 vaso	200
+7791058000731	Manfrey Whole milk UHT	58	3	4.8	3	0	1 vaso	200
+7791078022713	GRANIX Bocaditos de Cereales con Avena y Trigo	428	7.8	68	14	5.7		30

@@ -1,3 +1,4 @@
+7613404620311	M-Budget Plant-based mandel	26	0.5	3	1.2	0.5		
 7613404622421	Migros Hummus Basil Apéro	253	6.5	11	19	6.1		
 7613404622612	Migros Hummus piccante	316	6.7	11	26	5.7		
 7613404653579	V-Love Plant-based falafel mix	305	6.2	21	20	8.3		
@@ -519,7 +520,7 @@
 7790130001635	Menoyo Mostaza	92	0	10.8	5.8	0		12
 7790360720382	Swift Paté de foie	220	10	2	20	0		10
 7790503198474	Dos Hermanos Arroz	358	7.4	80	1	1.8		50
-7790524324357	GoNatural Granola Berries	114	3.9	20	2	1.9	0.5 cup	30
+7790524324357	GoNatural Granola Berries	380	13	66.7	6.7	6.3	0.5 cup	30
 7790580567101	Arcor Tomate cubeteado	15	0.5	2.7	0	0.5		130
 7790580602000	Arcor Mogul Frutales	116	1.7	27	0	0		
 7790580660000	Arcor Polenta Instantánea	340	7	78	0.8	2.2		50
@@ -804,7 +805,7 @@
 8000500426791	Kinder Adventskalender	593	6.7	53.6	38.6			
 8000500443866	Raffaello PEACH DREAM	364	4.5	36.8	21.9			60
 8000500447208	Ferrero schooler permit Base St-Stickchen ZAGHUMILCHSCHOKO	625	7.4	42.8	46.4			
-8000500449158	Kinder Balls lait et éclats de noisettes craquantes	557	8.5	54.5	36			
+8000500449158	Kinder Balls	557	8.5	54.5	36			
 8000500456958	Kinder Pingui Sachertorte 4er-Pack	425	5	47.9	23.3			30
 8000500458372	Balls	557	7.8	56	33.4			
 8000500463031	Ferrero Milchschnitte Pfirsich Maracuja	405	7.1	41.1	23.6			28
@@ -1532,7 +1533,7 @@
 8005121213386	Divella Ottimini al grano saraceno	471	7.3	66	19			
 8005153003139	Aia Prosciuto di San Daniele	275	26	0.1	19			
 8005153004914	Montorsi Pancetta Copatta	373	19	0	33			
-8005153005010	Montorsi Salame Spianata Romana	337	28	0	25			
+8005153005010	Montorsi Salame Spianata Romana	337	28	0	25	0		
 8005153006192	Aia Mortadelle	271	16	0	23	0		
 8005190401066	Maina La gran nocciolata	405	7	55	17			
 8005190401516	Maina La gran colomba classica	392	6.5	54	16			
@@ -2045,4 +2046,3 @@
 8019730044187	MD Cialde di riso e mais	365	6.8	80.1	1.4			
 8019730045924	MD Yogurt intero bianco	67	3.6	4.7	3.7			
 8019730049526	La fattoria Bresaola	167	34.2	0.5	3.1	0		
-8019730049885	MD Confettura Light Fragola	130	0.5	31	0.5			

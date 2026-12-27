@@ -1,4 +1,3 @@
-3428271120017	Lactel Lait	45	3.2	4.8	1.5			
 3428271200047	Lactel Max au lait saveur fraise	46	2.1	7.2	1			
 3428271250028	Lait	46	3.3	4.8	1.5	0		
 3428271930050	Lactalis Consommation Hors Foyer (L.C.H.F.) Lait	46	3.2	4.8	1.5	0		
@@ -247,7 +246,7 @@
 3453020023011	Frais Embal Filets de queue saumon	223	19.8	0.6	15.7			200
 3453020024049	MAELSTRÖM Pavé de saumon avec peau	223	19.8	0.6	15.7	0		
 3454770000383	Avon & Ragobert Terrine de campagne aux cèpes	250	15	1	20	0		
-3454840007243	YOgourmand Mixe bio fraise	87	3.6	11.6	3			
+3454840007243	YOgourmand Mixe bio fraise	87	3.6	11.6	3	0.2		
 3454840010410	Yo Gourmand Yaourt bio vache nature	66	3.5	5	3.5	0		
 3454840010649	Yaourt brassé framboise	87	3.1	12.8	2.6	1.9		
 3456290000003	Nescafé Cappuccino	31	0.7	5.5	0.6	0.3		
@@ -847,7 +846,7 @@
 3560070459186	Carrefour BIO Saucisses de volaille bio	136	19	0.7	6.2			
 3560070464135	Carrefour Filet de Cabillaud	80	18	0	0.9	0.1		
 3560070477012	Carrefour Olives à la Provençale	171	1.4	1	17	4.2		
-3560070479641	Carrefour Intenso	397	14.4	40.2	15.4	19.8		
+3560070479641	Carrefour Intenso	341	13.9	20.3	13.9	39.7		
 3560070482726	Carrefour Terrine de lapin	235	16	2.8	18	0.5		
 3560070484386	Carrefour BIO Légumes pour potage	33	1.8	4.1	0.3	3.5		
 3560070484478	Carrefour Potiron en cubes	37	1	8	0	0.7		
@@ -1121,6 +1120,7 @@
 3560071460488	Carrefour Jambon de Bayonne Frotté au Piment d'Espelette	243	31	0.6	13	0.6		
 3560071460792	Reflets de France Jambon cuit supérieur Au piment d'Espelette AOP	164	21	0.5	8.8	0		
 3560071462987	Carrefour Tortilla fromage	472	6.6	64	20	4		
+3560071463632	Carrefour Velouté Poireaux et Pommes de terre	29	0.6	5.1	0.5	0.8		
 3560071463984	Carrefour Champignons de Paris A LA CRÈME FRAÎCHE	58	2.1	3.1	3.8	1.3		
 3560071464790	Carrefour Mini Cups Vanille Fraise Vanille Chocolat	160	1.4	25	5.7	0.5		
 3560071467456	Esprit de Fête Délice de plaisir	544	6.4	54	33	2.4		
@@ -1737,7 +1737,7 @@
 3580288088053	Carottes râpées BIO	32	0.5	5	0.5	1.9		
 3580288089920	Chips au sel marin de Guérande	551	7.2	46	36	1.1		
 3580288090650	Lasagne n 191	348	12	71	1.1	3		
-3580288091022	Thon albacore	99	24	0.5	0.5			
+3580288091022	Thon albacore	99	24	0.5	0.5	0		
 3580288091299	Chips gout cheddar & onion	482	7.7	47	27			
 3580288092241	Agidra Velouté 10 Légumes	38	0.6	6.4	1	0.4		
 3580288092258	AGIDRA Velouté de potiron	36	0.5	4.9	1.4	0.8		
@@ -1902,7 +1902,7 @@
 3596710343096	Auchan Allumettes nature	196	17	0.6	14	0.5		
 3596710343492	Auchan Mozzarella Maxi	235	17	1.3	18	0		62.5
 3596710344246	Auchan Knacks	294	12	1.2	27			55
-3596710346547	AUCHAN MMM Sauce tomate parmigiano	197	3.1	5.8	17	4		
+3596710346547	Auchan Gourmet Sauce tomate parmigiano	197	3.1	5.8	17	4		
 3596710346981	Auchan Macédoine de légumes	36	3.5	3.6	0.5	3		132
 3596710351114	Auchan Brillat-Savarin affiné	386	10	1	38	0		33
 3596710353576	Auchan Spécialité de viande séchée	248	43	1	8.2	0		30

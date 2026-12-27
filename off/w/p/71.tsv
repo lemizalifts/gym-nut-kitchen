@@ -12,7 +12,7 @@
 3770014043306	Todeï Bio Riz complet parfumé au jasmin	362	7.6	74	3	4.5		
 3770014111296	Pour Demain Purée de pommes en conversion bio	61	0	14	0	0		
 3770014111791	Confiture extra d abricots	232	0.3	57	0.5			
-3770014502414	KUMO Bento Saumon Miso	144	5.5	25.1	3.7			350
+3770014502414	KUMO Bento Saumon Miso	178	5.4	29.5	3.5			351
 3770014525765	Brassé au lait de coco	165	1.5	7.9	14	0.8		
 3770014530226	LA BRASSERIE PARALLÈLE Bière blonde sans alcool	24	0.5	5.6	0.5			
 3770014766168	Mes Délices Briochés Le Saint Genix	406	8.1	64	12.2			
@@ -558,7 +558,7 @@
 4000351011072	Kaufland Classic reines Sonnenblumenöl	900	0	0	100	0		92
 4000358095037	Pema Pane integrale	193	4.2	37	1.2			
 4000358095051	pema Pane integrale di segale biologico	184	4.2	34	1.2	9		
-4000381002019	Brezel Био претцели принцеса със сол хубер	368	9.7	66.6	6.2	3.8		42
+4000381002019	Huober Pretzel with salt	368	9.7	66.6	6.2	3.8		
 4000381080734	Huober CROSSINI PIZZA	404	13.7	68.4	7.4	4.5		
 4000393002922	K-Classic Edelsalami	378	22	1	32			
 4000398254159	Dorfmühle Frischeier schwäbische Spätzle	361	13	70	2.5	3.3		
@@ -581,7 +581,7 @@
 4000405003343	Rügenwalder Mühle vegane Mühlen salami XXL	134	5.7	3.8	9.1	7		
 4000405004906	Rügenwalder Mühle Schinken Spicker Mortadella	203	13	1.8	16			
 4000406002277	Aurora Mühlen Sonnenstern Grieß Weichweizen	339	10	69	0.8			
-4000411016207	Karina Alpenrahm Schokolade	537	6.4	55	31	0.2		
+4000411016207	Stollwerck Alpenrahm Schokolade	537	6.4	55	31			
 4000415000684	Schogetten Macadamia Cookie	564	5.5	56	35		1 piece	5.6
 4000415002619	Schogetten Type Salted Caremel Cheesecake	550	7.3	53	34			5.6
 4000415440909	Ludwig's Choco Fun Smooth Caramel Bars	453	3.9	66	19		1 bar	36
@@ -590,7 +590,7 @@
 4000417038104	Ritter Sport Mini	542	7	54	33			
 4000417073105	Ritter Sport Don choco	561	8.1	46	37	0		
 4000417117403	rittersport	574	6.2	41	41			
-4000417600103	Ritter Sport Schokowürfel Herzbox Alles Liebe	577	7	48	39	0.1		7.9
+4000417600103	Ritter Sport Schokowürfel Herzbox Alles Liebe	577	7	48	39	1.4		7.9
 4000417601711	Ritter Sport Haribo Pico-Balla	526	4.3	64	28			
 4000417620415	Ritter Sport Lakritz	529	5.7	59	29			
 4000417629210	Ritter Sport Weiße Crisp	535	5.4	62	29	0.3		
@@ -911,7 +911,7 @@
 4002671157737	Gervais Hüttenkäse	87	12.3	1.5	3.2			
 4002674041910	Ostmann Kreuzkümmel (Cumin) gemahlen	429	17.8	34	22.3	10.5		
 4002674041927	Ostmann Kurkuma	291	9.7	44.4	3.3	22.7		
-4002674042696	Ostmann Brathähnchen Gewürzsalz	71	6.1	6.9	2	0.6		
+4002674042696	Ostmann Brathähnchen Gewürzsalz	71	6.1	6.7	2.1	0.6		
 4002674043235	Ostmann Kräutersalz	57	3.8	5.6	0.8	0		
 4002674043273	Gewürze - Ostmann - Kümmel gemahlen	345	12.3	37.7	10.4	25.9		
 4002674076158	Ostmann Zimt gemahlen	327	12.6	37.8	7.9	27.7		
@@ -1135,7 +1135,7 @@
 4006153116007	Zimmermann Münchner Weißwürste	273	11	1	25			60
 4006182005013	Sommer Dinkel Cantuccini mit Mandeln 4006182005013 Knuspriges Dinkel-Mandel-Geb	444	9.4	59	18	4.2		
 4006196029302	K-Classic Lasagne	360	12	73	1.5	3		
-4006220019453	Fruite Juice Multi Fruit	45	0.2	10.4	0.1	0.2		200
+4006220019453	Fruite Juice Multi Fruit	45	0.2	10.4	0.1	0.2	0.1 fles	200
 4006229025141	Reinert Titours Mortadelle de Volaille	192	13	1	15	0.3		
 4006229434721	Reinert Bärchen Streich - Geflügel	275	10.4	2.1	25	0		
 4006237090124	reis-fit Spitzen - Langkorn Reis	350	6.4	77	1.3	2.6		62.5
@@ -1181,7 +1181,7 @@
 4006748000155	Mayka Sticks from the Black Forest	363	12	69	4.2	3.8		
 4006784006678	Meisterklasse Pommersche Leberwurst fein	372	13	0.9	35			
 4006795328264	la Perla Citronat mediterraneo gewürfelt	335	0.5	82	0.5			
-4006824003247	Develey Dressing tzatziki	148	0.8	6.4	12.9	0.4		50
+4006824003247	Develey Dressing tzatziki	148	0.8	6.4	12.9	0.3		50
 4006824003551	Develey Ketchup - Tomaten Ketchup	103	1.9	21.5	0.2	1.6		
 4006824004473	Develey Tomato Ketchup	128	1.2	29.3	0.1	0		
 4006824009317	Develey Senape delicata	103	5.5	3.4	5.9	0		
@@ -1239,7 +1239,7 @@
 4008100169500	Oro d'italia Pesto Rosso	306	5.6	15	24	1		
 4008100169517	Oro d'Italia Nudelsauce Pesto Verde	348	5.5	10	31	3		
 4008102000078	Sucandine Edulcorant De Table	20	0	0.2	0	0		
-4008122021169	Odenwald Wild-Preiselbeeren	166	0.5	39.6	0.5			
+4008122021169	Odenwald Wild-Preiselbeeren	166	0.5	39.6	0.5	1.8		
 40081243	Hengstenberg Tomaten Passiert	33	1.4	4.9	0.5	2.2		
 4008128054253	Adler Landjäger	406	24	1	34			
 4008137002603	Bad Heilbrunner Leber Und Galle Tee	1	0.1	0.2	0			
@@ -1311,7 +1311,7 @@
 4008452035652	Molkerei Weihenstephan Rahmjoghurt Spanische Orange	147	2.7	15	8.1			150
 4008452036710	Weihenstephan Kakao	80	3.6	9.1	3.1	0.5		
 4008452043923	Weihenstephan Raumjoghurt	142	2.8	13.3	8.2	2.5		
-4008452045033	Weihenstephan Frischer Kakao	82	3.5	9.1	3.4	1.1		
+4008452045033	Weihenstephan Frischer Kakao	82	3.5	9.1	3.4	0.5		
 40084527	Ferrero Yogurette 24 RIEGEL	576	4.8	56.8	36			12.5
 4008467051258	Costa Crevettes du pacifique aux fines herbes surgelées	194	13.6	1.5	14.8	0.2		133
 4008467052613	COSTA Filet de saumon sauvage	87	7.5	4.5	4			340
@@ -1334,7 +1334,7 @@
 4008569002776	Hahne Bircher Museli	351	10.6	64.3	3.7			
 4008569004626	Hahne Choco Rice 375GR	381	7.5	76.6	3.3			
 4008569007078	Hahne Classic Corn Flakes	373	9.2	79	1.5	3.6		
-4008577002140	Conditorei Coppenrath & Wiese Apfelstrudel	227	2.7	30	9.8	2.4		
+4008577002140	Coppenrath & Wiese Apfelstrudel	227	2.7	30	9.8	2.7		
 4008577006087	Coppenrath & Wiese Brötchen	271	9	53	1.9	5.6		
 4008585103136	Sonnen Bassermann Curry Soße Reis	102	1	11.3	5.5			130
 4008596502188	Compote de pommes	65	0.3	15	0.1	1.2		
@@ -1370,7 +1370,7 @@
 4009097021222	K-Bio Organic Landbrötchen	249	8.8	47	1.9	3.9		70
 4009097033102	Sinnack Brötchen zum Fertigbacken 6 STK.	254	8.7	51	1	3.1		60
 4009176124813	Continental Backeries Mais waffeln	385	0	86.2	0.7	0		
-4009176267855	linea natura Bio Mais-Waffeln	384	6.9	86.2	0.9	5.5		6
+4009176267855	linea natura Bio Mais-Waffeln	384	6.9	86.2	0.9	3.1		6
 4009176514508	K-Classic Dänisches Butterkekse	501	5.4	66	23	2.2		
 4009233003464	Original Wagner Pizza Käse-Quartett Wagner	243	11.5	24.6	10.5	1.9		
 4009233003747	Original Wagner Pizzeria Style Salami Piccante Pizza	203	8.7	29.6	5.2	1		380
@@ -1497,7 +1497,7 @@
 4011800298210	Corny Protein Crunch N Cream	491	25.7	37.1	25.7	2.9		35
 4011800407414	Corny Big chocolate biscuit & marshmallow	418	5.3	68	13	3.6		40
 4011800408336	CORNY NUTS & CHOC	472	15.9	30.9	30.9			32
-4011800420215	Corny Chocolate	456	6.2	67	17	3.4		25
+4011800420215	Corny Chocolate Müsli Bar	432	6.4	64	15.6	3.6		25
 4011800523329	Corny Haferkraft Cranberry-Kürbiskern Einzelpackung	408	8.2	59.5	13.9	5.4		35
 4011800523718	Corny Müsliriegel &quot;Blueberry-Chia&quot;	431	7	67.2	13.5	6.1		
 4011800524227	Corny Erdbeer-Joghurt	438	6.4	63.5	17.1	2.9		25
@@ -1615,7 +1615,6 @@
 4014303142455	Du bye chocolates	565	7.6	53	36			
 4014400900880	Storck Original classic cream candies	424	0.3	86.9	8.4	0.1		5.7
 4014400904321	Storck Durchbeißer	403	1.7	81.2	9.2			
-4014400905359	Storck Toffifee 30 szt250гр смотка	522	6	59	28.8			8.3
 4014400906592	Werther s original 165G WERTHER'S ORIGINAL TENDRE	427	3.5	72	15	0		
 4014400907278	Nimm2 Smile Gummi	333	6.5	75.4	0.2			
 4014400907728	Storck Merci Finest Selection	562	7.5	49.6	36.4			12.5
@@ -1662,7 +1661,7 @@
 4014500520063	zott Protein drink plus. vanilla	76	10.8	5.3	1.1			250
 4014500521435	Zott Sahne Joghurt	136	2.4	12.6	8.1	2.9		140
 4014500521671	Zott Jogobella Strawberry	90	3.5	12	2.7			150
-4014500522029	Zott Sahne Joghurt mild Genuss-Duo Mango & Panna Cotta	142	2.4	12.3	8.9	1.6		140
+4014500522029	Zott Sahne Joghurt mild Genuss-Duo Mango & Panna Cotta	142	2.4	12.3	8.9			140
 40145037	Kaffee Sahne	118	3.1	4	10			
 4014740611118	K-Classic Chips Salty	535	6.5	51	33	4		
 4014760014531	SeaSide Colin d'Alaska	173	13	8.5	9.5	0.9		
@@ -2046,3 +2045,4 @@
 4031446832012	XOX ماکولات	489	14	55	23			
 4031446832357	XOX Ottifanties	526	2.8	65	28.3	0.9		
 4031446833118	Mais-Erbsen-Flips	449	11	50	19	13		
+4031446863719	XOX Snack Apfel Chips	358	2.2	79	0.4	14.7		

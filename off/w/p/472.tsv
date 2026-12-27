@@ -1,381 +1,3 @@
-8002011000866	Padania Alimenti Latte	65	3.3	4.8	3.6			
-8002011001023	Padania Alimenti Ricotta 33 %	134	10	3	9			
-8002011001078	Padania Alimenti Latte intero microfiltrato	65	3.3	4.8	3.6	0		125
-8002011001191	Nuovo Dì Nuovo di latte fresco intero	65	3.3	4.8	3.6			
-8002011001207	Nuovo Dì Latte fresco parzialmente scremato	48	3.4	4.9	1.6			
-8002011001580	Buongiorno Natura Panna fresca	343	2.1	2.7	36			
-8002011001603	Padania Alimenti Ricotta	145	0.5	3.5	10			
-8002011001634	La Buona Fattoria latte microfiltrato	65	3.3	4.8	3.6			
-8002011001641	La Buona Fattoria Latte parzialmente scremato	48	3.4	4.9	1.6	0		
-8002011001856	bianco latte	65	3.3	4.8	3.6			
-8002011009791	Padania Alimenti Latte microfiltrato parzialmente scremato	48	3.4	4.9	1.6	0		
-8002011009807	Buongiorno Natura Latte fresco parzialmente scremato	48	3.4	4.9	1.6	0		125
-8002011009951	Latte Ca' Granda Latte Intero Microfiltrato Bio	65	3.3	4.8	3.6			
-8002011009999	Buongiorno Natura Latte	65	3.3	4.8	3.6			
-8002011010049	La buona fattoria Latte microfiltrato parzialmente scremato	48	3.4	4.9	1.6			
-8002022000404	Croissant classico	429	8.2	50.4	21.3			
-8002022000510	Oiselli Croissant all'albicocca	410	5.7	55	18	2.4		42
-8002022000534	Bauli Croissant crema cioccolato	414	6.4	51.9	19.5	1.7		42
-8002022005232	Croissant crema pasticcera	409	6.8	52.8	18.6	1.3		
-8002022008240	Croissant all'albicocca	391	6.4	54.8	15.8	1.5		
-8002022008264	Lucky Croissant Crema Gianduia	419	6	52	20			
-8002026000882	Patatine gusto più	519	5.6	52.2	32			
-8002026008529	Crocc paprika	540	5	58	32			
-8002028300638	Pane a Fette ai Cereali Antichi	265	11.2	43	4	5.9		
-8002028400178	Pane rustico a fette	277	9.5	52	3.4			
-8002028400253	Fette integrali	244	8.4	49	0.8			
-8002033101015	Gilber Amaretti	410	7.3	77.5	7.9			
-8002033203207	Gilber Panettone al Marron glacè	391	7	57	14			
-8002033203221	Gilber Panettone	380	7	54	15			
-8002033203283	Gilber Pannetone	383	7.2	56	14			
-8002033203306	Gilber Biscotti aniciotti gilbe	410	9	64.1	11			
-8002033204013	Gilber Panettone Piemontese	380	7	54	15			
-8002033204044	Gilber Panettone Classici	392	6.5	57	15			
-8002033214005	Gilber Panettone Gianduja	415	5.8	48	22			
-8002033220495	Gilber Panettone Orange et Chocolat	398	5.6	57	16			
-8002033220754	Gilber Panettone creme patissiere	356	6	47	16	0		
-8002033500115	Gilber Torcettini	503	6.3	64.2	24			
-8002033500146	Gilber Mini Brasilero	460	13	67	15			
-8002034000119	Cavalier Umberto Boschi Salame felino IGP	345	26	0.9	26	0		
-8002034000126	Cavalier Umberto Boschi Salame strolghino	347	30	0.6	25	0		
-8002034000461	Cavalier Umberto Boschi Bresaola	158	33	0	2.6			80
-8002034000522	Cavalier Umberto boschi Salame milano	356	26	0.7	28			6
-8002034000539	Cavalier Umberto Boschi Speck	378	33	0.7	27			
-8002034000669	Cavalier Umberto Boschi Coppa	332	22	0.7	27			5
-8002034000676	Umberto Boschi Culatello	286	32	0.6	17			80
-8002040108243	Земенея Краве кисело мляко	48	3.2	4.2	2			400
-8002050021457	Mantua Surgelati Fiordilatte	192	2	25.3	9			
-8002050031944	Mantua Surgelati 3 Pizza Margherita (Il Gusto a Casa Mia)	223	8.8	32	6.2			
-8002050032002	Il gusto a casa mia Minipizze surgelate	256	10	34	8.4			
-8002050032026	Il gusto a casa mia 3 Margherita	218	9	27	7.7			
-8002050032057	Il gusto a casa mia Trio classico	226	8.7	33	6.1			348.3
-8002050036727	Mantua Surgelati Coppa fragola	226	3	31	10			
-8002050036741	Mantua Surgelati Copa selva negra	251	3.7	36	10			
-8002050038103	Mantua Surgelati Pizza familiale mozzarella	219	8.4	30	6.8			
-8002050038127	Mantua Trancio 1	218	9	27	7.7	2.8		
-8002050038349	Mantua Surgelati 2 Pizze Prosciutto	202	11	25	5.9			
-8002050038356	Mantua Surgelati 2 Pizze Speciale	237	9.7	29.5	8.5			
-8002050038639	Mantua Surgelati Pizza verdure	191	7.4	25	6.2			
-8002050038653	Denner (Purchase) Pizze Prosciutto	233	10	32	6.9	2.1		
-8002050038707	Mantua Surgelati Pizza Royale surgelée	206	9.9	25.4	6.7	2.2		
-8002050041967	Mantua Surgelati Pizza margherita surgelata	239	9.8	32	7.5			
-8002050042094	Mantua Surgelati Pizza ai 4 formaggi	279	11	25	14	2.4		
-8002050043282	Mantua Surgelati Pizza Margherita surgelata	233	8.2	34	6.7			
-8002050044227	Pizza trio	207	9.3	29	5.4			
-8002050045361	Mantua Surgelati Pizza salsiccia e patate	261	10	34	8.9			
-8002050045378	Mantua Surgelati Pizza speck funghi brie	252	10	32	8.8			
-8002050045385	Mantua Surgelati Pizza alle verdure extra croccante	193	7.8	23	7.2			
-8002050045507	Mantua Surgelati Margherita surgelate	274	10.4	33.9	10.3			
-8002050047068	Mantua Surgelati Coppa Fragola	228	3	31	10			
-8002050047464	Mantua Surgelati 3 pizze Margherita	255	10	32	9.2			
-8002058000126	Farina tipo 0	342	11	71	1			
-8002058000188	Farina	359	12.5	75	0.8			
-8002058000195	Semola grano duro	352	12.5	73.3	0.7			
-8002058000225	Farina di grani tenero	344	10.5	72.5	1			
-8002058000249	Farina di grano tenero tipo &quot;0&quot;	344	11	73	1			
-8002058000324	Lievito madre essiccato	386	20.2	63.5	3.7	8.8		
-8002058000669	Le farine del Molino cosma	340	12	68	1.3	4		
-8002058000683	Farina grano tenero tipo 00	340	10	72	0.8	2.3		
-8002058000706	Farina	342	2.5	71	1	1.8		
-8002058000720	Semola rimacinata di grano duro	345	12	70	1.3	2.5		
-8002058000737	Farina tipo 0 bio	342	11	71	1	2.5		
-8002058000751	I Tesori DEL MONDO Farina	342	11	71	1	2.5		
-8002058000775	Farina di farro	346	12	68.5	2	3.2		
-8002058000805	Farina integrale	330	12	62	1.8	9		
-8002058000812	Farina di grano tenero	342	11	71	1	2.5		
-8002058001031	Farina integrale di grano tenero	330	12	62	1.8	9		
-8002060103556	Pane Angeli Fecola di patate	320	0	80	0	0		
-8002060902005	PaneAngeli decora Zucchero granella	400	0	100	0			
-8002063000517	BRIMI Mozzarella Stange 45% 400 gr	286	22.3	2	21			
-8002063001200	BRIMI Mozzarella Stange 45% 250 gr	286	22.3	2	21			
-8002063211395	Brimi FIloncino di mozzarella	279	20.5	4.6	19.9	0		
-8002063211609	Brelat Mozzarella	223	14.6	1	17.8			
-8002063211876	Brimi Mozzarella	176	17	1	11.5			
-8002063212095	Brimi Mozzarella a cubetti	312	23.4	1.3	23.1	0		
-8002063212330	Brimi Bocconcini mozzarella	230	16	0.9	18	0		
-8002063213511	Brimi Mozzarella biologica	228	17.9	0.8	17			
-8002063213535	Brimi Ricotta biologica	150	8.4	3.7	11.3	0		
-8002063213597	Brimi Mozzarella	285	21	2.2	21.3			125
-8002063213610	Brimi ricotta 100% latte alto adige	151	8.4	3.4	11.5	0		
-8002063213931	Brimi Ricotta	144	7.4	3.8	11			
-8002063214129	Brimi Mozzarella fior di latte	242	16.7	0.7	19.2			
-8002063214280	Brimi Mozzarelline di latte fieno	233	17	0.8	18	0		
-8002063214662	Brimi Mozzarella	233	15.8	1.3	17.2			
-8002063214709	Brimi filoncino Di mozzarella	290	20.7	1.8	22.2			
-8002063214723	Brimi Bocconcini di mozzarella	225	15.3	0.9	17.8			
-8002063214747	Brimi Mozzarelline	237	16	0.9	18.8			
-8002063215171	Mozzarella a julienne	305	22.6	2	23	0		
-8002063215676	Brimi Latte intero pastorizzato e omogeneizzato	67	3.4	4.8	3.8			
-8002063215812	Brimi Stracciatella	217	7.3	1.9	20			
-8002065001406	Torrone tenere con nocciole	486	8.8	54.6	24.9	4.1		
-8002065002359	Cri cri	519	5.7	65.6	26	6.8		
-8002065002991	Torrone Sebaste	512	8.2	51.8	29.2	4.3		
-8002065003226	Cioccolato extra fondente	530	9.1	52	31	5.1		
-8002065005541	Torrone con nocciole	512	0.1	51.8	29.2			
-8002065010118	IL TORRONE	512	8.2	51.8	29.2			
-8002066001191	Carlo Crivellin Potato Gnocchi	154	4	33.3	0.3	1.3		
-8002073005182	Mila Latte Intero	67	3.4	4.8	3.8			
-8002073100139	Yogurt all’albicocca	95	3.2	13	3.4			
-8002073100177	Yogurt cremoso - frutti di bosco	91	3.2	12	3.3			
-8002073100238	Yougurt cremoso	91	3.2	12.2	3.3			
-8002073100269	Yogurt cremoso	76	3.7	5.4	4.4			
-8002073100320	Yogurt cremoso	95	3.2	13	3.4			
-8002073100337	Yogurt magro zero grassi	40	3.9	5.8	0			
-8002073100344	Yogurt magro	68	3.7	13	0.1			
-8002073100405	Latteria-Milchof Yogurt frutta	64	3.8	12	0.1			
-8002073100474	Yogurt cremoso	85	3.4	9.7	3.6			
-8002073100504	Castel Tirolese Yogurt magro bianco	40	3.9	5.8	0.1	1.5		
-8002073100528	Yogurt magro all'ananas	71	3.3	14.3	0.1			
-8002073100535	Milchhof-Latteria Bruneck-Brunico Bergbauern milch	67	3.5	5.1	3.6			
-8002073100603	Burro	745	0.7	1	82			
-8002074040021	Ovaline al burro Barovero Specialità Dolciarie	511	7.7	65.5	24.3	3.8		
-8002076100174	Linea rossa	1	0.2	0.3	0			
-8002085001189	Crik crok	536	7.1	55	31	4.1		
-8002085001264	Crik Crok Snack salato paprika	529	5	58	30	3.5		
-8002085001288	Crik Crok Le patatine originali	524	7.1	53.5	32	4.1		
-8002085001301	Crik Crok Crick Crock Plus	522	4	59	29	4.5		
-8002085001318	Crik Crok Plus Jalapeno	529	5	58	30			
-8002085001325	Crik Crok Puff twister	555	8	52	35			
-8002085001363	Crik Crok Crik crock plus ginger & honey	517	5	54	32			
-8002085001387	Crik Crok Tortilla Plus Nacho	497	6.4	56	26	6		25
-8002085001578	Crik Crok Crik crik	537	5	58	31	3		
-8002085001585	Crik Crok le patatine stick	506	5.8	54	30	5.5		
-8002085001813	Crik Crok Plus Veggie 100 G.	524	5	54	32			
-8002085001882	Crik Crok Le patatine originali	536	7.1	55	31	4.1		
-8002085002131	Crik Crok Le patatine originali croccantissime	524	7.1	53.5	32			
-8002085002186	Crik Crok Chips	518	7.1	53	31.5			
-8002085002605	Crik Crok Patatine	536	7.1	55	31	0		
-8002085002766	Crik Crok Ondulate	536	7.1	55	31			
-8002085002780	Crik Crok le ondulate gusto mediterraneo	509	5.8	53.5	30.5	5.5		
-8002085002902	Crik crok katchup	509	5.8	53.5	30.5			
-8002085003411	Crik Crok Stile fatte a mano	514	7.6	58	27			
-8002085003978	crik crok	518	7.1	53	31.5			
-8002085004715	Crik Crok Patatine extreme	546	5	58	32	3		
-8002085004760	Crik crok	517	5	54	32			
-8002085004777	Crik Crok Plus paprika	517	5	54	32			
-8002085006405	Crik Crok I turbo amici	536	7.1	55	31	4.1		
-8002085008201	Crik Crok Crick Crock Plus original	517	5	54	32			
-8002085008287	Crik Crok Pop corn salati senza glutine	481	9.2	48.3	27			
-8002085008324	Crik Crok Puff original	513	7.7	56	28.7			
-8002085008362	Crik Crok Patatas fritas Plus paprika	517	5	54	32	3.5		
-8002085008386	Crik Crok Sour cream y onion	517	5	54	32			
-8002085008409	Crik crok barbecue	517	5	54	32			
-8002085013823	Crik Crok Pan carrè	271	9.2	48.3	4			
-8002085021415	Crik Crok Puff original	486	7.6	60.4	25			
-8002105000024	Dentamaro Olio extravergine di oliva l'antico	840	0	0	93.3			15
-8002105000062	Huile d'olive TRE PIETRE	824	0	0	92			
-8002105007290	Passata di pomodoro	35	1.8	5	0.3	1.6		
-80021094	Carrefour Arachidi	605	27	12	48	8.7		
-80021100	Sticks San carlo Sticks	380	2.2	88	2.3	0.3		
-8002114010021	Vergani Panettone Milanese	386	7	53	16	0.9		
-8002114010076	Vergani Il panettone di milano	382	7.1	52	16	0.8		
-8002114010151	Vergani Panettone biologico	361	7	51	14	1.6		
-8002114011400	Vergani Colomba biologica	373	7.5	60	11	1.8		
-8002114011639	Vergani Panettone Biologico	387	6.4	52.8	16.3	1.5		
-8002114011752	Vergani Dolce di natale veg	295	6.4	58	4.2			
-8002114011875	Vergani Colomba pere e cioccolato	440	6.9	54.4	21.3	1.2		
-8002114012438	Vergani Panettone Classico	370	7.4	46.6	10.7			750
-8002114012629	Vergani Panettone senza glutine	345	3.5	46	16	1.6		
-8002114012919	Vergani	351	6.4	49	14	1.7		
-8002114012926	Vergani Panettone con crema al pistacchio ricoperto di cioccolato	403	7.4	52	18			
-8002114013831	Vergani Colomba	384	7.1	54	15	2.2		
-8002114014050	Vergani Colomba classica	392	6.5	54	16			
-8002114014500	Vergani Colomba con pere e gocce di cioccolato fondente	408	7.2	51	19	2.1		
-8002114014708	Vergani Panettone ai tre cioccolatini	433	8.2	50	22	0.9		
-8002114014906	Vergani Panettone	389	7	54	16	0.1		
-8002114015248	Vergani Panettone di Milano	381	7.2	52	16	1.1		
-8002114015293	Vergani Colomba ai tre cioccolati	414	7.9	50	20	1.1		
-8002114016047	Vergani Colomba classica	389	6.3	56	15	2.2		
-8002114017105	Vergani Panettone vegano	294	6.5	57	4.2	1		
-8002114017747	Vergani Colomba alle pesche con granella di amaretto	408	7	56	17	1.7		
-8002114017853	Vergani Panettone di milano	384	7.1	53	16			
-8002114018089	Vergani Pandoro	583	9.6	49	38	3.2		
-8002114018232	Vergani Panettone glassato arancia e pistacchio	399	6.3	57	16	0.9		
-8002114018461	Vergani Mignon panettone pere e cioccolato	413	8	51	19	3		
-8002114018485	Vergani mignon pandoro	401	8.4	46	20	1.7		
-8002114019185	bergamo panettone pistacchi	382	7.8	49	17	0.7		
-8002114019666	Vergani Panettone al Moscato	361	7.2	48	15	1		
-8002114020433	Vergani Dolce di pasqua vegano con gocce di cioccolato	382	8.2	55	14	1.7		
-8002114021355	Vergani Colomba classica	417	7.7	60	16	1.1		
-8002114080161	Vergani Chiacchere al cacao	548	6.6	55	33	2.3		
-8002114080185	Vergani Chiacchiere classiche	535	7.6	59	29	1.6		
-8002114080260	Vergani Chiacchiere classiche	562	6.7	56	35			
-8002114130934	Vergani Colomba di Milano Emergency	389	6.3	56	15	2.2		
-8002114140674	Panettone Cioccolato	403	8	49	19	2.1		
-8002114151120	Dolce di Natale vegano con gocce di cioccolato	382	8.3	55	14	1.6		
-8002114151427	Panetton pistache	382	6.5	52	16	2		
-8002114990064	MilanoVeg Il dolce di Pasqua al cioccolato	377	7.9	56	13			
-80021155	San Carlo Cola sticks	380	2.2	88	2.3	0.3		
-8002122000038	Dolciaria Stocco Torrone tenero alle arachidi	461	8	71.9	15.1	2.5		
-8002122111130	Torrone tenero con mandorle e pistacchi	452	7.4	70	15	3.7		
-8002122120033	Dolciaria Stocco Torrone morbido fondente	492	5.2	65.3	22.4			
-8002122120057	Dolciaria Stocco Torrone tenero alle mandorle	466	7	71.8	16			
-8002122249826	Dolciaria Stocco Torrone tenero alle mandorle	468	7	71.8	16	3.3		
-8002122500057	Dolciaria Stocco Torrone tenero alle mandorle ricoperto di cioccolato	483	6.6	66.1	20.3	4.6		
-8002122555545	Dolciaria Stocco Torrone morbido alle mandorle e cioccolato Pri	483	6.6	66.1	20.3	4.6		
-8002122999929	Dolciaria Stocco Uovo Cioccolato Fondente	532	5.2	48.9	33.2			
-8002124080120	Torta integrale senza zucchero albicocca	346	4.3	49.4	13.1	6.8		
-8002126000164	Cibon Fagioli bruni	286	20.4	33.8	2.1	24.9		
-8002126004698	Melandri Fagioli azuki verdi	286	20.4	33.8	2.1			
-8002126004728	BioBon Lenticchie rosse decorticate	326	28	44	0.7			
-8002126004735	Melandri Soia Gialla biologica	372	36.8	16.4	13.5			
-8002126006425	Melandri Semi di sesamo biologici	600	22.1	5.2	52.3			
-8002126006432	Semi di lino biologici	523	22.5	0.4	41.7	3.7		
-8002126006449	I semi del benessere Semi di girasole	622	28.5	12.5	50.9	9.1		15
-8002126006456	Melandri Semi di papavero biologici	525	19	11.1	39.8	23.3		15
-8002126007866	Melandri Avena decorticata	369	11.6	57.6	7.8	11.2		
-8002126008788	Melandri Lenticchie	352	25	60	1.1	20		
-8002126009457	Melandri lenticchie	326	28	44	0.7			
-8002126009693	Melandri I semi del benessere	543	19.8	22.4	39.1			
-8002126009716	Melandri Fave di cacao tostate biologico	623	13.4	2.5	57.4	21.4		15
-8002126009785	Melandri Lenticchie Gran Selezione	310	24.4	37.7	1.5	23.9		
-8002126009969	Melandri Legumi e cereali	333	15.9	58.4	1.2			
-8002126010125	Melandri Mix granolo choko	531	17	28	37	10		
-8002126010149	Melandri Mix granola pink	535	14	38	35	7.1		
-8002126010163	Melandri Mix granola gold	535	16	30	37	8.6		
-8002130006022	Riseria Vignola Giovanni S.p.A. Riso Ribe Vignola	354	6.7	80.4	0.4			
-8002130033011	Riseria Vignola Giovanni S.p.A. Riso Ribe	354	6.7	80	4	1		
-8002130100010	Riseria Vignola Giovanni S.p.A. Riso Arborio kg.1 Vignola	354	6.7	80.4	0.4			
-8002130100089	Riseria Vignola Giovanni S.p.A. Riso carnaroli	354	6.7	80	0.4	1		
-8002130201410	Riseria Vignola Giovanni S.p.A. Riso Roma	354	6.7	80.4	0.4			
-8002130201458	Riseria Vignola Giovanni S.p.A. Riso ribe parboiled	359	7.4	81.3	0.3			
-8002130201465	Riseria Vignola Giovanni S.p.A. Riso carnoli	354	6.7	80.4	0.4	1		
-8002130202110	Riseria Vignola Giovanni S.p.A. Farina di riso	349	5.5	80	0.8	0.8		
-8002130202189	Riseria Vignola Giovanni S.p.A. Riso basmati	354	6.7	80.4	0.4			
-8002130202196	Riseria Vignola Giovanni S.p.A. Riso integrale rosso	361	7.5	77.4	1.9	1.9		
-8002130202202	Riseria Vignola Giovanni S.p.A. Riso integrale venere	361	7.5	77.4	1.9			
-8002130202219	Riso	354	6.7	80.4	0.4	1		
-8002130202912	Riseria Vignola Giovanni S.p.A. Riso per Sushi	354	6.7	80.4	0.4			
-8002130203292	Riseria Vignola Giovanni S.p.A. Arborio rice	354	6.7	80.4	0.4	1		45
-8002130203483	Riseria Vignola Giovanni S.p.A. Risovì	361	7.5	77	1.9	1.9		
-8002130204022	Riso Basmati	354	6.7	80	0.4	1		
-8002130204626	Riso originario per sushi	354	6.7	80.4	0.4	1		
-8002130204640	Riseria Vignola Giovanni S.p.A. Riso roma integrale	361	7.5	77.4	1.9	1.9		
-8002130204688	Riseria Vignola Giovanni S.p.A. Risoví	359	5.5	79.8	0.8	1.2		
-8002130205494	Riseria Vignola Giovanni S.p.A. Riso integrale	361	7.5	77.4	1.9	1.9		
-8002130206880	Cascina San Giacomo Carnaroli - Riso lavorato a pietra	354	6.7	80.4	0.4	1		
-8002130207467	Vignola Bulgur	349	12	65	1.8	13		50
-8002130208396	Riseria Vignola Giovanni S.p.A. Riso Basmati Biologico	354	6.7	80	0.4			
-8002130208419	Riseria Vignola Giovanni S.p.A. Riso rosso integrale biologico	350	8	71	3			
-8002130209669	Riso Nerone Integrale	332	8.9	62	3.3	8.9		
-8002130210078	Riso Fantasia Integrale	361	7.6	77	1.9	2		
-8002130210351	La Risaia Riz Basmati	354	6.7	80	0.5	1		
-8002136130356	Verka Sale Marino iodato fine	0	0	0	0	0		
-8002158000156	Biscotti integrali	449	20	64	16			
-8002158000231	Aida Bio Paste di Mandorla Assortite	363	6.7	52	15	3.4		
-8002162101290	Ribatti Extra virgin olives oil	822	0	0	91.3	0		
-8002166010031	Coop Carote	40	0.9	9	0.2	3		
-8002170101138	Coelsanus Cipolline aromatizzate con aceto di vino	25	0.7	4.5	0			
-8002170101213	Coelsanus Capperi lacrimella aromatizzsto con aceto di vino	23	2.2	1.2	0.2			
-8002170101602	Coelsanus Cipollottime	32	0.9	5.9	0.3			
-8002170104450	Coelsanus Capperi al sale	25	2	1.7	0.5			
-8002170104498	Coelsanus aglio sottolio	51	2	3.1	3			
-8002170105082	Coelsanus Capperi Zero aceto	28	2.1	2	0.6			
-8002170105204	Coelsanus Funghi coltivati	43	2.8	0	3	2.5		
-8002170105532	Coelsanus Melanzane a filetti	113	1	3.8	9.8	3		
-8002170105556	Coelsanus Pomodori secchi a filetti	98	1.7	8.2	5.3			
-8002170106904	Coelsanus Olive Denocciolate	146	1.1	0	14.2	6.7		
-8002170107703	Coelsanus Capperi	23	0.6	1.2	0.2	3.8		
-8002170110338	Coelsanus Cetrioli in aceto di mele	34	0.7	5.6	0.4	2.7		
-8002170117016	Vita well Condimento per Riso light	46	1	4.1	2	3.4		175
-8002170117184	Coelsanus Olive nere denocciolate	142	1.2	0	14.5	3		
-8002170117214	Coelsanus Selezione più patè di olive taggiasche	377	3.9	4	38.7			
-8002170117221	Coelsanus Capperi sotto sale	25	1.7	2.4	0.4	2.4		
-8002170117405	Coelsanus Carciofini alla campagnola	57	1.9	3.2	3.2			
-8002170118563	Eccelenze dell'Orto Cipolle Borettane in Aceto di Vino	44	0.9	9	0	2.1		
-8002170125981	Pesto rosso	389	5	13	35	2.7		
-8002170126001	Coelsanus Pesto alla genovese	419	3.2	7.7	41.4			
-8002170206642	Coelsanus Olive nere denocciolate	125	0.5	0	13	3.3		
-8002170402600	Coelsanus Peperoni grigliati delicati	42	0.6	8.3	0.3	1.7		
-8002170404062	Coelsanus Funghi arrostiti	93	2.9	10.3	4.5			30
-8002170404086	Coelsanus zucchine arrostite	85	1.4	5.9	5.9	1.5		
-8002170441043	Coelsanus Olive verdi denocciolate	127	1.4	0	12.6	4		
-8002170441098	Coelsanus Olive Giganti	146	1.1	1	14.2	6.7		
-8002170445140	Casa Ortolami Sughetto basilico e olive	98	1.5	5.1	7.5	2.2		
-8002170455224	Coelsanus Cetriolini	10	1.5	0	0	1.8		
-8002170458140	Coelsanus Cipolle borettane agrodolci	39	1.2	6.9	0.2	2.3		
-8002170459178	Coelsanus Funghi misti	115	1.3	1.8	11.1	1.4		
-8002170555504	Coelsanus Poivrons grillés	68	0.3	5.1	4.7	1.9		
-8002170555528	Coelsanus Artichauts grillés	153	1.1	5.1	13.6			
-8002170555573	Coelsanus ARTICHAUTS ENTIERS AVEC HERBES 330G	71	1.5	1.1	5.9			
-8002171001192	Frantoio Bianco Pesto con basilico genovese DOP	707	3.8	5.6	74			
-8002171001512	Frantoio Bianco Olio extra vergine di Oliva al peperoncino	824	0	0	91.6			
-8002171001635	Casa Bruna Filets d'anchois	206	26	0	11	0		
-8002171007453	Casa Bruna Tomates Séchées	258	14.1	43.5	3	0		
-8002171007941	Casa Bruna Pesto con Basilico	442	5.3	15.9	38.5			
-8002171007996	Casa Bruna Pepperoni grigliati	84	0.8	3.9	6.8			
-8002171009075	Frantonio Bianco Pesto Rosso	577	4	7	58.5			
-8002175000139	Olio di oliva bio	824	0	0	91.6			
-8002175002249	Olivodoro olio evo	824	0	0	91.6			
-8002175003253	Olivodoro	824	0.8	0	91.6			
-8002175005318	Oliviva	824	0	0	91.6			
-8002175006926	Fior d'oro - Olio Extra Vergine di Oliva	824	0	0	91.6			
-8002175007329	Huile d’olive Toscane	824	0	0	91.6	0		
-8002175008098	Verde Vita olio extravergine di oliva	824	0	0	91.6			
-8002175011173	Olio EVO IGP Poggio De' Passeri	824	0	0	91.6			
-8002175011746	365 bio	824	0	0	91.6			
-8002175212358	Poggio del sole	824	0	0	91.6			
-8002178020028	Pan dell'orso	410	7	58	16			
-8002183000381	Pata Chips le classiche	531	6.2	50	33	4.4		
-8002183000831	Pata Rustica GR.	557	5.5	51	36			
-8002183000886	Pata Freely olandesi anelli croccanti	488	3	64	24			
-8002183000961	Pata Freely fly	524	2.4	58	31	2.6		
-8002183001203	Pata Sfizzy arachidi tostate-salate-sottovuoto	616	26	14	49	7.7		
-8002183010441	Pata Rosa Chips Cornetti di mais gusto formaggio	518	6.4	59	28	2		
-8002183010458	Pata Speedy flipper	511	6.2	55	29	2.6		
-8002183010670	Pata Rosa Chips	475	3.3	58	25	2.6		
-8002183010779	Pata Speedy Roll	520	3.3	56	30			
-8002183010830	Pata Speedy roll anelli di mais gusto pizza	520	5.3	56	30			
-8002183011066	La patatina	531	6.2	50	33	4.4		
-8002183011707	Pata Riccioli di mais	539	4.5	52	34	1.6		
-8002183011806	Pata Paquìta tortilla gusto chili	478	5.7	64	21			
-8002183011967	Patatine - Gusto Paprika	535	7.1	47	34	6.2		
-8002183012018	Pata Croccantini mais gusto formaggio	510	7.3	61	26			
-8002183012841	Pata Metodo artigianale	480	8	59	23			
-8002183012988	Pata Cacahuètes salées	609	25	6.9	51			
-8002183013138	Pata Chips	520	3	56	30	2.4		
-8002183013244	Patatine SuperBar	531	6.2	50	33	4.4		
-8002183013343	Pata Arachidi	609	25	6.9	51			
-8002183013350	Pata Sfizzy	609	25	6.9	51	11		
-8002183013503	Pata Metodo Artigianal	480	8	59	23			
-8002183013510	Pata le grigliatine	557	14	51	36	3.6		
-8002183013527	Pata le grigliate gusto sourcream and onion	546	7.1	46	36			
-8002183013893	Patatine	549	6.7	47	36	5.3		
-8002183015170	Pata Emotion	551	6.2	51	35	3.7		
-8002183015309	Pata Pop clasdic	504	10	50	27			
-8002183015514	Patatina grigliata senza glutine	556	5.5	50.7	36			
-8002183015699	Pata Tortilla	485	6.8	66	21			
-8002183015743	Pata Paquìta tortilla gusto b b q	480	5.6	62	22	6		
-8002183015798	Pata Emotion gusto spezie orientali e pomodorini dolci	525	6.5	50	32			
-8002183015811	Patatine	540	1.1	51	34			
-8002183015828	Pata Emotion gusto mediterraneo	522	6.9	51	31			
-8002183015927	La Patatina Metodo Artigianale	480	8	59	23			
-8002183015934	Patatine al rosmarino	484	8	59	23	4.6		
-8002183015941	Pata Croccantini di mais gusto formaggio	510	7.3	61	26			
-8002183016214	Pata Pop corn	503	10	50	27	10		
-8002183016757	Patatine gusto pomodoro	508	7.5	53	28	4.8		25
-8002183016771	Pata Pop	504	10	50	27	10		
-8002183016795	La patatina metodo artgianale	487	8	59	23			
-8002183017549	Pata Pop corn	416	9.8	60	12			
-8002183017778	Pata Gusto Tartufo	478	6.7	58	23			
-8002183018331	Pata Senza glutine, fonte di Iodio	516	8	51	30			
-8002183018409	Pata Petali	477	3.1	65	22			
-8002183018607	Pata Metodo artigianale	470	8	55	23	5.6		
-8002183018652	La Patatina gusto pepe nero	480	7.6	58	23			
-8002183018669	Patatine artigianali Pomodoro e basilico	481	7.4	59	23	4		
-8002183018829	Patatine tortilla gusto formaggio	479	5.9	67	20			
-8002183018836	Pata Paquita	479	3.5	67	20			
-8002183018843	ENJOY Patatina Ondulata Classica	525	6.1	53	31			
-8002183018850	Pata Enjoy	508	6.1	56	28			
-8002183018980	Pata Paquita redontida	487	6.8	66	21	3.4		
-8002183019123	Enjoy fiammifero di patata	534	5.6	54	32	3.8		25
-8002183019130	La patatina	480	7.6	58	23	5.5		
-8002183019291	Pata Emotion barbecue	523	5.7	53	31	4.4		
-8002183019420	snack pata anelloni	512	7.3	54	29	2.8		
-8002183019437	Snack para Pop corn	503	10	50	27	10		35
-8002183019451	Paquita	471	7.3	62	21	5.4		
-8002188000072	Tortino Porretta	339	6	56	9			
-8002189000033	Latte Spilimbergo	46	3.3	4.9	1.6	0		
 8002190001838	Galbusera BuoniCosi' I Golosi	447	6.2	65.9	21.8	3		
 8002190001944	Galbusera Riso su Riso	460	7.1	64.9	17.5	7		
 8002190002330	Galbusera Trà crackers	471	8	64.5	19.5			
@@ -1920,7 +1542,7 @@
 8002425011090	Industria Alimentare Ferraro Pappardelle	366	13.5	69	3.4	3.3		65
 8002425011540	Industria Alimentare Ferraro Fettucine	366	13.5	69	3.4	2.7		
 8002425011564	Industria Alimentare Ferraro tagliatelle	366	13.5	69	3.4	2.7		
-8002425011595	Pasta Montegrappa 6 Pappardelle Classiche	366	13.5	69	3.4			
+8002425011595	Industria Alimentare Ferraro 6 Pappardelle Classiche	366	13.5	69	3.4			
 8002425013049	Industria Alimentare Ferraro Nudeln Fettuccine	365	14	68	3.4	3		
 8002425018563	Industria Alimentare Ferraro Lasagne Nudelteigplatten mit Ei	366	13.5	69	3.4			
 8002425630215	Pasta Montegrappa Tortellini con ripieno di carne	374	13	61	8	3		
@@ -2046,3 +1668,381 @@
 8002461910487	Crema mit bio Apfelessing	200	0.6	46	0	0		
 8002461910906	Mazzetti Aceto Balsamico di Modena I.G.P Invecchiato	292	1.2	67	0	0		
 8002461910920	Condimento agrodolce	282	9	67	0			
+80024651	Dado classico	257	17	2.1	20	0.2		
+8002469050284	Fumagalli Salametto Milano	361	24	0.9	29	0		
+8002469531875	Fumagalli Salami Spinata Romana	346	25	0.7	27			
+8002469541232	Fumagalli Parma schinken	245	28	0.5	14.5			
+8002469541362	Fumagalli Salame campagnolo maiale nero della Lomellina	335	27	0.5	25			
+8002469551750	Fumagalli Prosciutto Cotto	123	18	1.4	5		1 slice	20
+8002469552863	Fumagalli Breasola	158	35	1	1.6			80
+8002469560592	Iperal Salame Cotto	395	14	1.5	37			90
+8002469582563	Fumagalli Mortadella	310	16	0.7	27			
+8002469590018	Fumagalli Salame Milano	361	24	0.9	29	0		
+8002469590179	Fumagalli Fesa Di Tacchino Arrosto Bio	89	18.5	2.4	0.6			70
+8002469691098	Fumagalli SPIANATA ROMANA	342	25	0.7	27			
+8002469691258	Fumagalli Prosciutto Di Parma (gesneden)	277	28	0.7	18	0		
+8002469691364	Fumagalli Prosciutto Cotto Bio	138	19	0.7	6.6			
+8002469691388	Fumagalli Coppa e Lonza	205	35	0.7	7.2			
+8002469691418	Fumagalli Prosciutto cotto di alta qualita	196	20	1.5	12.5	0.5		
+8002469691463	Jambon sec Fumagalli	277	28	0.7	18			
+8002469691487	Fumagalli Jambon cuit	138	19	0.7	6.6			
+8002469691494	Fumagalli Mortadella	293	16	1.1	25			
+8002469691586	Fumagalli Pancetta (gesneden) 70 Gr	572	14	0.8	57	14		
+8002469692101	Fumagalli Antipasto misto (charcuterie)	357	24	0.9	29			
+8002469692194	Fumagalli Jambon cuit aux herbes	141	20	1	6.3			
+8002469692217	fumagalli	335	27	0.6	25	0		
+8002469692576	Fumagalli Coppa stagionata	296	24	0.5	22			
+8002469692675	Fumagalli Speck	276	28	0.5	18	0.1		
+8002469692699	Fumagalli Bresaola	152	30	0.1	3.5			
+8002469692705	Fumagalli Bressaola	152	30	0	3.5	0.6		
+8002469692729	Fumagalli Salame al finocchio	334	24	0.9	26			
+8002469693177	Fumagalli Prosciutto Di Parma	267	26	0.5	18			
+8002470000223	giglio oro	828	0	0	92	0		
+8002470000674	Carapelli Huile d'olive vierge extra Classico	822	0	0	91.3	0		
+8002470000834	Olio Ex. verg. lt1 Delizia Carapelli	821	0	0	91			
+8002470002524	Carapelli Olio Ex. verg. il Nobile	822	0	0	91.3			
+8002470002647	Carapelli Bio olio extra vergine di oliva	821	0	0	91	0		
+8002470003248	Carapelli Il delicato olio extra vergine di oliva litro	821	0	0	91	0		
+8002470004405	Carapelli Classico Huile d'olive vierge extra	900	0.3	0	99.9	0		
+8002470006300	Carapelli il Nobile - Huile d'olive vierge extra	822	0	0	91	0		
+8002470006317	Carapelli Huile d'olive vierge extra	822	0	0	91.3			
+8002470008298	Carapelli Il Nobile	819	0	0	91	0		
+8002470010444	Carapelli Huile d'Olive Vierge Extra Bio	822	0	0	91.3	0		16
+8002470010499	Carapelli Huile d'Olive Vierge Extra Extraie à Froid	822	0	0	91	0		
+8002470015463	Bertolli Olivenöl nativ extra	823	0	0	91	0		
+8002470016187	Oro Verde	820	0	0	91	0		
+8002470016200	Bertolli Huile d'olive Cucina 210° C	823	0	0	91			
+8002470017344	Carapelli Tomates séchées & câpres à l'huile d'olive	282	0.5	8.1	27.1	0.6		
+8002470017528	Bertolli Virgen extra aceite de oliva	820	0	0	91	0		
+8002470018389	Bertolli olio	821	0	0	91			
+8002470018945	Carapelli Delicato - Huile d’olive vierge extra douce	822	0	0	91	4.4		
+8002470019485	Carapelli Huile d'olive Vierge Extra Bio Classico	822	0	0	91			
+8002470020580	Carapelli Huile d'Olive Vierge Extra Vivace	822	0	0	91	0		
+8002470020740	CARAPELLI Huile d'olive BIO	819	0	0	91			
+8002470020764	Huile d'olive Bio Vivace Carapelli	807	0	0	91			
+8002470021372	Bertolli Originale	823	0	0	91			
+8002470022812	Carapelli terra di bari	823	0	0	92			
+8002470022850	Carapelli NATIVES OLIVENÖL EXTRA	821	0	0	91	0		
+8002470022928	Maya Olio di semi di mais vitaminizzato	828	0	0	92			
+8002470023031	Carapelli Huile olive vierge extra Classico 25 CL	821	0	0	91	0		
+8002470023079	Carapelli Huile olive vierge extra Vivace 75 CL	821	0	0	91	0		
+8002470023093	Carapelli Il nobile seria AB num 9017	823	0	0	91			
+8002470023109	Carapelli Huile d'olive vierge extra Delicato	821	0	0	91	0		
+8002470023116	Huile d'olive Il Nobile Carapelli	823	0	0	91	0		
+8002470023161	Carapelli Huile olive vierge extra Il Frantolio 1L	821	0	0	91	0		
+8002470023864	Carapelli Huile olive vierge extra vivace	823	0	0	91	0		
+8002470024823	Carapelli Huile d'olive	823	0	0	91	0		
+8002470025134	Carapelli Olives orientales	195	1.3	0	20			
+8002470025646	Bertolli Olio Extra vergine di oliva	819	0	0	91	0		
+8002470025707	Bertolli Originale Extra-Neitsytoliiviöljy	822	0	0	91			2
+8002470027985	Carapelli Huile d'olive vierge extra 125ème Anniv 50 CL	821	0	0	91			
+8002470028067	Carapelli Il frantolio olio extra vergine di oliva	823	0	0	91			
+8002470028876	Bertolli Olivenöl	821	0	0	91			
+8002470029224	Carapelli Vinaigre balsamique de modéne vieilli	197	1	42	0			
+8002470029613	Olive nere denocciolate	286	1.2	0.5	30			
+8002470029804	Carapelli Olio extra vergine bio	821	0	0	91	0		
+8002470029835	Carapelli Olio extra vergine toscano	821	0	0	91			30
+8002470029958	friol per friggere	828	0	0	92			
+8002470029996	Big 2 Maionese & Ketchup	401	1	37	37			
+8002470030039	Olio d'oliva	821	0	0	91			
+8002470031005	Giglio Oro Olio di semi di mais italiano	828	0	0	92			
+8002470031012	Giglio Oro Olio di semi di girasole italiano	819	0	0	91			15
+8002470031661	MAYA Huile mélangée 5 graines	828	0	0	92	0		
+8002470031739	Frioil	828	0	0	92			
+8002470031746	Bertolli Aceto balsamico	99	0.5	20	0			
+8002470031883	carapelli Il Frantolio	821	0	0	91			
+8002470031913	Bertolli Olio extravergine	821	0	0	91			
+8002470031975	Dolce forno	819	0	0	91			
+8002470032002	Bertolli Olivenöl Cucina	821	0	0	91			
+8002470032385	bertolli	821	0	0	91			10
+8002470032774	Bertolli Essig - Weissweinessig	114	0.3	24	0			
+8002470033009	Lupi Extra Virgin Olive Oil	808	0	0	91.3			15
+8002470033597	Bertolli Balsamico Azijn uit Modena	103	1	20	0			
+8002470033733	Bertolli Raps mit Olive	819	0	0	92			
+8002470033740	Bertolli SONNE MIT OLIVE	828	0	0	92			
+8002470033764	Bertolli Olijfolie	821	0	0	91			
+8002470470996	Carapelli Olio D'oliva Vap LT 1	823	0	0	91			
+8002470982017	Carapelli Vinagre balsamico de modena	80	1	20	0	0		15
+8002473003351	Insalata russa	260	1.5	7.3	25			
+8002473013213	roscio Capricciosa	128	0.7	5.6	11	0		
+80024736	Grand italia Romana	192	4	3.4	18	0.1		75
+8002477629007	Le terre di leonardo	828	0	0	92			
+8002480004174	Fette integrali uvetta e miele	306	8.2	64	3.2			
+80024811	grand d'italia Pasta pesto basilico	516	8.7	5	51	1.1		185
+80024828	Star Pesto alla genovese	427	5.6	8.3	41			
+80024842	Grand&#039;Italia Besciamella Sausmix	108	4.1	13	4.4	0.3		104
+80024859	Grand&#039;Italia Piccante met rode peper	69	1.5	6.3	3.9	1.1		
+80024866	Grand'Italia Ovensaus pasta	70	2.2	8.7	2.7	1.2		
+80024873	Grand'Italia Ovensaus lasagne	56	1.3	6.9	2.2	1.9		150
+80024972	Grand'Italia Romige Pesto alla Genovese	521	5.4	7.4	52	0.8		
+8002502050035	Cioccolato al latte con sorpresa	540	4.6	60	30.7			
+8002503202280	Ambrosi Parmigiano	402	32	0	30	0		
+8002503203744	Ambrosi Parmigiano Regiano	402	32	0	30			
+8002503231198	Ambrosi SpA Industria Casearia Parmigiano reggiano	402	32	0	30	0		
+8002503231457	Ambrosi Pétale Grana Padano	398	33	0	29			
+8002503231679	Ambrosi Grana padano riserva 20 mesi	398	33	0	29			
+8002503231938	Ambrosi Parmesan	402	32	0	30	0		
+8002503232324	Ambrosi Parmigiano Reggiano bocconcini	402	32	0	30	0		
+8002503234564	Grancucina	467	43.2	2	31.7			
+8002503236568	. Grana Padano grattugiato ambrosi	398	33	0	29			
+8002503300887	Queso Provolone Ambrosi	338	25.1	18	26.4			
+8002503301150	Ambrosi Pecorino romano dop	388	25	0	32			
+8002503400488	Ambrosi Smoked Scamorza	255	25	0.5	17	0		
+8002503400914	Ambrosi Mascarpone 42%	411	3.5	4.6	42			
+8002503400921	Ambrosi Mascarpone 46,5%	459	4.7	2.8	47.7			
+8002503401225	Ambrosi Fromage gorgonzola AOP	330	19	0.1	27	0		
+8002503401232	Ambrosi Gorgonzola e Mascarpone	375	15.5	0.1	34.5	0		
+8002503401997	Ambrosi Mozzarella	296	23	1.5	22	0		
+8002503402338	Ambrosi Mozzarella di Bufala Campana	271	14.3	0.6	23.5			
+8002503402345	Ambrosi Burrata truffe	271	14	0.6	24			
+8002503402369	Ambrosi Gorgonzola dop	330	19	0.1	27			
+8002503403120	Ambrosi Mozarella tartufella di latte di bufala al tartufo nero (1,2%)	271	14	0.6	24			
+8002503403168	Ambrosi Taleggio Dop	315	19	0.9	26			
+8002503403298	Ambrosi Gorgonzola aop	338	20	0.7	28.5			
+8002503403311	Ambrosi Mozzarella	213	18	0.4	16			
+8002503403809	Ambrosi Mozzarella billes 8 gr	234	17	1	18			
+8002503404004	Ambrosi Mozzarella	264	20	1	20			
+8002503404622	Ambrosi Burrata affumicata	217	13	1.3	18			
+8002503404707	Ambrosi Mozzarella di Bufala Campana	256	14	0.6	22			
+8002503405322	Ambrosi Stracciatella di Burrata	236	9.1	1.4	21.5	1.4		140
+8002503405933	Ambrosi Stick affumicati	294	23	0.5	23	0		
+8002503406046	Ambrosi Camembert au lait de Bufflonne	303	13	0.2	28			
+8002503406312	Mozzarella	218	18	0.4	16	0		
+8002510003009	Longobardi Longobards Tomatoes peeled	26	1.5	4.5	0.5	1		120
+8002510005003	Italien Pelati	25	1.5	4.5	0.3	1	1 can	280
+8002510010007	Longobardi Pomodori pelées Italiennes	24	1.5	4.5	0.5	1		120
+8002510020006	Longobardi Pomodoro San Marzano	23	1.2	3.7	0.1	1.1		
+8002510024004	Longobardi Pomodorini Datterini	28	1.5	4.2	0.2	1.9		120
+8002510091006	Longobardi Carciofi	58	1.2	7	2.5			
+8002510200002	Longobardi Sugo al Basilico	33	1.5	7	0.5	1.5		
+8002510500348	Longobardi Pizza sauce avec piment	33	1.5	7	0.5	1.5		
+8002516010056	Tomarchio Aranciata La Rossa	46	0	11	0			
+8002516010223	Tomarchio La classica	45	0	11	0			
+8002516010339	Tomarchio Chinotto	44	0	11	0	0		
+8002516010902	Tomarchio Limonata	49	0	12	0			
+8002516410153	Tomarchio Chinotto zero	0	0	0	0			
+8002516511331	Tomarchio Chinotto	45	0	11	0			
+8002516616333	Tomarchio Chinotto l’Originale	44	0	11	0			
+8002516939005	Gazzosa Bio Tomarchio	39	0.2	9.8	0			
+8002516939029	Tomarchio Thè limone	30	0	8	0	0.6		
+8002516939050	Tomarchio Aranciata rossa	50	0.6	12	0			
+8002516939104	Tomarchio Bio Organic Mandarino	45	0.1	11	0			
+8002516939210	Tomarchio The verde	29	0	7.7	0			
+8002516939227	Tomarchio Organic Arancata	44	0.1	11	0			
+8002516939555	Tomarchio Organic Cola	39	0	9.8	0			
+8002517007048	Silac mozzarella	234	17	1	18			
+8002517102101	Silac Golofette	223	16	8.2	14			
+8002517103214	Silac Latte	46	3.3	4.8	1.6			
+8002517103221	Silac Latte intero	65	3.4	4.8	3.6			
+8002517103337	Nuova Centrale del Latte di Bari Latte	65	3.4	4.8	3.6			
+8002517103436	Silac Treccia - Mozzarella Pugliese	234	17	0.9	18			
+8002530114129	Caffè Mauro	34	2.2	4.5	0.8	0		
+8002530129123	Caffè Mauro Miscela di Caffè decaffeinato tostato in grani	295	19	38.6	10.6			
+8002530148728	Ginseng mauro	432	2.5	77	10			
+8002530158123	Caffè Mauro Caffe Mauro De Luxe	366	19.1	52.7	12.1			
+8002530159021	Caffe Mauro Caffè Mauro - Roasted organic coffee blend	46	2.4	7.5	0.8			25
+8002530620910	Caffè Mauro Prestige	295	19	38.6	10.6			
+80025351	Beurre	755	0.8	1.1	83			
+8002540000160	Paluani 1921 Pandoro L'Originale de Verona	403	6.3	49	20			
+8002540000177	Paluani Panettone	342	6	53	11			
+8002540000467	Paliani Panettoni	360	6.2	53	13	2.4		
+8002540000573	Paluani Tiramisu crema mascarpone e caffe	374	6.8	50	16			
+8002540000771	Paluani Calendrier de l avent harry potter	551	6.2	56.2	33	2.3		
+8002540000979	Paluani Colomba tradizionale	367	6.2	51	15	1.4		
+8002540001785	Paluani Ramo Golosso	387	5.9	54	16			
+8002540001839	Paluani Pandoro gourmet	389	6.2	52	17			
+8002540001877	Paluani Pandoro del pasticciere	385	5.7	53	16	1.2		
+8002540001938	Paluani Gran Velo Pandoro di Verona	398	7.9	48	19			
+8002540002027	Paluani Panettone	352	6.7	50	13			
+8002540003093	Paluani Pandoro	361	6.2	52	14	2.3		
+8002540003161	paluani Ramo di Pasqua	382	6.4	49	18	1.1		
+8002540003635	Paluani Colomba di pasticceria	376	6.1	51	16			
+8002540011012	Paluani Pandoro	387	7.2	51	17	1.9		
+8002540014211	Paluani Cornetto frutti di bosco	371	4.8	62	11			
+8002540014563	Paluani Cornetto Cilliegia	373	5.6	59	12			
+8002540021028	Paluani Pandoro Tradizionale	387	7.2	51	17	1.9		
+8002540023022	Paluani	372	6.7	55	14			
+8002540023336	Paluani Colomba con crema chantilly	370	6.5	54	14	1.2		
+8002540024029	Paluani Panettone soffice	355	6.2	54	12	2.6		
+8002540031034	Paluani Pandoro Di Verona	388	7	51	17	1.4		
+8002540033038	Paluani Colomba soffice	372	6.7	55	14			
+8002540041323	Paluani pandoro	390	7.2	51	17	1.9		
+8002540062045	Paluani Pandoro biologico	402	7.7	47	20	1.4		
+8002540070002	Paluani Dolce di natale vegano	349	4.1	56	11	2.8		
+8002540070026	Paluani L' Edenista	364	5.5	53	14			
+8002540093094	Paluani Colomba soffice	390	7.2	51	17	2		
+8002545000073	More al gusto di Liquirizia	340	0.1	84	0	0		
+8002545001445	Amorelle	333	0	83.2	0			
+8002545001469	Le more al gusto liquirizia	340	0	84	0			
+8002545001506	Gusti Golosi con Succo di Frutta	376	0	94	0			
+8002545005603	Jolly Jelly	333	0.1	83.2	0			
+8002548000018	Torta delle rose	420	8.7	52	20			
+8002548000179	Plum cake	423	7.7	50	21	0		
+8002548001138	Plum cake allo yogurt	401	6.2	53	18			
+8002548001145	Plum cake albicocca	389	5.5	55	16			
+8002548001350	Plum cake	401	6.2	53	18			
+8002548001381	Valdiporro Plum Cake	394	5.8	56	16	0		
+8002548001602	Lessinbon torta al cioccolato	422	6.6	51	21			
+8002548001633	Ciambella gocce di cioccolato	429	7.4	55	19			
+8002548001664	Ciambella alla mela	410	7.3	55	17			
+8002548001855	Le Cime Del Gusto Ciambella Variegata	405	6.8	55	18			
+8002548001909	Plum cake al cacao	392	5.6	56	16			
+8002548001916	Plum cake al cacao	384	5.4	57	15			
+8002554003805	Fratelli Putzulu Ricotta	147	8	4	11			
+8002560070709	Annalisa Borlotti Beans	104	6.5	15.7	0.8	4.7		
+8002560080708	Annalisa Pomodorini - Kirschtomaten	20	1.2	4.3	0.4			
+8002560120701	Annalisa Lentils	111	6.2	20	0.8	8.1		120
+8002560190704	Annalisa Pelati	19	1.1	3.1	0.4			
+8002560200106	Annalisa Passata di pomodoro	26	1.5	4.6	0.2			
+8002560200144	Annalisa Canned Tomatoes	23	1.2	3.8	0.3			
+8002560246555	Annalisa Blak beans	90	6.5	11	0.7			
+8002560300530	Lodato Gennaro La Castellina,	19	1.1	2.9	0.4	1.2		
+8002560800177	Tomates Entieres 4 / 4	22	1.1	3.1	0.4			
+8002560800931	Polpa 4 / 4 La Castellina	24	1.2	3.8	0.3			
+8002580000359	Parmalat Bio. 100% Arancia	43	0.6	9	0			
+8002580000373	Parmalat Bio 100% pera	56	0	12	0	1		
+8002580000502	Parmalat Yogurt intero bianco naturale	68	3.1	3.2	3.2			
+8002580000847	Parmalat Yougurt senza lattosio	77	4.1	12	1.4			
+8002580000854	Parmalat Zymil alta degeribilità	77	4.1	12	1.4			
+8002580000878	Parmalat Yogurt	37	4.6	4.3	0.1			
+8002580000885	Parmalat Zymil yogurt fragola in pezzi e melograno	68	3.8	13	0.1			
+8002580000892	Parmalat Zymil alta digeribilità senza lattosio	68	3.8	13	0.1			
+8002580001165	Parmalat Nuvoletta senza lattosio	244	20	0.5	18			
+8002580001363	Oro Yogurt magro naturale	41	4.7	4.5	0.1			
+8002580001455	Parmalat Latte Bio	64	3.2	4.8	3.6			
+8002580001639	Parmalat Panna Cheff Senza Lattosio	219	2.6	3.8	21.5	0		125
+8002580001929	Parmalat Colazione plus latte parzialmente scremato	54	5	4.9	1.6			
+8002580002124	Latte	44	3.3	4.9	1.2			
+8002580002391	Parmalat Refresh mirtillo	42	0	9.7	0			
+8002580002537	Lactis Robiola	309	7.5	2.3	30			
+8002580002964	Parmalat Zymil	41	3.2	4.9	1			
+8002580003633	Parmalat dolce di natura succo alla pesca	30	0	7.5	0			
+8002580003763	Carnini Dura di più latte parzialmente scremato	47	3.4	5	1.6			
+8002580004685	Elena Panna cotta al naturale	214	3.2	14.4	16	0		
+8002580004883	Parmalat Dolce di natura albicocca	34	0	8.9	0	0.7		
+8002580004906	Succo di frutta	34	0	8.9	0	0.7		
+8002580005132	latterie friulane Latte più giorni	46	3.3	4.9	1.6	0		
+8002580005163	Parmalat Arancia Rossa	25	0	6.4	0			
+8002580005279	Uova Fresche Oro	128	12	0.5	8.7			
+8002580005590	Carnini Senza lattosio	41	3.2	4.9	1			
+8002580006702	Latte Parmalat selezione bar e linea Professional	65	3.4	4.8	3.6			
+8002580006757	Parmalat Albicocca e avena	38	0.5	9.7	0	0.7		
+8002580006771	Parmalat Ricco di Natura pera e avena	32	0.5	7	0	1.1		
+8002580007006	Parmalat Mocaccino	43	3.3	4.9	1.1			
+8002580007044	Lactis Alta Qualità	65	3.4	4.8	3.6			
+8002580007105	Lactis Latte	64	3.2	4.8	3.6			
+8002580007112	Latte Lactis Bio	46	3.3	4.9	1.6			
+8002580007129	Lactis Latte	66	3.4	4.8	3.7			
+8002580007136	Carnini Latte	65	3.4	4.8	3.6			
+8002580007143	Carnini Latte	46	3.3	4.8	1.6			
+8002580007204	Latterie Friulane Latte interi piu giorni	64	3.2	4.8	3.6	0		
+8002580007228	Latterie Friulane Bio Friuli latte	64	3.2	4.8	3.6			
+8002580007235	Latterie Friulane Latte bio parzialmente scremato selezione biologica	47	3.3	4.9	1.6	0		
+8002580007389	Zymil Milk	34	3.3	4.9	0.1			150
+8002580007631	Parmalat Sola bio	64	3.2	4.8	3.6			
+8002580007686	Parmalat Latte intero senza lattosio	59	3.2	4.9	3			
+8002580008126	Carnini Latte Parzialmente Scremato Microfiltrato Pastorizzato	47	3.4	5	1.6	0		
+8002580008140	Berna Latte parzialmente scremato biologico	46	3.3	4.9	1.6			
+8002580008157	Ricotta Fresca	150	7.2	3.4	12			
+8002580008461	Panna chef da montare	294	0.7	13	26			
+8002580008843	Parmalat Latte fresco alta qualita	65	3.4	4.8	3.6			
+8002580008867	Parmalat Latte	46	3.3	4.8	1.6	1.5		
+8002580008959	Santal Dolce di natura	31	0	6.7	0	1.3		200
+8002580009000	Parmalat Latte	48	3.4	5	1.6			
+8002580009062	Santal	29	0	6.5	0			
+8002580009086	Santal Succo di Pera	16	0	3.4	0	0.7		200
+8002580009116	Santal Succo Albicocca	34	0	7.5	0	0.7		200
+8002580009352	Santal Dolce di Natura Pesca e Mangi	30	0	6.4	0	0.9		
+8002580009765	Latte fresco pastorizzato p.s.	46	3.3	4.8	1.6			
+8002580010044	Latterie Friulane Lo yogurt di una volta alla mela cotogna	87	3.4	11	3.2			125
+8002580010051	Latterie Friulane Lo yogurt di una volta fichi caramellati	95	3.4	13	3.2			125
+8002580010174	Parmalat Latte intero a lunga conservazione	64	3.2	4.8	3.6			
+8002580010396	Parmalat Alta qualità latte fresco intero aq	65	3.4	4.8	3.6			
+8002580010402	Parmalat Panna montata spray	305	2.2	11	28			
+8002580010709	Parmalat Intero	65	3.3	4.9	3.6			
+8002580010716	Parmalat Parzialmente scremato	47	3.4	5	1.6			
+8002580010839	Parmalat Latte max	46	3.3	4.9	1.6			
+8002580011355	Parmalat Alta digeribilità senza lattosio senza grassi magro digeribile	34	3.3	4.9	0.1			
+8002580012192	Parmalat Bontà e linea latte fresco parzialmente scremato	46	3.3	4.8	1.6			
+8002580012635	Berna Latte ciocolato	75	3.2	11.1	1.8			
+8002580013588	latterie friulane Latte	64	3.2	4.8	3.6	0		
+8002580014349	Carnini latte da agricoltura biologica	46	3.3	4.9	1.6	0		
+8002580015261	panna Chef	219	2.6	3.8	21.5			
+8002580015414	Chef Besciamella Leggera	114	3.7	13.6	5	0.9		
+8002580015933	Chef Panna da cucina	132	2.9	6.4	10.5			125
+8002580016084	Parmalat Anna ai funghi	223	2.7	5.9	21			
+8002580017302	Parmalat Omega 3 plus latte con omega 3, selenio e vitamine	43	3.2	4.9	1.2			
+8002580019764	Santal Soja Calcium	45	3.5	3.5	1.9	0		
+8002580020395	Latterie friulane Yogurt bio al mirtillo	89	3.6	11	3.4	1.7		125
+8002580020494	Zymil Benefit Cioccolato	49	6	5	0.5			250
+8002580020845	Parmalat Chef Spalmabile con Panna	232	5.5	3	22			5
+8002580022344	Parmalat Passata rustica	30	1.3	5	0.2	1.5		
+8002580022702	Parmalat Pizza & Pasta-Sauce	62	1.5	6.2	3.2	1.5		
+8002580022894	Parmalat Passata di Pomodoro	26	1.3	4	0.2	1.5		
+8002580022917	Parmalat Passierte Tomaten	26	1.3	4	0.2	1.5		
+8002580024119	Parmalat te limone	29	0	7.2	0	0		
+8002580024348	Parmalat Tea pesca	25	0	6.2	0	0		
+8002580026205	Parmalat 100% pompelmo	37	0	7.6	0			
+8002580026229	Parmalat Santàl Exotic	38	0	9.1	0	0		
+8002580027523	Parmalat Succo melograno e uva rossa	52	0	13	0	0		
+8002580027660	Parmalat 100% aran rossa l1	51	0	11	0			
+8002580027981	Parmalat prisma apricot	60	0	14	0			
+8002580027998	Santal 100% Ananas	49	0	11	0			
+8002580028018	Parmalat Exotic Juice 100%	45	0.3	9.8	0.2			
+8002580028025	Parmalat Red Orange Juice	46	0.1	10.5	0.1			
+8002580028056	Parmalat Peach	64	0.4	15.2	0.1			
+8002580028070	Parmalat Orange, Carrot, Lemon	45	0.1	10.4	0.1			
+8002580028087	Parmalat 100% Blond Orange Juice	43	0.6	9	0.2			
+8002580028179	Santal Red Fruit Juice	43	0	11	0	1		
+8002580028513	Parmalat tea pesca	35	0	8.5	0	0		
+8002580028681	Parmalat Jus orange rouge	46	0.1	10.5	0.1			
+8002580028971	Parmalat Succo pera	57	0	14	0			
+8002580029268	Parmalat Tea verde	29	0	7.3	0			
+8002580030240	Parmalat Mirtillo	46	0	11	0			
+8002580040973	Parmalat Ananas selection	48	0.5	11	0			
+8002580043103	Pomi Strained Tomatoes (200 G)	26	1.3	4	0.2	1.5		
+8002580252628	Corradini Yogurt intero bianco	74	4.1	4	4.3			
+8002580253359	Chef Crema pasticcera	123	2.9	19.9	3.5	0		
+8002580254486	latterie friulane ricottina	133	7	3.7	10			
+8002580254820	Parmalat Mozzarella	241	17.5	1	18.5			
+8002580255643	Parmalat Yogurt intero con cioccolato	132	3.9	16	5.8			
+8002580255681	Parmalat Yogurt intero alla vaniglia	75	3.2	12.8	3.3			
+8002580257357	Parmalat Yogurt 0,1%	75	3	15	0.1			
+8002580257678	Parmalat Yogurt intero alla fragola	94	3.2	12.8	3.3			
+8002580257692	Parmalat Yogurt intero alla banana	94	3.2	12.8	3.3			
+8002580257739	Parmalat yogurt con frutta in pezzi	96	3.2	13.5	3.3			
+8002580257753	Parmalat Yogurt intero alla ciliegia	92	3.1	12.8	3.2			
+8002580257777	parmalat cocco	105	3.2	12.8	4.6			125
+8002580257791	Parmalat yogurt intero all'albicocca	94	3.2	12.8	3.3			
+8002580257890	Parmalat Yogurt intero caffe	75	3.2	12.8	3.3			
+8002580257937	Parmalat Yogurt magro alla fragola	74	2.4	12	0.1			
+8002580257951	Parmalat Yogurth magro	58	3	15.2	0.1			
+8002580257999	Parmalat Yogurt magro cremoso	73	3	15	0.1			
+8002580321584	Santal Succo All'ananas	44	0	10	0			
+8002580321669	Santal Pesca&limone	41	0	10	0			
+8002580424209	pomi	26	1.3	4	0.2	1.2		
+8002580425909	Pomì Passata di pomodoro	26	1.3	4	0.2	1.5		
+8002583004798	Composta di frutti di bosco da frutta	171	0.8	39	2			
+8002583004811	Le Conserve del Trentino Composta di Albicocche	169	0.6	40	0.1			
+8002583004835	Mermelada	170	0.9	39	0.2			
+8002583005733	Composta di mirtilli	169	0.4	39	0.4			
+8002583006044	Le Conserve del Trentino Confettura lamponi	187	0.9	43	0.2			
+8002583006068	Le conserve del trentino	186	0.6	43	0.3			
+8002583007102	Confettura extra di more	191	0.8	43	0.7			
+8002583007218	Composta di pere	169	0.3	40	0.2			
+8002583007300	Confettura extra Susine	189	0.4	45	0.1			
+8002583007621	erberossi srl Voghera pv Confettura extra di albicocche 70 frutta	185	0.6	44	0.1	1.1		
+8002583007645	Frutti di bosco - Confettura extra 70%	186	0.6	43	0.3			
+8002583009076	Le conserve del trentino Composta albicocche italiane	171	0.5	41	0.1	0.9		
+8002583009090	Le conserve del Trentino Composta di fragole italiane	168	0.5	40	0.2	1		
+8002583009106	Le Conserve del Trentino Composta di mirtilli neri	166	0.3	39	0.3			
+8002583009441	Marmellata di frutta	187	0.6	44	0.3			
+8002583009496	Le Conserve del Trentino BIO Compesta di Albicocche	171	0.5	41	0.1	0.9		
+8002583009502	Marmellata di Arance	202	0.4	49	0.1			
+8002583009649	Composta di fragole	168	0.5	40	0.2			
+8002583009656	Composta di ciliegie	172	0.5	41	0.2			
+80025863	Pomito Tomatenfruchtfleisch in Stücken	20	1	3	0.2	0.9		
+8002587001168	Semola fine	342	11.9	69	1.2	29		
+8002590007577	Colussi Granturchese 400G	441	8.8	76.5	13.2	0		34
+8002590007683	Misura FibrExtra	113	3.5	20	3.1	4.5		32
+8002590007829	Misura Spaghetti fibrextra integrale	330	12	62	1.5	10		

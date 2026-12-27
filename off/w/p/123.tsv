@@ -1,12 +1,3 @@
-0014500016713	Birds Eye Brussels Sprouts	79	3.4	8	3.4	3.4		88
-0014500017406	Birds Eye Mashed Cauliflower Roasted Garlic	28	1	6	0.5	2		125
-0014500017444	Birds Eye Zucchini Lentil Pasta	141	7	16.5	5.3	1.1	1 container	284
-0014500017451	BIRDS EYE PROTEIN VEGGIE PASTA ROTINI MARINARA	116	7	18.7	1.2	1.8	1 package	284
-0014500017505	Bird's Eye Veggie Pasta Rotini Alfredo	107	7	17.6	3.5	1.4	1 container	284
-0014500017987	Birds Eye Riced Cauliflower Spanish Style	42	2.8	5.6	0.9	1.9		108
-0014500019271	BIRDS EYE SHREDDED VEGGIES Carrots & Broccoli Florets	53	2.1	3.2	2.1	3.2	1 cup	94
-0014500021830	Birds Eye Broccoli Florets	36	2.4	4.8	0	2.4		83
-0014500022684	BIRDS EYE STIR FRY VEGGIES & SAUCE Asian Style	40	1.8	9.8	0	2.7		112
 0014500022707	BIRDS EYE STIR-FRY VEGGIES & SAUCE Teriyaki	180	6	35	1	4	1 cup	200
 0014500022837	Birds Eye Super Sweet Gold & White Corn	106	3.3	17.6	1.1	2.2		91
 0014500023889	Birds Eye Cheesy Broccoli, Cauliflower & Carrots Sauced	54	2.7	4.5	2.3	1.8		111
@@ -472,7 +463,7 @@
 0017929159092	Lesaffre Yeast Corporation Instant Yeast	390	50	33	6			
 0018000002115	Grands! Flaky Layers Biscuits	310	5.2	44.8	12.1	1.7	1 biscuit	58
 0018000002351	Pillsbury Grands Credcents	349	4.7	44.2	18.6	0	1 roll	43
-0018000002603	Pillsbury Big Biscuits	293	5.2	44.8	12.1	1.7	1 biscuit	58
+0018000002603	Pillsbury Big Biscuits	293	5.2	44.8	12.1	0	1 biscuit	58
 0018000004201	Pillsbury Crescent Rolls	321	7.1	46.4	10.7	0	1 roll	28
 0018000007240	Pillsbury Cookie dough	414	3.4	62.1	15.5			29
 0018000109784	General Mills Cinnamon Toast Crunch Bar	348	7.6	63.6	9.1	4.5	1 package	66
@@ -701,7 +692,7 @@
 0021000602704	Kraft Deli Deluxe White American Pasteurized Process American Cheese with Added 	368	15.8	5.3	31.6	0		19
 0021000604692	Kraft Singles swiss cheese slices	286	19.1	9.5	19.1			
 0021000611683	Velveeta 2% Milk	214	17.6	14.1	10.6			28.3
-0021000613786	Cream cheese	80	2	2	7			31
+0021000613786	Cream cheese	258	6.5	6.5	22.6			31
 0021000619351	Kraft Deli Deluxe Slices	316	15.8	5.3	23.7		1 slice	19
 0021000623167	PHILADELPHIA cheesecake NO BAKE ORIGINAL	279	4.7	20.9	19.8	0	0.125 tub	86
 0021000640140	Kraft Real Mayo Mayonnaise	708	0.8	17.7	76.9	0		13
@@ -1495,7 +1486,6 @@
 0027000442289	Bourbon bbq sloppy joe sauce, bourbon bbq	109	1.6	25	0	3.1		64
 0027000480922	Orville Redenbacher Popcorn mini bags buttery	488	7	51.2	30.2	9.3	1 mini bag	43
 0027000488553	Orville Redenbacher's Naturals simply salted popcorn	400	10	73.3	10	13.3	6 cup popped	30
-0027000490266	Orville Redenbacher's Orville redenbacher light butter popcorn	160	4	27	6	9.5	3 tbsp	42
 0027000490891	Orville Redenbacher's Gourmet Popping Corn, Sea Salt, Made With Avocado Oil	382	8.8	61.8	14.7			
 0027000500101	Hunt's Pasta Sauce Four Cheese	40	1.6	7.9	0.8	2.4		126
 0027000523865	Orville Redenbacher's MINI BAGS BUTTER	471	7.1	49.4	32.9	7.1	1 bag	42.5
@@ -1590,7 +1580,6 @@
 0028029283839	Pollock fish sticks	177	14.2	15.9	7.1	1.8		
 0028029435481	Trident Seafood Alaska Salmon Fillet	124	20.4	0	4	0		113
 0028029896848	Trident Seafoods Pubhouse Battered Alaska Cod	164	10.9	15.5	6.4	0	3.9 onz	110
-0028109002787	Biscuits Feuille d'érable	110	1	16	4.5	0		
 00281881	Beetroot, Apple & Hazelnut muesli	375	10.5	58.5	8.6			
 0028189204668	Hatch Diced Green Chiles	33	0	6.7	0			30
 0028189620604	Hatch Chile Co. Red Enchilada Sauce	33	1.7	6.7	0	0		60
@@ -1656,7 +1645,6 @@
 0028400243247	Lay's Kettle Cooked Sea Salt & Vinegar Flavored	463	7.7	72	18	5.1		38.9
 0028400259897	Frito lay Grandma's Oatmeal Raisin Cookies	402	4.9	67.1	14.6	2.4	1 package	82
 0028400260343	Granduca's Sandwich Cream Vanilla	515	6.1	69.7	21.2	3	4 cookies	33
-0028400275132	Ruffles Baked Cheddar & Sour Cream Flavored Potato Crisps	110	2	17	4	1		
 0028400289979	Red Rock Deli Sweet Chili & Sour Cream Kettle Cooked Potato Chips	536	7.1	60.7	28.6	3.6		28
 0028400306959	Lay's poppables salt and vinegar	500	3.6	57.1	28.6			
 0028400321907	Sabritas Fritolay Turbos flamas corn snacks	536	7.1	57.1	32.1	3.6		28
@@ -1681,7 +1669,6 @@
 0028400591713	Ruffles Honey Mustard Double Crunch Potato Chips	536	7.1	64.3	28.6			
 0028400611398	Frito-Lay Company Pita Chips	500	10.7	67.9	17.9	1.8		28
 0028400619714	Fritolay Doritos Taco Tortilla chips	536	7.1	64.3	28.6			
-0028400620468	Doritos Reduced Fat Flamas	130	2	20	5	2		
 0028400632423	Lay's Barbecue Flavored Potato Chips	571	7.1	57.1	32.1	3.6		28
 0028400632836	Frito Lay lays wavy Funyuns	536	7.1	53.6	32.1	3.6	15 chips	28
 0028400637640	Frito-Lay Doritos Organic White Cheddar Tortilla Chips	536	7.1	60.7	28.6	3.6		28
@@ -1704,7 +1691,6 @@
 0028400705684	Munchos Potato Crisps	571	3.6	57.1	35.7	3.6		28
 0028400705707	Sabritones Chile & Lime	500	3.6	57.1	28.6	3.6	23 crisps	28
 0028400705745	Chester's Flamin' Hot Puffcorn	571	7.1	46.4	35.7	3.6		28
-0028400712293	Doritos nacho cheese crackers	64	1	7.4	3.5	0.3		
 0028400713160	Smartfood Popcorn (Sea Salt)	536	7.1	60.7	28.6	7.1	3.5 cups	28
 0028400714501	Doritos Sweet & tangy bbq	504	6	62.5	26.2	6		
 0028400718332	Stacy's Pita Chips Multigrain - Wholegrain	464	10.7	67.9	17.9	7.1	9 chips	28
@@ -1716,7 +1702,7 @@
 0028400733892	Lays Fried Dill Pickle With Ranch Potato Chips	571	7.1	53.6	35.7	3.6		28
 0028400734035	Lays Sweet & Spicy Honey Chips	536	7.1	57.1	35.7	3.6		28
 0028400734516	Frito Lay Ranch Chester's Fries	536	7.1	60.7	28.6		26.0 pieces	28
-0028400735568	Smartfood Popcorn (chocolate glazed donut)	140	0.7	20	6	1		28
+0028400735568	Smartfood Popcorn (chocolate glazed donut)	500	2.5	71.4	21.4	3.6		28
 0028400735827	Natu chips plantain chips chile and lime	150	1	18	9	0.4		28
 0028400737074	Spitz Sunflower Seeds	300	10.6	7.1	24.7	3.5	1 package hulled seeds	56.7
 0028400737272	Rold Gold Waffles Original Pretzels	393	10.7	82.1	3.6	3.6	20 pieces	28
@@ -1773,7 +1759,7 @@
 0028700121313	Tree Top Juice Blend	51	0	12.7	0			236.6
 0028700121665	100% apple juice from concentrate	50	0	12.1	0		8 oza	240
 0028700144930	Treetop Apple Sauce	50	1.1	13.3	0	3.3		90
-0028700160633	Tree Top Honeycrisp Apple Juice	50	0	12.5	0	0.2		240
+0028700160633	Tree Top Honeycrisp Apple Juice	50	0	12.5	0	0		240
 0028743010506	Nature's Bakery OATS BREADS	250	17.8	31.1	2.2	4.4		22.5
 0028800000136	Goldähren Buttertoast	265	8.5	48	3.7			
 0028800109013	Hanover Blue lake cut green beans and whole potatoes in ham flavored sauce	25	0.8	5	0.4	0.8	0.5 cup	120
@@ -1811,7 +1797,6 @@
 0029000023895	PLANTERS Deluxe Salted Whole Cashews	607	17.9	32.1	46.4	3.8		28
 0029000072190	PLANTERS SPICY NUTS & CAJUN STICKS TRAIL MIX	571	17.9	35.7	39.3	7.1	0.25 cup	28
 0029000073302	Planters Dry roasted peanuts made with sea salt ounce container	571	25	17.9	50	7.1		28
-0029000073678	Planters Mixed nuts	170	6	6	15	3	1 onz	28
 0029000075412	Planters Smoked almonds	571	19.1	21.4	50	11.9	1 pack	42
 0029000078802	Planters Trail mix	484	12.9	48.4	32.3	6.5	3 box	30
 0029000079588	Planters Dry honey roasted peanuts	571	25	25	46.4	7.1	39 pieces	28
@@ -2046,3 +2031,18 @@
 0031146271245	Nongshim Ramyun Noodles With Soup Mix Beef Flavour	440	9.3	65.3	16	2.7		75
 0031146291472	Nong Shim Choice-Chicken Flavor Soup	462	9.2	66.2	16.9	3.1		65
 0031200000613	Ocean Spray Cranberry juice cocktail	44	0	11.5	0		10 oza	295
+0031200000644	Kohinoor Indian spices garam masala	103	5	14	3	1		
+0031200001917	Ocean Spray Diet cranberry juice drink	3	0	0.7	0	0		295
+0031200006172	Ocean Spray Craisins Dried Cranberries	327	0.5	76.3	0.8	6.3		40
+0031200006776	Desperados virgin	32	0.5	7.8	0.6			
+0031200006806	Ocean Spray Craisins	136	0.2	33.2	0.3	3		
+0031200007216	Ocean Spray Craisins cranberries deshidratados	310	0	76	1	6		
+0031200007636	Ocean Spray Cranberry Raspbessry (Low Sugar)	2	0	0.2	0	0		250
+0031200014528	Ocean Spray 100% Juice Cranberry Elderberry	50	0	12.9	0			240
+0031200015525	Ocean Spray GRAN x GRAPE Cranberry Grape Juice Drink	46	0	12.3	0			
+0031200015556	Ocean Spray CRAN x APPLE	44	0	11.5	0			295
+0031200019042	Ocean Spray Diet Cranberry Cocktail	4	0	1.2	0	0		250
+0031200019912	Ocean Spray Immunity	25	0	6.7	0			226.8
+0031200020970	Ocean Spray Pure Unsweetened Tart Cherry	50	0	14.2	0			
+0031200021854	Ocean Spray Cranberry 100% Juice Blend	44	0.1	12	0	0		250
+0031200022110	Ocean Spray Snack Medley — Sweetened Dried Cranberries & Blueberries	321	0	82.1	0	7.1	1 pouch	28

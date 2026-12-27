@@ -1,356 +1,3 @@
-7311043007806	Garant Fetaost, Laktosfri	276	17	0.7	23			150
-7311043007813	Garant Margarin Smör	720	0.5	0.5	80			
-7311043007943	Garant Kebabstavar	220	15	4.5	16			
-7311043007967	Garant Hamburgare Av Nötkött	210	16	3	15			
-7311043007998	Garant Pistasch Nötter Utan Skal	604	24	9.4	50	10		
-7311043008216	Garant Grill	517	6	56	29	4.1		
-7311043008223	Garant Salt Vinäger Chips	512	5.9	55	29			
-7311043008247	Eldorado Burger Slices Black Pepper	248	18	8	16			20
-7311043008315	Garant Spaghetti	351	12	71	1.4	3.1		
-7311043008360	Garant Penne Rigate	351	12	71	1.4	3.1		
-7311043008377	Garant Farfalle	357	12	72	1.4	3.2		
-7311043008414	Garant Lasagneplattor	360	12	73	1.5	3		19
-7311043008438	Garant Lasagneplattor fullkorn	347	13	65	2.3			18.5
-7311043008520	Garant Grillost Naturell	278	21	1.2	21			150
-7311043008537	Eldorado Grillost	278	21	1.2	21			
-7311043008575	Eldorado Grillost-brugare	278	21	1.2	21			75
-7311043008841	Garant Drottningsylt	189	0.5	45	0.5	1.9		
-7311043008933	Garant Potatiskroketter	188	2.8	26	7.5			600
-7311043008957	Garant Havremat	146	0.7	7	13	0.5		
-7311043009138	Garant Kokos Mjölk	182	2.1	1.7	18			
-7311043009220	Eldorado Saltade Fläsksvålar	558	63	0	34			
-7311043009237	Garant Sweet corn	79	2.3	14	1	2.6		
-7311043009381	Eldorado Fisk Nuggets	208	9.1	26	7.4	0.4		
-7311043009411	Dairy Food Bredbart Margarin	360	0	0	40			
-7311043009787	Eldorado Urkärnade Svarta Oliver	125	0.5	2.2	13	0		
-7311043009961	Dazzley Choco Sandwich Biscuits	460	6.8	68	17	3.9		25
-7311043009978	Axfood Vanilla Bisquits	473	5.6	71	18	2.3		
-7311043010363	Eldorado Tortellini Ricotta & Spenat	269	8.9	44	6.1	2.1		500
-7311043010387	Eldorado Tortellini Ost & Skinka	272	11	40	6.7	3		
-7311043010394	Eldorado Sojamarinerad tofu, fast	141	15	1.8	8	1		
-7311043010400	Garant Ekologisk Tofu Bokspånsrökt	150	16	1.9	8.5	1		
-7311043010707	DAZZLEY KOLA SNITTAR	500	5	62	26			
-7311043010738	Elderado Cornflakes	405	8.5	85	2	2.6		
-7311043010752	Eldorado Cashewnötter	603	21	20	48	3.7		
-7311043010790	Garant Ärtfalafel	232	10	21	11	6.4	1 falafel	24
-7311043010820	Garant Ostrost	282	9.3	47	6.1	2.4		430
-7311043010905	Garant Kaviar	394	9.8	15	33			
-7311043010912	Garant Kaviar Dill	392	9.8	15	33			
-7311043011063	Garant Helnöt Mandel & Havssalt	577	11	41	40	3.5		
-7311043011070	Garant Ingefära Mörk choklad	547	8.4	40	37	8.7		
-7311043011117	Garant Klassisk Tomatketchup	128	1.3	30	0.2	1.7		
-7311043011162	Eldorado Glöggmix	403	8	56	16	6.3		10
-7311043011377	Eldorado Kycklingköttbullar	347	13	5.8	30			12
-7311043011384	Eldorado Kycklingburgare	210	12	19	9.3			
-7311043011636	Eldorado Drickyoghurt - Mango Persika	57	2.8	9.5	0.9			
-7311043011650	Eldorado Drickyoghurt Med Smak Av Päron & Banan	61	2.7	11	0.8			250
-7311043011674	Garant Tante legrumes poulet et citron	253	6.9	22	15	1.4		
-7311043011735	Klassiska Sylt Kakor	520	5.5	57	29			
-7311043011759	Monte Castello Pesto Rosso	350	3.5	7.1	34			
-7311043011957	Garant Ekologisk Blandfärs	265	19	0	21			
-7311043012268	Eldorado Stark Kebabfeferoni	26	0.6	1.6	0.5			
-7311043012275	Garant Brioche Slider Buns	318	9.7	53	7	2.1		
-7311043012480	Gastrino Pre Cooked Frozen Chicken	120	22	1.3	2.8			
-7311043013081	Garant Pulled Pork	158	14	9	7.1			
-7311043013807	Garant Haricots verts	31	2.1	3.1	0.4	3.4		
-7311043013883	Garant margarin	707	0.1	0	80			
-7311043013906	Garant Smör Och Raps Extrasaltat	680	0.4	0.4	75			
-7311043014033	Eldorado Vegansk Pepparsalami	216	5	5.5	19	1.5		
-7311043014040	Garant Pannkakor	237	6.9	25	12	0.9	3 pancakes	180
-7311043014132	Eldorado Pommes frites	138	2.3	22	3.9	2.8		
-7311043014163	Garant Körsbär Djupfrysta	69	1.1	15	0	1.9		
-7311043014170	Eldorado Odlade blåbär djupfrysta	45	0.6	6.1	0.6			
-7311043014316	Garant svenska ägg från höns L	137	12	0.5	9.7			70
-7311043014712	Garant Ekologiska Finkrossade Tomater	33	1.5	5.1	0.5	1.9		
-7311043014859	Garant Lemonad	33	0	8	0	0.1		
-7311043014897	Garant Skaldjurs Mix	67	13	0	1.4			1
-7311043015078	Eldorado Chokoflarn	501	4.8	61	26	3		10
-7311043015085	Eldorado Havreflarn	478	5.2	64	21	3		
-7311043015306	Garant Finkornig Rom	56	9.2	0.6	1.7			
-7311043015412	Dazzley Creamy Chocolate Chip Cookies	522	4.3	60	29			
-7311043015559	Redo Kycklingwok Med Nudlar	112	4.9	14	3.7			400
-7311043015580	Garant Limpa	258	8.7	50	2	2.8		48
-7311043015795	Eldorado Tonfisk i sobrosolja	180	17	0	12			
-7311043015955	Garant Ekologisk Ingefära & Rödbeta Shot	59	0.6	13	0.3	1.9		
-7311043016129	Axfood AB Nöt & Grönt	120	9.5	4.5	6.8			
-7311043016143	Gatant Hamburgare Red Hot Nötkött	220	15	3.7	15		1 burgare	120
-7311043016228	Garant Jordgubbs Yoghurt	77	3	11	2.6			
-7311043016402	Garant Ekologiska jordgubbar	33	0.5	5.1	0.3			
-7311043016440	Garant Penne Pasta	351	15	74.1	1.4	3.1		
-7311043016648	Garant Girandole	357	12	72	1.4	3.2		
-7311043017881	Garant Kokosmjölk 17–18%	172	1.8	2.5	17	1.1		
-7311043018116	Eko Skyr Mango Passion	70	10	7	0.2			
-7311043018239	Falkenberg Seafood Stora Räkor I Lake	64	14	0.2	0.9	0		
-7311043018246	Falkenberg Seafood 1987 Kräftstjärtar I Lake	71	16	0.8	0.4			
-7311043018321	Garant Kanderade Apelsinskals Bitar Mörk Choklad	516	6.2	54	29			
-7311043018338	Garant Mörk Choklad m Pistagenötter & Havssalt	538	9.3	45	34	5.6	1 rad	8.5
-7311043018390	Garant Frisk jordgubb dadler	334	2.4	71	2.6	7.6		
-7311043018420	Eldorado Crunchy Naturell	429	9.9	67	12	8.1		
-7311043018734	Garant Sesamolja	899	0	0	100	0		
-7311043018758	Garant Risnudlar	371	7.5	81	1.3	2		62.5
-7311043018789	Garant Ekologiska Ägg	140	12	0	10	0		
-7311043018949	Garant Smoothie Banan, Mango Och Passionsfrukt	57	0.6	13	0.1	0.9	1 glas	300
-7311043019083	Dazzley Glassås med chokladsmak	310	1.5	65	5			
-7311043019557	Garant Kalvfond	86	4.6	14	1.1			
-7311043019687	Garant Marcona mandlar	598	23	4.7	51			
-7311043020034	Eldorado Jordgubbar Frysta	35	0.8	5.5	0.4	1.6		
-7311043020195	Garant Mozzarella di Bufala Campana D.O.P.	262	13	0.8	23			
-7311043020478	Garant Gyros	160	16	2	10			
-7311043020591	Eldorado Riven Gouda	344	23	1.6	27			
-7311043020683	Garant Napoletano	259	9.6	51	1.2	2		125
-7311043020713	Garant Fröfrallor	290	10	43	7.3	6.6		55
-7311043020737	Axfood Gluten fri choklad muffin	486	4.8	57	27			
-7311043020829	Eldorado Salladsost 21%	230	9	1.2	21	0		
-7311043020836	Eldorado Salladost	172	20	0.5	10			
-7311043021093	Eldorado Duokaka	464	4.3	69	19			13.5
-7311043021109	Garant Grötris	351	7.6	77	1.3	1.2		
-7311043021208	Dairy food Matgrädde	120	3.1	4.3	10			
-7311043021697	Axfood Grädde Lång Hållbarhet	291	2.4	2.9	30			
-7311043021703	Axfood Matgrädde	120	3.1	4.3	10	0		
-7311043022472	Eldorado Ekologisk Grillost	278	21	1.2	21			
-7311043022526	Garant Laxfilé	223	20	0	16			
-7311043022878	Garant Flatrökt Skina	101	18	1.3	2.7			
-7311043023585	Garant Bredbar Leverpastej Ugnsbakad	332	12	5.1	29			
-7311043023653	Garant Saltade cashewnötter med chokladöverdrag	560	9.9	45	37			
-7311043024384	Dazzley Vaniljstrut	286	2.7	40	13	0		60
-7311043024766	Garant Majskorn	82	2.3	17	1.4	2.8		140
-7311043024827	Garant Mozzarella Sticks	312	13	20	20	3.2		21
-7311043024834	Garant Lökringar	204	2.7	26	9.4	2.4		
-7311043024964	Garant VETEKAKA	291	8.5	48	6.5	3.2		38
-7311043024971	Garant Tunnbröd	272	9	51	2.6	3.8		
-7311043025145	Eldorado Makril I Tomatsås	116	15	4.8	3.7			125
-7311043025176	Eldorado Filéer av chilensk taggmakrill	112	16	2.6	3.9			125
-7311043025329	Garant Kvarg Persika och passion	59	9.7	4.5	0.2			
-7311043025343	Eldorado Salta pinnar	384	12	75	3.6			
-7311043025459	Eldorado Bärmix	46	0.8	7	0.9			
-7311043025558	Garant Fläskfärs	240	16	0	20			
-7311043025664	Garant Psyllium	273	15	0.5	6.8	76		
-7311043025794	Garant Ekologiska soltorkade tomater, strimlade	214	3.2	13	16	2.7		
-7311043025800	Falkenberg Varmrökt Lax	231	21	0	16			125
-7311043025886	Garant Bulgur Grovkornig	348	11	70	1.5	6.2		
-7311043026029	Garant Laktosfri kvarg, päron	60	9.7	4.6	0.2			
-7311043026104	Garant Majonnäs	683	1	2.2	74			
-7311043026715	Eldorado Burger Slices	241	16	6.2	16			20
-7311043026760	Garant Saltade Chips	527	6.1	55	31			
-7311043026807	Garant Granatäppelkärnor (djupfrysta)	56	0.7	10	0.6	10	1 box	225
-7311043026883	Garant Ekologisk ingefärashot	61	0.6	13	0.3	1.9		
-7311043027125	Eldorado Kräftstjärtar	71	16	0.8	0.1			
-7311043028160	Eldorado Mango Djupfryst	56	0.7	11	0.6			
-7311043028245	Garant Vego Bytes	121	17	1.1	4.2	5.6		
-7311043029419	Garant Jordgubbssylt	161	0.5	39	0.5			
-7311043030354	Eldorado Vita bönor i tomatsås	67	2.8	11	0.5	4		
-7311043031795	Garant Caesardressing	278	0.8	5.2	28			
-7311043032891	Garant Vispgrädde	375	2.2	2.9	40			
-7311070001907	Pågen Ekologiskt lantbröd	292	12	29	6.9	3.9		
-7311070003628	Pågen Hönö Sommarkaka	267	9.6	48	3.4	2.8		
-7311070003857	Pågen Tranbärslycka	287	9.7	50	4.2	4.3		38
-7311070003888	Pågen Gott gräddat	253	11	45	2.3	4.4		43
-7311070003895	Pågen Smörgåslimpa	284	9	53	3.3	3.7		
-7311070003932	Pågen Himla go	294	8.4	51	4.7	6		
-7311070004106	Pågen Grekiskt Lantbröd	259	9.4	48	2.6	3	1 slice	31
-7311070004137	Pågen Tranbärslycka	271	12	45	4	4.4		
-7311070004168	Pågen Skördefest	309	12	46	7.5	5.5		
-7311070005011	Pågen Skorpor krispigt vete	432	10	73	10	3.1		
-7311070006155	Baxt AS Gifflar Choco Caramel 260 g	335	5.2	58	8.4	4.1		
-7311070006315	Baxt Mini Snäcka Kardemumma	340	7.6	52	11			
-7311070008111	Pågen Valjes Grova	260	8.5	48	2.5	4.5		40
-7311070008616	Pagen Gifflar	332	7.3	52	10			
-7311070008654	Pågen Gott Gräddat	257	10	47	2.3	4.4		
-7311070012170	Krisprolls dorés à la cardamome	430	10	71	11	4		13
-7311070012392	Pågen Herkkuraski	284	11	39	7.6	7.2		38
-7311070012446	Pågen Gifflar	370	7	53	14			
-7311070012507	Pågen Petit pains suedois complets	400	12	70	6.3	7.8		
-7311070012996	Pagen Krisprolls complets réduits en sel	401	12	70	6.3	7.9		
-7311070015843	Pågen Aamun ilo	266	11	42	4.7	5		80
-7311070016109	Pågen Små lussekatter med kardemomme	379	10	60	10			
-7311070016147	Gourmet Bröd	269	11.1	45.7	3.4	4.3		
-7311070016901	Pågen Sandwich BRÖDchen	296	9.1	52.2	4.5	3.3		67
-7311070017083	Pågen Hönö Skærgårdsbröd	296	8.2	59	5.3	2.8		42
-7311070017625	Pågen Skånskt Lantbröd	284	9.7	51	3.7	3.9		
-7311070017687	Pågen Pikku mörkö	294	8.4	51	4.7	6		66.7
-7311070017762	Pagen Gifflar	353	7.5	56	11			
-7311070017939	Gifflar Cinnamon Scrolls	381	7.4	53.3	14.5		2 pieces	42
-7311070017977	Pågen Röst Bröd	284	9.7	51	3.7	3.9	1 slice	47
-7311070020649	Pågen Vaalea Viettelys	259	9.4	48	2.6	3		35
-7311070020939	Pågen LantGoda	252	11	43	2.9	5		41
-7311070021264	Pågen Jyväilo Herkullinen jyväleipä	279	11	45	5.1	4.4	1 piece	46
-7311070031430	Pågen Soft Bröd	300	9.1	48.6	4.4	4.9		35
-7311070031461	Pågen Sonnen Bröd	281	12	38	7			
-7311070031607	Pågen Krisprolls complets à l'epeautre	389	12	68	6.1	7.2		13
-7311070031799	Krisprolls Petits pain suédois dorés gourmands aromatisé	418	9.1	70	10	3.4		
-7311070032017	Pågen Krisprolls complet tradition	390	11.6	67	6.3	7.2		13
-7311070032239	Pågen Vanillas Rolls	271	5.9	48	5.6			
-7311070032260	Krisprolls Pagen - Petits pains suedois complets	394	11	69	6.4	6.7		
-7311070032321	Gifflar Gingerbread	152	3	23	5			43
-7311070032352	Pågen Oivallus	291	9	49	5.2			31
-7311070032383	Pågen Bauern Bröd	255	8.3	46	2.7			
-7311070072280	Krisprolls	394	11	69	6.4			
-7311070330427	Pågen Längtan	284	9.7	51	3.7	3.9		
-7311070330687	Krisprolls Petits pains suédois dorés	430	10	71	10	4		13
-7311070331004	Krisprolls complet sans sucres ajoutés	390	12	65	6.5	9.5		13
-7311070331141	Pågen Krisprolls complet sans sucre ajouté	394	12	65	6	9		20
-7311070331387	Pågen Krisprolls Céréales et Fibres	390	13	61	8	12		
-7311070332155	Pågen From sweden with love! KRISPROLLS	390	13	61	8	12		13
-7311070336085	Pågen Maalaishyvä	251	10	43	3.1	5		39
-7311070337273	PågenLimppu	275	9.6	52	1.9	3.8		38
-7311070338256	Pågen Skånsk Kavring	254	7.1	47	2.4	6.6		
-7311070338607	Pågen Soft Bröd	273	8.5	46	4.5	7		40
-7311070338812	Pagen Vollkorn BRÖD	236	12	38	2.9			
-7311070347289	Pågen Vanilje Gifler 260 G	365	7	55	13			
-7311070347326	Pågen Gifflar Saffran	354	8.2	55	11	2.5		21
-7311070362503	Krisprolls balance	407	11	67	9	7		13
-7311070362534	Distriborg Petits pains suédois aux myrtilles et aux cranberries	380	10	67	6.5	9		13
-7311070362596	Baxt as Skorper Fullkorn 400g Pågen	390	12	67	6.4	7.1		
-7311070362619	pågen vehnäkorppu	430	10	71	10	4		14
-7311070362671	Krisprolls Pains suédois complets	390	12	65	6.5	9.5		13
-7311100382600	Rekorderlig Strawberry-Lime Cider	32	0	2.6	0	0		330
-7311120236174	Halmstad Chrush Cloudy Lemonade	70	0	17.5	0			
-7311122351264	Crush Mocktail Lemonade boks	4	0	0.5	0	0		
-7311123561006	Pop Green Apple boks	5	0.5	0.5	0.5	1.5		
-7311141100300	Finax Rustique	350	13	67	2.1			
-7311141100508	Finax Manitoba cream	350	12	69	1.5	3.5		
-7311142104109	Finax Sunt & Gott Hasselnöt, Blåbär & Lingon	381	12	55	10	12		
-7311142202003	Finax Branmüsli Jordgubb & melon	340	10	62	3.5	13		
-7311143200107	Jonassen & co Fruktmusli glutenfri 550g Finax	360	8	67	5			
-7311143551001	Finax Glutenfria Crackers	456	11	66	15.5	4	33 cracker	3
-7311143551100	Finax Salt & Pepper Glutenfria Crackers	456	11	66	15.5	4		
-7311149104003	JONASSEN & CO AS Finax Psyllium Glutenfri	170	2	0	1	85		
-7311170022123	Abba Grebbestads ansjovis	180	9.7	17	8.6			
-7311170031231	Orkla Svennes	440	7.5	16	38			15
-7311170031668	Abba kaviar	420	8	17	36			
-7311170032061	Abba Tonfisk pastej	490	10	4	48			
-7311170032436	Abba Salmon spread	444	8	5.6	43			
-7311170032443	Abba Creamed Tuna Spread	490	10	0	48			
-7311170037028	Ejderns Kaviar Original orökt	170	15	24	2			15
-7311170037066	Ejderns Drott-Kaviar	410	9.3	15	35			15
-7311170041346	Fiskubullar Dillsås	75	4.1	4.7	4.5			
-7311170041353	Abba Fiskbullar i räksås	75	4.1	4.6	4.4			185
-7311171002087	Abba Lachs Creme	465	7.5	7.5	45			
-7311171004135	Abba Senapssill	266	7	17	19			50
-7311171004975	Kalles guld	400	9.5	18	32			15
-7311171005101	Abba Œufs de Lompe Noirs	90	11	2	4			
-7311171005514	Abba STUVNING CHAMPINJON	130	2.7	9.7	9	1.4		
-7311171005682	Abba Caviar, röd finkornig rom	76	11	3.5	2			
-7311171005712	Abba Vegetarischer Caviar-Ersatz	20	0.5	3	0.5			
-7311171006122	Abba	90	11	2	4	0		
-7311171006436	Orkla Foods Svennes Extra mild kaviar	436	7.5	16	38			15
-7311171006610	Abba Lovely lemon bake	150	1	7.5	13			
-7311171006627	Abba Seafood Seafood Simply Add Fish! Touch of Tomato Bake Cook-in Sauce	116	1	5.5	12			
-7311171006634	Creamy Herb Bake	120	1	6	10			
-7311171006658	Abba Citron & Dillsås	132	1	7.3	11			
-7311171007099	ABBA Tonfisk	160	26	0.2	6			95
-7311171007105	Abba Tonfisk i vatten	110	26	0	0.2	0	1 burk	70
-7311171007204	abba	153	1	6.9	14	1		
-7311171007594	Abba Kräuterheringshappen	140	0.6	32	0			
-7311171007600	Abba Heringshappen	220	9	23	10			
-7311171007617	Abba Heringshappen DILL	241	11	20	13	0		
-7311171007624	Abba Heringshappen Tomate	180	6.5	21	7.4			
-7311171007631	Abba Heringshappen Curry	307	5.9	16	25			
-7311171007891	ABBA Caviar Stenbitsrom	90	11	2	4			
-7311171007952	Abba Kalles Mild	430	8.3	20	35			
-7311171008287	Abba Mästar makrill i tomatsås	157	10	6.6	9.6	0.7		
-7311171008294	ABBA Makrill I Tomatsås	240	11	2.5	20			
-7311171008416	Orkla Mini-fras	392	12	68	5.4	10		30
-7311171008447	Rågfras	370	11	66	3.3	14		30
-7311180000722	Add Value Sweden AB NITO-bull energidrikk med sukker	46	0	11	0			250
-7311180052257	Saturnus Coffee Syrup Caramel	250	0	61.5	0			
-7311180121007	Saturnus God Jul Glögg - Alkoholfri	74	0.1	18	0.1			10
-7311180781010	Re:hydrate Vätskebalans	15	0	3.4	0			500
-7311180781027	Re:Hydrate	16	0	3.6	0	0		
-7311310026721	Santa Maria Seafood&Fish Kvern St.Maria	201	7.6	30	3.2	11		
-7311310026738	Santa Maria Pasta Rossa Hvitløk, Tomat, Pepper & Salt, 80 g	252	10	38	3.4	13		
-7311310026752	Paulig norway Chili Explosion m/Kvern 70g St.Maria	228	10	24	7.7			
-7311310026776	Paulig norway Garlic & Pepper Roasted m/Kvern 80g St.Maria	1	0	0	0			
-7311310026783	Santa Maria black & white	75	2.8	11	0.9	6.9		
-7311310027025	Santa Maria Grillkrydda	50	3.3	5.3	1	3.3		
-7311310027117	Santa Maria Citronpeber	129	3.9	19.9	2.2	7.3		
-7311310028091	Santa Maria Grill Oil Honey Flavour	443	0.5	16	42			
-7311310028107	Santa Maria Grillolje Allround 250g	394	1.8	7.5	40			
-7311310028404	Santa Maria American BBQsauce	268	0.4	65.7	0.1	0.6		
-7311310028589	Santa Maria BBQ SPICE Allround	231	7.8	38	2.7			
-7311310028756	Santa Maria American BBQ Sauce (Original)	192	1.4	44	0.6	0.3		
-7311310029524	Santa Maria Marinade Hvitløk 75g	67	2.4	11	1			75
-7311310029586	Santa Maria Marinade Smokey Honey	142	1.8	31	0.8			
-7311310031244	Santa Maria Tex mex tortilla with whole wheat	314	9.3	52	7	3		
-7311310031268	Santa Maria Green Jalapeno Relish	105	0.7	25	0			
-7311310031329	Paulig norway Taco Spice Mix Hot Cayenne 28g St.Maria	305	11	45	6.7	11		28
-7311310031367	Santa Maria Fajita Spice Mix 28g	264	14	35	4.4	14		7
-7311310031411	Santa Maria Chilli Con Carne	270	10	31	7			
-7311310031459	Santa María Condimento orgánico para cajitas	277	9.8	43	4.1	14		
-7311310031466	Santa Maria Seasoning mix for chili	270	9.8	31	7.2			
-7311310032050	Santa Maria Crispy Corn Tortilla Chips Taco	467	6.4	63	20			
-7311310032074	Santa Maria Tortilla Chips BBQ	466	6.3	63	20			40
-7311310032098	Santa maria norge as Tortilla Chips Cheese 475g St.Maria	472	6.6	64	20	4		40
-7311310032111	Santa maria norge as Tortilla Chips Chili 475g St.Maria	473	6.1	63	21			40
-7311310033125	Santa Maria Tortilla	330	9.4	58.9	5.6			90
-7311310033316	Santa Maria Beer Can Chicken Rub	164	6.4	17	4.9	13		
-7311310033460	Santa Maria Wrap original	293	7.5	54	4.6			
-7311310034382	Santa Maria Pad Thai Wok Sauce	129	0.8	25	2.3			36.3
-7311310034443	santa maria Green Curry	302	9.6	57	2.4	4.6		40
-7311310034474	Santa Maria Tom Kha Soup	258	10	47	2.2	4.9		30
-7311310034962	SANTA MARIA NORGE AS Santa Maria Teriyaki Sauce Sesame 300g	199	2.9	40	2.1			
-7311310035280	Santa Maria Fish Sauce	46	6	3	0			
-7311310035464	Santa Maria Coconut milk	166	7	3	17			
-7311310035792	Santa Maria Thai Soya Sauce 200ml	43	7	4	0			
-7311310036300	Santa Maria Ketjap Manis 125ml	185	2	42	0.6			
-7311310037642	Santa Maria Pizza Sauce 300g	125	1.2	8.2	9.6	0.5		
-7311310038205	Santa maria norge as Taco Tubs 8stk 145g St.Maria	483	5.7	56	25			18.1
-7311310038304	Santa Maria Tex Mex Style Dip	130	1.9	7.5	10			20
-7311310039028	Santa Maria Red Jalapeno	21	0.5	3.7	0.2	1.4		
-7311310039370	Santa Maria Chipotle Paste 130g	45	2	12	0	1.9		
-7311310039646	SANTA MARIA NORGE AS Santa Maria Refried Beans 215g	77	4.5	12	0			
-7311310039677	Santa Maria Tortilla Corn & Wheat	294	0	50	5.6			
-7311310045401	Santa Maria Teriyaki	234	0.5	58	0.5			
-7311310267377	Santa Maria Pasta rossa	252	10	38	3.4	13		
-7311310267599	Santa Maria Extra Fine Selection Chilli Explosion	241	10	23	9.1	13		
-7311310267773	Santa Maria Roadsted Garlic & Pepper	266	10	44	2.8	11		5
-7311310281212	Grilloil Garlic Santa Maria	129	1.2	5.3	11.1	1.3		
-7311310295752	Santa Maria Marinade for chicken	69	2.2	9.6	1.3			
-7311310310127	Santa Maria Seasoning mix for taco original	290	9.6	46	5			
-7311310310141	Santa Maria Taco Original Spice mix	297	10	45	6.1			28
-7311310313623	Santa Maria Seasoning Mix for Fajita Original	271	14	37	4.3			
-7311310332174	Santa Maria Rub Classic American	281	8.9	37	8			
-7311310384074	Santa Maria GREEN JALAPENO	22	0.4	3.9	0.2	1.4		10
-7311310390679	Santa Maria Taco saus	34	1.4	6	0			
-7311310503499	Santa Maria Plain flour soft tortillas	281	7.4	49.2	6.1			40
-7311311003080	Paulig norway Guacamole Dip Mix 15g Santa Maria	309	6.1	63	2.3	6.8		20
-7311311003097	Santa Maria Dip Cheese Mix	348	12	44	12			16
-7311311003431	Santa Maria Deep Mix American Ranch	269	9.5	48	1.6			
-7311311003486	Santa Maria Tandoori Chicken Spice Mix	281	9	37	7.2	16		
-7311311003639	Santa Maria Raita Spice Mix 8g St.Maria	284	8.5	52	2.3	11		
-7311311003868	Santa Maria American BBQ Sauce	192	1.4	44	0.6			
-7311311004179	Santa Maria Malt Kanel 22g	243	4	27	1.2	53		5
-7311311004346	Kardemomme Kjerner 21g Santa Maria	322	11	40	6.7	28		
-7311311004445	Santa Maria Hel Sort Pepper 22g	330	13.3	39.5	7.5	25.7		
-7311311004629	Santa Maria Nellik Hel 15 g	381	6	27	20	34		
-7311311004841	Santa Maria Citronpeber	149	4.4	25	1.2	9.7		
-7311311004865	Santa Maria Sort pepper	330	13.3	39.5	7.5	25.7		
-7311311004933	Santa Maria Kanel	243	3.9	27.5	1.2	53.1		
-7311311005442	Santa Maria Lemon Pepper	149	4.4	25	1.2	9.7		
-7311311006975	SANTA MARIA NORGE AS Santa Maria Chicken Tai Wok 30g	283	5.8	56	2.1	8.6		30
-7311311011917	Santa Maria Tortillas maïs et blé	294	7.7	50	5.6			
-7311311012730	Santa Maria Grill seasoning	176	7.1	24	3.1	11		
-7311311012952	Santa Maria Allround seasoning	101	7.6	8.6	2.5	6.9		30
-7311311013102	Santa Maria Potato seasoning	189	3.2	39	1.4	4.3		
-7311311013522	EDEKA S. Maria Chicken taco	280	9.8	36	6.3			28
-7311311014031	Santa Maria Kanel Malt 67g Santa-Maria	243	4	27.5	1.2	53.1		
-7311311014048	Santa Maria Oregano 9g	49	3.6	4.2	0.8	5.6		
-7311311014055	Santa Maria Grovmalt Sort Pepper59g	276	10.4	38.6	3.3	25.3		
-7311311014178	Santa Maria Chilipulver 41g Santa-Maria	302	13	25	11	28		
-7311311014291	Santa Maria Dill	48	3.9	3.9	1.1	3.5		
-7311311014390	Santa Maria Gressløk 5g	321	21.2	38.1	3.5	26.2		
-7311311014406	Santa Maria Paprikapulver 59g Santa-Maria	319	14.1	19.1	12.9	34.9		
-7311311014413	Santa Maria Paprika sterk	327	13.7	24.5	12.6	30.5		
-7311311014536	Santa Maria Oregano 5g	265	9	26	4.3	43		
-7311311014598	Santa Maria Cayennepepper 30g	376	12	29.4	17.3	27.2		
-7311311014604	Santa Maria Muskatnøtt Malt 35g Santa-Maria	506	5.8	28.5	36.3	20.8		
-7311311015205	Santa Maria Kardemumma, malen	345	12.3	37.7	10.4	25.9		
-7311311015298	Santa Maria Malt Ingefær 31g	332	9	57.5	4.2	14.1		
-7311311015366	Santa Maria Oregano Økol St.Maria	265	9	26.4	4.3	42.5		
-7311311015540	Santa Maria Chilipepper Original 34g	350	12.6	38.9	11.8	18.7		
-7311311015670	Santa Maria Pfeffer	276	10.4	38.6	3.3	25.3		
-7311311015960	Santa Maria Basil & Garlic 41g	248	11	39	2.8	11		
-7311311015984	Santa Maria Wasabi & Sesame 44g	377	13	23	23	10		5
 7311311016004	Santa Maria Umami 42g	304	14	53	1.7	11		
 7311311016240	Santa Maria Allroundkrydder 120g Santa-Maria	101	7.6	8.6	2.5	6.9		
 7311311016356	Paulig norway Sitronpepper 102g Santa-Maria	149	4.4	25	1.2	9.7		
@@ -1408,7 +1055,7 @@
 7318690083184	ICA Gnocchi	350	12	71	1.2	3.5		
 7318690083702	ICA HONUNG från Akaciaträd	320	0.5	79	0.5			
 7318690083733	ICA Grovkrossad Bulgur	360	13	68	2	6		
-7318690084228	ICA Äggnudlar	337	13	66	1.7	2.6		80
+7318690084228	Äggnudlar ICA	380	14	71	3.5	9.8		80
 7318690084259	Ica Pickles	70	0.7	17	0			
 7318690084501	ICA Basic Fiskpinnar	190	13	14	8.9	0.8		450
 7318690084709	ICA Nacho Chips Saltade	470	6.6	64	20	4		
@@ -2023,7 +1670,7 @@
 7318690522270	ICA BURRATA	235	10	1.5	21			
 7318690522423	ICA Basic Panko	356	11	74.8	0.8			
 7318690523215	ICA Fil - Från Svenska Gårdar	56	3.5	3.7	3			
-7318690523567	ICA Mini Majs Kakor	410	6.8	78	7.5	1.8		50
+7318690523567	ICA Mini Majs Kakor Med Smak Av Ranch	409	7.4	77	7.5	1.8		50
 7318690523734	ICA Orientaliskt Bröd	284	9.1	54	1.3	7.4		82
 7318690523789	ICA Basic Honey	330	0.2	83	0.5			
 7318690525547	ICA Grönsakssoppa	96	1.9	5.6	7			
@@ -2046,3 +1693,356 @@
 7318690657873	ICA Bearnaise Chili	563	0.6	1.5	62	0.1		
 7318690658320	ICA Skagenröra Chili	423	4.7	4.4	43			
 7318690659228	Ica Mikropop Ica Popcorn 90gx3	458	10.6	65.6	20	12.2		90
+7318690681427	Ica Inlagd Sill	212	9.3	19	11			
+7318690682264	Ica Svensk Lantbröd	230	7.9	42	3.9	5.1	1 slice	32
+7318690682318	ICA Tonfisk	110	24	0	1			
+7318690682349	ICA Kyckling Burgare	222	14	23	7.9			134
+7318690682752	ICA Tipo 00	349	13.5	68	1.3	3		
+7318690682875	ICA Knäckebröd Frukost Sesamfrön	412	12	69	8.3	4.9		
+7318690683278	ICA Fiskgratäng Skaldjursås	110	7.6	11	4			
+7318690683599	ICA Veganska skivor med smak av cheddar	295	0	22	23			
+7318690687894	ICA Muslibar Peanut Choklad	450	8.9	58	18	4.4		45
+7318690687900	ICA Muslibar Salted Caramel	450	8.1	64	17	4		45
+7318690689522	Treatville Torkad Mango	339	2	82	0.4			20
+7318690692171	ICA Tomatketchup	82	1.2	18	0			
+7318690692430	ICA Cornelis Flakes	382	7.1	85	1.1	2.6		20
+7318690692454	ICA Basic Cornflakes	378	7.1	84	1.1			
+7318690693918	ICA Pasta Mezze Maniche	358	13	72	1.4	2.9		
+7318690695899	ICA Basic Thai Sweet Chili Sås	213	0.4	52	0.3			
+7318690697091	ICA Brioche Korvbröd	333	9	53	8.9		1 bread	45
+7318690701590	ICA Mild macho cheese dip	130	2.5	7.7	9.9			
+7318690704874	ICA Apelsin-juice	45	0.8	9.4	0	0		
+7318690748304	ICA Selection Pizza Salame	232	10	25	10			470
+7318693254062	ICA Hallon	49	1.2	5.8	0.8	4.3		
+7318693303944	ICA Ekologiska morötter	40	0.7	6.6	0	2.4		
+7318693309021	Plommon tomater	19	0.9	2.5	0.3	1.2		
+7318693359217	ICA Schalottenlök	70	2.5	16.8	0	3.2		
+7318693366840	ICA Ekologisk Paprika	26	0.8	4.6	0.3	1.5		
+7318693440007	ICA i❤️eco Ekologisk Mjölk Potatis	80	1.7	16	0	2.1		
+7318693446023	Ica Fast potatis	80	1.7	16.4	0	2.1		
+7318693800023	ICA Krispig Salladsmix	16	1.1	2.5	0	0.7		
+73195825	apoteket Vätskeersättning	11	0	2.1	0	0	1 tablet	120
+7319993223772	Reindeer chips	284	51	2.3	7.7			
+73204503	Gatorade Fruit Punch Flavor	1	0	0	0	0		
+7320496055821	FRIGGS Ris Kakor Gräddfil & Lök	440	8.2	66	15	3.3		10
+73206507	Körsbär	0	0	0	0	0		
+7320880010016	orkla-health-as Fiberhusk Orkla	191	1.7	1.2	1.1	85		
+7321571355416	martin&servera Valnötskärnor	669	14	13	62			
+7322081602007	GOLDEN OLIVA Huile de tournesol	828	0	0	92	0		
+7322540713077	Papier	238	24	0.5	16			
+7322541032580	Dots	466	6.3	42	30			
+7322550010814	Mrs Cheng Yellow Curry	183	2.4	9.1	15			
+7322550030904	Blå Bland Curry kastike	142	0.4	7.3	13	0.4		
+7322550030928	Blå Band Kermakastike	48	1.9	5.3	2.1	0.1		75
+7322550031048	Raguletto Mozzarella Basilika Pastakastike	87	2.3	9.1	4.2	0		
+7322550031130	Raguletto Bolognese pastakastike	75	1	9.5	3			
+7322550031765	Blå band Ost og broccolisuppe	47	1.6	5.3	2.2	0.3		250
+7322550031796	Blå Band Sparris parsa	37	1.4	4.8	1.3	0.2		250
+7322550031802	Blå Band Champinjon	48	1.5	6.3	1.8	0.2	1 cup	240
+7322550031864	Blå Band redd grönsak	42	1.3	5.7	1.4			250
+7322550031925	Blå Band Västkustsoppa kala-äyruäuskeitto	39	1.6	4.4	1.6	0.2		250
+7322550035565	Blå Band Creamy Carbonara	117	3.2	17	3.9	0.5		257
+7322550035589	Blå Band Red Curry Noodles	98	2.3	14	3.6	0.5		275
+7322550036012	Blå Band Varma Koppen Ost & Broccoli	54	0.7	8	2.1	0.4		200
+7322550036036	Blå Band Varma Koppen Sparris	53	0.5	8.5	1.8	0.3		200
+7322550036043	Blå Band Svamp	312	1.5	45.5	13	1.5		33
+7322550036067	Blå Band Potatis & Purjolök	35	0.5	6.7	0.7	0.5	1 bag	200
+7322550036081	Blå Band Varma koppen: Redd Kyckling	38	0.5	5.9	1.4	0.5		221
+7322550036098	Varma Koppen Minestrone Mängd färdig soppa 3x2 dl.	33	0.8	6.8	0.5	0.5		
+7322550037514	Lämmin kuppi Suurustettu kana	38	0.5	5.9	1.4	0.5		220
+7322550037538	Blå Band Lämmin kuppi juusto&parsakaali	155	1.9	23.2	6.1	1		69
+7322550038306	Blå band Italian Pata	71	2.6	13	0.7	1.6	1 pack	150
+7322550038320	Blå Band Mexican pata (uncooked, without meat or water added)	71	1.8	15	0.3	1.3		222
+7322550038405	Blå Band Täysjyvä Italian pata	94	8.2	7.4	3.3	1.1		350
+7322550038429	Blå Band Bolognese Gryta	97	8.1	9	3	0.9		218
+7322550038498	Blåband Italianpata	99	8.7	7.7	3.5	1.1		
+7322550038696	Blå Band Napoleon Pata	70	2.6	13	0.9	1.6		
+7322550048008	Mrs Cheng’s Yakisoba Beef Premium Noodles	232	5	28	11	0.4		187
+7322550049609	Bong Grönsaksbuljong	253	5.4	22	15	3.6	1 piece	10
+7322550049623	Bong kycklingbuljong	267	6.3	25	16			10
+7322550052661	Touch of Taste kalvfond	2	0.5	0.5	0.5	1		
+7322550052678	Bong Kycklingfond	4	0.5	0.5	0.5			
+7322550052685	HAUGEN-GRUPPEN AS Touch Of Taste Fiskefond 180ml	2	0.3	0.1	0.5			
+7322550052708	Bong Grönsaksfond	1	0.5	0.5	0.5	0		
+7322550052722	Haugen - gruppen as Kyllingfond 180ml Touch Of Taste	80	5.5	8	3			
+7322550052739	Haugen - gruppen as Hummerfond 180ml Touch Of Taste	2	0.3	0.1	0			10
+7322550052760	Bong Kalvfond	2	0.1	0.1	0.1			500
+7322550052791	HAUGEN-GRUPPEN AS Touch of Taste Kantarellfond 180ml	1	0.5	0.5	0.5			15
+7322550076964	Blå Band Pasta with cheese and brocoli	439	13	57	17			
+7322550078487	Erasco Hühnerfrikasse	107	6.9	11	3.7			
+7322550078630	Bla Band Smoky Stew with potatoes and lentils	115	4.4	13	4.6			
+7322550092001	Blå Band Bearnaise	211	1.2	4.9	20	0.1		
+7322550092025	Blå Band GRÄDDSÅS	57	2.6	6.4	2.2	0.1		
+7322550092032	Blå Band BRUNSÅS	36	1.4	5.8	0.9	0.1		
+7322550092049	Blå Band Currysås	190	1.6	5	17	0.3		50
+7322550092056	Blå Band GRÖNPEPPAR	55	3	6.5	2	1		
+7322550092070	Blå Band Café de Paris	205	4	5.5	18	0.2		
+7322550092087	Blå Band Fisksås	131	4.2	6.4	9.9	0.1		
+7322550092094	Blå Band Kryddig Bearnaisesås torrvara	206	0.7	5.5	20			
+7322550092117	Blå Band Citron & dillsås torrvara	131	3.9	7	9.8	0.1		
+7322550092230	Blå Band Rödvinsås	55	0.3	7.4	2.8	0.2		
+7322550092247	Blå Band Fem peppar	196	2.7	7.1	17.3	0.1		75
+7322550092629	Blå Band Brunsås	40	1.6	5.3	1.3	0.2		
+7322550092636	Blå Band Gräddsås	60	3	5.2	3.2	0.1		
+7322550097624	Blå Band Mexican Tomato And Pepper	471	1.4	14	46	13		300
+7323130122576	Vadensjö Spinat	29	2.6	2.3	0.5	2.4		
+7330094000130	Gustafskorv	260	20	0.7	19			
+7330122810038	Schoko Hafer Keks	496	4.5	61	26			
+7330122810502	Delibake Havreflarn	479	4.9	64	22			
+7330122811769	IKEA Delifika Pastry With Almond Paste	473	4.9	58.1	23.7			35
+7330122811813	Delibake Piparkakku	449	7	70	15.6			
+7330122812162	IKEA Delifika	498	4.4	58.7	27.3			
+7330137031510	Biofood Kokosflingor	610	7.4	19.9	60.5	11.8		
+7330137039363	Biofood Linfröolja	900	0	0	100			
+7330137065645	Biofood Ekologisk grönsaksbuljong	213	2.2	43.3	2.3			
+7330137283506	Biofood-Biolivs AB Ekologiska Sojabitar	348	44.6	15.4	7.3	20.7		
+7330177007476	Dijonnaise	694	2.5	0	75	0.1		
+7330196005538	Wegmans Shrimp tempura roll	163	4.4	28.3	3.1			199
+7330242200047	Jensen & co Fiber Toast Brød Skåret glutenfri 500g Fria	270	2.9	43	8.5	7		
+7330242200108	fria Swedish flatbread	300	1.6	57	5.5	5.7		
+7330242200641	fria Apple muffins	400	3.1	47	22	1	1 muffin	50
+7330242200702	fria Korvapuustit	330	1.5	59	9.3	3.9		
+7330242240012	fria Loff Glutenfri	260	1.5	52	3.8	4.1		34
+7330242240050	fria Limpan	270	1.2	56	3.4	4.9		
+7330242260171	fria Hamburgerbröd	290	1.1	54	6.8	3.1		70
+7330242290123	Jensen & Co AS Sjokoladekake Glutenfri, 400 g	420	5	49	22	2.5		
+7330242470037	Toast aux fibres	282	2.8	41.7	8.6			
+7330242470068	Classic Toast	250	1.5	52	3.4			
+7330242480012	fria Glutenfree mini-baguette	282	1.6	57	3.7			
+7330242500048	fria Ham & Mozarella Pizza	210	6.1	33	5.9			420
+7330242760558	Jensen & Co AS Fria Familiekneipp Glutenfri, 500 g	250	1	51	3.7	5.2		40
+7330247303231	Bama Foods AB Egg & Bacon Sandwich	280	11.5	22.4	15.5			169
+7330247303804	Good Rostbiff & Potatissallad Wrap	206	6.4	20	9.4			270
+7330247350075	Good Kyckling Teriyaki	162	10	26	1.2			255
+7330247350082	Bama Fresh Falafel Wrap	259	5.4	25.2	13.7			310
+7330247350280	Bama Kyckling Curry	297	8.7	16	22			235
+7330247450256	Smak Kyckling Cesar Wrap	340	12	18	24			270
+7330247550345	Bama Tex Mex Wrap	281	5.5	21	19			250
+7330247560290	Bama Good Turkey & Cheese Salad	148	6.8	8.5	9.3			
+7330247560320	Bama Good Shrimp & Spinach Salad	162	5.9	11.4	10.9			
+7330247601160	VegMe Vegan Chorizo	208	8.8	10	13.5	5.6		70
+7330247610018	VegMe Thaigryde	130	3.9	15.1	5.5	1.3		
+7330325000168	Alsbo ägg 15 Ägg	137	12.3	0.4	9.7	0		
+7330325011348	Alsbo ägg 18 ägg från frigående höns inomhus. Klass A.	140	12.5	0.5	9.7	0		
+7330449700005	Tropic snack Cashew roasted & salted	578	14.7	28.5	47.5	14.8		
+7330449801238	Tropic Sweet And Salty	568	19.5	26	43.3			200
+7330449801313	Tropic Snacks Liquorice Mix Big Five Chokolate Dragees	491	4.2	65.6	20.8	0.8		
+7330449803003	Tropic Snacks Banan Chips	523	2	58	30.7			
+7330449809180	Tropic Snacks Mixed Peanuts & Fruits	491	12.9	45.2	29.1	5.7		
+7330449809234	Tropic Snacks Salty & Choc Mixed Nuts And Fruits	549	16.3	36.4	38			
+7330563001040	Sorunda Falukorv	220	11	4	19			800
+7330563001064	Sorunda Korvfabrik Sorunda Chorizo	240	15	6	17		1 sausage	120
+7330563001248	Sorunda korvfabrik Lindqvistare	260	14	4	20			
+7330563002658	Sorunda korvfabrik Sorunda chorizo smal	240	15	6	17			
+7330563002689	Dorinda Korv	230	17	2	17		1 sausage	65
+7330571331276	Jula Chokladboll	500	5	51	29.4			30
+7330571331634	Jula Pepparkakor	449	7	70	15.6			6
+7330571396602	Jula Vann	0	0	0	0	0		
+7330571505721	Jula ENERGI ORIGINAL	46	0.4	10.8	0	0		
+7330586001980	Mustly Yuzu Ginger Sparkling Coldpress	20	0.2	4.5	0		1 can	330
+7330606009958	Grönsaksmästarna Pinaatti	29	2.6	2.3	0.5	2.4		
+7330606050035	ICA Isbergssallad	14	0.9	2	0	1.2		
+7330606069327	Grönkal	50	3.3	5.7	0.7			
+7330633000799	Guldfisken Kök Lax med Gratäng och Västerbottensost	186	8.5	11	12			
+7330671124433	ICA Roman sallat	15	1.9	1.3	0	1.8		
+7330671127243	ICA Spetspaprika röd	31	1.1	6	0.3	1.9		
+7330741000421	ML Food Pork Spare Ribs	219	14.2	11.4	12.9	0.9		
+7330755127053	Hard Seltzer LoCAL	27	0	0.6	0			330
+7330776018002	Svenska Hamburgare Hamburgare	230	13	4	18			
+7330792011339	Pärsons Hushålls Medwurst	410	13	8	36			
+7330792066308	Pärsons Kalkon med Paprika	90	18	1.1	1.7			
+7330792077762	Parsons vegoskivor	200	6.9	3.6	18			10
+7330797077095	Pärssons Grillar Kyckling Grilled Chicken Slices	90	19	0.9	1			
+7330797077118	Pärsons Rökt skinka	90	19	0.9	1			
+7330797077163	Pärsons Halmstad Salami	426	19	0.2	38		1 slice	4
+7330797077200	Pärsons Basturökt Emilskinka	105	19	0.9	2.7			
+7330797077620	Pärsons Vegoskivor original	171	8	0.9	15			
+7330797088039	Pärsons Bacon	280	13	0.1	24			
+7330797088855	Pärsons Cognacs medwurst	440	14	8	39			
+7330797088886	Pärsons Basturökt Gourmetskinka	90	18	1	3			
+7330797089128	Pärsons Kyckling Fajita	100	18.8	3.7	1.1			
+7330797089357	Pärsons Skivad julskinka	110	19	1	3.5			
+7330802770003	Piteortens Chark Kroppkakor	221	6.3	33.7	6.1			
+7330814001003	Vitargo	370	0.1	91.7	0			
+7330836280011	Spoons Afrikansk Sötpotatissoppa	110	3.6	11	6			475
+7330836280028	Spoons Indisk Soppa	120	4.3	15	5.6			475
+7330836361123	Texas Longhorn Nice 'n Chunky Guacamole 95 % avocado	170	2	9	16			
+7330869112853	Malaco Supersalta Sillar	348	0	86	0			4
+7330869146698	Favourites	356	2.3	85	0.5			
+7330894000743	Solmarka Gårdsbageri Delikatess-Knäckebröd	412	10.3	73.8	5.5	12.9		
+7330971300858	Hacendado Helado de Soja sabor Mango Frambuesa	210	2.5	26	10	1		
+7330971300865	Hacendado Helado vegetal de avena sabor vainilla	200	0.6	28	9	1		
+7330971309400	THE GREEN DAIRY Oat Drink	49	0.7	7.5	1.6	1.1		
+7330971309509	IKEA of Sweden Oat Drink Chocolate	73	1.3	13	1.7			
+7330971309554	IKEA Oat Drink chocolate flavour	73	1.3	13	1.7	2.6		
+7330989000986	Qibbla Halal Kött Kebabskav	199	15	5	13.3			
+7330989003062	Saucisse	249	9.1	9.7	19.4	1.5		33
+7330989003444	Qibbla Halal Kött Kalkonsalami med nötkött	334	18	0.5	29			
+7330989003505	Qibbla Halal Kött AB Chicken Schnitzel	291	10.8	17	20			
+7330989003536	Qibla Halal Kyllingmortadella	237	11	3.8	20			
+7330998150306	Torg gummansägg Ägg från Frigående Höns	140	12	0.5	9.7			
+7331010022007	Druvan Mild Ajvar	79	1	7.9	4.2	2.8		
+7331010065035	Druvan Fullkorns Couscous	340	13	64	2.2	8.8		
+7331044000811	Ingelsta Kalkon Turkey meatballs	260	13.8	13.6	16.9			
+7331044008602	Kung ingels Kalkonkorv	190	12	5.2	14			250
+7331044008640	Ingelsta Kalkon Korv	190	9.3	9.7	13			
+7331044066343	Ingelsta Kalkon Kabanoss	236	12.3	7.3	17.4			50
+7331044072573	Ingelsta Kalkon Kalkon Bröstfilé	120	23	1.3	2.3			400
+7331044075901	Ingelsta Kalkon Kalkonbröst	110	19	2	2			16
+7331044075925	Ingelsta Turkey Pastrami	110	20	2	2			15
+7331044075932	Ingelsta Kalkon Kalkonbröst	98	18	1.9	1.8			110
+7331044082008	Ingelsta Finaste Kalkonfärs	150	18.4	1.1	8.5			
+7331057166054	Grahns Black Orange	359	9.3	79	0.1			
+7331057166061	Grahns Päronsoda	359	0.3	75	0.1			
+7331057871521	Grahns Konfektyr AB llaves de fresa	359	9	79.1	0.1			
+7331061001105	Itigo Passerade Tomater	30	1.4	4.8	0.2	2.1		
+7331102000074	Wapnö Gårdsmjölk Lätt	40	3.4	4.8	0.5			50
+7331102000135	Wapnö Gårdsmjölk Mellan	45	3.4	4.8	1.5			95
+7331102035656	Wapnö Vanilj Kvarg	63	10	5	0.3			500
+7331102359387	Wapnö Yoghurt Vanilj	74	3	9.2	2.7			
+7331147021140	Kosterfiskarns Rödbetssallad	210	0.8	10	19			
+7331147022222	Koster Fiskarn’s Skagenröra	410	3.9	4.8	41			
+7331147138558	Kostar Fiskarns Kallrökt Lax	134	20	0.5	6			
+7331147138565	Koster Fiskarn’s Gravad Rengbågslax	172	20	1.5	9.5			
+7331157001149	Vasa Bryggeri Portello	39	0	9	0	0		
+7331157017966	Nordpuls Isvind Enbär	1	0	0	0			330
+7331217010050	Sevan Bulgur	345	12	67	1.5	7		
+7331217010166	Sevan Hela Röda Linser	381	23.9	54.8	1.9			
+7331217010340	Sevan Bulgur & Nudlar	334	13	73	0.5	7		
+7331217010449	Sevan Golden Raisins	302	3.4	79.5	0.5			
+7331217010531	Sevan Turkiska Cornichons	12	1	2	0			
+7331217010579	Sevan Jalapeño	25	0	5.1	0			20
+7331217011842	Sevan AS Filodeig 500 g	297	8.9	64	0.7	0.7		
+7331217012528	Sevan Grov & mörk Bulgur	362	14	73	1.5	11		
+7331217012856	Sevan AS Hummus Rødbet 150 g	147	7.3	12	6.6			150
+7331217012962	Sevan Harrisa	73	3	12	1.6	1.5		
+7331217013310	Sevan Hummus Original	236	7.7	15	15.7	4.4		
+7331217013334	Sevan Tahina	670	27	13	57			
+7331217013594	Sevan Halva med Pistasjnøtter	556	14	47	36	4.1		
+7331217013914	Sevan AS Fersk Falafel 200 g	267	10	27	12	0		
+7331217013921	Sevan Falafel / Sweet Potato & Chipotle	252	8.3	26	12			200
+7331217014010	Sevan Traditionell hummus tahina	120	5	15.4	4.3	6.7		
+7331217014553	Sevan Dadelmassa	316	2.7	76	0	11		
+7331217015352	Sevan Tahini	670	27	13	57			
+7331217015390	Sevan Täysjyvä bulgur	341	12	76	1.5			
+7331217015710	Sevan Jasminris	351	7.1	72.9	0.5	0.9		
+7331217015734	Sevan Basmatiris, 2kg	359	9.2	77	1	0.5		
+7331217016243	Sevan Libanesisk Gurka	20	1	3	0			
+7331217030614	Sevan Dadlar	277	2	75	0			
+7331217030676	Sevan Dadlar	284	2.3	65	0.5	8.5		
+7331217601012	Sevan Bondbönor	71	5.5	8.7	0.2	15.1		
+7331331017119	Boalts bröd Skorpmjöl	397	12	71	5.8	4.4		
+7331469053034	Sjömarkens Färska Ägg M + L	140	12	0	10			
+7331494123450	Wernersson Ost Wernerssons Gräddost	426	20	0	38			
+7331494123948	Wernerssons Mozzarella	295	25	2.6	21			
+7331494125607	Wernerssons Gouda Holland 30%	362	23	0	30	0		
+7331494126536	Wernersson Kolibrie - Imported French Brie	376	18	1	33			
+7331494127465	Wernerssons Präst Ost	402	26	0	31			
+7331494128066	Wernerssons Kolibrie Laktosfri	328	18	1.1	28			
+7331494128394	Wernerssons Le Petit Rouge	327	20	1	27			
+7331494129292	Wernerssons Tage	360	27	0	28			20
+7331494129308	Wernersson Rocky Hårdost	360	27	1	28			
+7331494129827	Wernerssons Kolibrie	322	17	0.5	28			
+7331494129971	Wernerssons Gräddost	418	19	0.5	38	0		10
+7331495000019	Pyramid Spisbröd	314	9.8	62	2.5	14.9		
+7331495000026	Pyramid Spelt-Dinkel bröd	315	11.5	59.7	2.9	13.2		
+7331495005526	Pyramid Spelt-dinkel bröd ekologiskt	352	9.2	66.7	2.6	10.7		
+7331495051004	Pyramid Dama järna knäcke	314	10	62	2	15		135
+7331495051103	Pyramid Dala Järna	346	8.9	64.6	2	15		20
+7331495222220	Dinkelknäcke	315	11.5	59.7	2.9	13.2		
+7331500105289	Carolines Kök Pasta Pollo Kyckling & paprika i krämig örtsås	172	5.5	16	9.6	1.6		
+7331500106040	Carolines kök Lasagne al Forno med provensalska örter	155	8.3	17	6			
+7331500700422	Carolines Oxfilé Pasta	192	8.6	17	10			400
+7331540232914	Netto Ægte Mayonnaise	818	0.9	0	92			
+7331631007667	Paul och Thom Jamon Serrano	193	31	0.7	7.4			16.7
+7331631008664	Paul och Thom Vitlök ölkorv	480	29	1	40			
+7331631009081	Paul och Thom Arrabiata Snacksalami	480	29	1	40			16.7
+7331631010704	Paul och Thom Lucifers Love	443	24	1.1	38			
+7331631010711	Paul och Thom Delikryddad ölkorv	443	24	1.1	38			
+7331631010773	Paul och Thom Chili'n cheese ölkorv	443	24	1.1	38			40
+7331631010834	Salami chips	434	27.7	2.6	34.7	1		80
+7331642042930	Swedish liquid candy Sura Cola Nappar	286	0.5	70	0.5			
+7331642080246	Kryddhuset Oregano	49	3.6	4.2	0.8	5.6		
+7331669000340	Plivit Picklad Sallad	33	0.8	6.8	0.3			
+7331669970513	Acqua fizzante	0	0	0	0	0		500
+7331746160486	Favorit Kladdkaka	396	4.1	62	14	1.3		
+7331746164644	Favorit Micropopcorn med smör	399	8.2	49	17	8.4		85
+7331746164651	Favorit Popcorn	407	8.5	51	17	8.8		
+7331746164668	Favorit Popcorn	337	9.3	59	4.2	13		
+7331746172076	Budget Svartpeppar - grovmalen	331	13.4	39.7	7.5	25.8		
+7331746173394	Favorit Krossade Tomater Vitlök	40	1.6	6.6	0.5	1.9		
+7331746173462	Bergendahl Food AB Köttbullar	250	13	9	18			
+7331746202520	Favorit Honung	340	0	83	0	0		
+7331746202773	Favorit Makrillfilé I tomatsås	137	12	2.6	8.6	0.8		125
+7331746253980	Favorit Tonfisk i vatten	114	27	0	0.9			120
+7331746270666	Ekologisk kokosmjölk	173	1.9	3.4	18			
+7331746271861	Favorit Jasminris	348	6.2	79	0.9			
+7331746271984	Favorit Svenska ägg 24 st	140	12	0	9.7	0		
+7331746287312	Favorit Chili Cheese Nuggets Med Sötsur Sås	261	9	24	14			
+7331746295607	Favorit Valnötskärnor	654	15	7	65	6.7		
+7331755000025	Sundlings Popcorn Cheddar	502	7.8	59	26	12		20
+7331755000667	Sundlings Kettle Corn Popcorn	501	5.1	72	20	6		
+7331755010352	Sundlings Popcorn butter	501	8.4	61	25	12		50
+7331755012042	Sundlings Popcorn Seasoning Sourcream And Onion	310	7.3	65	1.6			
+7331755444485	Sundlings Popcorn	495	8	47	26	12		
+7331756008860	ja! Alpen-Vollmilch Schokolade	534	6.3	57.1	31.2			4.2
+7331764000962	Mathantverk I Västerbotten Basturökt Falukorv	230	10	5.3	19			
+7331868700003	Grilstad Lagrad Deliskinka	239	28	0	14			
+7331985104081	Alpha Plus Psyllium Fröskal	65	0.6	1	1	29		10
+7332040120657	Yipin Tofu Soft	60	6.2	2.1	2.9			
+7332040300219	Yipin Tofu silkesmjuk	66	7.5	2	3.1			
+7332040300417	Yipin Tofu, örter & vitlök	127	16	1.2	6.6			
+7332040301513	Yipin Tärnad tofu smokey bbq	184	16	7.7	9.8			
+7332040303418	Yipin Friterad Tofu	179	17	3	11	0		
+7332040307119	Yipin Tofugöra Skagen	294	11	4	26			
+7332040308512	Mama Chin Tikka Masala	120	6.2	16.2	2.9			450
+7332040578885	Yipin Tofu premium silk	66	7.5	2	3.1			
+7332040621116	Yipin Wok Nudlar	359	13	73	1	5.7		62.5
+7332040621314	Yipin Umami Soja & Shiitake	80	1.3	16.3	1			
+7332040668883	Yipin Tofu Fried	189	17	3.1	12.1			
+7332140555342	Famous Färska dadlar	267	1.7	59	0.9			25
+7332158500228	Kyckling satay gai	145	6.3	23	4.1	1		500
+7332205221205	Upplands Potatis Försäljning AB Fast kok & stek	80	1.7	16	0	2.1		
+7332245556008	Per i Viken Wienerkorv	290	9.4	5.3	26		1 hot dog	62.5
+7332245562009	Per I Viken Blodkorv	260	9.3	18	16	2.3		600
+7332288081857	Sydöstbagarn Rostegott	255	9	47.5	2.1	1.9		38
+7332314128693	Nestle Choco Hot Kakaodrikpulver	370	9.5	76.3	1.9	5.1		20
+7332489000633	Stjärnägg Solgula 10 svenska ägg med gulare gula	135	12	0	9.7	0		
+7332489004891	stjärnägg stora utehönsägg, frigående utomhus	140	12	0	9.7	0		
+7332489005218	Stjärnägg Ekologiska frigående ägg	140	12	0	10			63
+7332489005317	Krav Egg	140	12	0	10			55
+7332489005324	Stjärnägg Ekologiska ägg	140	12	0	10	0		
+7332489005904	Stjärnägg Ägg	140	12	0	9.7			
+7332489012605	Stjärnägg Ägg 20-pack 63-73g	140	12	0	9.7	0		68
+7332489014425	Stärnägg Ägg	140	12	0	9.7			
+7332489015477	Stjärnägg Flytande Äggvita	48	10	0	0			
+7332489049014	Stjärnägg Eggs	140	12	0	9.7			
+7332489207506	Stjärnägg Extra Stora Ägg	140	12	0	9.7			
+7332489706306	Östgötaägg M-L Östgötaägg	140	12	0	9.7			
+7332805031679	Brobergs Konfektyr Tryffel choklad	572	4	46.6	40.1	4.1		
+7332870005001	Sveriges Biodlares Riksförbund Svensk Honung	320	0	83	0	0		
+7332945033021	Porsche Carrera Cup Scandinavia	0	0	0	0	0		
+7333192005618	Bake My Day Vaniljlängd	280	6.1	46	7.4	2.2		
+7333192020291	Bake my day Tekaka	280	7.9	46	5.8	2.5		75
+7333192025661	Bake My Day Saffranslängd	300	5.7	53	7.3			
+7333192028662	Bake My Day Budapestbakelse	330	3.8	28	23	0.9		150
+7333192029201	Bake My Day Kokostopp	500	4.4	31	41	6		
+7333192032621	Bake my day Flerkornslimpa	230	8.5	39	3.2	3.9		
+7333192074003	Friends of Adam Formfranska	190	3.2	39	2.5	11		
+7333395348475	Levure maltée	378	48	31	5			
+7335029086456	Vitasia Tofu Teriyaki	127	13	2.5	7	1		
+7335029114326	Vitasia Shōgayaki Carne De Cerdo Cocida En Salsa De Jengibre Al Estilo Japonés	123	9.5	12	4	0.5		
+7335029140189	Milbona H Voll Milch	64	3.2	4.8	3.6	0		
+7335029177024	Morceaux de thon au naturel	110	25	0	0.5	0		
+7335029297593	Croquettes With Potato And Quark Filling	214	5.6	28.3	8.2	2.3		
+7335973936654	White Rose Mozzarella	267	23.3	3.3	16.7	0	1 onz	30
+7339356429085	Apfelmark	58	0	11	0.6	2		
+7340001800210	Barebells Protein Bar Caramel-Cashew 55g	362	36	27	14	8.5		
+7340001800630	Barebells Protein Bar, Coconut-choco	362	36	27	14	8.5		55
+7340001801569	Barebells Strawberry & white chocolate protein bar	358	36	30	14			
+7340001801583	Barebells Mint Dark Chocolate	349	36.4	30.9	12.7	7.3		55
+7340001801668	Barebells Hazelnut & Nougat	373	36	26	17	7.7		55
+7340001802016	Barebells Toffee Core Protein Bar	356	33	28	14	7.3		40
+7340001802481	barebells Protein bar	358	36	30	12			
+7340001802498	Barebells Coconut-Choco	362	36	27	14			
+7340001802504	Barebells Protein bar caramel cashew	361	36	26	15			

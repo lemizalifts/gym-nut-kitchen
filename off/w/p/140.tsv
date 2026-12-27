@@ -1,51 +1,3 @@
-3158697781843	Moutarde Mustard fine	165	8.2	7.7	11.9			
-3158697782017	Moutarde Pommery a l'ancienne	215	3.3	43	4.9			20
-3159470000519	Kellogg's Rice Krispies	384	7	85	1.5	1		30
-3159470001011	Kellogg's Miel Pops	383	5	88	1	1		30
-3159470001516	Kellogg's Frosties - Time's up !	375	4.5	87	0.6	2		30
-3159479458274	Kellogg's Kellogs Variety	383	6.7	82	2.2			
-31595490	Hillerest Crunchy granola bars	429	9.3	68.6	13.1	5.2		42
-3160920610424	Juvamine 12 Vitamines & 8 Minéraux Sans Sucres	0	0	0	0			
-3160920610783	Juvamine Thé vert	4	0.5	0.5	0			
-3160920641527	Juvamine Phyto - Essentiel D'actifs, Aloé Vera - 500 ML	0	0	0	0			
-3160920642548	Juvamine Phyto - Konjac, Ananas - 42 Gélules	0	0	0	0			
-3160920642586	Juvamine Cranberry Formule Concentrée	0	0	0	0			
-3160920642609	Juvamine Phyto Harpagophytum 30 Comprimés	0	0	0	0			
-3160920643002	Juvamine Phyto - Thé Vert, Guarana - 30 Gélules	4	0	0	0			
-3160920643026	Juvamine Vigne rouge cassis	0	0	0	0			
-3160920643224	Juvamine Ventre Plat Fenouil Argile. Boîte De 30 CPS	0	0	0	0			
-3160920643286	Juvamine Bardane pensée sauvage	0	0	0	0			
-3160920643682	Juvamine Juva Sene Artich Pruneau	0	0	0	0			
-3160920643828	Juvamine Juva the Vert Guarana	0	1	0	0			
-3160920644146	Juvamine Thé vert cetonnes de framboise	0	0	0	0			
-3160920644368	Juvamine Mix tonus	320	6	63	0			
-3160920644382	Juvamine Mix super green detox	306	25	24	5.9			
-3160920645228	Thé Brûle Graisse Juvamine	1	0	0	0	0		
-3160920645303	Juvamine Infusion ventre plat	1	0.1	0.2	0			
-3160920645723	Extrait de pepins de pamplemousse	0	0	0	0			
-3160920645822	Juvamine Collagène marin +vitamine C	1	0.1	0	0	0		
-3160920651380	Juvamine 12 Vitamines & 8 minéraux	0	0	0	0			
-3160920651489	Juvamine Oligo-element Chrome 20 Ampoules	0	0	0	0			
-3160920652028	Juvamine Magnésium max	0	0	0	0			
-3160920671005	Juvamine Juvasommeil mélatonine	0	0	0	0			
-3160920671067	Juvamine Confort Visuel Santé Des Yeux	0	0	0	0			
-3160920671760	Juvamine Sommeil 3en1	0	0	0.2	0			
-3160920710186	Celliflore Minceur	4	0	0	0			
-3160920711848	Celliflore Infusion Sommeil Bio. BT	3	0	0	0			
-3160920711909	Juvamine Drainage & Ventre Plat. BT	3	0	0	0			
-3160920713149	Celliflore Draineur actif	0	0	0	0			
-3160920713262	Celliflore Thé Vert Sos Rondeurs	0	0	0	0			
-3160920750885	Juvamine Booster Minceur. FL	4	0	0	0			
-3160920772023	Juvamine Bio Infusion Au Thym Confort D'hiver 20 Sachets	1	0	0	0	0		
-3160920772160	Juvamine Artichaut Bio. Boîte De 20 Ampoules	0	0	0	0			
-3160920773341	Curcuma Esprit Bio	360	7.5	51	3.8	23.1		
-3160920773808	Feuille à infuser verveine	1	0.1	0	0	0		
-3160920773822	Esprit Bio Menthe poivrée Digestion	1	0.1	0	0	0		
-3160920773846	Esprit Bio Thé sencha	9	0	0	0			
-3160920774140	Huile de coco vierge	895	0.1	1	99.5			
-3160920774164	Sucre de coco	378	1.1	93	0.1			
-3160920774683	Esprit Bio Sauge feuilles a infuser	1	0	0	0			
-3160920774782	Farine d’amarante	362	14.7	56.8	6.2			
 3160920774805	Baies de goji	343	10.2	63.1	2.8			
 3160920774942	Curcuma gingembre	1	0	0	0	0		
 3160928610679	juvamine Infusión detox	0	0	0	0			
@@ -851,7 +803,7 @@
 3176580107396	RichesMonts La Raclette Tranches XXL	328	23	0.5	26	0	1 tranche	35
 3176580107433	RichesMonts Raclette sans croûte	328	23	0.5	26	0		
 3176580107495	CF&R Raclette Nature 26% M.G.	328	23	0.5	26	0		
-3176580107617	Le Rustique Raclette Käse	328	23	0.5	26			
+3176580107617	Le Rustique Raclette Käse	328	23	0.5	26	0		
 3176580107839	Le Rustique Französischer Schnittkäse in Scheiben	341	24	0.5	27	0		
 3176580636629	Richesmonts Raclette de caractère (29% MG)	347	21	0.5	29	0		25
 3176582013190	CF&R Coeur de lion (portion 30g)	273	20	1	21	0		
@@ -1137,7 +1089,7 @@
 3180730800105	Blancs de calmar	45	9	0.5	1			
 3180840002406	Maître Prunille Pruneau d'Agen	243	1.9	54.9	1			
 3180840005612	Domino Abricots secs	303	2.5	61	0.5	7.9		
-3180840008934	Maitre Prunille Amandes coques	630	24	5.2	55	9.5		
+3180840008934	Maître Prunille Amandes coques	630	24	5.2	55	9.5		
 3180840008958	Maitre Prunille Melange 3 Coques	658	18.8	6	60.1	8.8		
 3180940000470	Madrange Blanc de Poulet	105	21	0.5	2.1	0		40
 3180940038534	Montagne Noire Chorizo gran cular	416	18	2.7	37			
@@ -2046,3 +1998,51 @@
 3222473628490	Casino Cappuccino	403	15	55	13	3.2		14
 3222473648672	Casino JAMBON SEC	238	28	0	14	0		
 3222473650842	Casino Aubergines bio	21	1.1	2.4	0.1	2.7		
+3222473650859	Casino Avocats bio	205	1.6	0.8	20.6	3.6		
+3222473653997	Casino Chips saveur vinaigre	550	5.5	51	35	4.6		
+3222473660339	Fines galettes de céréales complétes aux deux fromages CASINO BIO	228	8.4	29	7.5	5.4		90
+3222473660384	Wassila Blanc de poulet	98	20	1	1.6	0		
+3222473660414	Wassila Mortadelle de dinde aux olives	180	12	5.9	12	0		
+3222473660438	Casino Saucisses de Francfort Bio	189	17	0	13	0		
+3222473660612	Casino Haché au saumon à la ciboulette	239	18	3.6	17	0		
+3222473661558	Casino Gratin à la savoyarde	142	4.2	12.5	8	1.5		300
+3222473661572	Casino Poulet riz basmati sauce lait de coco et curry	138	6.3	18	4.4	0.7		300
+3222473665655	Casino Tarama Au saumon fumé	516	7.8	4.1	52	0		
+3222473683819	Casino Gratin dauphinois	111	4.1	14	3.9	1.8		
+3222473694433	Wassila 4 nems au poulet menthe halal sauce nuoc mam	202	5.9	22	10			
+3222473699971	Casino Filets de Harengs Fumés au naturel fumés au bois de hêtre	167	17	0	11	0		
+3222473703296	Casino Jambon supérieur découenné dégraissé Label Rouge	106	20	0.5	2.7	0		
+3222473737390	Casino Cacahuètes avec peau grillées et salées	613	25	9.2	51	8.8		
+3222473740116	Casino Haricots blancs à la graisse d'oie	115	4.7	12	4.3	4.7		
+3222473754335	Casino Risotto aux légumes et champignons - riz St Andrea et Parmesan -surgelé	135	4	17	5.7			
+3222473883493	Casino Sirop d'Erable	360	0	90	0			
+3222473883868	Casino Nuggets de poulet x20, 400 g	241	14	16	13	1.8		
+3222473884711	Casino Pâté en croûte supérieur Label Rouge	293	11	24	17	2.1		
+3222473889440	Casino Sauce Tomate	60	2	11	0.5	1.5		
+3222473923632	Casino capsules de café Espresso Arabica	0	0	0	0	0		
+3222473947492	Casino Saveurs d'ailleurs 4 nems au crabe	161	9.1	20	4.4	2.3		
+3222473947515	Casino Chips aux Crevettes	534	1.3	62	31	1		
+3222473950232	Casino Crème saveur mûre 15 %vol.	112	0	29.9	0	0		
+3222473950324	Casino Corn Flakes	385	8	84	1.2	3.3		
+3222473955671	Casino Café lyophilisé Pur Arabica	0	0	0	0	0		
+3222473956852	Casino Blanc de poulet -25% de sel*	101	20	1.1	1.8	0		
+3222473958450	Casino Mention Bien Chocolat au Lait et aux Noisettes	493	6.6	65	23	3		
+3222473959211	Casino Conchiglies au poulet et aux champignons	128	7.2	15	4.4	1.3		
+3222473960903	Casino Lait frais demi-écrémé	46	3.2	4.8	1.6	0		
+3222473991730	Casino Petits pois doux très fins bio	70	6	8.2	0.3	5.3		
+3222474016166	Casino Confiture extra 4 fruits rouges	227	0.5	55	0.2	1.5		30
+3222474018436	Casino Sandwich Pain Viennois Maxi Poulet Tomate Oeuf	230	9.6	27	9.3	2.2		
+3222474040628	Casino Nectar de Mangue	40	0	10	0.1	0		
+3222474040635	Casino Peche teneur en fruits 50% minimum	46	0.5	11	0			
+3222474040642	Casino Poire teneur en fruits 50% minimum	44	0.2	11	0			200
+3222474042547	Casino Boisson Riz Calcium	54	0	11	1.1	0		200
+3222474042714	Casino Rillettes de Thon Blanc aux Tomates Séchées	185	16	4.8	11	1.6		
+3222474044749	Casino Tomates entières pelées au jus biologiques	19	1.2	3	0	1.2		
+3222474051204	Casino Pomme Châtaigne	107	0.5	25	0	2.7		
+3222474102012	Casino Noir Tanzanie 85% aux amandes effilées intense et croquant	602	12	18	50	16		
+3222474112806	Casino Epinards en branches à la crème	33	1.9	0.8	1.9	2.7		
+3222474116378	Casino Filets de harengs fumés doux à l'huile, aux aromates et aux épices	181	16	0	13	0		
+3222474131524	Casino Sandwich Jambon Emmental Tomate Pain Polaire Maxi	226	11	26	8.1	2.6		
+3222474147976	Casino 8 feuilles de brick pour aumonières, samossas, cigares.	283	6	60	1.6	2.5		17
+3222474182748	Casino Bio Pur arabica AMERIQUE LATINE fin et acidulé	0	0	0	0	0		
+3222474196516	Casino Purée de pommes et de fraises sans sucres ajoutés	58	0.5	12	0.5	1.9		

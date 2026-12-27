@@ -1,12 +1,3 @@
-00935272	Simply M&S Tuna chunks	189	27.1	0	9			
-0093709600220	Gluten free whenever bars	450	5	60	22.5	5	1 bar	40
-0093709620013	Pamela's Honey graham crackers Gluten-free	500	2.8	72.2	22.2	2.8	2 pieces	36
-00938549	Trader Joe's Chocolate Hazelnut Cookies	531	3.1	59.4	31.3	3.1	2 cookies	32
-0093856990014	Chef's Choice Chefs choice coconut milk	183	1.9	4	18.6	0.3		904
-0093856992193	Nature's Charm Süße Kokoskondensmilch	375	0	65	12.5	0.4		40
-0093966000894	Organic Valley Provolone	333	23.8	0	28.6	0	1 slice	21
-0093966002034	ORGANIC VALLEY COTTAGE CHEESE	88	12.7	4.5	4.5	0	0.5 cup	110
-0093966002195	Cropp Cooperative Organic Valley Ricotta Cheese	182	10.9	5.5	12.7	0	0.25 cup	55
 0093966005134	ORGANIC VALLEY LACTOSE FREE WHOLE MILK	63	3.3	5	3.3	0		240
 0093966007435	Organic Valley 2% Milk	54	3.3	5	2.1	0		240
 0093966007565	Organic Valley 3 Cheese Mexican	393	21.4	3.6	32.1	3.6		28
@@ -217,7 +208,7 @@
 0099482484170	Whole Foods Market Organic Coconut Cream	200	0	0	20	0	1 tbsp	15
 0099482488307	365 Whole Foods Market Organic Original Hummus	267	6.7	20	16.7	3.3		
 0099482489588	Whole Foods Market Oven ready boom boom shrimp	176	10.6	15.3	8.2	0.6		85
-0099482491536	365 Whole Foods Market Four Cheese Thin Crust Pizza	310	14	29	16	1		118
+0099482491536	365 Four Cheese Thin Crust Pizza	310	14	29	16	1	0.333 pizza	118
 0099482494308	Whole Foods Market Organic Hazelnut Cocoa Spread	541	8.1	51.4	32.4	5.4		37
 0099482499150	Whole Foods Market Organic green lentils	340	22	62	2	16	0.25 cup dry	50
 0099482500894	Whole Foods Market Brown rice	356	6.7	75.6	2.2	2.2		45
@@ -282,7 +273,7 @@
 0118200007269	JUMBO knapperkoek	470	5.1	71	17.9	2		13
 0118430000078	Hari&co Tofu cuisiné à la japonaise	147	14	3.5	7.2	4.3		
 01187373	Jean-Louis tomme au cumin	258	19	0.5	20	0.5		
-0120000008278	pelletier le pain grillé	81	2.6	15	1	1.1		21
+0120000008278	pelletier le pain grillé	386	12.4	71.4	4.8	5.2		21
 0121111778777	Simply Mejillones en escabeche	221	11	1.4	19			
 0121122121111	Mont Lyonnais à la Truffe	322	15.8	1.5	28.1			30
 0121211112211	Saint Moret Léger 8%mg	132	10	5	8			20
@@ -517,7 +508,7 @@
 0196633952233	Kirkland Signature Mild Italian Sausage	294	20	1.2	23.5	0	1 sausage	85
 0196671004512	Rule One Proteins Creatine	0	0	0	0		1 scoop	5.2
 0196852017393	Whitney Jordan Dried persimmons	285	0	75	0	14.3		28
-0197854378192	Shamrock Farms Rockin' Protein Builder Max Vanilla Protein Shake	130	20	8	2.5	2	0.4 bottles	240
+0197854378192	Shamrock Farms Rockin' Protein Builder Max Vanilla Protein Shake	130	20	8	2.5	2	1 bottles	240
 0197870073743	H-E-B Greek Whole Milk Plain	124	10	5.3	8.2	0		170
 0197870093833	Hill Country Farm Skim Milk	33	3.3	5	0	0		240
 0197870159898	Higher Harvest Chicken Breast Strips Breaded	238	16.7	22.6	9.5	0		84
@@ -677,7 +668,7 @@
 04545477	Thaizone Chicken pad thai	330	18	51	5	1		260
 04722571	Nestlé INCOA Les recettes de l'Atelier	604	10.9	19.3	50.2	14.2		13.6
 04815716	Hengstenberg Paprika-Tomaten Mark	96	3.6	13	1.8			
-0484441000636	Elle et vire Carre frais	48	3	0.6	3.8			25
+0484441000636	Elle et vire Carre frais	192	12	2.4	15.2			25
 04918202	Coca-cola Coke - Classic	42	0	11	0		1 bottle	237
 0510440120003	Steacks achés	235	15	0	19			
 05325788	Lien Ying Kokosmilch fettreduziert	127	0.7	1.8	13			
@@ -751,7 +742,7 @@
 0608875005979	Heinz Ketchup	115	1	27.4	0.1	1.4		
 0608875033613	Oscar Mayer Salchicha De Pavo	180	11.4	6.2	12.2			
 0608875033934	Kraft aderezo mayonesa limón 650g	330	0.9	5.9	33.6	0.2		
-0609099771404	Caramel Creams	140	1	26	3.5	0		34
+0609099771404	Caramel Creams	412	2.9	76.5	10.3	0		34
 0609231000010	Bove's Marinara Sauce	75	1.7	7.5	5	1.7	0.5 cup	120
 0609249904010	Zyn coffee 3	0	0	0	0			
 0609492800152	MRM NUTRITION MATCHA GREEN TEA POWDER	10	1	0	0			
@@ -852,7 +843,7 @@
 0627735267265	Great Value vegetable oil	800	0	0	90			10
 0627735268309	Great Value Basmati Rice	150	3.3	32.5	1.3	0.8	0.5 pouch	120
 0627735269238	Great Value Lin et quiinoa	280	10.7	42.7	9.3	5.3	2 slices	75
-0627735269399	Great Value Corn Flakes	120	2	26	0.5	1		30
+0627735269399	Great Value Corn Flakes	400	6.7	86.7	1.7	3.3		30
 0627735270241	Great Value Couscous - Pearls	356	11.1	75.6	1.1	2.2	0.25 cup	45
 0627735271583	Your Fresh Market Everything Sourdough sliced bread	250	8	48.2	3.6	3.6		112
 0627735273884	great value tomato ketchup	139	2.7	29.5	0.3	2.6		
@@ -871,7 +862,7 @@
 0627933026145	Madness	66	0	13	0	0		
 0627933026817	MUTANT MUSCLE MASS GAINER	392	20	68.5	4.3	2.1		
 0627987018578	Flourish Protein Pancake & Waffle Mix Birthday Cake	360	30.7	50.7	5.3	9.3		75
-0627987213386	Twigz Smooth Cheddar Ranch Craft Pretzels	460	10	70	16			
+0627987213386	Twigz Smooth Cheddar Ranch Craft Pretzels	460	10	70	16	0	18 pretzels	30
 0627987707519	Pretty Ugly Salsa Moyenne	50	1.7	10	0.2	1.7		60
 0627987782264	Phil & Fred Pizza all dressed	239	10.4	22.1	12.3	1.2		
 0628011283443	Holos Organic overnight muesli 4x Maple and almonds 4x vanilla	389	22.2	52.2	13.3	12.2	1 pouch	90
@@ -1013,7 +1004,7 @@
 0643795549684	Pap's de Totis	460	6.1	57.8	22.8	2.8		18
 0643843715771	Premier Protein Caramel shake	49	9.2	0.6	0.9	0	1 shake	325
 0643843715931	Premier Protein Vanilla Protein Shake	49	9.2	5	2.5	2		325
-0643843716099	Premier Protein Cookies & Cream	49	9.2	0.9	0.8	0.3		325
+0643843716099	Premier Protein Cookies & Cream	49	9.2	0.9	0.8	0	1 bottle	325.3
 0643843718680	Premier Protein Cafe Latte flavoured	49	9.2	1.2	0.9	0.3	1 shake	325
 0643843800040	Premier Protein Winter Mint Chocolate	49	9.2	1.5	0.9	0.9		325
 0643843802945	Premier Protein Coffeehouse	160	30	3	3	0	11 fl oz	325.3
@@ -1077,7 +1068,7 @@
 0655222219299	Elevenfit Mix piña colada	2	0	0	0			
 0655852000267	Aurora Natural Original Vanilla Crunch Granola	433	6.7	76.7	10	3		50
 0655852006405	Aurora naturals Organic French Lentils	343	25.7	65.7	0	31.4	2 tbsp	35
-0656285170398	Partanna Extra Virgin Olive Oil	120	0	0	14	0	1 tbsp	15
+0656285170398	Partanna Extra Virgin Olive Oil	800	0	0	93.3	0	1 tbsp	15
 0657082029056	IZZO San Francisco Style Sourdough	226	6.3	43.8	0	3.1	1 slice	32
 0657082064903	Izzio Organic Lucky 7 Multigrain Sourdough	214	7.1	39.3	0.9	4.1		56
 0657622011848	Honest Kids Organic Super Fruit Punch Juice Drink	20	0.1	4.5	0	0.4		200
@@ -1102,14 +1093,14 @@
 0660989030698	Qilibri Biscuits cacao noisette	484	28	38	24	3.7		37.5
 0661416305860	Noir extra	508	4.9	55	28			
 0661440001011	Pure Cane Sugar	375	0	100	0	0	1 tsp	4
-0661440001165	ZUCARMEX Zulka unidades	399	0	99.8	0	0		
+0661440001165	ZUCARMEX Zulka unidades	399	0	99.7	0	0		
 0661475025143	Bioitalia Lasagne	347	12	74.7	1.3			
 0661475112010	Bioitalia Organic Spaghetti	353	10.6	76.5	1.2	2.4		85
 0661475112102	Bioitalia Organic durum wheat semolia pasta	357	10.7	75	1.8			
 0661475114427	Biotitalia Organic Chickpeas	136	8	21.9	2	5.4	0.5 cup	130
 0662425080809	Raw Organic Raw Grass Fed Whey	360	84	8	2	0		25
 0664164100299	Ozery Bakery Apple Cinnamon Morning Rounds	253	6.7	52	1.3	4		75
-0664164100411	Ozery Sandwich Buns	253	9.3	45.3	4	5.3		75
+0664164100411	Ozery Sandwich Buns	253	9.3	46.7	4	6.7	1 bun	75
 0664543081935	Bénédicta Sauce crudité légère	153	1	5.8	13.9			
 06647971	Clearly Canadian Country rasberry	28	0	7.7	0		11 oza	325
 0664857128654	WINONA theater style popcorn spray	800	0	0	100	0		
@@ -1148,7 +1139,7 @@
 0667888421619	Orange Marmalade with Pectin	333	0	86.7	0	0		15
 0667888442775	D Organic Coconut Sugar	399	0	99.9	0	0		4
 0667888471485	Biskwi Tartlets	480	5.3	61.3	24	2.7		37.5
-0667888482917	Noix du Brésil	360	7	6	34	4		50
+0667888482917	Noix du Brésil	720	14	12	68	8		50
 0667888485505	D Organic Biologique Corn Cakes Galettes de Maïs	400	6.7	86.7	0	6.7		15
 0667888558865	BowlFull Fried Style Rice with green peas and carrots	168	3.2	35.2	2	0	1 tasse	125
 0667888624317	MiLanGo Dubai Style Chocolate	525	12.5	52.5	30	5	8 pieces	40
@@ -1254,7 +1245,7 @@
 0687456286129	Made Good Mini cookies	500	4.2	58.3	25			
 0687456295961	Made Good Organic Drizzled Granola Bars	458	8.3	70.8	14.6	4.2		24
 0687456295985	Made Good Chocolate Chip Granola Bar	417	8.3	70.8	12.5	4.2	1 bar	24
-0687456930220	MADEGOOD ORGANIC CRUNCHY GRANOLA SQUARES	500	10	63.3	23.3	13.3	1 pack	30
+0687456930220	MadeGood Sweet cinnamon and sea salt	500	10	63.3	23.3	13.3		30
 0687789051159	Gobio! Organic Chicken Bouillon Cubes	405	0	27	27	0		3
 0687910004818	JOYBURST Renew Mind + Body Premium hydration beverage peach flavor	0	0	0.2	0	0		500
 0687910007208	Joyburst Protein Coffee Dark Roast	40	9.2	0.9	0	0		325
@@ -1401,7 +1392,7 @@
 0711381326329	Stonewall Kitchen Organic Wild Maine Blueberry Jam	200	0	50	0	0		20
 0711575007904	Seapoint Farms Dry Roasted Edamame Wasabi	444	44.4	35.6	13.3	17.8	1 snack pack	22.5
 0711844530119	Heinz Tomato Ketchup	112	1.2	26.5	0	1.2		17
-0712395691717	Naked Whey Chocolate	160	25	8	3	1	2 scoops	38
+0712395691717	Naked Whey Chocolate	421	65.8	21.1	7.9	2.6	2 scoops	38
 0712755998319	Free soul vegan protein blend	393	66	26	2.7	3.6		
 0713733103428	True Goodness Raisins	300	2.5	80	0	5	0.25 cup	40
 0713733141949	meijer PEANUT BUTTER	563	21.9	25	46.9	6.2	2 tbsp	32
@@ -1427,7 +1418,6 @@
 0716270001707	Chocolove Strong Dark Chocolate 70% Cocoa	533	6.7	46.7	43.3	10	0.33 bar	30
 0716270001714	Chocolove Almonds & Sea Salt in Strong Dark Chocolate	533	10	43.3	43.3	10	0.333 bar	30
 0716270021507	Chocolove Almonds, Toffee & Sea Salt In Dark Chocolate	533	6.7	53.3	40	6.7	0.333 bar	30
-0717067133038	Wellington Assorted Crackers	70	1	10	2.5	0		
 0717273502550	American Garden Yellow Mustard	0	0	0	0	0		5
 0717273502628	American Garden Americana garden yellow Mustard 14oz	0	0	0	0		1 teaspoon	5
 0717273503045	American Garden Tomato Ketchup Classic Local	118	0	29.4	0	0		17
@@ -1669,7 +1659,7 @@
 0748162631006	Texas Roadhouse Mini Rolls	364	6.1	45.5	15.2		1 roll	33
 0748252176905	Grace Natural Creamy Peanut Butter	594	18.8	31.3	43.8	31.3	2 thsp	32
 0748322148481	Detox diuretea	1	0	0.7	0.7	0		
-0748485100098	Century tuna hot and spicy	191	12.5	7.1	12.5	0		56
+0748485100098	century tuna (h) 180g	191	12.5	7.1	12.5	0		56
 0748485200026	Columbus Seafoods Corporation 555, Sardines In Tomato Sauce, Hot	82	9.4	3.5	2.9	0		85
 0748485200101	Century Pacific Foods Lucky 7 Sardines in Tomato Sauce	89	12.5	3.6	3.6			
 0748485700014	555 tuna adobo 155g	250	25	3.6	14.3	0		56
@@ -1752,7 +1742,7 @@
 0761720001783	Mazola Canola Oil	800	0	0	90	0		10
 0761720050101	Sirop de glucose foncé	120	0	31	0			
 0761720051405	Karo Light corn syrup with real vanilla	400	0	100	0			30
-0761720192122	Mazola Huile de maïs	80	0	0	9	0	2 tsp	10
+0761720192122	Mazola Huile de maïs	800	0	0	90	0	2 tsp	10
 0762111078896	Starbucks Ginger Biscuits	461	5	70	18	0		
 0762111184016	Starbucks Pike Place Medium Roast	397	14.4	40.2	15.4	19.8		
 0762111206039	Starbucks Espresso roast	397	14.4	40.2	15.4	19.8		2
@@ -1890,7 +1880,7 @@
 0788434108812	ONE Chocolate Chip Cookie Dough	367	33.3	40	11.7	10	1 bar	60
 0788821001146	Masala bombay biryani mix	301	10.3	39.5	10.2	4.6		7
 0788821036025	Chapli Kabab	300	10	50	10			
-0789232000513	Talla’s Cantina ShangriLa	150	7	15	7	3		34
+0789232000513	Talla’s Cantina ShangriLa	441	20.6	44.1	20.6	8.8		34
 0789280293202	Partners Sea Salt Sourdough Crackers	367	10	70	5	3.3	12 crackers	30
 0790011180180	Methyl B-13 and folate	0	0	0	0	0		
 0790429247116	Valued Naturals Wholesome Heart Blend	567	13.3	50	33.3	6.7	0.25 cup	30
@@ -2036,7 +2026,7 @@
 0810091781418	Maiz Corn Tortilla Chips	464	7.1	57.1	21.4	7.1		28
 0810091781579	Siete Médium Salsa	29	0	5.9	0	0	2 tbsp	34
 0810093781423	CLEAN SIMPLE EATS CLEAR PROTEIN WATER TROPICAL ORANGE	19	4.2	0.4	0		1 can	473
-0810093785339	Clean Simple Eats Protein Powder Chocolate Brownie Batter	100	20	2	0.5	1	1 scoop	27
+0810093785339	Clean Simple Eats Protein Powder Chocolate Brownie Batter	370	74.1	7.4	1.9	3.7	1 scoop	27
 0810093786503	Clean Simple Eats Simply Vanilla Protein Powder + Collagen	346	76.9	7.7	0	0		25
 0810094940140	eat meati Mushroom Root Protein Crispy Cutlets	152	13.6	11.2	6.4	6.4	1 cutlet	125
 0810094940188	meati Mycelium Steaks Southwestern Style	96	12	11.2	0.8	7.2	1 one steak	125
@@ -2046,3 +2036,13 @@
 0810104462914	Magic Spoon Protein Oatmeal, Apple Cinnamon	333	25	58.3	5.8	10		60
 0810108970057	Reenders Blueberry Farms Honey	326	0.6	81.7	0	0		
 0810111890373	momofuku Sesame Miso Noodles	350	12	60	8	1	1 pack	103
+0810113510187	Gorilla Mind Black Cherry Vanilla	1	0	0	0	0	1 can	473.2
+0810113510194	GORILLA MIND WHITE FROST ENERGY DRINK	2	0	1.7	0	0	1 can	473.2
+0810113511047	Gorilla Mind BlackBerry Lemonade	2	0	0.2	0		1 can	473
+0810113830001	Body Armor BodyArmor Orange Mango	22	0	5.2	0		1 bottle	591
+0810113830025	BODYARMOR STRAWBERRY BANANA	23	0	5.5	0		1 bottle	567
+0810113831466	Body Armour Lemon Lime Super Drink Sugar Free	0	0	0	0			591.5
+0810113832012	BODYARMOR LYTE Blueberry Pomegranate Sports Drink	5	0	1.4	0	0		500
+0810113832715	BODYARMOR LYTE Dragonfruit Berry	5	0	1.2	0	0	1 bottle	340.2
+0810113832913	BodyArmor Chill Frozen Berry	23	0	5.4	0			355
+0810113833224	BODYARMOR FLASH I.V.	3	0	0.5	0		1 bottle	567

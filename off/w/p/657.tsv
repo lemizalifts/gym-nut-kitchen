@@ -1,15 +1,3 @@
-8888440010139	Cowhead Parmesan Block	368	30.8	4.4	25.6			25
-8888440010207	Haton Fish Tofu With Cheese	200	9.4	8.6	14.6		8 tofu	108
-8888440010269	Cowhead Emmental Slices	365	28	0	28	0		
-8888440010511	Cowhead Processed Cheddar Cheese Slices	341	21	3.4	27.7			11.9
-8888440010689	Cowhead Crispy Cheese Crackers	500	7.7	65.4	23.1			26
-8888440011198	Croissant with milk cream filling	410	5.2	54	19			
-8888440011556	Cowhead Pizza Topping	338	24.8	4	26			25
-8888440011839	Cowhead Belgian Waffles	430	5.8	41.5	26.7		1 piece	50
-8888440011877	Cowhead Gouda	275	15	4	22	0		20
-8888440011921	Frozen Fully Cooked Chicken Nuggets	141	16.7	11.1	2.8			
-8888440012225	Farmland Twister Fries	191	2.5	23.8	9.5	2.4		
-8888440012294	Cowhead Sandwich Cheddar	310	15.5	5.5	25			20
 8888440012669	Farmchef Steamed Chicken Filet	199	22.9	5.5	9.5		1 pcs	50
 8888440012690	Cowhead Buttermilk Waffles	315	7.5	63.2	3.6	13.6	1 piece	28
 8888440012751	Cowhead Oat Milk	58	0.5	8	2.8	0.4		250
@@ -107,7 +95,6 @@
 8888626101958	Heritage Farm White Coffee Hazelnut Flavour	414	2.2	75.6	11.1	0.8	1 sachet	36
 8888626102726	Royal Golden Mali Premium Fragrant White Rice	348	6.8	79	0.6	1		50
 8888626103334	Bake for You Enriched White Bread	247	9.8	48.8	1.4	2.6		57
-8888626117133	Happy Family Multigrain Crackers	104	1.9	15.3	3.9	0.5		
 8888626117713	Bake for You No Sugar Nonya Kaya	325	3.8	61.3	7.5	0.6		16
 8888626118925	Heritage Farm Extra Light Olive Oil	820	0	0	91.3	0		15
 8888626127941	Bake For You Creamy Peanut Butter	612	24.1	21.2	48.8	5.3		34
@@ -147,7 +134,7 @@
 8888626606477	Tasty Bites Riceball Redbean	128	1.5	19.2	5	1.5		
 8888626606484	Tasty Bites Begerdil (Potato Cutlet)	180	2.7	22	9.3	0.3		30
 8888626606538	Tasty Bites Chicken Karaage	381	21.9	22.1	23.1			
-8888626606811	Tasty Bites Chicken Nuggest	204	10.8	17.2	10.2	1		
+8888626606811	CMM Marketing Management Chicken nuggets	204	10.8	17.2	10.2	1		
 8888626607023	Tasty Bites Mixed Vegetable (Green Bean, Carrots, Green Peas)	55	4.1	7.8	0.8	4.1		
 8888626607221	Tasty Bites Egg Noodle	277	8.7	59	0.7			
 8888626607429	Tasty Bites Roasted Chicken	232	25.7	2.1	13.4	0		
@@ -264,6 +251,7 @@
 8901012102718	ERZL Hydration Drink Orange	47	0.1	11.5	0	0		
 8901014000418	Nissin Geki Geki Spicy Korean Ramen	477	6.8	68	19			80
 8901014012718	Cup Noodles Chicken Cup Noodle	461	12.6	59.2	18.2			
+8901018005037	Nilgiris Sona Masoori Raw Rice	356	7.9	78.2	0.5	2.8		
 8901018028531	Nilgiris Pasteurised Unsalted Cooking Butter	722	0.5	0	80			
 8901030117213	Kissan pineapple jam	285	0	70	0	0		20
 8901030315381	Bru instant Coffee	5	0	1	0	0		
@@ -291,6 +279,7 @@
 8901042963914	MTR Rice Idli 1 Kg	338	13	66.3	2.5			40
 8901042965451	MTR Seviyan vermicelli	350	11.8	69.8	1.3	3.7		
 8901042968988	3 minute breakfast vegetable upma	418	8	71	11.3			
+8901042969602	Mtr	150	3.8	25.6	3.8	1.3	4 tbsp	160
 8901042971865	MTR Badam Drink	94	3.7	13	3		1 can	180
 8901042972978	MTR Veggie Upma	383	12.8	65.8	6.4	5.3		80
 8901047000669	chefree Indian lentil salad bowl	164	8.5	20	5.5	10		125
@@ -300,6 +289,7 @@
 8901052010127	Tata Sampann Awadhi Style Shahi Paneer Mix	322	8.9	67.4	1.9	0		
 8901052010141	Tata Sampann Amritsari Style Panner Tikka Mix	342	10.2	62.7	5.6	0		
 8901052010172	Tata Sampann Punjabi Style Matar Paneer Mix	325	9.7	65.3	2.7	0		
+8901052011810	Tata Black Pepper Cashews	578	23.3	26.5	42.1	4.3		23
 8901052011858	Tata Simply Better Thai Style Sweet Chilli Cashews	589	22.1	29.5	42.5	4.2		23
 8901052011865	TATA Extra Virgin Avocado Oil Spray	898	0	0	99.8			
 8901052030460	Tata Tea premium desh ki chai	0	0	0	0	0		
@@ -409,6 +399,7 @@
 8901192211286	Kitchen Art Rich White Gourmet Gravy	176	3.4	10.9	13.2			50
 8901207044328	Real Health Soya Milk	37	4.2	2	1.4			
 8901207045318	Real Health Chocolate Peanut Butter	586	17	37.5	41.6	3		35
+8901207045851	Dabur Anmol Gold 100% Pure Coconut Oil	900	0	0	100	0		9.2
 8901207046810	Dabur Koolerz Mango	53	0.1	13.2	0			150
 8901233004822	Cadbury Dairy Milk	540	8.7	57	31			17
 8901233021492	Cadbury Nutties	514	5.7	64.7	26.4	1.4		
@@ -595,6 +586,7 @@
 8901552027885	Soul Shredded Mango Relish Pickle	418	0	64	18	2.2		10
 8901552028196	Ashoka Date & Tamarind Chutney	100	0	23	0			
 8901552028240	Ashoka Onion Kulcha	164	3.7	29	3.7		1 piece	80
+8901552032643	ADF Soul Malabari Paratha	338	9	52.5	10.8	2.7		70
 8901553111040	Keventer Metro Rich Milk	76	3.1	5.1	4.6	0		
 8901560600223	Nilon's Soya chunks	349	51	34	1	17		
 8901560871067	Nilon's Paneer Butter Masala Mix 50g	375	8.3	66.7	16.7	5.5		12
@@ -756,7 +748,6 @@
 8901968333563	Buffet Chicken Bockwurst	232	11.4	6	18			
 8901968333600	Buffet Pork Steaky Bacon	287	14.2	0.4	25.4			
 8901968335659	Vegetable cutlet	105	3.3	18.4	2	1.2		50
-8901972054942	dukes Dukream cookies	215	2	25.1	11.6	1		
 8901972062930	dukes creme 4 fun	468	5.9	74.4	16.3	0		
 8901972064514	Danish Delights Butter Cookies	507	6.4	67.9	22.9	1.6		
 8901972077064	Dynamics Krazzy 4 Creams 4	478	5.1	75.3	16.8	1.3		
@@ -886,6 +877,7 @@
 8903363007032	DMart Foxtail millet	371	13	68.1	5.2	8.5		
 8903363008428	Royal Toast Toasted Bread	419	7.9	62.3	14.9	5		
 8903363008855	Healthy Choice Roasted pumpkin seeds	614	34.3	7.2	49.7	6		
+8903363010285	DMart Premia Chowli Small	323	24.1	54.5	1			50
 8903363013491	DMart Moong dal	343	25.2	47.6	1.6	18.3		
 8903363013712	DMart Raisins	359	2.9	86.3	0	4.2		
 8903363014634	Dmart premia Kismis black (raisins)	378	3.2	91	0.1			25
@@ -961,7 +953,7 @@
 8904052561613	Dinshaws Dinshaw Death By Chocolate	233	3.7	35.5	8.5			
 8904052566328	Dinshaws Choco Chips	226	3.7	33.1	8.8	1.4		50
 8904053505777	Snack sause	112	0.3	27	0.3			8
-8904055900273	MEATZZA CHCIKEN JUMBO SAUSAGE	82	4.6	2.5	6	0		250
+8904055900273	MEATZZA CHicken JUMBO SAUSAGE	82	4.6	2.5	6	0		250
 8904055900402	Meatza Chicken Burger Patty	252	12.2	15.4	15.6	1		50
 8904055900679	Meatzza Chicken jumbo hotdog	206	10.5	5.2	14.9	0		
 8904055900891	Meatzza Chicken Meatblass	237	18.1	7.2	15.1	3.2		
@@ -971,7 +963,7 @@
 8904055906114	Meatzza Snackers Krispy Fried Chicken	306	20.2	9.3	19.5			
 8904055906336	Meatzza Chicken Seekh Kebab	255	18.2	10.4	15.2			
 8904055907111	Meatzza Chicken Nuggets	245	12.9	17.6	13.4	1.1		
-8904055907371	Meatzzaa Marinated Boneless Chiken Tandoori Tikka	140	23.5	1.6	4.4	0		
+8904055907371	Meatzzaa Marinated Boneless Chicken Tandoori Tikka	140	23.5	1.6	4.4	0		
 8904055907739	Meatzza Grilled Chicken Burger Patty	182	15.5	14.8	6.7	0		
 8904056240187	Haldiram's Aloo bhujiya	562	8.7	46.1	38.1	4		
 8904057300088	Arun Berry Flavored Ice Cream	190	3	20.6	10.6	0		50
@@ -1016,6 +1008,7 @@
 8904064687950	Sri Murugan Frozen Green Peas	80	5.2	14.3	0.1	4.5		
 8904065212540	Milka Wonder Cake Orange Cake	423	6.9	55.7	19.2	1.1		
 8904067700748	Jabsons punjabi masla papad	490	10	63	22	7		
+8904067700779	Jabsons Chilly Garlic Khakra	500	10	62.5	22.5	7.5	2 piece	40
 8904067702490	Jabsons Hing Jeera CHANA	500	16.7	60	20		0.4 cup	30
 8904067702599	Jabsons Peanuts Black Pepper	549	20.6	14.2	54.5	8.3		
 8904067711461	Nut-raja Roasted Unsalted Peanuts	633	20	20	53.3	3.3		30
@@ -1186,7 +1179,7 @@
 8904192201844	Thoughtful - Namdharis Salted Pistachios	603	24	20.5	47.2			
 8904192204951	Navadarshanam Peanut and Jaggery Brittle	456	11.7	60.8	21.7	4		25
 8904192208782	Dairy Tales A2 Set Curd	59	3	4.5	3			
-8904192215902	Rice cakes mix masala	104	3.7	21.5	0.4	2.5		28
+8904192215902	Rice cakes mix masala	371	13.2	76.8	1.4	8.9		28
 8904192221095	Think Snack Garlic Mixture	595	11.9	39.8	43.1	1.8		
 8904192222016	Namdharis Dairy Tales Paneer Low Fat	174	28.1	5.6	5			
 8904209300997	Aachi Jaljeera Powder	176	0.5	41	1.1			
@@ -1264,7 +1257,7 @@
 8904293776425	Delish white eggs	153	13.4	0.7	10.8	0		50
 8904296901084	Fabsta Roasted Vermicelli	404	10.4	85.1	1.4	4.4		
 8904296903071	Tomato pickle	202	3	11.9	15.9	1.2		10
-8904296908557	Rice crisps	435	6.9	75.3	11.8			40
+8904296908557	Fabsta Rice crisps	435	6.9	75.3	11.8			40
 8904300200844	INSTANT NOODLES CHICKEN Flavor - TRDP Mario - TRDP Mario	459	9.4	62.4	18.8	7.1		85
 8904300201018	Coconut crunchy	394	5	48.3	20	2		30
 8904300201025	Trdpmario Butter Biks	440	6.7	54.3	22		4 biscuits	30
@@ -1309,7 +1302,6 @@
 8904335606048	YogaBar Protein Wafer Cookies & Cream	463	25	50	25.5	8		40
 8904335606772	Yoga Bar Fermented Yeast Protein	363	67.9	15.5	6.1	12.6	1 scoop	38
 8904335607090	YogaBar The OG Muesli	420	12.5	62.9	15.3			40
-8904344620462	LaVida Cinnamon & Brown Sugar Biscuits	100	2	15	3			
 8904346500038	Foodeaz Rava Idli batter	150	5.9	22.9	3.9	1.1		
 8904355700382	Natuf Pita Bread	292	9.6	62	1.6			25
 8904355911917	Upsnac Sweet Cinnoman Peanut Butter	592	22.1	30.3	42.5	6.9		
@@ -1351,7 +1343,9 @@
 8904491700093	Tummy Friendly Millet Cookies (Chocolate)	413	13.5	64.2	11.3			
 8904494110059	English Oven Superseed Bread	296	9.6	56.4	1.8	8.2		
 8904494110066	Naturbaked Whole Wheat Bread	266	7.7	56.8	0.1	3.8		
+8904494118352	Mrs. Bector's Cremica Multiple Shaped Christmas Cookies	455	6.6	75.6	12.9	2.1		25
 8904498201401	Bikanerwala Oregno Cheese Stick	557	13.3	41.1	38			30
+8904498504915	Zeeba Mini mogra Basmati rice	355	7.9	79.3	0.2	1.5		
 8904505700125	Charminar Biryani Basmati Rice	347	6.7	80	0.5			30
 8904508701402	Haldiram's Coconut Dry Fruit Gujia	521	5.1	53.5	31			
 8904542300210	Crax Aloo Lachha	554	5.3	56.8	34			30
@@ -1400,6 +1394,7 @@
 8906000612811	McCain garlic potato bites	174	3	23.5	7.6			77
 8906000613153	McCain French Fries	178	2.8	28.7	5.2			
 8906000721728	Lotus Chuckles crunchy choco delight	453	3	68	19.2			12
+8906000920022	DD JRA KHKR	414	6.4	44.6	22.1	4.8		
 8906000920039	Daadi's Daadis Methi Khakhra	473	10.6	65.2	18.9	7.4	1 piece	20
 8906000921531	Daadis Khakhra	484	10	63.6	21	13.4		18
 8906001021087	Gowardhan Cow Milk - Gold	60	2.9	4.8	3.2			
@@ -1493,7 +1488,7 @@
 8906006170308	O'yes Manchurian Puffs	451	5.8	68.7	17	1.1		20
 8906006532403	DCC Cashews Cheese	640	17.7	24.7	52.4	2.8		80
 8906006651234	Lion Dates Powder	375	2	91.6	0.1	0.4		15
-8906006720312	Lion Kashmir Honey	65	0	16.1	0	0		20
+8906006720312	Lion Kashmir Honey	325	0	80.5	0	0		20
 8906006723191	Lion Kashmir Honey	324	0.6	80.5	0			
 8906006850897	Baskin Robbins Three Cheers Chocolate	229	3.7	29.2	10.8	0.5		65
 8906006850903	Baskin Robbins Black Currant Ice Cream	129	2.3	14.9	6.7			60
@@ -1566,6 +1561,7 @@
 8906010913892	Dairy Classic Strawberry & Cheesecake Medium Fat Ice Cream	252	3.4	41.1	8.8			155
 8906010913908	Ob & Gob Ice Cream Tiramisu & Fudge	247	3.7	33	11.1			155
 8906010913915	Dairy Classic Mango & Choco Crunch Ice Cream	189	2.7	25.8	8.3		1 can	200
+8906010914400	Dairy Day Tender Coconut Ice Cream with Coconut chunks	195	3.8	24.3	9.3			59
 8906011155963	Alpine Dal (organic, unpolished)	343	23	49	0	14		
 8906011347450	Mello Royale Milk Compound	557	6.2	57.8	33.1			
 8906011377839	Azad Rice Gold Pure Refined Rice Bran Oil	900	0	0	100	0		
@@ -1573,6 +1569,7 @@
 8906011815355	Fazlani Foods Black Gram Lentils Curry	170	4.5	9.7	13.3	3.2	0.5 pack	150
 8906012160041	Perfect Brown Bread	252	8.8	48.8	2.4		1 slice	25
 8906012160959	Perfect (Abt 20.5 slices in 450g) White bread	249	3.5	50.8	1.4			50
+8906012231246	Vijay Gold Fried Gram	372	24.1	58.6	5.2	10.1		
 8906012231901	Vijay Gold Barley flour	336	9.9	64.5	2.3	8.9		
 8906012280114	GeeBees Chai Gold Cardamom Chai	412	14.5	72.3	6.8	4.1		22
 8906012291066	Aditya 501 Tumeric Powder	312	9.7	67.1	3.3			2
@@ -1585,7 +1582,7 @@
 8906014762830	Bajaj coconut oil	900	0	0	100	0		
 8906014881043	Rewynd Methi Thepla	410	10	53.3	16.7	3.3		30
 8906014905374	Kwality Fruitrings	380	6.7	87	0.3			30
-8906014906098	Savvy Corn flakes	112	2	25.8	0.1	1		30
+8906014906098	Savvy Corn flakes	373	6.7	86	0.3	3.3		30
 8906015502251	Keventers Eatsy Frozen Vegetables	56	3.2	10.9	0.1			
 8906015551556	Nenimemi Gadbad Mixture	559	14	43	31			10
 8906015612158	Hangyo Ice Cream Gud Bud	189	3.5	30.2	6.1			
@@ -1609,6 +1606,7 @@
 8906018250227	Good Morning Cow Ghee	897	0	0	99.7			
 8906018553137	Pagro Frozen Sweet Corn	101	3.5	16.4	2.4	6.8		40
 8906018901563	Lotus Nutrilicious Dahi	47	3.8	5.2	1.3			
+8906018903635	Lotus Dairy Rich & Chocolatey Flavoured Milk	85	2.4	13.9	2.2			180
 8906019209521	Nazeër Kebab	148	13.5	6.1	7.8	1.1		
 8906019402243	St Michael High Fiber Bread	245	8	54	1.2	3.3		
 8906019630059	Noodles	372	11.9	79.8	0.5	2.6		
@@ -1640,6 +1638,7 @@
 8906020462342	Harvest Gold Protein Bread	228	15.8	38.6	1.1	2.2		50
 8906020490543	LAL Dry Fruit Halwa	367	1.4	64	11.4	0.7		
 8906020491939	Lal Milk Cake	366	10	53	15			
+8906020493247	Lal Sweets Baklava Combo 4-in-1	480	8.8	61.2	22.4			25
 8906020495944	KAJU KATL	477	6.2	60	23.8	3.1		13
 8906020580169	Id Coriander Chutney	156	2.6	7.4	12.9			30
 8906020580343	ID Frozen Mango	165	1.2	40	0	1.5		55
@@ -1695,6 +1694,7 @@
 8906024484791	Dodla Doodh Peda	429	11.4	48.8	21	0		20
 8906025501367	Vijaya Ghee	897	0	0	99.7	0		
 8906025502012	Vijaya Doodh Peda	109	2.8	12.8	5.1			25
+8906025502753	Vijaya Perugu	72	3.1	4.7	4.5			
 8906025503095	Vijaya Milk Pasturesized And Homogenized Toned Milk	58	3.1	4.7	3			
 8906025509233	Vijaya Dairy Pineapple Cream Bun	388	5.8	61.6	13			50
 8906026504961	Nafees Cream Roll	496	8.4	72.7	15.9			
@@ -1959,6 +1959,7 @@
 8906069611763	Anand KACHORI	500	8.9	56.1	27.1	5		28
 8906069612272	Anand Jolliz Namkeen Harissa Chilli Potato Chips	541	8	57	31	7		
 8906069612371	Anand Jolliz Namkeen Cream Onion Chips	534	6.8	52	32.1	5		
+8906069612494	Anand Gulab Jamun	336	5	64.1	5.9	0.9		55.6
 8906069692540	Manga	51	0	12.8	0			
 8906069723251	Indian Bakery Butter Garlic Toast	430	9.3	60	17			25
 8906069725736	Anand Chak Now Masala Green Pea	507	19	50.3	25.3	0		30
@@ -1989,6 +1990,7 @@
 8906076130806	Bakers Dozen India Pita Bread	365	11	58	10	3		25
 8906076131018	The Baker's Dozen Pizza Base Sourdough	302	10	56	4	3		35
 8906076131513	The Baker's Dozen Banana Walnut Cake	448	9	43	27	3		
+8906076131537	The Baker's Dozen Carrot Walnut Cake	413	9	42	23	6		50
 8906076132398	Bakers Dozen Coconut Oats Cookies	538	10.4	56.3	30.1	7.8		20
 8906076132497	The Bakers Dozen Fruit & Nut Cake	474	9	73	16			
 8906076132848	The Baker's Dozen Christmas Cake	369	6	60	12	3		44
@@ -2024,6 +2026,7 @@
 8906080010132	gujarati's bhel puri	525	7	59	29			
 8906080230356	LKC Induben Khakhrawala Plain Khakhra	500	10	60	23.3	3.3		30
 8906080600258	Paper Boat	48	0	12	0			
+8906080600784	Paper Boat Delicious Low Sugar Anar	22	0	5.5	0			
 8906080600982	Paper boat Jus de mangue	62	0.1	15.5	0.1			180
 8906080602184	Paper Boat Swing Pulpy Orange	51	0	12.7	0	0		140
 8906080603075	Paperboat Smoked Almonds	611	20.5	22	49	12.7		30
@@ -2043,6 +2046,3 @@
 8906081945495	Meishi Katsu Sauce	120	0	29.3	0.7			15
 8906081949936	Kouzina Halkidiki Olives Greek Stuffed With Jalapenos	103	0.8	3.4	9.6		2 olives	15
 8906082000216	Parag Papad	308	19.8	55.5	0.5	12.3		12
-8906082000254	Parag Moong Punjabi Papad	308	20.8	54.7	0.5	13.5		12
-8906082000292	Parag Chana Papad	314	20.5	55.2	1.4	12.4		14
-8906082370029	Nic Roasted Almond Ice Cream	172	5.4	13.7	10.5	2		

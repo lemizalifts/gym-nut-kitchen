@@ -1,14 +1,3 @@
-8006210920062	Baroni Cruschetto	456	8.2	69	15	5.9		
-8006222300333	Alberto Poiatti Anelli siciliani	356	12	73	1.5	2.6		
-8006222300418	Alberto Poiatti Penne Rigate No. 41 1kg	359	12	73	1.5	2.6		80
-8006222300548	Pasta Alberto poiatti	359	12	73	1.5	2.6		
-8006280060057	Pop Corn	372	8.4	56	10.3	11		
-8006280600673	Bio Select Fagioli borlotti	99	7.5	12	0.6	8.2		
-8006280610269	Select Ceci	125	6.7	16.8	2.2			
-8006290511129	Santagata	0	0	0	0	0		
-8006290800063	Ferrarelle Natía	0	0	0	0	0		
-8006290804511	Vita Snella le Linfe	1	0	0.2	0			
-8006290807246	Ferrarelle limonata	44	0	9.7	0	0		
 8006363017541	Bialetti Espressokaffee Gusto Dolce Merken	0	0	0	0			
 8006380211779	NOVI Cioccolato Fondente Extra Amaro 72% di cacao a ridotto contenuto di zuccher	578	6.6	43.6	46	18.6		
 8006380212301	Novi Cioccolato bianco	590	6.5	51	40	0		
@@ -585,6 +574,7 @@
 8010721000694	Parmareggio Parmigiano Reggiano	420	32	0	30			
 8010721976944	Parmareggio ABC crostatina cacao	485	8.1	58	24			
 8010721981078	GranTerre Parmareggio l’ABC Maxi	135	5.5	17	5	0		200
+8010721982174	Parmareggio Parmigiano Reggiano, 14 Monate, gerieben	402	32	0	30	0		
 8010721983058	Parmigiano Reggiano stagionato 12 mesi	402	32	0	30			
 8010721988336	Granterre Parmigiano Reggiano	402	32	0	30	0		
 8010739006923	Le naturelle	128	12	0.5	8.7			70
@@ -669,7 +659,7 @@
 8012527006603	Mielizia Biscotto Al Cacao Con Gocce Di Cioccolato	485	6.8	61	23	3.5		40
 8012584001016	Del Campo Wurstel con tacchino e pollo	178	11	4.5	13			
 8012584900289	Del campo Cordon Bleu	230	12	14	14			
-8012666007011	Carrefour Crunchy 5 dried fruits	206	3.4	29	8	2.6		45
+8012666007011	Carrefour Crunchy 5 dried fruits	458	7.6	64.4	17.8	5.8		45
 8012666008049	Carrefour Biscotti secchi petit	438	7.8	76	11			
 8012666009879	Carrefour Zucchero Semolato	400	0	100	0	0		
 8012666011483	Grissini	411	13	71	8	2.6		62.5
@@ -849,7 +839,7 @@
 8015559300107	Antico casale Salsa de tomates con verduras	262	1.3	6.9	25			
 8015565030203	Laurieri Scrocchi with Rosemary	427	10.3	68.3	11.8	3.3	13 pieces	30
 8015565030234	Laurieri Scrocchi With Garlic, Garlic	427	10.3	68.3	11.8	1	13 pieces	30
-8015565030241	Laurieri Scrocchi	130	3	21	3.5	3.3	13 pieces	30
+8015565030241	Laurieri Scrocchi	433	10	70	11.7	11	13 pieces	30
 8015565030913	Laurieri Bruschette	406	10	76	6.4	3.3	10 pieces	30
 8015565042534	Frollini - shortbread cookies	454	6.5	78	12			
 8015565042756	Laurieri Frollini Coconut And Chocolate Chips	469	6.1	69	18	3.3		30
@@ -2046,3 +2036,13 @@
 8033075782405	DAVENA	282	9.3	46	6.5			
 8033087341263	Devodier Prosciutto di Parma	253	27	0.5	16			
 8033087771442	Ciemme Gnocchi di patate	155	5.2	32.6	0.4	0		
+8033100324440	Copes Pesto genovese	317	0	5.6	31.3			35
+8033100804027	Tesori d'Apulia Taralli Pugliesi	493	9.1	64	22	1.6		
+8033100804720	Tesori d'Apulia Taralli pugliesi benessere	467	11	61	19	4.6		
+8033162404449	Luna di Miele Miele di fiori	314	0	78	0	0		
+8033229870088	Ananas Costa Rica	54	0.5	11.7	0.5	1.2		
+8033247639636	La Madia Uvetta sultanina	342	3.4	79	0.5	0		
+8033256001950	Decò Frollini con riso e latte	462	6.2	68	18			
+8033256001974	Decò Biscotti con cereali	458	8.1	67	16	7		
+8033256002100	Decò Mais	83	2.6	12.2	1.8			
+8033256002391	Decò Tonno al naturale	100	23	0	0.9	0		56

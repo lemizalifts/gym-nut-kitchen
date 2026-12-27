@@ -1,7 +1,3 @@
-00739177	Trader Joe's Freeze Dried Fig Slices	360	6	88	0	10		50
-0074027001906	Mw Polar Kipper snacks smoked boneless herring fillets	173	14.7	0	12	0	1 can	75
-0074030000033	Galbani Italian Style Mozzarella Cheese	300	20	3.3	23.3	0		30
-0074030000651	Galbani Whole Milk Low Moisture Mozzarella Cheese	300	20	3.3	23.3	0	1 onz	30
 00740449	Trader Joe's Organic Yellow corn tortilla chip rounds	536	7.1	63.5	24.7	7.1		28.3
 00740876	Trader Joe's Double Chocolate Wafer Cookies	500	6.7	60	26.7	3.3	7 cookies	30
 0074117051019	Joseph's Lavash Flatbread	179	16.1	19.6	5.4	5.4	1 flatbread	56
@@ -61,7 +57,7 @@
 0077567224828	Breyers Cookies & Cream	281	3.8	37.2	7.7	1.3		78
 0077633047375	Sunbeam GIANT Bread	265	8.2	55.1	3.1	2	2 slices	49
 0077661125113	Litehouse Homestyle Ranch Dressing & Dip	400	3.3	6.7	40	0		30
-0077782021714	Johnsonville Jalapeño Cheddar Smoked Sausage	318	13.6	3	27.3		1 link	66
+0077782021714	Johnsonville Jalapeño Cheddar Smoked Sausage	318	13.6	3	27.3	0	1 link	66
 0077782030594	Johnsonville Turkey Fully Cooked Breakfast Sausage	178	17.8	2.2	11.1	0	2 links	45
 0077890648445	Wegmans Oats Old Fashioned	375	12.5	67.5	6.3	10	0.5 cup	40
 0077900706158	Jimmy Dean Meat Lovers Breakfast Bowl	247	11.1	8.1	18.7	1		198
@@ -85,7 +81,7 @@
 00785273	Trader Joe's French Galettes Butter Cookies	500	5.6	66.7	22.2	2.8	2 cookies	36
 0078700803993	Grandma Sycamores Sourdough bread	250	11.1	47.2	2.8	2.8	1 slice	36
 0078742001371	Great Value Naturally Flavored Fruit & Nut Granola	415	9.4	67.9	11.3	5.7	0.5 cup	53
-0078742016009	Great Value Sun-Dried Raisins	200	1.7	51.7	0	3.3	0.25 cup	60
+0078742016009	Great Value Sun-Dried Raisins	333	2.8	86.2	0	5.5	0.25 cup	60
 0078742020624	Great Value Chicken Broth	4	0.4	0	0	0	1 cup	245
 0078742030920	Great Value Bite Size Shredded Wheat	333	11.7	80	2.5	13.3	22 biscuits	60
 0078742035505	Great Value Maple Brown Sugar Instant Oatmeal	372	9.3	74.4	4.7	7	1 packet	43
@@ -396,7 +392,7 @@
 0196633812612	Kirkland Organic Creamy Peanut Butter	563	25	21.9	46.9	9.4		32
 0196633818522	Kirkland Signature Crispy Wings	179	20.2	3.6	8.3	0		84
 0196633887801	Kirkland Signature Free Run Egg Whites	45	10	1	0	0		
-0196633894939	KIRKLAND Signature EGG BITES	210	14.3	7.6	13.4	0.8	2 pieces	119
+0196633894939	KIRKLAND Signature EGG BITES	210	14.3	7.6	13.4	0.8		119
 0196633897077	Kirkland Organic Dried Mangoes	350	2.5	85	0	5	0.5 cup	40
 0196633927088	Kirkland Organic Hard-Boiled Eggs	155	13.6	0	9.1	0	1 egg	44
 0196633967503	Kirkland Signature Roasted Turkey Breast	107	19.6	3.6	0.9	0		56
@@ -441,7 +437,7 @@
 0606541936404	Milton's Craft Bakers Original Multi-Grain Baked Crackers	438	6.3	62.5	18.8	6.3		16
 0607766101455	Member’s Selection hazelnut spread with cocoa	575	5	55	37.5	0		40
 0607766899246	Members's Selection Tomato ketchup	118	0	29.4	0			17
-0607766989305	MEMBER'S SELECTION Non-Fat Greek Yogurt Plain	59	9.4	5.3	0			170
+0607766989305	MEMBER'S SELECTION Non-Fat Greek Yogurt Plain	59	9.6	3.8	0	0	0.5 taza	114
 0608614253661	Datco Medjool dates	296	2.5	67	0.5			
 0608875008451	Heinz TOMATE KETCHUP	20	0.2	4.7	0	0	567 gramos	567
 0611269001648	Red Bull Sea Blue	45	0	11.3	0		1 can	354.9
@@ -462,7 +458,7 @@
 0617241009671	mézete Humus with Zesty Zaatar	179	7.1	10.7	12.5	3.6		28
 0617241101504	Mezete Hummus Classic	202	6	11	14	4		20
 0621588318044	Pro2go Chicken Strips	119	21.2	1.2	2.9	0		85
-0623798083392	Plaisirs Gastronomiques CHICKEN SALAD	180	9	2	15	1	3 tbsp	55
+0623798083392	Plaisirs Gastronomiques CHICKEN SALAD	327	16.4	3.6	27.3	1.8	3 tbsp	55
 0626027712179	Earth's Own FRENCH VANILLA GLUTEN-FREE OAT CREAMER	167	0	20	6.7			15
 0626027814071	Earth's Own Barista Oat	60	1.2	7.2	2.8	0.8	1 tasse	250
 0626027844047	Earth's Own Oat Unsweetened Vanilla	16	0.4	2	0.8	0.4	1 tasse	250
@@ -610,7 +606,6 @@
 0722252839169	Clif Bar Cliff bar	382	16.2	58.8	11.8	7.4	1 bar	68
 0722430110486	GT'S SYNERGY TRILOGY THE REAL KOMBUCHA	11	0	2.5	0			473
 0722430500164	Synergy Mystic Mango	13	0	3.4	0		1 bottle	473
-0724445947576	Lesser Evil Himalayan Gold Popcorn	120	2	14	6	4		
 0724754246964	Löwenanteil African Bowl	90	6.5	11	1.8	2.5		570
 0725341181569	Natalie's Orange Juice	46	0.8	11	0	0		236.6
 0725342285617	Muir Glen No salt added organic diced tomatoes	23	0.8	3.8	0	0.8		130
@@ -711,7 +706,7 @@
 0788434104821	ONE Peanut Butter Cup	367	33.3	40	15	13.3	1 bar	60
 0788821001214	Ginger garlic paste	103	3.7	23	0.6	1.8		
 0794522004423	Lipton Yellow Label Black Tea	1	0	0.3	0	0	1 tea bag	2.5
-0794711008836	Galil Rice Cakes Sea Salt	70	1.6	14	0	0.6	4 cakes	17
+0794711008836	Galil Rice Cakes Sea Salt	412	9.4	82.4	0	3.5	4 cakes	17
 0795130022588	Gullón Sugar Free Maria Cookies	400	6.7	80	11.7	3.3		
 0796451192417	Olivio Original	571	0	0	57.1	0	1 tbsp	14
 0797677300105	Nanak Desi Ghee Clarified Butter	90	0	0	10			
@@ -788,7 +783,6 @@
 0810264027152	kevin's natural foods ORANGE CHICKEN	104	7.8	15.6	1.1	1.9	1 bowl	269
 0810264028524	kevin's natural foods Thai Coconut Sauces	158	1.8	35.1	2.6	1.8		57
 0810291001064	Tate's Bake Shop Double Chocolate Chip Cookies	500	7.1	60.7	28.6	3.6		28
-0810291001118	Tate's Bake Shop Chocolate Chip Cookies	500	7.1	64.3	25	3.6	2 cookies	28
 0810589030035	purely elizabeth Superfood Cereal Vanilla Blueberry Almond	436	9.1	69.1	14.5	9.1	0.67 cup	55
 0810589031742	purely elizabeth. BANANA NUT SUPERFOOD OATMEAL	372	11.6	67.4	9.3	14		43
 0810589032855	Purely Elizabeth Ancient Grain Granola	500	16.7	43.3	30	10		60
@@ -855,7 +849,6 @@
 0819898010394	Back to Nature Double Classic Creme Sandwich Cookies	529	2.9	67.6	26.5	2.9	2 cookies	34
 0819898011025	Back To Nature Fudge Striped Cookies	452	3.2	71	19.4	3.2	4 cookies	31
 0824150112082	POM Wonderful Pomegranate Arils	88	1.8	18.1	0.9	4.8		227
-0824150223122	POM Wonderful Antioxidant Super Tea Pomegranate Peach Passion White Tea	20	0	4.5	0	0	1 bottle	354.9
 0824150701484	PW Pomegranate juice	64	0.4	16	0	0		
 0824295140025	Orchard Valley Harvest Glazed Pecans with Sweetened Cranberries & Pepitas	500	11.1	44.4	33.3	11.1	1 tbsp	9
 0829262000074	BOBOS Chocolate Chip Oatmeal Bar	419	7	62.8	16.3	4.7	0.5 bar	43
@@ -886,7 +879,7 @@
 0840222000156	L.G Asafoedita (Hing -Indian)	350	10	73.5	1.5	0		
 0840224600385	Primal Kitchen A Tad Sweet Ketchup Sweetened with Honey	63	0	12.5	0		1 tbsp	16
 0840224600682	Primal kitchen Mayo	714	0	0	78.6	0		14
-0840266300007	BODY X FORTRESS SUPER ADVANCED WHEY PROTEIN	180	30	7	4	1	1 scoop	45
+0840266300007	BODY X FORTRESS SUPER ADVANCED WHEY PROTEIN	400	66.7	15.6	8.9	2.2	1 scoop	45
 0840370900506	Kraft Queso Parmesano	400	40	0	20	0	2 tsp	5
 0840379102796	Justin's Crunchy Classic Peanut Butter	688	21.9	15.6	59.4	3.1	2 tbsp	32
 0840392300056	Pretzelized Snacks Pretzel Pita Chips Sea Salt	433	10	66.7	15	3.3	9 chips	30
@@ -999,7 +992,7 @@
 0850416002224	RED'S Grilled Chicken & Cheddar Burrito	225	10.6	31	8.5	1.4	1 burrito	142
 0850501000012	Butler Soy Curls Soy Curls	400	36.7	26.7	16.7	20		30
 0850628002548	simply tera's organic whey protein	393	71.4	14.3	7.1	3.6	2 scoops	28
-0850668000429	Deep River Snacks Sea Salt & Vinegar Flavored Kettle Cooked Potato Chips	140	2	14	9	1	18 chips	28
+0850668000429	Deep River Snacks Sea Salt & Vinegar Flavored Kettle Cooked Potato Chips	500	7.1	50	32.1	3.6	18 chips	28
 0850687110086	California Olive Ranch Extra Virgin Olive Oil	867	0	0	93.3	0		15
 0850791002376	PB2 Cocoa Peanut Powder	385	30.8	46.2	7.7	7.7		13
 0850822006595	Paleovalley Beef Stick	250	21.4	0	17.9	0	1 stick	28
@@ -1216,7 +1209,7 @@
 18304558	Kirkland Signature Baguette	263	10.5	59.6	1.8	1.8		57
 18813975	Kirkland Cinnamon Chip Muffin	434	4.7	50.9	24.5	0.9	1 muffin	106
 18919936	KIRKLAND ALMOND CROISSANT PASTRY	424	8.2	45.9	24.7	2.4	0.5 croissant	85
-19630601	Kirkland Signature Lattice Apple Pie	278	2.3	42.9	12	1.5		133
+19630601	Kirkland Signature Lattice Apple Pie	267	2.2	40	11.1	1.5		135
 2000000106939	BRETAGNE SPECIALITÉS Galettes à la fleur de sel de Guérande	480	6.3	70.1	19.7	4.2		
 2000000124506	Pain pavé au lin 400g	245	8	40.2	4.1			
 2000000147284	Galettes des rois Galette des rois frangipane	361	7.1	34	21	1.9		
@@ -1333,7 +1326,7 @@
 2006050043941	TOQUES ET TARTES Pâte brisée pur beurre	371	5.1	44	19	1.4		
 2006050047574	petit choisi GOUTERS FOURRÉS	453	6	72	15	3.3		22
 2006050047796	Fruima pomme	46	0.5	11	0.5			
-2006050050024	ARIZONA Arachides	615	30	6.1	50	0		
+2006050050024	ARIZONA Peanuts	635	25	13	52	7.8		
 2006050051878	Huile de noix	900	0	0	100			
 2006050053896	PAYS GOURMAND Sablés Normand au beurre d'Isigny AOP	484	7.2	69	20	2		
 2006050053933	Tamara coulis de fraise	119	0.5	29	0.5			
@@ -1414,7 +1407,7 @@
 20094546	Milbona Crefée	239	5.5	3	22.5	1		
 20095253	Sol&Mar Sardine & Tomato Pate	236	9.7	4.3	20	0	1 pot	22
 20095758	Kania Worchester Sauce	95	0.5	23	0.5	0		
-20097868	Italiamo Borettane onions	52	0.6	9.5	0.8	1.4		
+20097868	Baresa Borettane onions	52	0.6	9.5	0.8	1.4		
 20098858	Italiamo Provolone Dolce	364	23	0.5	30	0		
 20098865	Italiamo Provolone Piccante	372	25	0.5	30	0		
 20102647	Gelatelli Mini Sticks Double Raspberry	300	3.4	30.4	17.8	1.4		50
@@ -1982,7 +1975,7 @@
 2273695030579	Jambon cuit supérieur sans couenne	111	20	1	3			
 22859037	Food for Future Bio haferdrink	34	0.5	5.6	1.1	0.5		
 2289546001292	Albert Heijn AH PLAIN BASTILLE HF	259	13	36	5.7	20		35
-22952059	Apfelessig	16	0	0	0	0		
+22952059	Naturgut Bio-Apfelessig naturtrüb	16	0	0	0	0		
 22976840	San Fabio Penny Basilica Pasta Sauce	29	1.7	5	0.5	0.8		
 22983695	Milprima High Protein Quark Vanille	67	12	3.2	0.5			200
 2300060050952	Pan 100% integral	232	7.6	39.3	3.9	5		
@@ -2046,3 +2039,10 @@
 24064934	El Horno de Aldi Tostadas integrales	380	13	62	6.5	11		9
 24065795	Asia Green Garden Soupe de quinia	147	4.2	14.9	6.5	6.2		80
 24068154	Aldi Yogures sabores	77	2.9	11.1	2			
+24069366	Gutbio Yogur natural de cabra	79	3.6	3.9	5.4	0		
+24080088	La Tabla de Aldi Salchichas Frankfurt	224	13	2.6	18			
+24081153	El Horno Picos Campesinos	387	9.6	78.4	3	4.2		30
+24086059	Milsani Mantequilla con sal	734	0.5	0.8	81			
+24088022	flor de navidad Cacahuetes con chocolate negro	570	13.5	40.9	37.6			
+24088121	Milsani Yogurt Natural Sin Lactosa	73	4.1	5	3.8			
+24088169	El Horno de Aldi Palmeritas de hojaldre	540	4.8	60	32	1.6	1 bolacha	11

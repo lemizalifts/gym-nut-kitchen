@@ -1,8 +1,3 @@
-3023290072073	Nestlé LINDHALS Iogurte Nestle frambroesa	58	10	4.1	0.2	0		160
-3023290081907	Nestlé kefir gusto fragola	6	3.2	3.8	0.1			
-3023290084151	Nestlé Mousse chocolate la lechera	209	5.6	18.7	11.8	2.3		57
-3023290097458	Nestlé Feuilleté de Mousse saveur Pistache	185	4.7	16.9	10.7	1		
-3023290630983	Nestlé Secret de Mousse Chocolat Noir	150	5.2	21.4	4.3	2.4		59
 3023290633458	LA LAITIÈRE La Laitiere Flan karamel	131	2.4	23.5	3	0.1		
 3023290799482	La laitière Le yaourt à la Fraise 4 x 125 g	94	3	13.1	3	0		125
 3024720022002	Bordeau Chesnel Effilochés de porc	297	17.2	1.8	24.3	0.1		
@@ -342,7 +337,7 @@
 3184340004182	Pural Bärlauch Spätzle	358	12	72	1.7	3.4		
 3184340004854	Pural Mais'rolls tomate	502	6	59	26	4		
 3184670006177	Rians L'onctueux caramel beurre salé	299	4.2	23	21			90
-3184670006993	Rians	236	4.9	20	15			
+3184670006993	Rians L'Onctueux café 4 x 90 g	236	4.9	20	15	0		
 3184670026380	Fromagerie de Neufchâteau Le Roulé Ail & Fines Herbes	312	7.4	5.2	29			
 3185200001310	Tipiak 6 bouchées pâtissières	565	7.9	41	41	1.8		
 3187570015096	Malongo CAFE GRAIN LAOS BIO/CE 500G	397	14.4	40.2	15.4	19.8		
@@ -659,7 +654,7 @@
 3250393455698	Saint Eloi Riz cantonais	178	5.1	29	4.5	0.6		250
 3250393456138	Paquito Boisson fonctionnelle antioxydant pet 1l	44	0.1	11	0	0		150
 3250393456282	Saint Eloi Légumes à la mexicaine 400g 44.6 cl	71	3.5	8.9	1.5	3.8		
-3250393456565	Odyssee Tranches Terrine St Jacques & Colin d'Alaska x2 - 120g (ex 3250390627845	177	8.9	6.1	13	0		60
+3250393456565	Odyssée Tranches Terrine St Jacques & Colin d'Alaska x2 - 120g (ex 3250390627845	177	8.8	6.2	13	0.8		60
 3250393459122	Itineraire de nos regions Riste d'Aubergines	103	1	6.3	7.8	2		
 3250393463884	Capitaine cook Saumon fumé Norvège 2tr - 75g	200	23	0.5	12	0.5		
 3250393468629	Terroirs COMTE 6 MOIS AOP FE 220g	427	27	1	35			
@@ -768,7 +763,7 @@
 3256221952599	Pur jus réfrigéré d'orange avec pulpe 90cl	40	0.7	8.7	0.5	0.5		150
 3256221970524	Crevettes nature cuites et décortiquées 100g	84	18	0.6	0.9	0.5		50
 3256221978360	U bio Nectar Multifruit	47	0.3	11.4	0	0.3		
-3256221978711	U Pop Corn caramel	104	0.9	22	1.3	0.6		25
+3256221978711	U Pop Corn caramel	416	3.6	88	5.2	2.4		25
 3256221978896	Porc au caramel et riz 300g	128	7.1	20	2.2	0.5		300
 3256222010076	U Gelée de groseilles	245	0.6	60	0.5	0.9		
 3256222113005	Petits pois extra fins - Boîte de 560g net égoutté	82	5.1	11	0.8	5.8		140
@@ -806,8 +801,7 @@
 3256224310174	Fromage double crème au lait pasteurisé 30% MG, 200g	365	17	1	33	0		30
 3256224362722	Salade Trio de choux, jambon emmental 300g	147	4.5	2.3	13	1.9		
 3256224390466	Saucisse de Toulouse sans colorant, France, 4 pièces, barquette, 500g	244	16	1	20	0		
-3256224632207	Jambon sec supérieur - x4 tranches, 100g	198	28	1.2	9.1	0.5		25
-3256224632214	Jambon sec supérieur	198	28	1.2	9.1	0.5		25
+3256224632207	Jambon sec supérieur	198	28	1.2	9.1	0.5		25
 3256224632627	Filet de Bacon fumé - x10 tranches, 100g	124	24	0.8	2.5	0.8		
 3256224657101	Rillettes du Mans Pur Porc - 400g	409	14	0.5	39	0.5		
 3256224701187	Choux de Bruxelles	42	3.4	4.5	0.5	4.3		
@@ -1627,7 +1621,6 @@
 3380380083433	Priméal Crunchly fruits rouges & Quinoa	410	10	63.9	10.6	9.3		
 3380380087776	Priméal Boulgour poivron piment	329	9.9	59.7	3.1	11.2		
 3380380088834	Le pain des fleurs	384	6.5	83.5	1.6	4.9		
-3380380090950	Priméal Haricots verts extra fins	38	2.1	4.4	0.5	4.2		
 3380380094897	Priméal Fusilli demi-complet	351	13	68	1.7	5.7		
 3380380095054	LE PAIN DE FLEURS Chips Lentilles Oignons	406	24	54	9	6.7		
 3380380104855	Bisson Stick’ choco	537	7.8	58	30	2.1		
@@ -1721,7 +1714,7 @@
 3419390407899	Biofournil Pain de mie à l'épeautre	302	9.8	49	6.7	3		
 3421557106088	terres et céréales bio Muesli sarrasin pommes et miel	389	11	77	2.7	5.4		40
 3421557501432	Grillon d'Or CORN FLAKES SUCRE CANNE	378	7	85	0.5	3.2		40
-3421557501715	Terres & céréales bio Flakes 5 céréales chocolat	165	4.5	25	4	5		40
+3421557501715	Terres & céréales bio Flakes 5 céréales chocolat	413	11.3	62.5	10	12.5		40
 3421557502620	TERRES ET CÉRÉALES Tartines craquantes châtaigne	374	7.2	81	1.6	3		
 3421557800146	Grillon d'Or P'tit déj sarrasin	507	7.2	63	25	3		
 3421557910258	Grillon d'Or Croq'soufflés	479	17	44	25	7.1		
@@ -1729,7 +1722,7 @@
 3421557922602	Grillon d'Or Muesli protéines	379	13	58	8.5	11		
 3422150002166	Les 2 Marmottes Menthe Réglisse	0	0	0	0	0		
 3422150004313	Les 2 Marmottes Tutti fleuri	0	0	0	0	0		
-3422150005167	Les 2 Marmottes Thé Jasmin	1	0	0.5	0	0		
+3422150005167	Les 2 Marmottes Fleur'Thé Jasmin	1	0	0.5	0	0		2
 3422440006898	Créaline Mes purées bio légumes du soleil	83	1.5	10	3.5	1.9		
 3422440009530	Créaline Soupe Dessert Fraise	40	0.5	8.7	0.5			
 3422440107250	Courgettes en gratin à l'Emmental	59	2.5	3.7	3.5	1.3		
@@ -2046,3 +2039,10 @@
 3560071240257	Carrefour Saucisses cocktail	257	11	1.5	23	0.9		
 3560071240776	Carrefour Riz au lait rhum raisin	121	2.6	22	2.4	0.3		
 3560071244187	Carrefour Knacks pur porc	257	11	1.5	23	0.8		
+3560071245375	Carrefour Brasses sur lit de fruits	95	3.2	12	3.8			
+3560071253615	Carrefour Velouté de tomates	28	0.8	3.8	0.8	1.3		
+3560071255282	Carrefour Coq au vin	97	7.9	6.7	4.2	0.5		
+3560071257156	Carrefour Haricots blancs	81	5.7	11	0.5	5.3		
+3560071260415	Carrefour Duo Kaonuts	573	2.4	57	37	1.1		
+3560071261597	Carrefour BIO 4 BAIES Moulin	320	12.5	43	5.2	25.8		
+3560071264697	Carrefour BIO Pomme Vanille Sans sucres ajoutés*	58	0	12	0.6	1.3		

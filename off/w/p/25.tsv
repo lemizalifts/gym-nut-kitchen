@@ -1,7 +1,3 @@
-1240000017724	Mori-Nu Tofu	58	8.2	1.1	2.1	1.6		308
-12802203	Florette Baby carottes	37	0.8	6.5	0.3	2.7		
-1302016480005	IKEA Matjes Herring gillet MSC	200	10	13	13	0		250
-1302263140004	IKEA Choklad Mörk 70%, Dark Chocolate 70%	559	8	37	39			
 16008250	Nature Valley Barre crunchy	467	8.6	64.3	18.1	6.4		42
 1901010330004	IKEA Mar Herring w Mustard sauce MSC	274	7	17	20	0		
 2000000280349	Magasins U Pain au mais	323	12	48	7.1	4.8		
@@ -110,7 +106,7 @@
 20396954	Huracan Pak 7 Stuks (gelatelli)	106	0.6	21.7	1.7	0.2		63
 20397647	Solevita Melocotón y Uva	55	0.5	12.8	0.2			
 20401641	Deluxe Grilled Green Asparagus	34	2.2	4.1	0.5	2.2		
-20404154	Belbake Sucre saveur vanille / Suiker smaak vanille	394	0	98.6	0	0		8
+20404154	Belbake Vanillezucker	394	0	98.6	0	0		8
 20418403	Milbona Vanille Softpudding	145	3	14	8.5	0		200
 20423872	Lidl Pesto rosso	526	5.8	14.3	49.5			
 20430726	FIN CARRÉ Noir extra Chocolat	532	4.7	52.2	32.1	0		40
@@ -616,7 +612,7 @@
 3228022230091	Leerdammer Râpé Fruité et Fondant	355	24	1.8	28	0		30
 3228022240021	President Emmental baguette	371	27	0.5	29			
 3228023920090	Lactalis Camembert president 8 portionen	258	19	0.5	20	0		
-3228024070282	Président Crème de brie	287	14	1.5	25			
+3228024070282	Président Crème de brie	270	12	1.5	24			
 3228024150113	Président President comte le montarlier affine 6 mois 340g	410	26	0.1	34	1		30
 3228470062008	L'Or Absolu	0	0	0	0	0		
 3228851000643	Harrys Pain American Sandwich nature	271	7.6	48.9	4.1	3		2
@@ -2046,3 +2042,7 @@
 3596710435418	Auchan Colin d'Alaska sauce à la bordelaise	128	11	7.1	6.2	0.5		200
 3596710435869	Auchan Miel crémeux	321	0.3	80	0	0		10
 3596710440979	Auchan Tomme De Brebis	398	22	1	34	0		20
+3596710443789	Auchan Comté râpé	410	26	0.5	34	0		20
+3596710446544	Auchan Crousty 5 Fruits	428	7	64	15	5.3		45
+3596710447374	Auchan Sauce tomate bolognaise	81	3.6	5.7	4.5	1.4		
+3596710447480	Auchan Vinaigre de cidre 5% acidité	23	0	0.6	0.1	0		

@@ -1,9 +1,3 @@
-3608580905226	Bonne Maman Ma Semoule au lait Vanille naturelle (format gourmand)	157	4.2	18	7.5	0.2		
-3608580913795	Andros Pur jus clémentines pressées	44	0.7	10	0.1			
-3608580913801	Andros Jus de pommes pressées offre découverte	46	0.2	11	0.1			
-3608580913856	Andros 100% Pur Jus Clémentines pressées	44	0.7	10	0.1	0.2		
-3608580917762	Bonne Maman Confiture Myrtilles sauvages	241	0.3	59	0.1	1.5		
-3608580921646	Andros Compote pomme fraise	51	0.4	11	0.2	1.9		
 3608580928683	Bonne Maman Riz au lait	149	3.3	22	5.3			
 3608580944591	Andros Kidi Fruit - Pomme Abricot	48	0.5	10	0.3			
 3608580955887	Andros Gourmand & Végétal Pfirsich	92	0.4	16	2.9			
@@ -264,7 +258,7 @@
 3700195678431	vit'all+ Barre protéinée Fruits rouges	355	30.9	22.2	11	22.3		46
 3700211233156	Allergo Biscottes	412	1.3	76	10	6.5		
 3700212555592	AMAND TRAITEUR TRIO BIO	327	8.7	8.2	29			
-3700214619124	Alter Eco Chocolat noir Noisettes muesli caramel	503	3.6	50	31	4.9		
+3700214619124	Alter Eco Chocolat noir Noisettes muesli caramel	549	4.8	53	34	5.8		
 3700225605482	Stc nutrition Pure Whey Nature	397	80	6.5	6	0		
 3700232011306	Vallée Verte Pur jus de pomme équitable du Lot-et-Garonne	48	0.5	12	0			150
 3700232011351	Vallée Verte Jus de grenade	44	0.5	11	0			
@@ -465,7 +459,7 @@
 3760039982247	L'Angélys Crème glacée Plombières 500G/750ml	205	4.5	25	8.1	1.1		63
 3760039982513	L'Angélys Full Fruit Banana Sorbet	137	0.8	30	0.5	6		63
 3760039982599	L'Angélys Full Fruit - Melon Sorbet	119	0.6	28	0.5	5		63
-3760039986238	L'Angélys Crème glacée praliné noisette amende	201	4.2	23	10	0.5		
+3760039986238	L'Angélys Crème glacée praliné chocolat noir	201	4.2	23	10	0.5		
 3760043122486	Laiterie Les Fayes Beurre de baratte des limousins	744	0.7	0.7	82			
 3760043160228	Le fromage blanc des Limousin	113	7.4	3	7.9			125
 3760047720053	Le moulin de mon père OMEGA 3 Biologique (Association de 5 Huiles Vierges)	90	0	0	10			
@@ -572,7 +566,7 @@
 3760094310320	Noglo Cereales granola	491	12.2	39	30.5	8.7		
 3760094311792	Madeleines nature	434	6.8	47	24	1.4		
 3760094311846	ALINE ET OLIVIER Chips pois chiche oignons	497	9	53	26	4.7		
-3760094314229	Sablés	515	7.3	55	28	6		
+3760094314229	Sablés	515	7.3	55	28	6		24.4
 3760096290545	LA BIZERTINE 10 Feuilles de brick	208	7	43.8	0.5			17
 3760096967171	Banga ! Apple fruit drink	44	0.1	10.8	0			
 3760098349487	L'Eclair de Génie Chocolat au lait praliné noisette du piemont	554	6.2	50.1	34.9			
@@ -889,6 +883,7 @@
 3760344350533	Yomia Bokum Bap Poulet Teriyaki	174	6.5	23	5.8			
 3760344350793	Choi's Chois Bibimmyeon Carbonara Spicy	215	3.7	33	7.5	1.3		300
 3760344350816	Choi's Ramyeon Instant Tarwenoedels Pittig	82	1.2	13	2.8	0.4		
+3760344350830	sias Chois Ramyeon Vegetable flavour	82	1.2	13	2.8	0.3		113
 3760346022575	Sans détour Petit beurre bio	445	5.6	75.1	14.3	3.3		
 3760350682420	Monoprix Bœuf thaï	144	5.5	23	3.2			300
 3760351340039	British Heritage Premium Cheddar Extra Mature	412	24	0.8	35.2	0		25
@@ -1031,7 +1026,7 @@
 3770019583142	Nous anti-gaspi Les tortelloni au pesto	298	10	43.2	8.6	2.2		
 3770019845004	Protéalpes Whey Protéine Cacao	389	58.2	27.8	3.8			40
 3770019845035	Protéalpes Protéines whey au cacao (sans sucres ajoutés)	370	73.9	7.4	4.2			
-3770020439094	la marmotte gourmande brownies	402	2.9	60	16	3.2		
+3770020439094	la marmotte gourmande Brownies	402	2.9	60	16	3.2		
 3770020542039	Fourchette à croquer, nature	392	10.7	68.2	7.5	4.3		
 3770021344045	GALETTE DE CHANTONNAY Crepes fraiches	299	6.6	39.7	12.6	0		
 3770021841001	La Chips du Perche	519	8.7	51	30	6.4		
@@ -1150,6 +1145,7 @@
 3800200820425	Rois Печени бадеми	599	23.1	17.9	46.1	9.9		
 3800200823532	Rois СУШЕНИ БОРОВИНКИ РОЙС	337	0.1	83.5	0.4	4.3		90
 3800200824515	Rois Roasted cashew nuts	619	19.6	30.2	45.9	3.3		
+3800200827097	Rois Cocktail Mix	476	11.8	49.7	24.2	6		150
 3800200828568	Rois Nuts Premium Mix	600	19.9	25.5	47.6	7.5		150
 3800200828957	Rois Raw Nuts Energy Mix	479	11.4	46.8	30.9	6	1 pack	150
 3800200829268	Rois Strawberries Coated With White Chocolate	0	0	0	0			
@@ -1800,7 +1796,7 @@
 4008137005055	Bad Heilbrunner Kurkuma + Holunder	1	0	0.5	0	0		200
 4008164729412	Tartin'apéro végétale betterave	382	5.1	12	33			
 4008164732702	Marie & Franz Kichererbsen Kreuzkümmel Brotaufstrich	341	4.6	6.3	32	2.3		
-4008164734546	La Délicieuse Champignons & cèpes	273	5.4	5.1	23			10
+4008164734546	La Délicieuse Champignons & cèpes	273	5.4	5.1	23			
 4008167113713	Dallmayr Kaffee Prodomo entcoffeiniert	1	0.2	0.3	0			
 4008211002086	Nestlé Strawberry	187	1.1	30	6.8	0.4		
 4008211006640	ALDI EIS Mövenpick Maple Walnut 850ml 3.99€ 1l 4.99€	265	3.4	29	15	1		51
@@ -1834,7 +1830,7 @@
 4008366017218	FRoSTA Veggie Bratkartoffel Hähnchen Pfanne	92	4.4	10.4	3.1	2.5		
 4008366017355	Frosta Lieblingsgemüsemix ungewürzt	36	2.2	4.3	0.4	3.1		
 4008366017607	Frosta Wildlachs & Garnelen mit Rigatoni Giganti	120	6.8	16.8	2.5	1.6		450
-4008366017911	Frosta Caesar Chicken mit Linguine	152	8.4	16.9	5.4	1.2		
+4008366017911	Frosta Caesar Chicken mit Linguine	148	8.8	15.7	5.1	2		
 4008366018086	Frosta High Protein Hähnchen mit Reis	124	12.3	10	3.7	0.9		500
 4008391008205	Seitenbacher Müsli 205	380	12	56	10	9		
 4008391008656	Seitenbacher Müsli 656 Dinkel-Mischung	395	15	54	11	10		
@@ -1845,7 +1841,7 @@
 4008400141527	Ferrero Pocket Coffee 5er-Packung	437	3.5	57.8	20.5			12.5
 4008400153322	Ferrero Küsschen 32er-Packung	630	8.3	40.3	47.3			
 4008400202921	Kinder Chocolate 12 Pack 150G	566	8.7	53.5	35			
-4008400511825	Kinder Weihnachtsmann	577	8.8	53.9	36.2			
+4008400511825	Ferrero Kinder Weihnachtsmann	579	8.8	53.9	36.2			
 4008401610152	Metten Sauerländer Bockwurst	251	13.2	1	21.5			
 4008407012196	Märschimport Snack Mandeln ganz	619	24	5.7	53	11.4		
 40084084	Ferrero Mon Cheri 5er-Packung	455	3	52.8	20.3			
@@ -2046,3 +2042,7 @@
 4014500521442	Zott Sahne Joghurt Heidelbeere	137	2.4	12.8	8.1			140
 4014500521534	Zott Pure Joy Grieß Pur	95	1.1	14.7	3.5	0.3		140
 4014558326839	Hasseröder Premium Pils	41	0.4	2.7	0			500
+4014740611156	K-Classic Geriffelte Chips Sauerrahm & Käse Style	535	6.5	51	33			30
+4014795000110	Henglein Klöße „ Thüringer Art	104	2	23	1	1.6		
+4014807001067	Störtebecker Bernstein Weizen Alkoholfrei 4014807001067 Alkoholfreies Hefeweizen	29	0.5	6	0			
+4014964111555	Köstritzer Schwarzbier	42	0	2.5	0			

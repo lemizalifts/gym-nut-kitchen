@@ -194,7 +194,7 @@
 3250391256419	Monique Ranou Filet de Bacon Fumé	120	22	0.9	3.1	0.5		20
 3250391345960	Itineraire de nos regions Gâche vendéenne à la crème fraîche et pur beurre	378	7.2	50	16.2	1.6		
 3250391373369	Pastouret Anise sans alcool 1l	3	0.1	0.5	0	0.4		
-3250391386888	Chabrior Mini gâches pur beurre *8 360g	357	8.7	52	13	1.6		45
+3250391386888	Chabrior Mini gâches pur beurre *8 360g	363	8.7	52	13	1.6		45
 3250391435425	Paquito Figues Moelleuses	251	2.9	49.4	2.3	10.5		30
 3250391570706	Monique ranou FEUILLES DE BRICK PLIEES 170g	282	5.6	60	1.9	2.2		
 3250391697946	Biscuits Panier Fines Gaufrettes Chocolat Noisettes	489	8.4	63	22	2.8		40
@@ -855,7 +855,7 @@
 4047247288170	Bonifaz Kohler Frischkäse-Fass Natur	268	5.7	3	26	0		
 4048517629730	Hohes C Plus Antioxidantien	44	0	10.5	0.5			
 4048517701955	Eckes-Granini Hohes C Multivitamin	46	0.5	10	0.5			250
-4052700022970	Krüger Kakaohaltiges Getränkepulver	392	4.8	83	2.9	5.9		
+4052700022970	Krüger Kakaohaltiges Getränkepulver	389	3.9	83	3	5.9		
 4052917062172	Sondey Wafer	508	6	62.7	25.3	0		
 4056489019213	Pilos Cream Spread High Protein	89	10	11.5	0.3	0		200
 4056489021193	Milbona Fromage de chèvre	290	19.5	1	23.1	0		
@@ -866,7 +866,7 @@
 4056489096351	Grafschafter Dinkelschnitten	276	9.4	37	8.8	5.6		50
 4056489098898	Italiamo Marmellata di &quot;Limone di Siracusa I.G.P.&quot;	234	0.3	57.6	0.1			
 4056489099765	Deluxe Camembert di Bufala	305	13	0	28	0		
-4056489126645	Solevita PUR JUS POMME BIO -TROUBLE-	47	0.1	11	0.1	0.2		
+4056489126645	Solevita PUR JUS POMME BIO -TROUBLE-	47	0.5	11	0.5	0.2		
 4056489136033	Milbona Greek Style Yogurt Natural	125	3.6	3.8	10.5	0		150
 4056489138839	Lidl Salade et penne poulet bacon	171	7.2	17	7.9			
 4056489150497	Milbona Fettarmer Joghurt 1,5 % Fett	63	5.4	6.3	1.5	1.5		500
@@ -1235,6 +1235,7 @@
 6111214003924	Frita saveur poulet	416	3.9	74.7	10.1			
 6111242040847	Leader Chips saveur Sel	575	6.6	52.4	37.7			
 6111242041929	Leader chips FROMAGE 85G	545	5.3	45	37	0		
+6111242043329	Leader Food LEADER CHIPS XTREM ORIGINAL	563	6.6	52.4	36.4			
 6111242100176	فرويتي	150	4.6	30	2.6			
 6111242100527	Jaouda Cremy	109	3.6	16.9	3			110
 6111242103658	jaouda jutos orange 1l	43	0	10.6	0	0.1		
@@ -1702,7 +1703,6 @@
 0078742369396	Great Value Golden Sweet Whole Kernel Corn	48	1.6	9.6	0.8	1.6		125
 0089686122015	indomie chicken flavour cup	475	8.3	61.7	21.7	3		60
 0092227819466	Amylu Chicken Meatballs with Basil & Parmesan	160	17	2.3	10.3	0		87
-0096619064069	Kirkland Signature Steak Strips	214	32.1	17.9	1.8	0		28
 0096619066254	Kirkland Organic Hemp Hearts Shelled Hemp Seeds	600	33.3	6.7	53.3	3.3	2 tbsp	30
 0096619274857	Kirkland Signature Unsweetened Almond	13	0.4	0.4	1	0.4		240
 0096619332731	Kirkland Signature Macadamia Nuts	750	8	12	76	8	0.5 cup	50
@@ -1763,7 +1763,7 @@
 1230000168007	Feastables - Milk Crunch	536	7.3	55.4	31	2.1	1 chocolate	60
 12616497	A. VOGEL Herbamare - Sel marin plantes et légumes frais	18	0.9	2.5	0.5			
 14351778	Auchan Pipas de girasol peladas	618	21	12	52	8.5		
-20001575	Harvest Basket French fries	135	2.4	23	3.2	2.5		
+20001575	Harvest Basket French fries	135	2.4	23	3.2	2.5		200
 20005931	Lidl Hass avacoda	191	1.9	1.9	20	1.7		
 20015565	Schmelzkäse	178	17	0.5	12			
 20026578	Sondey Schoko-Wafel-Röllchen	538	5.8	58.2	30.6			21
@@ -1855,7 +1855,6 @@
 3017760378994	Belvita Petit déjeuner pépites chocolat	432	8	64.8	14.4	7.2		12.5
 3017800069509	Haricots verts extra fins coupés d'aucy cart.3x110g	28	1.8	2.3	0.2	2.9		110
 3017800501818	Lasagnes au saumon Plat de la mer d'aucy 300g	117	5	10	5.9	2.1		300
-3017800503294	d'aucy Haricots Blancs	74	4.8	9.4	0.8	4.8		
 3021690203127	Raynal & Roquelaure Flageolets Cuisinés à l'Auvergnate	79	3.4	8.5	1.4	5.2		205
 3021760406533	Pom’potes 5 fruits pomme poire peche blanche fruit dragon	57	0.5	12	0.5	1.4		
 3021760406885	Materne Pom'potes	55	0.5	11	0.5	1.4		
@@ -2046,3 +2045,4 @@
 3250392402464	Intermarché Yaourt a la grecque noix de coco	136	2.3	12	8	0.5		150
 3250392404468	Paquito GOURDES MULTIVARIETES (pommes, fraises, bananes, poires) SSA - 20 x 90 g	66	0.5	14	0.5	1.5		90
 3250392422950	Capitaine cook Truite fumée origine France 4tr - 120g	160	23	0	8.3	0		40
+3250392432379	Intermarché Filet de limande du nord meuniere	183	12.1	13.1	8.9			

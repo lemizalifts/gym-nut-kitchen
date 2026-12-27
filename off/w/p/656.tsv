@@ -1,20 +1,9 @@
-8859209800438	Morrel Тунец рубленый	102	24.2	0	0.6			
-8859212602647	7-11 Chili And Lime Chicken Breast	111	20	3.3	1.1			90
-8859218351129	MAE BUA CHAN Rice Cracker - Original Flavor	350	2.5	52.5	15		0.167 pack	40
-8859220400914	Ally Drink	42	7.4	3.4	1.3	3.3		380
-8859220410005	Ally Bowl Overnight	141	8.8	24.7	2.9	5.9	1 container	170
-8859220410029	Ally Overnight Oat Morning Cereal	135	8.8	24.7	2.6	5.9		170
-8859220412696	3Avery Ally plant base protein caramel macchiato flavor	46	7.1	4.9	0.6	3.7		350
-8859220412979	Ally plant base protein matcha	46	7.1	4.6	1.1	3.4		350
-8859222300137	Royal Taste Jasmine Rice	350	6.4	79.8	0.6	0		50
-8859228205764	Sun Valley Brand Fried Inner Chicken Fillet	182	15.2	12.1	9.1			66
-8859232700453	JP Porkhouse Crispy Pork - Salted Egg Flavor	450	65	15	12.5			20
-8859237001876	Cafe Amazon Casew Nuts Coated With Coconut Flakes	550	15	45	35			20
 8859237001944	Cafe Amazon Roasted Macadamias	650	10	30	55			20
 8859237200354	Tokyo Brew Coffee Latte Coffee	26	1.1	3.3	0.7			275
 8859237200385	Pick @ Peel 100% coconut beverage	15	0	3.7	0			300
 8859240300126	Mae Supen Green Curry Paste	60	2.3	12.2	0.2	5.5		
 8859240311023	Thailand Thai Sweet Chili Sauce	264	0.9	64.2	0	1.2	2 tbsp	33
+8859240411921	สกินนี่แบร์ Ginger Snap	487	7.7	66.7	20.5	2.6	3 pieces	39
 8859242900935	Sukishi Korean Style Yuzu Pickled Radish	80	0.7	19.3	0			150
 8859253100362	Brownie house Brownie crackers	510	7.5	60	27.5	2.5		40
 8859253500926	Fine Food pink pomelo (peeled)	38	0.8	9.6	0	1		500
@@ -190,7 +179,7 @@
 8859601300505	THE CHEESE BARON Greek Yogurt and Probiotics Mixed Berries & Plum	160	7	16	8			
 8859601300727	Cheese Baron Fresh Mozzarella Cheese	210	17	5	13			
 8859601603644	Nut walker Butter toffee macadamia	190	2	13	15	2		30
-8859601603781	Nut Walker (Unsalted) Mixed Nuts (Cashew, Almond, Brazil Nut, Hazelnuts, Pecan)	667	16.7	23.3	56.7			30
+8859601603781	Nut Walker (Unsalted) Mixed Nuts (Cashew, Almond, Brazil Nut, Hazelnuts, Pecan)	667	16.7	23.3	56.1			30
 8859601605457	Blue Diamond Almonds Extreme Korean BBQ	633	20	20	53.3		1 bag	30
 8859601605648	Blue diamond volcano	667	23.3	16.7	56.7	10	1 bag	30
 8859601606096	Sunkist Almond Beverage Lactose Free	44	0.6	7.8	1.4	3.3	0.2 box	180
@@ -374,7 +363,6 @@
 8881300201050	Proteus Mint Chocolate Whey Protein	380	72.3	8.3	6			30
 8881300201388	Proteus Nutrition Red Velvet Whey Protein	374	71.2	8.7	6.1			30
 8881300201395	Proteus Whey Protein - Banana Cream Pie	387	75.3	8	6			30
-8881300201418	Proeus Nutrition Chocolate Lava Whey Protein	114	21.8	2.5	1.9			
 8881300201425	Proteus Nutrition Whey - Mint Chicolate	380	72.3	8.3	6			30
 8881300201432	Proteus Whey Protein - Strawberry Cheesecake	383	74.3	8.3	5.7			30
 8881300201456	Proteus Whey protein isolate	360	83.3	4	1.3			30
@@ -461,6 +449,7 @@
 8883000010093	Curated Culture Relax Lychee Rose	16	0	6.6	0	0		240
 8883000013070	Lao Ban Soya Beancurd	73	1	11.3	2.7	0.3		250
 8883000013100	Lao Ban Soyabean Milk	54	1.1	8	2	0.4		470
+8883000013117	Authentic Lao Ban Original Soya Milk	54	1.1	8	2	0.4		
 8883000015418	Prefer Iced white	31	0.8	5.6	0.8			250
 8883000016095	Hay Goat Milk Cocoa Powder	85	3.2	9.9	3.6			200
 88832104	Wee Wee Bakery Butterscotch bread	345	5	63.8	7.8			
@@ -619,6 +608,7 @@
 8885013130249	Aice Milk Melon Ice Cream	166	1.5	21.4	8.3			50
 8885013130645	Aice Chocolate Mochi	276	1.8	48.9	8.4	3.2		45
 8885013130997	Aice 2 color	154	2.3	20.8	6.8	2.9	1 stick	50
+8885013131376	Aice Chocolate Almond	167	2.2	13.3	11.1	3.3		90
 8885013131710	Aice Miki-Miki Double Choco	143	0	14.3	8.6	2.9		35
 8885013131840	Aice Berry Choco Max	170	2	18	10			
 8885013132083	Aice choco malt	110	2	20.4	2	2	1 stick	49
@@ -737,9 +727,11 @@
 8885022090183	Haus' Brew Brown Sugar Milk Tea	71	0.2	13.4	1.9	1.7		200
 8885022351055	C4 Energy Popsicle Grape	1	0	0	0		1 can	473.2
 8885022351093	C4 Mango Fuego Energy Drink	1	0	0	0		1 can	473.2
+8885022351338	Bloom Juicy Orange	3	0	0.6	0	0.3	12 fl oz	354.9
 8885022351505	CALOBYE Protein Sparkling Pink Grapefruit	25	5.3	0.9	0			340
 8885022351512	CALOBYE Protein Sparkling Pink Grape	25	5.3	0.9	0			340
 8885022351703	Grenade Fudge Brownie Protein Shake	70	4.5	8.5	1.5		1 bottle	330
+8885022351734	Grenade Cookies & Cream Protein Shake	53	7.9	2.7	1.2			330
 8885022351901	LABNOSH Protein Drink Perfect Choco	39	7.7	1.4	0.2		1 bottle	350
 8885022351918	Labnosh Protein Drink Perfect Grain	36	7.7	0.9	0.2		1 bottle	350
 8885022351932	LABNOSH Cookie & Cream	37	7.7	0.9	0.3			350
@@ -945,7 +937,7 @@
 8886467053511	Caldo De Gallina 8 Cubos Knorr	5	0.2	0.5	0.2			
 8886467053559	Caldo De Gallina 36 Cubos Knorr	4	0	0.5	0.2			
 8886467053566	Caldo De Costilla 36 Cubos Knorr	4	0	0.5	0.2			
-8886467102400	Pringles original	135	1.4	16.6	7.4	1		26.5
+8886467102400	Pringles original	509	5.3	62.6	27.9	3.8		26.5
 8886467105395	Pringles Hot & spicy	522	5.6	58	28.3			
 8886467114618	Pringles: Hot and Spicy	496	4.8	57.2	30	3.2		25
 8886467116643	Pringles Sour cream and onion	541	5	58	31			
@@ -1003,7 +995,6 @@
 8886478601282	Mr Bean Black Sesame Soy Milk	80	3.7	7.3	4	0.6		250
 8886478601305	Mr Bean Lychee flavoured Aiyu Jelly	38	0	9.6	0	3.5		250
 8886478601329	Mr Bean Soy Granola Bar	464	7.9	65	19.3	3.6		28
-8886478601398	mr bean Milo Soy Cookies	171	2.4	18.1	10	1.9	1 packet	21
 8886478601459	Mr Bean Black Sesame Soy Love Letters	564	6	56	35.6		1 packet	25
 8886478601473	Mr Bean Water Chestnut Soy Love Letters	532	5.2	63.6	28.8		1 packet	25
 8886640390143	Maandhoo Mas Mas-huni	129	14.7	3.1	6.4			
@@ -1081,6 +1072,7 @@
 8887449783433	Fragrance Mini Satay Pork Jerky	410	22.4	39.2	18.2		1 piece	5
 8887449790813	Fragrance panda butter	432	6.8	51	22.5		1 slice	35
 8887449813024	Fragrance Original Heong Peah	483	8.7	64.6	21.1	13.4		
+8887449860431	Fragrance BB Bak Kwa	373	22	29.3	15.3		1 piece	15
 8887501030345	Origins Crystallized ginger	347	0.7	86	0	1.3		
 8887501100710	Origins Organic Sweet Potato Steam Noodle	346	11	75	0	4		
 8887501100826	Origins Organic Quinoa Mee Sua	360	12	77	1	4		37.5
@@ -1167,7 +1159,7 @@
 8888025125845	Naturel Organic Pasta Sauce (Tomato With Kale)	33	1.4	5.8	0.5	2.2		113
 8888025125852	Naturel Sundried Tomato Pesto	243	3.3	5	23.5			46
 8888025126804	Knife Rice Bran Oil	813	0	0	90	0		15
-8888026230029	Marigold peel fresh Like juice	40	0	10	0	0		250
+8888026230029	Marigold peel fresh Lime juice	40	0	10	0	0		250
 8888026230197	Marigold Peel Fresh Less Sugar Mango	21	0	5.2	0	3		200
 8888026231156	Marigold Low Fat Yoghurt	88	4.2	14.6	1.3	0.4		130
 8888026240011	Marigold HL Low In Lactose Milk	50	4.2	6.3	0.9	0	1 glass	250
@@ -1185,7 +1177,6 @@
 8888026576912	Marigold Peel Fresh Tropical Mango	46	0.1	11.3	0			
 8888026579210	MariGold Peel Fresh Momo Juice Drink	40	0.1	10.1	0	0.1		250
 8888026680053	Marigold Peel Fresh Juice Drink - Pink Guava	40	0	10	0	0.3	1 glass	250
-8888026680077	Marigold Peel Fresh Lime Juice	40	0	10	0			
 8888026834012	Marigold Fruit salad yogurt	91	4.2	15.5	1.3	0.8		130
 8888026834067	Marigold Low Fat Yogurt Shine Muscat Nata De Coco	97	4.6	16.1	1.5	0.2		130
 8888026850807	Marigold 0% Fat Yoghurt Drink - Strawberry	70	1.2	16.4	0	1		
@@ -1310,16 +1301,15 @@
 8888030303733	FairPrice Special Indonesia Prawn Crackers	465	3	68	20	2		20
 8888030303740	Fairprice Fish Crackers	490	12.5	52	25.5	2		20
 8888030303771	FairPrice Vegetable Crackers	450	1.5	72	17			20
-8888030303788	FairPrice Spin Crackers	105	1.5	10.3	6.4	0.2		
 8888030303795	NTUC FairPrice Sweet Popcorn	470	4	68	20.5	4		20
 8888030303825	Fairprice Corn Flour	372	0.4	91.7	0.4	0.7		125
 8888030303917	Fairprice Tapioca Starch	342	0	85.4	0.1	2.6		
 8888030304075	Fair price Original Wraps	293	8.4	48.7	6.7	2		45
 8888030304082	Fairprice Breaded Scallop Cake	138	7.5	19.8	3.3	0.5	5 pieces	80
 8888030304105	FairPrice Potato Chip	525	7	59.5	29		1 packet	60
-8888030304112	Cheeky pops	393	7	83.3	3.7	3.7		
+8888030304112	Fairprice Cheeky Pops	393	7	83.3	3.7	3.7	1 bowl	30
+8888030304150	NTUC FairPrice Corn Flakes	373	7.3	84.7	0.7	3.3	1 bowl	30
 8888030304419	Fairprice Original Mi Goreng Instant Noodles	468	8.3	59.2	21.7	2.5	1 packet	80
-8888030304501	Fairprice Sugar Peanuts	276	6.3	18.6	19.7	3.9		
 8888030304525	Fairprice Sweet Peanuts	590	22.6	21.4	46	7.2	0.25 cup	50
 8888030304587	Fairprice Mixed Snacks	506	17.4	40.8	30.4	6.8		30
 8888030304600	Fairprice Muruku	554	8	51.6	35.2	1		50
@@ -1328,7 +1318,7 @@
 8888030304778	Golden Chef Premium Light Soy Sauce	150	7	31.5	0	0.5		20
 8888030304785	Golden Chef Premium Dark Soy Sauce	345	7	79.5	0	0.5		20
 8888030304815	FairPrice Fried Onion Crisps	510	4	61	28	3		10
-8888030304846	FairPrice Cheeky pops	98	1.8	20.8	0.9			25
+8888030304846	FairPrice Cheeky pops	392	7.2	83.2	3.6			25
 8888030304853	Fairprice Hunny Loops	77	1.2	16.4	0.8	0.4		
 8888030304860	FairePrice Snowy flakes	113	1.6	26.4	0.2	0.5		30
 8888030304877	Fairprice CrocoShells	97	2.2	20.4	0.8	1.3		
@@ -1379,6 +1369,7 @@
 8888030309803	GOLDEN CHEF KAMPONG KOH GARLIC CHILLI	106	1.2	24.7	0	1.2		17
 8888030309810	Golden Chef Chives & Pork Dumplings	196	8.2	23.8	7.6	2		
 8888030309827	Golden Chef Cabbage & Pork Dumplings	200	8.6	26.1	6.9	2		
+8888030309858	Origins Organic Apple Cider Vinegar	13	0	0	0	0		15
 8888030309902	Fairprice Udon	135	4	29.3	0.5	1.1		200
 8888030310120	Delicato Truffle cheese pork sausage	242	17.8	3.4	17.4	0.6	1 piece	50
 8888030310144	FairPrice Dried Linguine	361	13	72	1.8	2.4		
@@ -1539,9 +1530,9 @@
 8888056833047	Koka Temasek gold Basmati rice 5kg	144	3.9	24.4	3.3	1.1		180
 8888077103525	Meiji Plain crackers	442	11.5	76.9	11.5			26
 8888077103563	Meiji Plane Crackers	446	10.4	73.8	12.3	1.2		26
-8888077103778	Meiji Plain crackers with sesame	114	3.1	18.4	3.1	0.6		
 8888077105703	Meiji Chocorooms	568	6.3	56.8	34.7	0	1 packet	19
 8888077108193	Meiji Hello Panda Biscuits With Chocolate Flavored Filling	529	5.7	62.9	28.6	0		35
+8888077108346	Meiji Hello Panda Biscuits with Milk Flavoured Filling	530	5	62.5	27.5	0		40
 8888077108421	Meiji Hello Panda, Cocoa Biscuits with Chocolate Flavoured Filling	533	7	60.5	30.2	2.3		43
 8888077108476	Meiji Hello panda	547	6.3	59.4	31.3	3.1		32
 8888077130101	meiji COCOA BISCUIT STICKS WITH CRISPY COCOA & VANILLA FLAVOURED FILLING	532	8	58.9	29.3	0.9		44
@@ -1939,7 +1930,6 @@
 8888311092882	fibro Acai Berry Oatmeal With Chia Seeds	368	11.2	54.8	12.4	14.8		25
 8888311092899	Fibro Kale Oatmeal	370	11.9	52.1	13			
 8888317555145	Pagoda Unrefined dark brown soft sugar	370	0	92.5	0			
-8888317556487	Pagoda Salted Peanuts	63	2.5	1.8	5.1			
 8888321001126	Bibiks choice Chicken. Patties	192	15.8	12.4	8.8	2.4		50
 8888321550662	Bibik’s Chicken Patty	120	16	0	6.2	1.4		50
 8888321650034	Bibik's Choice Chicken Crispy Katsudon	333	17.9	16.6	21.7			
@@ -2000,7 +1990,6 @@
 8888380115154	Dahfa Fish Snack Fillet	314	28	51	1			75
 8888380118902	AAA Klang Bakuteh Herbs & Spices Mix	294	18.2	50.6	2.4	5.9		17
 8888380210354	台灣辣豆醬 soy bean paste with chilli	137	6	16.3	4.7	3		15
-8888380320879	Braised Peanuts	106	6.6	18	0.8			
 8888380327267	Tenka Ichiban Plain Noodle	339	3.6	82.1	0	0		56
 8888380327298	Tenka Ichiban 15000315 Egg Noodle Japanese Style	339	3.6	82.1	0	0		56
 8888380330441	Train Haw Jelly	247	1.8	51.1	5.3			56.7
@@ -2035,7 +2024,6 @@
 8888440000208	Farmland Hamburgers	181	15.7	3.5	11.6	3.6		114
 8888440000604	Oriental fortune Roti Span	272	7.7	56.4	1.1	3.1		45
 8888440001540	Farmland Chicken Nuggets	191	9.8	14.4	10.1	1.8		
-8888440005029	Milk sandwich crackers	120	2	17	4.5			
 8888440005647	Cowhead Slim Pure Milk Fat Free	35	3.4	5	0.1			250
 8888440007146	Cowhead Peanut Butter Crackers	500	8.3	62.5	25	0	2 pieces	24
 8888440007207	Cowhead Milk Sandwich Crackers	500	8.3	70.8	18.8		2 pieces	24
@@ -2046,3 +2034,15 @@
 8888440009065	Dan Delion Soft Spread	540	0.3	0.2	60			
 8888440009553	Cream cheese spread	100	0	2	10			
 8888440009812	Farmland Sardines In Tomato Sauce	107	8.9	5.4	4.5			56
+8888440010139	Cowhead Parmesan Block	368	30.8	4.4	25.6			25
+8888440010207	Haton Fish Tofu With Cheese	200	9.4	8.6	14.6		8 tofu	108
+8888440010269	Cowhead Emmental Slices	365	28	0	28	0		
+8888440010511	Cowhead Processed Cheddar Cheese Slices	341	21	3.4	27.7			11.9
+8888440010689	Cowhead Crispy Cheese Crackers	500	7.7	65.4	23.1			26
+8888440011198	Croissant with milk cream filling	410	5.2	54	19			
+8888440011556	Cowhead Pizza Topping	338	24.8	4	26			25
+8888440011839	Cowhead Belgian Waffles	430	5.8	41.5	26.7		1 piece	50
+8888440011877	Cowhead Gouda	275	15	4	22	0		20
+8888440011921	Frozen Fully Cooked Chicken Nuggets	141	16.7	11.1	2.8			
+8888440012225	Farmland Twister Fries	191	2.5	23.8	9.5	2.4		
+8888440012294	Cowhead Sandwich Cheddar	310	15.5	5.5	25			20

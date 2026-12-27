@@ -208,7 +208,7 @@ const brandBox = (() => {
   return { get, put, keys: () => open().then(() => ask("readonly", s => s.getAllKeys())), async read(k, must) {
     const kept = await get(k); if (typeof kept === "string") return kept;
     const res = await fetch(`off/${k}?v=${CFG.brands}`, { signal: AbortSignal.timeout(30000) }); if (!res.ok) throw 0; const text = await res.text(); if (/^\s*</.test(text)) throw 0;   // a Wi-Fi login page
-    if (must || k[0] !== "w" || Store.get("nobrands") !== CFG.brands) await put(k, text).catch(e => { if (must) throw e; }); return text;
+    if (must || k[0] !== "w" || !Store.get("nobrands")) await put(k, text).catch(e => { if (must) throw e; }); return text;
   }, dropWorld: () => ask("readwrite", s => s.delete(IDBKeyRange.bound("w/", "w0"))).catch(() => {}) };
 })();
 /* The UK brands are in memory, so they show at once. A part is cut in small pieces with a pause between them, so typing stays smooth on a slow phone. */
@@ -232,7 +232,7 @@ async function keepWorld(asked) {
   if (worldPart !== null) return; worldPart = 0;
   try {
     const all = worldFiles(), have = new Set(await brandBox.keys()), left = all.filter(k => !have.has(k)); let done = all.length - left.length; worldPart = done / all.length;
-    if (left.length && !asked && (navigator.connection?.saveData || Store.get("nobrands") === CFG.brands)) { worldPart = null; return; }
+    if (left.length && !asked && (navigator.connection?.saveData || Store.get("nobrands"))) { worldPart = null; return; }
     const one = async () => { for (let k; (k = left.shift());) { await brandBox.read(k, true); worldPart = ++done / all.length; } };
     const bad = (await Promise.allSettled([one(), one(), one(), one()])).find(x => x.reason !== undefined); if (bad) throw bad.reason; worldPart = 1;
   } catch (e) { worldPart = null; if (e && e.name === "QuotaExceededError") { Store.set("nobrands", CFG.brands); await brandBox.dropWorld(); } }   // no room: meals need the space more, and the search then asks for single files
@@ -1606,7 +1606,7 @@ const ACT = {
   find() { aimToday(); fan(false); if (route !== "food") { q = ""; history.pushState(null, "", "#food"); go(); } $("q").focus(); },
   fanGo(b) { fan(false); if (b.dataset.go === "quick") { aimToday(); quick(); } else location.hash = "#meals"; },
   week() { weekOpen = !weekOpen; render(true); }, goday(b) { if (b.dataset.d > today()) return; day = b.dataset.d; if (route === "today") render(true); else location.hash = "#today"; }, brands: findBrands,
-  getbrands() { ukTried = 0; loadBrands(); keepWorld(true); toast(worldPart === 1 ? "All branded foods are on this device." : "The download goes on while the app is open. It is about 50 MB, one time."); },
+  getbrands() { Store.set("nobrands", null); ukTried = 0; loadBrands(); keepWorld(true); toast(worldPart === 1 ? "All branded foods are on this device." : "The download goes on while the app is open. It is about 50 MB, one time."); },
   copyday() { const xs = named(addDays(day, -1)), d = day; if (!xs.length) return; const made = Store.put("log", xs.map(({ id, at, ...x }) => Object.assign(x, { day: d }))); toast(`${made.length} food${made.length === 1 ? "" : "s"} copied.`, () => Store.put("log", made.map(y => Object.assign({}, y, { gone: true })))); },
   build() { aimToday(); buildMeal(); }, pot(b) { pot(b.dataset.id); }, eatone(b) { eatOne(b.dataset.id); }, potout(b) { takeOut(b.dataset.id); },
   homeadd: homeAdd, sharehome: shareHome, homeedit(b) { const x = atHome().find(y => y.id === b.dataset.id); if (x) homeEdit(x); }, homeout(b) { homeOut(b.dataset.id); }, makehome: makeHome, idea(b) { idea(+b.dataset.id); }, ideas() { allIdeas = !allIdeas; render(true); },

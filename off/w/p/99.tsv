@@ -1,16 +1,3 @@
-4000521034627	Dr. Oetker Konfetti Muffins	413	4.6	51	21	1.1		
-4000521035723	Dr. Oetker Vitalis Knusper Müsli Brownie Style	436	9.4	63	14	7.6		
-4000521035853	Dr. Oetker Vitalis Früchte Müsli	332	8	63	2.8	9.6		
-4000521040642	Dr. Oetker Vitalis Schoko Müsli Duo	432	10	60	15	7.7		60
-4000521040727	Dr. Oetker Vitalis Knusper Müsli Schoko + Banane	454	9.4	64	16	7.9		
-4000521041830	Dr. Oetker Seelenwärmer Vanille Erdbeere Pudding	110	2.8	21	1.4	1.4		186
-4000521042547	Dr. Oetker Kokos Mandel Müsli	473	9.5	61	19	7.6		
-4000521042592	Dr. Oetker Zimt Kuchen kleine Kuchen	454	4.9	58	23	1.2		35
-4000521042783	Dr. Oetker Tassenpudding Schoko	103	3.4	12	3.2	8.1		
-4000521047719	Vitalis Knusper Plus Nuss	489	11	55	23	7.1		
-4000521047733	Dr. Oetker Vitalis knuspermüsli	435	11	57	15	14		
-4000521131203	Dr. Oetker Puddingcreme backfeste	94	2.9	17	1.4			
-4000521142810	Dr. Oetker Backaroma Rum 4er-Packung	647	0	0	72			2
 4000521145903	Dr. Oetker Orangenschale	302	0.6	69	0.2			6
 4000521202118	Dr. Oetker Original Pudding Mandel Geschmack	23	0.7	4.2	0.3			576
 4000521465407	Dr. Oetker Paradies Creme Schoko	121	3.7	18	3.5	0		74
@@ -143,7 +130,7 @@
 4000607781605	Ludwig Schokolade Schogetten Gold Blaubeer Cashew	560	5.1	58	34			
 4000607849404	Schogetten Blonde pure	541	5.3	58	32			
 4000647566613	Hello Baguette Salami & Gouda	353	11.7	27	21.5			
-4000789456490	K Classic Hähnchen Knusper Dinos	195	15	13	9	1		80
+4000789456490	K-Classic Hähnchen Knusper Dinos	195	15	13	9	1		80
 4000789457701	K Classic Kaufland Chicken Nuggets	134	19	11	1.5	1.5		
 4000799035890	Mount Hagen Organic café	339	12.5	42	7			
 4000856003404	Warsteiner, La Boite	42	0.1	3.5	0	0		
@@ -269,7 +256,7 @@
 4001686345306	Haribo Grüne Krokodile Sauer	340	0.5	83	0.5			25
 4001686347560	Haribo Kiss-Cola	344	0.5	86	0.5			
 4001686350119	Haribo Party Box	354	1	81	1.3			
-4001686362174	HARIBO Süße Waffeln	345	5.8	79	0.5			
+4001686362174	HARIBO Süße Waffeln	345	5.8	79	0.5			76
 4001686368275	Haribo Spaghetti red	349	0.6	84	1.4			
 4001686370780	Haribo Witte muizen	349	6	81	0.5			
 4001686373200	Haribo bronchiol	343	6.9	77	0.5			
@@ -465,7 +452,7 @@
 4002334116835	Mövenpick Klein & Fein - Pfirsich-Maracuja	152	2.4	14	9.6	1.1		
 4002334116927	K-Classic Limburger	268	23	0.5	20	0		
 4002334116958	K-Classic Joghurt	64	10	5	0.4	0.1		200
-4002334117221	Bauer Fettarmer Joghurt mild - Pfirsich-Banane	78	4.6	11.3	1.6			
+4002334117221	Bauer Biene Maja Jogurt	78	4.6	11.3	1.6	0.4		
 4002334117597	Kclasic High Protein Yougurt	64	10	5	0.4			
 4002334118297	Mövenpick Sommer Edition Mango-Maracuja	153	2.3	14.2	9.6	1.6		150
 4002334118358	Mövenpick Iced Coffee Dubai Style	68	3.8	8.9	1.8	3.3		200
@@ -731,7 +718,7 @@
 4004191017713	Rotbäckchen	56	0.5	13	0.5			
 4004191500017	Rabenhorst Wohlfühlen mit Eisen	65	0.5	16	0.5	0.5		
 4004191501434	Rabenhorst Immunsystem	52	0.5	13	0.5	0.5		
-4004191502066	Rabenhorst Granatapfelsaft 100% Purer Bio-direktsaft	61	0.5	14	0.5			
+4004191502066	Rabenhorst GRANATAPFEL	61	0.5	14	0.5	0.3		
 4004191505296	Rabenhorst Antioxidantien	56	0.5	13	0.5	0.5		
 4004192001131	Rabenhorst B-Actif legumes	39	0.9	8.3	0.5			
 4004352009526	Bio Salami geräuchert	373	24.5	1	30			
@@ -1060,6 +1047,7 @@
 4006639188405	Stockmeyer Röstzwiebel Leberwurst	378	12	1.5	36			
 4006639221706	Stockmeyer Mortadella mit Tomaten & Basilikum	351	15	2.5	31.3			80
 4006639230203	Ferdi Fuchs Mini Leberwurst	356	12.7	2	33			130
+4006639236403	Farmländer Gebackene Hähnchenbrust gepökelt, scharf und würzig	106	21.7	1.5	1.5	0.2		
 4006639244309	Stockmeyer Salami-Auslese Walnuss, mild geräuchert	339	21.2	0.5	28			
 4006643010938	Multipowe Vegan Protein Shake	388	82	2	5.6			30
 4006643132777	Multipower Protein Layer Caramel Peanut Crunch Flavour	377	30	33	18	4.4		50
@@ -1962,7 +1950,7 @@
 4014500518695	Zott Sahne Joghurt Panna Cotta Pfirsich 401450051869 Sahnejoghurt mild (10% Fett	143	2.5	12	9			
 4014500518916	Zott Barackos rozmaringos jogobella	75	2.4	13.2	1		1 adag	250
 4014500519074	Zott Pure Joy - Mango	108	0.5	12.3	6.2	0.5		
-4014500519814	Monte Ice Cream Classic	338	4.2	29.1	22.5	0.7		85
+4014500519814	Zott Monte Ice Cream Classic 4er-Pack	338	4.2	29.1	22.5	0.3		85
 4014500520414	Zott PROTEIN Mozzarella	151	18.5	1	8			125
 4014500520667	Monte Mega - White	184	2.4	12.9	13.5			400
 4014500520759	zott protein drink salted caramel	76	10.8	5.3	1.1			250
@@ -2046,3 +2034,15 @@
 4015732009050	Bad lieben weeds Mineralwasser Medium	0	0	0	0	0		1000
 4015732009197	Club Cola Original	42	0.5	10	0.5			
 4015767110394	Mottiez Boisson Arôme Cacao	370	8.2	76.4	1.9			
+4015801801080	Caroline Farine de Blé Pâtissière Type 55	342	9.1	70.6	1.1	6.8		
+4016154007235	Balzer BIO Putenbrust gegart	109	22	2.2	1.8			
+4016241015167	HanSano Weidemilch	69	3.4	4.9	4			
+4016241020123	HANSANO Konditor Sahne	336	2.3	3	35			
+4016241020130	Arla Frische Kochsahne 15%	167	2.9	5	15	1.2		
+4016241020154	Hansano Schlagsahne Frisch	292	2.3	3.2	30			
+4016241030610	Arla Skyr Aprikose-Sanddornbeere	70	9.1	7.7	0.3			
+4016241030627	Arla Skyr Heidelbeere-Holunder	106	7.8	8.1	4.3			
+4016241040015	Hansano Quark	70	12.2	3.9	0.3	0		
+4016241040886	Melkunie Protein vanilla	73	10	6.9	0.2			200
+4016241040923	Arla Skyr	63	10.6	4	0.2			
+4016241040961	Arla Wiesen Kräuterdip	138	7.6	4.2	10			

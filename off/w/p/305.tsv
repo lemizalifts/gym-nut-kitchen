@@ -1,336 +1,3 @@
-3263859821913	Friand Fromage	259	4.8	30	13	1.5		65
-3263859822231	Leader Price 4 paniers épinard chèvre	267	6.7	21	17	1.4		
-3263859822323	Leader Price Paniers feuilletés noix de Saint-Jacques*	246	6.8	21.8	14.2	1.4		
-3263859825911	Franprix Tarte feuilletee tomate courgette parmesan	233	5.7	23.8	12.4			
-3263859828011	Leader Price Feuilletes st Jacques et crevettes	233	6.4	23	13			
-3263859828219	Leader Price Escargot norbert	329	8.5	3	31			
-3263859830113	Leader Price Cocktail de Fruits de Mer surgelé	66	12	1.4	1.2	0		
-3263859830212	Leader Price Coquilles de Poisson	70	5.6	6.3	2.4			
-3263859830618	Leader Price Crevettes Tempura Surgelées	297	8.5	20.3	20.1	0.6		150
-3263859830816	Leader Price Coquilles Saint-Jacques à la Bretonne	95	6.7	7.6	4.1	0.7		90
-3263859831318	Leader Price Dos de cabillaud sauvage	74	18	0.2	1			125
-3263859831493	Leader Price Pavé de Saumon Atlantique	208	19.7	0.5	14.3			
-3263859831714	Leader Price Steaks de thon albacore	116	26	0.1	1.3			
-3263859831813	Leader Price Limande du Nord avec Eau Ajoutée	71	15	0	1.1			
-3263859832315	Leader Price Filet de pangas	50	11	0	0.7	0		
-3263859833015	Leader Price Gambas Crevettes entières crues	88	21	1.1	0			
-3263859833114	Gambas crevettes entieres crues	91	20	1.4	0			
-3263859834012	Leader Price Blancs de calamars attendris	45	10	0.8	0.7	0		500
-3263859834210	Leader Price Anneaux d’Encornet de Chine	56	11	0	1	0		
-3263859834616	Leader Price Moules Cuites Natures	103	16	4.4	2.5			
-3263859834715	Leader Price Pavés de Saumon Rose du Pacifique avec Peau	96	20	0.6	1.4	0.1		
-3263859834920	Leader Price Queues de Crevettes semi-décortiquées cuites	59	13	0.2	0.7	0		
-3263859836016	Leader Price Cuisses de grenouilles	67	16	0	0			
-3263859836610	Gratin de Coquillettes au Jambon	177	8.7	16	8.4			
-3263859836719	Leader Price gnocchi et épinards sauce aux fromages	181	6.2	21.7	7.2			300
-3263859839390	Leader Price Filets de colin d'Alaska meunière	148	14	9	6.1	0.7		
-3263859840112	le Prix Gagnant! 10 tranches de poisson blanc nature	86	19	0	1			
-3263859840228	Leader Price Aiguillettes panées de Colin d'Alaska, Surgelées	206	13.9	15.1	9.7	1.2		
-3263859840310	Leader Price Hachis Parmentier	97	4.5	10.6	3.8	1.3		250
-3263859840495	Leader Price Tranches de filets de Colin d'Alaska	76	17	0.3	0.8			
-3263859840815	Leader Price Lasagne à la bolognaise	113	5.8	12	4.2	1.5		300
-3263859841027	Leader Price Pôelée Paëlla	110	5.4	16	2.5	1		250
-3263859841218	Leader Price Riz à la Cantonaise	129	3.7	21.6	2.9			300
-3263859841317	Leader Price Nuggets de Poisson Surgelé	219	10.7	20.1	10.4	0		
-3263859841492	Leader Price Colin d'Alaska croustillants sans arête	182	12	16.5	7.6			
-3263859842512	Le Prix Gagnant Poêlée compagarnde au bœuf	143	4	18.6	5.4	2		
-3263859842819	Leader Price Poêlée Thaï au Poulet Surgelée	100	7.3	10.4	2.3	4.3		
-3263859842918	Leader Price Poêlée Poulet & Champignons Accompagnés de Riz	123	5.6	18.7	2.8	1.2		300
-3263859843410	Poêlée Façon Kébab LEADER PRICE	149	4.5	16.1	6.8	2.5		300
-3263859843816	Leader Price Poelée d'encornets à la provençale	71	5.2	2.8	4.1			200
-3263859843915	Leader Price Poêlée de Légumes à l'Orientale, Surgelé	93	3.8	5.1	5.8	2.7		300
-3263859844011	Leader Price Poêlée façon tomates farcies	107	5.6	15	2.5	1.2		
-3263859845711	Leader Price Poelee de Penne cuisinees a la viande bovine	156	8.7	14.1	6.9			
-3263859846015	Leader Price Tortilla a l'espagnol	168	4.1	15.3	9.5	2.3		
-3263859846213	Leader Price Spaghetti à la bolognaise	123	6.4	19.8	1.9			300
-3263859846619	Leader Price Poêlée coquillettes & jambon aux fromages	165	7.4	17.1	7.4	1.8		
-3263859847111	Leader Price Pappardelles aux fromages	154	6.2	16.8	6.5	1.5		
-3263859847517	Leader Price Poulet Basquaise et riz blanc	107	6.3	12.1	3.4	1.2		
-3263859847913	Leader Price Poulet au curry et riz Thaï	140	6.7	18	4.5			
-3263859848316	Leader Price Les papillotes colin riz noir petits legumes	119	6.5	13.6	4	0.9		300
-3263859848811	Leader Price Sauté de légumes au poulet	66	6	2.5	3	2.4		300
-3263859849016	Leader Price Sauté de volaille et riz	125	7.2	14.3	4.1	1		300
-3263859849719	Leader Price Parmentier de Canard	144	7.1	10.3	8.1			300
-3263859855611	Leader Price Moussaka à la Crétoise	140	4.7	5.5	10.9	0.6		300
-3263859855710	Leader Price Cannelloni à la Bolognaise, Surgelé	125	7.1	12.1	4.8	2.7		300
-3263859855918	Leader Price Poulet Tikka Massala	148	10.2	16.3	4.5	1.5		300
-3263859856113	Leader Price Nouilles aux Légumes et au Poulet	153	6.3	18.6	5.3	3		300
-3263859856410	Leader Price Parmentier de poisson et de légumes	101	8.6	12.4	1.6	1.4		300
-3263859856519	Leader Price Poisson sauce creme	101	5.8	13.7	2.2	1.4		
-3263859856595	Leader Price Poisson sauce crème et riz basmati aux petits legumes	311	16	36	11			
-3263859856618	Leader Price Fine Ligne - Poisson à l'oseille au riz basmati	89	5.9	12.9	1.4	0.4		
-3263859856717	Leader Price Fine Ligne - Saumon aux brocolis et choux-fleurs	106	5.6	3	7.6	1.6		300
-3263859857011	DLP (Distribution Leader Price) Tagliatelles sauce pesto et noix de Saint Jacque	97	6.1	10.2	3.1	1.8		300
-3263859857516	Leader Price Spaghetti à la Bolognaise	113	4.5	12.1	4.9	1.3		300
-3263859857912	Leader Price Gratin de fruit de mer Saint-Jacques et Gambas	102	5.5	6.9	5.6			
-3263859858117	Franprix Aiguillettes de Poulet Sauce Tomate Cuisinée, Polenta Crémeuse aux Cham	146	8.6	8.1	8.6			320
-3263859858513	Marché Franprix Fettucini Saumon et Poireaux à la Crème Fraîche	156	7.3	11.9	8.5			320
-3263859858612	Marché Franprix Cabillaud risoni et ratatouille	102	6.7	9.6	3.8	1.5		
-3263859860523	10 burgers assaisonnés	206	12	5.3	15			
-3263859860615	Le Prix Gagnant Haché au boeuf	246	13	3	20	0.7		
-3263859860622	Hache au boeuf	244	13	3.1	20			
-3263859860721	Leader Price Burger saveur Oignon	213	13	6.5	15			
-3263859860820	Leader Price Boulettes au bœuf	199	14	2	15			90
-3263859860912	Leader Price Haché pur boeuf	248	17	0	20	0		
-3263859861025	Leader Price Cheese Burgers	272	12	23	14			
-3263859861117	Leader Price 4 Hamburgers	246	12	26	10			
-3263859861223	Leader Price 10 Steaks hachés 100% Pur boeuf	208	18	0	15	0		
-3263859862312	Leader Price 8 Steaks Hachés Façon Bouchère	208	18	0.2	15	0		125
-3263859862329	Leader Price Steaks hachés façon bouchére	208	18	0	15	0		
-3263859862428	Leader Price Steaks haches charolais	208	18	0	15			
-3263859867010	Leader Price Cordons bleus de dinde	241	11	13	14	0		
-3263859867225	Leader Price Cuisse de Poulet	179	17.9	0.4	11.7			
-3263859870119	Leader Price Pommes de terre Grenailles	116	1.8	15.6	4.8	3.3		
-3263859870317	Leader Price Pommes de terre rissolées	126	2.3	19.5	3.7	2.9		
-3263859870416	Leader Price Pommes Noisettes moelleuses et croustillantes	184	2.6	25	7.5	2.3		175
-3263859870515	Leader Price Crousti' Frites	242	2.6	33	9.7	6		130
-3263859870614	Leader Price Pommes Noisettes	178	2.5	25.9	6.7	1.9		84
-3263859871819	Leader Price Pommes allumettes	131	2.2	21	3.5	3.2		200
-3263859871918	Leader Price Demi lune en robe des champs, au four	135	2.5	20	4.4	2.8		
-3263859872113	Leader Price Frites au Four Coupe Rustique	156	2.7	26.6	4	1.2		
-3263859873219	Leader Price Pommes de terre frites	132	2.1	21	4	1.6		200
-3263859873615	Leader Price Pommes Sautées Surgelées	131	2.3	20.5	3.9	2.6		200
-3263859873714	Leader Price Mini Rosty	182	2.4	21	9.1	3.2		150
-3263859873813	Leader Price Mini rosty aux lardons	184	2.3	22	9	2.8		
-3263859874018	Leader Price Pommes Duchesses	146	2.3	22	4.9	2.4		150
-3263859874414	Pâtes chèvre miel et romarin	151	4.9	19.4	5.8			
-3263859874513	Leader Price Purée de Pommes de Terre	103	2	12.5	5	1.5		200
-3263859877019	Leader Price 4 Mini Gratins Dauphinois à la Crème	132	3.3	13	7.1	1.5		
-3263859877811	Poelee de legumes aux marrons	98	1.6	15	3.1			
-3263859880415	Leader Price Epinards en branches surgelés	28	3	1.4	0.5	2.8		
-3263859880514	Leader Price Epinards Hachés	23	2.8	3.2	0.5	2.2		
-3263859880613	Leader Price Petits Pois Extra-fins	71	5.2	8.3	0.5			
-3263859880699	Leader Price Petits pois doux extra fins	86	6.3	9.8	0.8	7.2		
-3263859880712	Leader Price Printanière de Légumes	61	2.7	9.5	0	3.6		200
-3263859881719	Leader Price Choux de Bruxelles	44	3.5	2.5	1.3	4.3		200
-3263859882211	Leader Price Ratatouille cuisinée	80	1	5.4	5.6	2.1		200
-3263859882419	Leader Price Légumes Cuisinés à la Chinoise	64	1.7	3.5	4.3	2.4		200
-3263859882518	Leader Price Légumes cuisinés à la méridionale	71	1.3	3.5	5	3.5		200
-3263859882617	Leader Price Lentilles cuisinées aux lardons	137	6.3	8.4	7.5	5.4		
-3263859882716	Leader Price Mélange de champignons	17	1.5	1.2	0.2	1.3		150
-3263859883713	Leader Price Fonds artichauts	42	1.8	4.2	0	8.3		
-3263859884215	Leader Price Poelee forestiere	79	1.9	3.5	5.9	2.5		
-3263859884918	Leader Price Haricots Verts à la Périgourdine	87	1.7	5.8	5.6	3.5		200
-3263859885311	Leader Price Brocolis a la campagnarde	92	3.5	3.2	6.7	2.6		
-3263859886011	Leader Price Beignets de légume (courgettes en rondelles)	172	2.3	20.7	8.5			
-3263859887711	Leader Price Courgettes en Rondelles	14	1.2	1.8	0	1.1		200
-3263859888015	Leader Price Échalote coupée surgelée	41	2	6.7	0	3.2		
-3263859888114	Leader Price Mélange persil et ail	64	4.3	8.8	0.2	5.1		
-3263859888510	Leader Price Persil coupé	40	4	2.8	0.5	4.1		
-3263859888619	Leader Price Ciboulette coupée	31	3	2	0.5	3.3		
-3263859888718	Leader Price Ail Coupé	83	5.1	13	0	5.5		
-3263859888916	Leader Price Mélange pour salade	73	3.1	3.4	4.4	3.7		
-3263859889012	Leader Price Persil coupé	76	3.9	3.2	4.4	3.9		50
-3263859889319	Leader Price Coriandre coupée	31	2.4	1.8	0.9			
-3263859890117	Le Prix gagnant ! 8 cônes 4 goût chocolat, 4 goût vanille	266	2.8	37.7	11.4			62
-3263859890216	Leader Price Cônes duo parfum vanille	297	2.4	37	15			62
-3263859890810	Leader Price 6 Cônes Chocolat	258	3.2	38	10	1.3		65.6
-3263859891312	Leader Price Bâtonnets Vanille et Sorbet Fruits Rouges	141	0.8	25.4	3.7			
-3263859891817	12 Mini Bâtonnets vanille/chocolat	341	3.2	33.6	21			
-3263859891824	Leader Price 8 Mini bâtonnets	322	3.1	32	20	1		
-3263859891916	Mini Cônes	378	4.4	42.8	21.1			
-3263859892029	Leader Price Bâtonnet vanille enrobage chocolat au lait amandes grillées	325	3.4	31.2	20.5	1.2		78.5
-3263859892296	Leader Price Maxi bâtonnets Vanille chocolat blanc	305	2.4	31	19	0		77
-3263859892814	Leader Price 10 bâtonnets Saveur Vanille enrobage cacao maigre noisettes	307	2.4	26.7	21.2			40.4
-3263859892890	Leader Price 10 bâtonnets vanille	299	1.9	31.3	18.4			
-3263859892982	Leader Price Battonnets au chocolat Leaderprice	317	2.4	31	20	1.8		
-3263859892999	Leader Price Batonnets au chocolat	320	2.4	30.9	20.4			
-3263859894412	Leader Price 4 Cônes Noix de coco	268	3	36.8	11.8	1.2		64.5
-3263859895211	Leader Price Xtra Gourmand - 4 Cônes Choco Biscuit	278	3.5	39	11.7	1.1		65.5
-3263859899011	Leader Price Twistelo Glace à l'eau	82	0	20.4	0			
-3263859899097	Leader Price Twistelo glace a l'eau	80	0	20	0			
-3263859899196	Leader Price Glace a l'eau fusees	76	0	19	0			
-3263859899288	Leader Price Stimulo citron orange	94	0	23.2	0			
-3263859899295	Leader Price Stimulo sucettes de sorbet	108	0	27	0			
-3263859899516	Leader Price 24 sucettes congelées	76	0	19	0			
-3263859899592	Leader Price Sucettes congelées	64	0	16	0			
-3263859900311	Leader Price Glace rhum & raisins	187	1.8	25.7	8.6			51
-3263859900397	Leader Price Crème glacée rhum raisins	160	2.3	26	5.1	0.6		
-3263859900519	Leader Price Glace saveur vanille	177	1.2	25.6	7.7			
-3263859900816	Leader Price Creme glacee vanille	178	5.3	22	7.5	2		50
-3263859900915	Leader Price Glace menthe avec pépites de chocolat	188	2.1	26.8	7.9	1.8		
-3263859901295	Leader Price Crème glacée à la vanille	184	2	25	8.4	0.2		
-3263859901394	Leader Price Glace noix de coco	211	2	23	12			
-3263859901417	Leader Price Glace café avec confiseries au café	197	1.9	27.9	8.6			50
-3263859901424	Leader Price crème glacée café	201	2.3	28	8.7	0.7		
-3263859901813	Leader Price Glace pistache avec éclats de pistache	202	2.3	24.2	10.7	0		50
-3263859901899	Leader Price Glace Pistache	206	2.3	24	11			
-3263859902117	Leader Price Glace saveur crème brûlée	199	1.9	32.3	6.9			
-3263859902216	Leader Price Glace fraise	185	1.6	25.5	5	0		
-3263859902223	Leader Price Sorbet fraises avec morceaux de fraise	113	0	28	0			
-3263859905118	Leader Price Crème glacée chocolat	232	5.6	22.3	13.1	1.1		65
-3263859910518	Leader Price Dessert Glacé Vanille Coeur de Meringue	267	3.8	34.9	12.5			70
-3263859920210	Leader Price 6 Mini fondants chocolat	468	7.3	40.1	30	6.8		
-3263859920319	Leader Price Vacherin Vanille Framboise 1L	169	1.4	31.8	3.9			
-3263859920913	Leader Price Succès mousse amandes-noix	399	7.4	40.7	22.4			68
-3263859921019	Leader Price Eclairs au Café & parfum Chocolat	299	4.5	41	12.5			50
-3263859922313	Franprix Mini crumbles fruits rouges	368	4	34.5	23	0		
-3263859922511	Franprix Mousse a la vanille avec framboises	287	4.9	22.7	19	2.5		
-3263859922825	Leader Price Fraisier mousse vanille avec fraises	220	3.3	22.8	12.5			
-3263859923020	Moelleux mi cuit au chocolat	472	4.9	40.4	31.8			
-3263859924317	Leader Price Tarte Tatin LP	225	1.8	35.8	7.8	2		
-3263859925116	Leader Price Tarte au citron pâte sablée croustillante pur beurre	353	5.3	40.9	18.7	1.6		76
-3263859926014	Leader Price Croustillant	441	7.2	29.2	32	0		
-3263859926212	Franprix Mignardises	384	6	41.2	20.5			11.6
-3263859926526	Franprix Moelleux au chocolat coeur coulant	427	6.7	42	25	3.5		
-3263859927417	Leader Price Crumble aux pomme	214	1.9	28.3	9.9	2.5		
-3263859929510	Leader Price Framboises Entières	47	1.3	7	0.3	5.3		150
-3263859931711	Leader Price BATARD CÉRÉALES, 300 g	274	9.2	51	4.1	6.1		
-3263859932015	Leader Price Pain de campagne	255	7.9	52.3	0.9	2.9		
-3263859932114	Leader Price Baguette de campagne	276	9.2	55.8	1.2	2.7		
-3263859933203	Leader Price Pains au Chocolat Pur Beurre	408	0	48	21			65
-3263859936617	Leader Price Baguette graines de sésame	316	10.3	56.3	4.4	5.2		
-3263859936716	Leader Price Baguette Pavot	256	8.6	48.4	2.2	4		
-3263859936815	Leader Price Baguette aux céréales	267	9.8	47	3.9	6.6		
-3263859938116	Leader Price 6 pains au chocolat Pur beurre	414	8	40.8	23.6			66
-3263859938215	Leader Price Mini Viennoiseries Pur Beurre - 6 mini croissants - 6 mini pains au	401	7.7	39.9	23.4			22
-3263859938413	Leader Price Pavé rustique	247	7.8	49.5	1.1	2.8		
-3263859949112	Leader Price Potage de légumes verts	28	1.2	2.5	1.1			
-3263859949310	Pizza au poulet façon Samouraï	213	10.1	27.4	6.2			
-3263859949617	Legume pour potage	48	1.3	7.6	0.8			
-3263859949716	Leader Price Courgettes en rondelles bio	18	1.2	2.2	0.5	1.5		
-3263859949914	Leader Price Trio de fleurettes	25	2.5	1.9	0.5			
-3263859952013	Leader Price Marrons entiers surgelés	123	3.8	20.3	0.6	10.6		
-3263859954017	Leader Price Omelette Norvégienne	209	4.1	35.3	5.7			
-3263859956615	Leader Price 6 bûchettes glacées	182	2.5	23.5	8			
-3263859956813	Leader Price Bûche glacée vanille et fruits rouges	149	1	25.3	4.8			
-3263859970314	Frites steak house	135	2.6	21	3.6	4.4		
-3263859970413	Frite patate douce	143	2.1	16.2	6.9	3.7		
-3263859970512	Pommes de terre torsadées	171	2.4	27.4	5.2			
-3263859970819	Franprix Pizza Cantal bleu noix	355	12.1	35.8	17.8			
-3263859971915	Leader Price Bûche glacée Fraîcheur (lait d'amande, sorbet fraise banane, biscui	187	1.8	30.7	6.1			
-3263859972424	Leader Price Steacks hachés façon bouchère	208	18	0.5	15			
-3263859972516	Leader Price Frites Bio	123	1.6	21.4	3	2		200
-3263859973018	Leader Price Bio - Haricots Verts Très Fins	32	1.9	3.8	0.1	3.9		200
-3263859973094	Leader Price Haricots verts très fins	40	2.4	4.2	4			
-3263859973117	Leader Price Melange legumes	50	3	7.6	0.4	2.4		
-3263859973292	Leader Price Épinards en branche bio	23	2.8	0.6	0.5			
-3263859973810	Leader Price Glace yaourt sorbet fruits rouges	150	1.8	27.9	3.4			
-3263859974299	Méga classic bâtonnet caramel au beurre salé	315	2.5	38.7	16.6			
-3263859974619	Leader Price 4 grillades saveur tomate	207	13	6	15	0		
-3263859976019	Leader Price Xtra savoureux	249	3.7	30.4	12.2			75
-3263859976118	Leader Price Delice de sorbet	120	0.5	28.7	0			
-3263859976217	Leader Price Delice de sorbet fraise yuzu	102	0	24.3	0			
-3263859976613	Coop Yogurt noisette	120	4	14	5	0.5		
-3263859977313	Franprix Ecrasé de pommes de terre aux brisures de truffe blanche d'été	146	1.6	15.2	8.4			
-3263859978617	puree de pommes de terre aux carottes	88	10.5	4.3	2.9			
-3263859978815	Leader Price Parmentier vegetarien	112	4.7	12.4	4.6			
-3263859979614	Épinards hachés à la crème	32	1.8	2.8	1	2.3		200
-3263859979713	Leader Price Carottes en rondelles	31	0.6	4.9	0.5			
-3263859979812	Leader Price Purée de carotte bio	31	0.6	4.9	0.5			
-3263859980511	Leader Price Haricots verts Très Fins surgelés	36	2.2	4.3	0.2	4.1		200
-3263982667310	Leader Price P’tit Sapripant	512	6.5	63	26			
-3264021132332	Perlage argenté	394	0.5	97	0.5			
-3264021132349	Lidl Petits Coeurs au chocolat	430	3.3	75	12	4.4		
-3264021132387	Dragées aux amandes Exquiss	449	7	68.1	15.3			
-3264021132424	Régence Dragées aux amandes Avola	459	5.4	68.7	16.7			
-3264050113043	Berni Les Tréfines Salami Danois	434	16	3.5	39			
-3264050268330	Berni Mortadelle pur porc pistachée	338	14	2.5	30			
-3264056090294	Saveur & Passion Rosette	374	23	1.7	30.6	0		
-3264056090300	Chorizo Cular	363	20.2	5.2	29.1			
-3264056090324	Pavé	392	22.9	3.6	31.8			
-3264056091291	€co Gourmand Salami pur porc	448	15.7	4.3	40.9			
-3264056091376	Chorizo boeuf mouton	492	16.1	4.5	45.3			
-3264056096807	Berni CHORIZO Supérieur Pur Porc Doux	405	23	4	34			
-3264057110335	Berni Chorizo Fort	467	17.5	4	43.1			
-3264057112209	Berni Pancetta Au Sel Sec En Tranches	262	19	2.2	19.7			
-3264057112865	Berni Bacon Fumé En Tranches	126	22.2	0.8	4			
-3264057113053	Les Délices de l'Atlas Jambon de Dinde	109	13.8	3.9	4.2			
-3264057113398	Berni Saucisson sec	374	23	1.7	30.6			
-3264057268166	Berni Mortadelle Pur Porc Pistachée 50 Tranches	329	14.4	2.9	28.8			
-3264057551961	Berni Filet de bacon fumé	142	22	1.3	5.3			
-3264057551978	Berni Pancetta	284	25	0.7	20			
-3264057551985	Berni Coppa	235	27	0.2	14			
-3264057551992	Berni Saucisson cuit à l ail	245	15	0.9	20			
-3264057552357	Chorizo Berni 20 tranches	360	20	4.3	29			
-3264057552364	Berni Jambon sec	195	28	0.5	9	0		
-3264057552944	Berni Rosette	374	23	1.7	30.6			
-3264057554054	Berni Les tréfines de volailles	311	24.8	3.7	21.9			
-3264057554320	Saveur & Passion Saucisson à l'ail	300	12.7	2	26.8			
-3264057554542	Berni Salami de dinde	330	27	6	23			
-3264057554566	Delices De L Atlas Saucisson sec de dinde	311	24.8	3.7	21.9			
-3264057556294	Berni Assiette italienne	382	25	0.5	31			
-3264057557475	Coppa	243	26.9	0.4	14.8			
-3264057557482	Saveur & Passion Filet de bacon fumé	126	22.2	0.8	4			
-3264057559240	Berni Viande De Grisons 30 Tranches	186	38	1	3.5			
-3264057559288	Leader Price Rosette	374	23	1.7	31	0		
-3264057559325	Les Ecofines Pancetta	262	19	2.1	19.7			
-3264057560932	Berni Chorizo	232	35.9	3.8	7.9			
-3264057562851	Berni Saucisson Lorrain	403	24	2.4	33			
-3264057563476	Berni Mini saucisson sec au parmesan	458	26.9	11.8	33.7			
-3264057563483	Berni Mini saycissons sec aux herbes	0	0	0	0			
-3264057563803	Berni Pépéroni de dinde	291	28	3.6	18			
-3264057563858	Berni Mini chorizo	458	26.9	11.8	33.7			
-3264057564473	Berni Jambon cru	162	22	0.5	8			
-3264057564503	Berni Bacon	129	22.2	0.8	4			
-3264057564510	Berni Coppa	243	26.9	0.4	14.8			
-3264057564527	Berni Pancetta	262	19	2.1	19.7			
-3264057564534	Salami danois	440	15.7	4.3	40.9			
-3264057564558	Berni Mortadelle pistachée	329	14.4	2.9	28.8			
-3264057564565	Berni Saucisson cuit à l'ail	300	12.7	2	26.8			
-3264057564732	Berni Mini saucisson sec aux herbes	458	26.9	11.8	33.7			
-3264057565029	Berni Roulade jambon pistachée	240	13.8	1	20.1			
-3264057565043	SAUCISSON CUIT A LAIL	300	12.7	2	26.8			
-3264057565050	Berni Filet de bacon	126	22.2	0.8	4			
-3264057565067	Berni Chorizo Cular	363	20.2	5.2	29.1			
-3264057565074	Berni Saucisson Sec Les Ecofines	374	23	1.7	30.6			
-3264057565111	Les écofines Jambon cru	162	22	0.5	8	0		
-3264057566385	Chorizo pur porc fort	486	18	5.5	44			
-3264280011225	kario equilibre fa	378	11	9.9	31.8	3.9		
-3264280013007	HOLYPOP Original - Boissons aux plantes	30	0.5	7.4	0			
-3264280013168	Holypop Yuzu	30	0.5	7.4	0			
-3264280013304	Holypop hibiscus	32	0	7.9	0.8			
-3264280013601	Henri * Marie Noix verte miel de tilleul	17	0	4.2	0			250
-3264280013724	Feuille de menthe	18	0	4.4	0			
-3264280016008	Soda bio	32	0.5	7.9	0.8			
-3264280900031	Terrine de sanglier	337	11.1	2.2	31.5			
-3264280900055	Terrine de figatelli corse au patrimonio	390	11.2	0.8	37.9			
-3264295000788	Brandade de morue	143	8.1	7.2	8.9			
-3264295006636	Coquille st jacques	94	4.7	8.6	4.1	0.5		
-3264295007411	Celtigel Coquille saint Jacques et fondue aux cèpes	106	7.5	6.5	5.3	0.9		90
-3264295007671	4 Coquilles Saint-Jacques à la bretonne	137	6.9	9.6	7.8			
-3264295007756	Coquilles cuisinées avec des noix de Saint Jacques	122	9.4	5.8	6.3			
-3264295007831	Cassolettes de st Jacques et filet de julienne	152	9.3	3.7	11			
-3264295007848	Coquilles saint jacques à la bretonne	128	6.2	7.7	7.2	0.7		
-3264295007930	Noix de st jacques au cidre	106	5.3	5.6	6.9	0.5		
-3264295007992	Comptoir Des Marées 6 coquilles Saint-Jacques à la bretonne	114	6.7	5.6	7.2			
-3264295008029	10 coquille saint jacques a la bretonne	117	6.1	5.8	7.7			
-3264295008319	Coquilles st jacques	118	7.6	8.5	5.3			
-3264295008548	Coquilles Saint-Jacques a la bretonne	134	8.1	8.8	6.7	0.5		
-3264295008562	Celtigel 4 Coquilles Saint-Jacques à la crème d'Isigny	148	8.4	11	7	1.1		
-3264295008593	Cassolettes de Saint-Jacques	153	7.7	8	9.3	0.8		
-3264295008654	Cassolettes de Saint-Jacques	146	8.7	9.9	7.1	0.8		
-3264295101492	Toupargel Brandade de morue	143	5.2	11	8.5	0.9		
-3264295101508	Toupargel Brandade de morue parmentier	142	4.3	12	8.7			
-3264295101683	Toupargel Lasagnes saumon épinards	116	5.9	10	5.6	0.8		
-3264295101737	Brandade de morue parmentière	143	8.1	7.2	8.9			
-3264295101751	Parmentier de poisson écrasé de pommes de terre	129	7.5	9.1	6.7			
-3264295101843	Cassolette de la mer St Jacques et poissons	116	4.3	8.8	7.1			
-3264295101850	Lasagnes aux deux poissi	89	4.7	10	3.3	0.5		
-3264295101973	Cabillaud, écrasé de pommes de terre et légumes glacés	93	4.6	8.1	4.4	1.2		
-3264295102055	Lieu noir farfadel	113	9.6	12	2.7	1.2		
-3264295300390	Lasagne à la bolognaise surgelées	115	4.5	14	4.2			
-3264295301182	Hachis parmentier	111	5.8	10	5.1			
-3264295302035	Lasagne à la bolognaise	108	5.5	11	4.4			
-3264295302165	Hachis parmentier	110	5.5	9.6	5.3	0.7		
-3264295302288	Hachis parmentier	121	5.8	10	6.2			
-3264295302325	Hachis parmentier	90	3.9	10	3.5			
-3264295302622	Moussaka	132	4.7	8.4	8.5			
-3264295302653	Toupargel Couscous royal	137	8.9	14	4.6	1.8		
-3264295302738	Lasagnes bolognaise	103	5.3	11	3.9			
-3264295302844	Tourpargel Moussaka	139	4.7	7.4	9.8	1.3		
-3264295302851	Tourpargel Cannellonis bolognaise	111	5.3	12	4.5	0.8		
-3264295302868	Sans marque Lasagne bolognaise façon traiteur surgelée	130	7.9	9.6	6.5	0.9		
-3264295302875	Lasagne bolognaiss	103	5.3	11	3.9			
-3264295302967	Lasagnes bolognaise bio	112	6.1	9.3	5.4			
-3264295303155	Hachis parmentier	176	6.4	10	11	1.3		
-3264295303179	Celtigel Lasagne bolognaises béchamel à l'emmental	108	6.2	8.4	5.4	0.6		
-3264295303339	Lasagne bolognaise boeuf 2KG	102	5.5	12	3.4	0.5		
-3264295303353	Hachis parmentier de boeuf 2kg	93	6.2	10	2.9	1.2		
-3264295303445	Hachis parmentier de poulet	87	5	11	2.3	1.1		
-3264295303452	Lasagne aux poulet carrefour	86	4.7	11	2.5	0.5		
-3264295400427	8 Coquilles Apéritives	121	8.5	4.6	7.6	0.5		
-3264295500851	Gratin dauphinois	100	4.3	10	4.5	0.9		
 3264295500875	Toupargel Lasagnes a la bolognaise façon traiteur	132	7.5	11	6.2	0.9		
 3264295501056	Cannelloni ricotta épinards	103	4.3	9.8	5	0.9		
 3264310980316	Armoric Emincés de saumon fumé aneth & citron	228	21	0.7	16	0.1		
@@ -1886,7 +1553,6 @@
 3266191095394	La Vie Claire Feuilles de riz	349	3.6	81	1	0.5		
 3266191097695	La vie claire Bonne journée	1	0.1	0	0	0		
 3266191098432	100% Pur jus POMELO	42	0.6	8.9	0			
-3266191100159	La Vie Claire Choucroute cuisinée alsacienne	29	1	1.7	1.2	3.6		
 3266191100852	Soupe de pois cassés	59	3.3	7.8	0.8	3.1		
 3266191101293	La Vie Claire Asperge de Gascogne grosses	23	3.4	1	0.5			
 3266191101309	La Vie Claire Soupe de champignon	15	0.6	1.4	0.7			
@@ -2046,3 +1712,337 @@
 3266360416036	6 tommes st Marcellin	292	17	3	23			
 3266360450627	la Fromagerie Alpine Fromage de chèvre Apéri Croc	337	23	3.3	30	0		
 3266360453123	Bouchon De Chevre 3X40G,	293	19	2.5	23			
+3266360501626	Marcellou Saint-Marcelin 50% M.G.	260	15	2.1	21	0		
+3266360513049	La Fromagerie Alpine Saint marcellin	292	17	3	23	0		
+3266360531135	La Fromagerie Alpine Romans de Romans	224	10	3	23	0		
+3266360548232	Le Lac De Pierre Rigotte Mi Chèvre Alpine	370	24	3.3	30			
+3266360601296	Fromagerie Alpine Saint-Félicien	277	12	1	25			
+3266470066114	La Saucisse de Morteau Clavière	339	16.3	1	30	0		
+3266470070074	Clavière Petites andouillettes à griller	192	15	1.1	14			
+3266470070111	Claviere Diot du jura au Comté	364	17	1	33			360
+3266470070265	PERSIBON Jambon persillé Thym & Citron	114	20	0.6	3.4	0		
+3266470102591	Clavière Saucisses de Montbéliard IGP cuites	348	15.8	1.2	31			
+3266470108517	Clavière Saucisses de morteau	339	16.3	1	30			
+3266470108531	Clavière Saucisse de Morteau - crue	339	16.3	1	30	0		
+3266470108708	Clavière Saucisson à cuire Bel' Nature le saucisson de 320 g	341	15.3	1.4	30.4			
+3266470108715	Clavière Véritables Knacks du Jura	276	13	1.4	24.3			60
+3266470108739	Clavière Diots du Jura cuit au morbier	353	16.6	2	31	0		
+3266470108814	Clavière Boudins blancs	273	11.3	2.7	24.1	0.1		90
+3266470109088	Clavière Diots du Jura au Chou	331	16.6	0.8	28.6	0.2		
+3266470109132	Clavière Les Savoureuses du Jura au Vin Jaune	345	15.6	1	31			55
+3266470109156	Les savoureuses du Jura fumées au bois de sapin et d'épicéa CLAVIERE sous vide	345	16.1	1.2	30.7			
+3266470109200	Claviere Saucisse de Morteau	333	16	0.5	30	0		
+3266470109217	Sans Saucisses de Montbéliard IGP	348	15.8	1.2	31.1	0		
+3266470109231	Knacks du Jura fumées au bois de sapin et d'épicéa	276	13	1.4	24.3			
+3266470109255	Là claviers Saucisse de morteau	339	16	1	30			70
+3266470109361	Clavière Saucisses de Montbéliard IGP crues	348	15.8	1.2	31.1			
+3266470109484	Clavière Jambon persillé aux 2 poivrons et basilic	122	20.3	0.5	4.3	0		
+3266481000664	Mélange apéritif maquis	611	23	16	48			
+3266481086330	Chips bio	527	5	55.6	33.6			
+3266481140049	Noix de cajou crème oignon et fines herbes	567	18	28	41	8.4		
+3266481141121	Noix de cajou à la truffe noire	612	24	22	47			
+3266481160108	AMANDE au piment d'espelette Maison Naja	634	24	8.3	54			
+3266481316048	Carrigues Mélange apéritif GARRIGUES	649	24	6.8	57	0		
+3266481351148	Amande citron et poivre vert	624	24	11	52			
+3266481356143	Noix de cajou romarin	607	24	21	46	8.4		
+3266481502847	Maison Naja Pâte à tartiner	549	9.1	52	34			
+3266481600888	Pate à tartiner	561	9	50	36	0		
+3266481700052	Trio d'amandes	627	24	6.3	54			
+3266481707051	maison naja Melange aperitif	561	17	30	39			
+3266481709147	Amandes blanchies grillées	638	23	9.2	56			
+3266481709352	Cerneaux de noix	698	17	11	64			
+3266481730547	Amande caramélisée bio et graines d'anis	540	14	47	32			
+3266481731452	Pruneau d'Ente	274	2.3	56	3.3			
+3266481766140	Amande fantaisie Provençale Bio	630	24	12	53			
+3266481776149	Amande Bio citron et graine de nigelle	552	23	3.5	48			
+3266481819853	Noix de cajou curry	623	26	21	48	6.2		
+3266742121398	Brioche crème pâtissière et pépites de chocolat	290	6.1	49	7.2			
+3266742122814	Tilly Kaffeekuchen mit Frischkäsefüllung	286	7.4	44	8.6			50
+3266742124269	Tresse crème	305	5.5	52.2	7.7			
+3266742124276	Tresse Marbrée	300	6.1	48.6	8.6			
+3266742124368	Tressse noisette	316	6.3	49.1	10			
+3266742124443	Tresse creme patissiere	274	5.4	46.5	7.2			
+3266742124450	Tresse façon cheese cake	292	7.9	43.7	9.1			
+3266742125334	Tilly Chinois crème pâtissière et pépites de chocolat	291	5.2	52	6.7			
+3266742125693	Christmas brioche	264	5	47	5.8			
+3266742126133	Chinois creme pâtissière et pépites de chocolat	272	5.4	51	5	0		
+3266742126270	Tilly Chinois Winter	281	6.2	46.7	7.1	2.6		
+3266742126386	Tilly chinois	275	5.7	50.3	5.4	1.1		
+3266810763079	Majuscule	0	0	0	0	0		
+3266840000007	Royal Bourbon Haricots noirs cuisines 1/2	76	4.6	12	1.1	3.6		
+3266840001318	Albius Noix coco pot 130g	690	6.6	8.6	66.3	9		
+3266840001462	Maison rama Poudre de manioc pot 250g rama	349	3	83.1	0.6	0.8		
+3266840001561	Albius Sucre glace pot 250g	398	0	99.6	0	0.2		
+3266840001714	Maison rama Pate de tamarin 300g rama	190	2.5	44.1	0.4			
+3266960333399	Reghalal Roti cuit de dinde	118	18	0.9	4.9	0.6		
+3266980001971	Réghalal Blanc de dinde samouraï	115	19	1.9	3.2			
+3266980002442	Le Gaulois Pilons de poulet à la mexicaine	159	22	1.7	6.9			
+3266980003203	Le gaulois Boudins Blancs au foie gras	213	9	5.6	17	0		
+3266980003326	Le gaulois 4 pavés de hauts de cuisse de poulet saveur BBQ	183	20	3.8	9.8	0		
+3266980003555	Le Gaulois Brochettes de dinde	119	17	0.1	5.6			
+3266980003593	Le Gaulois Brochette de dinde paprika	113	17	1.8	4.2	0		
+3266980003623	Le Gaulois Brochette de dinde mexicaine	120	18	2.3	4.3	0		
+3266980003661	Le Gaulois Brochette de dinde Provençale	121	18	2.4	4.2	0		
+3266980006556	reghalal Sauciregal	148	9.5	7	9			
+3266980006792	Le Gaulois Les tendrefines de poulet	105	21	0	2.3	0		
+3266980007140	Le gaulois Rôti de chapon farci Figue-Foie gras	206	16	4.1	14	0		
+3266980007157	Le gaulois Rôti de chapon farci Morilles-Armagnac	200	19	1.7	13	0		
+3266980007188	Le gaulois Rôti de chapon farci aux pommes du Val de Loire	201	17	4.1	13	0		
+3266980007324	Le gaulois Rôti de canard farci Figue-Foie gras. Barquette poids fixe	224	16	4.1	16	0		
+3266980007331	Le gaulois Rôti de dinde farci Marron-Girolles. Barquettes poids fixes	161	15	8.3	7.3	0		
+3266980007515	Le gaulois croq fromage x2	226	14	12	14	1.2		
+3266980007645	Le gaulois lot 3 croq fromage x2	223	13.7	11.9	13.5	1.2		
+3266980007966	Saveurs forestières Pavés de Kangourou	88	20	1.1	0.3			
+3266980008017	Saveurs Forestières Pavés de Biche marinés à l'ail des Ours x 2	102	21	2.3	1.1			
+3266980008123	Le gaulois CROQUES DE FÈVES	276	11	20	16	3.9		90
+3266980009700	Le gaulois supremes de pintade x2	103	23.9	0.1	0.8	0		
+3266980010942	Réghalal Rôti cuit de poulet aux herbes	98	19	0.9	2	0.5		
+3266980016548	Le gaulois Bouchée de poulet	209	23	0	13	0		
+3266980016609	Le Gaulois Boudins blancs de volaille aux morilles	210	9.5	4.5	17	0.6		
+3266980016630	Le gaulois Palets croustillants bacon et fromage	247	13	16	14	4.3		
+3266980016647	Nuggets	189	15	14	7.7	1.8		
+3266980016654	Cordon bleu Weightwatchers WW	189	17	13	7.2	2.1		
+3266980016708	Pane montagnard	220	3.2	19	10			
+3266980017316	Le gaulois 1 Filet de canard genereux	220	19	0	16	0		
+3266980018122	Le Gaulois Bouchées au comté AOP	275	15	16	16			
+3266980018283	Le gaulois Allumettes	113	26	0	1	0		
+3266980018313	Réghalal Lardons de volaille fumés	241	20	0.6	16	3		
+3266980020361	Réghalal Blanc de poulet fumé	114	18	1.7	3.9	0		
+3266980022761	Volaille Francaise Blanc de dinde sans nitrite 100 pour cent filet	95	21	1.1	1.1	0.6		
+3266980022839	Saveurs Forestières Biche 2 Pavés marinés façon Chimichurri	106	20	2.2	1.7	0.8		
+3266980023133	le Gaulois Boudins blancs de Volaille à la Truffe	178	9.7	5.5	13			
+3266980025526	Le Gaulois Pané de poulet	263	11	15	17	3.2		
+3266980026158	Le gaulois Poulet au paprika HAUTS CUISSES	235	16	2.3	18	0		1000
+3266980026295	Le Gaulois Poulet à la mexicaine	236	16	2.6	18			
+3266980027148	Saveurs Forestières Rillettes autruche	341	19	1.2	29			
+3266980027858	Le Gaulois Panés au poulet jambon fromage	236	10	20	12	4.2		
+3266980028176	Loué Roti de dinde farce Marrons Girolles	155	15	6.4	7.5			
+3266980030100	Le Gaulois Ailes De Poulet Saveur Ail & Piment D’espelette	184	19	2	11	0.7		
+3266980030520	Le Gaulois Émincés de cuisse de poulet rôti - Nature	157	19	4.4	7	0		
+3266980030957	Le gaulois paupiettes de dinde x3 s/vide	236	19	0.5	18	0.5		
+3266980031459	Le Gaulois Dés de poulet 100% filet	100	19	1.7	1.9	0		
+3266980033606	Le Gaulois L'escalope Cordon Bleu	214	15	13	11	1.6		
+3266980034221	Réghalal Blanc de poulet fumé hala	114	18	1.7	3.9	0.7		30
+3266980034702	Réghalal Jambon de dinde	100	14	3.3	3.5			
+3266980038274	Le Gaulois Cuisse de pintade confite	178	22	0	10	0		
+3266980039592	Le Gaulois Poulet marine	223	16	1.4	17			
+3266980039998	le Gaulois Medaillons de poulet	57	5.8	0.5	3.5	0		
+3266980040031	Le Gaulois Professionnel Dés de dinde cuits	107	15	3.6	3.3	1.4		
+3266980040413	Le gaulois brochettes de filet de canard aux poivres	210	18	0.7	15	0		
+3266980042479	Le Gaulois Escalope cordon bleu de dinde	240	14	19	11			
+3266980043605	Le gaulois farce de volaille aux morilles	202	14	7.2	13	0		
+3266980044282	Croques blé et pois fromage fondu	257	19	19	11	2.8		
+3266980044428	Roti de dinde	137	14	6.1	6	1.1		
+3266980044527	Médaillons de poulet marines	147	18	1.2	7.8			
+3266980044886	Pané de poulet Burger	239	12	22	11	2.1		
+3266980045111	le Gaulois Lot 2 Gésiers de volaille confits	156	23	0	7.1	0		
+3266980045661	reghalal Réghalal Lardons de volaille fumés au bois de hêtre halal	252	19	1	19	0.5		
+3266980045777	Réghalal Filet de Dinde	97	21	1.1	0.8			
+3266980046682	Le match des saveurs	117	17	2.5	4.3	0		
+3266980046705	Le gaulois crousty chicken long filet's gratiné à l'emmental	203	19	12	8.6	1.6		
+3266980046781	Le Gaulois Médaillons de poulet	179	18	1.9	11	0		
+3266980047214	Beignets De Poulet Le Gaulois, 10x3 600g Prix Choc	243	10.7	15.4	15.1	1.4		
+3266980047917	Le gaulois Nuggets de dinde	213	12	17	11	1.7		
+3266980048785	Lidl Filet de Poulet saveur Provençale	136	23.9	3.2	3			
+3266980050979	Boudins blancs de volaille nature	188	9.6	5.9	14			
+3266980051891	Saveurs Forestières 2 pavés d’autruche	96	20	1.6	1.1	0		
+3266980052959	Saveurs Forestières 2 Pavés de Sanglier Marinés aux Cèpes	115	22	1.3	2.4			125
+3266980052966	Saveurs Forestières Pavés de Biche, marinés au poivre	103	21	1	1.1			
+3266980053062	Saveurs Forestières Pavés de biche à la truffe x 2	111	22	3.4	1.1	0		
+3266980054502	Le gaulois morceaux assortis de poulet blanc PF 850g s/at	163	18	0	10	0		
+3266980055448	Le gaulois boucherie Pilons dinde confits x2 Boucherie Le Gaulois	155	25	0	6.1	0		
+3266980075408	Le gaulois farce de volaille forestiere	187	13	6.8	12	0		
+3266980076368	Le gaulois lot 2 étuis cordon bleu de poulet x2	214	15	13	11	1.6		
+3266980101435	Le gaulois petits panés de poulet x6	258	12.8	15.6	15.5	2.4		
+3266980108229	Le gaulois cuisses de poulet blanc en caissette s/at	193	17	0	14	0		
+3266980109714	Loué Poulet fermier blanc Bio	173	20.2	0.3	10.1	0		
+3266980109769	Le Gaulois cuisse de canard x1 s/vide	175	19	0	11	0		
+3266980111373	Leader Price Abats de Poulet	133	20.7	1.2	5.1	0		
+3266980120825	Le gaulois cuisse de dinde mâle x1 s/at	169	18	0	10	0		
+3266980120986	Le gaulois roulé de dinde a/peau x1 s/at	149	19	2.2	7.1	0		
+3266980123505	Le Gaulois Bâtonnets poulet	247	11	21	13	1.3		
+3266980123567	Le gaulois Steaks de dinde	113	21	0	3.2	0		
+3266980124908	Réghalal Mortadelle de volaille aux olives	194	12	4.9	14	0.5		
+3266980131647	Le gaulois steaks de dinde x6	113	21	0	3.2	0		
+3266980133597	Le gaulois Maxis Croq' Fromage	244	11	13	16	2.2		
+3266980134846	Le Gaulois cuisse de canard x1	175	19	0	11	0		
+3266980140663	Le gaulois émincés de gésiers de canard confits s/at	140	28	0	2.8	0		
+3266980140687	Le gaulois Lardons de canard fumés	110	18	2.3	3	0.6		
+3266980141509	Le Gaulois Brochettes de dinde mexicaines x4	145	19	0.9	7.3	0		
+3266980143008	Réghalal Filet de Poulet -25% de Sel	100	19	2.1	1.5	0.5		
+3266980146085	Le gaulois boudins blancs truffes	208	9.6	6	16	0.6		
+3266980146344	Le gaulois gésiers de canard dégraissé coupés en 2	86	19	0	1.1	0		
+3266980151553	Le gaulois Steaks de dinde saveur Kentucky X6 S/AT LG	116	20	1.6	3.3	0		
+3266980160593	Le Gaulois Boulettes soja tomate basilic	176	16	5.1	9.1			
+3266980160623	boulettes soja le gaulois végétal	179	16	4.9	9.7	3.8		
+3266980160647	Le gaulois escalopes soja et blé	265	13	21	14	1.6		
+3266980160654	nuggets soja et blé le gaulois vegetal	256	13	21	13	1.7		
+3266980174316	Cordons bleus	261	12	14	17			
+3266980177416	Le Gaulois Cordon Bleu	241	15	15	13	1.8		
+3266980194734	Le Gaulois Brochettes de dinde x4	118	17	0	5.6	0		
+3266980197384	Le gaulois steaks de dinde x2 s/at	113	21	0	3.2	0		
+3266980197957	Le gaulois côtelettes de canard au poivre x4	221	17	0	17	0		
+3266980212896	Le Gaulois Hauts de cuisse de poulet	221	17	0	17	0		
+3266980213008	Volaille française Aiguillettes de poulet jaune	106	23	0	1.5			
+3266980217945	Le gaulois Emincés de Dinde marinées à la crème et truffes	100	20	2.8	1	0		
+3266980218089	Le Gaulois Ballotins de poulet farcis marrons girolles	127	17	0	6.6	0		
+3266980218126	Le Gaulois 4 Ballotins de poulet, crème et asperges vertes	133	18	0	6.8	0		
+3266980238681	Le gaulois Plateau Familial	173	17	1.5	11	0		
+3266980238704	Le gaulois plateau brochettes de dinde poivrons volaille decor	118	17	0	5.6	0		
+3266980238773	Le gaulois brochettes de dinde au paprika	113	17	1.8	4.2	0		
+3266980239138	Le gaulois Le sauté de poulet	139	18.6	0	7.2	0		
+3266980239886	Lidl Grignottes de poulet à l'Indienne	210	20.4	3.4	12.8			125
+3266980242480	Le gaulois Nuggets mexicains façon Tortillas x50 s/at	204	19	0	14	0.8		
+3266980242497	Le Gaulois London Nuggets cheddar et Oignons Croustillants	256	13	14	16	1.9		
+3266980249786	Reghalal, Knack halal, le sachet de 5	233	12.9	1.1	19.6	1		
+3266980257996	Le gaulois beignets asiatique x2	195	11	17	9.2	1.8		
+3266980268145	Le gaulois Gésiers de canard	160	25	0	6.5	0		
+3266980269791	Le Gaulois sot l'y laisse de dinde s/at	98	21	0.6	1.5	0		
+3266980272319	Le gaulois Rôti de dinde cuit	125	14	2.1	6.4	2.2		
+3266980272494	Le gaulois boudins blancs aux morilles 4+2 gratuits	210	9.5	4.5	17	0.6		
+3266980276027	Le gaulois escalopes fines de dinde x3 s/at	106	24	0	1.1	0		120
+3266980276577	Le gaulois (ocb) oui c'est bon Aiguillettes de dinde	101	25	0	0	0		
+3266980279967	Poulet loué jaune fermier	157	21.5	0.3	7.8			
+3266980280352	Saveurs Forestières Civet de Cerf Mariné	96	19.9	1.8	1			
+3266980283353	Le gaulois filet de canard fumé aux 3 poivres s/skin	250	22	1.2	18	0		
+3266980289089	Le gaulois Plateau Estival	173	17	1.5	11	0		
+3266980289669	Le gaulois Mix grill	173	17	1.5	11	0		
+3266980295097	Le gaulois Tendres aiguillettes de poulet rôti	97	21	0.7	1.1	0		
+3266980311568	Le gaulois aiguillettes de poulet panées x6 s/at	209	16.8	13.1	9.7	0		
+3266980318819	Loué Haut de cuisse poulet	173	20.2	0.3	10.1	0		
+3266980318840	Loué Aiguillettes de Poulet Fermier	213	28.9	2.1	9.9	0		
+3266980318857	Loué Aiguillettes de poulet fermier jaune	173	20.2	0.3	10.1	0		
+3266980327804	Le gaulois Beignets de poulet x20	225	12	14	13	1.8		
+3266980337711	20 saucisse de volaille	193	16	0.9	14			
+3266980337728	20 merguez de volaille	173	17	1.6	11			
+3266980337872	Disney Cordon Bleu Mickey	209	16	16	8.8	1.1		80
+3266980338015	Réghalal	226	9.7	9.1	17			
+3266980341855	LDC FRANCE Andouillette au canard	216	17	0.6	16			
+3266980346997	Le gaulois morceaux de poulet à la mexicaine	258	15	0	22	0		
+3266980350758	Le gaulois saucisses de volaille au canard fume	189	17	1	13	0		
+3266980351045	LDC France Blanc de dinde	108	17	2.4	3.4			90
+3266980357771	Le gaulois grignottes rôties en sac	183	21	1.6	11	0		
+3266980373382	Réghalal Pâté de volaille Halal	212	17	5.8	13	0.6		
+3266980373405	Reghalal, Blanc de provencale halal, la barquette de 4 tranches	96	19	1.4	0.3	0.7		
+3266980373528	Réghalal Saucirégal volaille piquant	226	9.7	9.1	17			
+3266980373566	Saucisson de volaille piquant Réghalal	226	9.7	9.1	17			
+3266980373610	Reghalal, Saucisson de volaille a l'ail halal, le sachet de 400 g	263	14	1	23			
+3266980382162	Le gaulois escalopes de dinde milanaise x4 s/at	126	22	6.6	1.3	0		
+3266980382339	Le gaulois grignottes tapas en sac	170	20	3.7	8.3	0		125
+3266980382445	Grignottes de poulet à la Mexicaine	193	21	2.9	13	0.3		
+3266980382926	Le gaulois filets de canard extra tendre x3 s/vide	185	17	0	13	0		
+3266980386092	Le gaulois sauté volaille sauce moutarde à l'ancienne s/étui	144	16	0.8	8.5	0		
+3266980392161	Le gaulois Brochette de poulet	123	17	0	6.1	0		
+3266980402365	Le Gaulois Panés façon Croq' Monsieur x2	255	13	14	16	1.7		
+3266980410803	Le Gaulois cordon bleu	214	15	13	11	1.6		
+3266980414993	Le gaulois foies de volailles	122	20	1.5	4.2	0		
+3266980415006	Le gaulois gésiers de volaille	85	17	0	1.8	0		
+3266980415891	Le Gaulois Filet de canard fumé	273	22	1.2	20	0		
+3266980440138	Le gaulois haché de poulet	114	17	0	4.5	2.7		
+3266980440237	Le gaulois saucisses de volaille forestieres	169	14	1.3	12	0		
+3266980441029	Le gaulois filets de poulet basquaise x2 s/at	110	20	4	1.6	0		
+3266980462321	Le gaulois rôti de poulet aux herbes de provence àartager	127	25	0.7	2.6	0		270
+3266980466817	Le gaulois filets de poulet extra-tendres x2 s/at	95	21	1.2	0.6	0		
+3266980475390	Réghalal Dés de Dinde	105	17	0.8	3.6	0.6		
+3266980477608	Saveurs Forestières boudin blanc au faisan et aux champignons forestiers	175	11	5.8	12			
+3266980477653	Le Gaulois 2 steaks de dinde marinées à l'échalote	97	19	2.6	1.2	0		
+3266980477684	Le Gaulois Émincés de Poulet marinés Tikka	135	18	1.3	6.4	0		120
+3266980479961	LDC Duo Confit Gésiers + Foies de volaille	170	19	1.1	10	0.1		
+3266980489212	Saveurs forestières 2 Pavés d'Autruche marinés Épices Café	103	21	0	2.1			125
+3266980535117	Saveurs forestières 2 Médaillons de Cerf Rossini	139	21.8	0.5	5.5			
+3266980535278	Le gaulois Sous une chapelure croustillante, découvrez une viande 100% filets de	214	16	14	10	2		
+3266980551667	Le gaulois grignottes facon tapas	170	20	3.7	8.3	0		
+3266980562090	Le gaulois lot 3+1 panés savoyard x2	225	9	19	12	2.7		
+3266980562212	Le gaulois Plateau Max Grill	173	17	1.5	11	0		
+3266980562304	Volaille Francaise Pilon de Poulet	173	20.2	0.3	10.1	0		
+3266980562458	Le gaulois escalopes dinde milanaise tomate origan x2 s/at	132	21	8.3	1.5	0.7		
+3266980575175	Le gaulois brochettes de poulet x 4 s/at	123	17	0	6.1	0		
+3266980575564	Le Gaulois filets de poulet blanc x2 s/at	104	23	0	1.1	0		
+3266980575601	Le gaulois grignotte kebab	192	20	2.1	12	0		
+3266980576530	Le gaulois Boudins Blancs Nature x6	213	9.5	4.9	17	0		
+3266980576554	Le gaulois Boudins Blancs aux Pommes Caramélisées x6	204	8.6	6.4	16	0.7		
+3266980576622	Saveurs forestieres Boudins Blanc Au Sanglier - 3	202	12	4.6	15	0		
+3266980576776	Le gaulois Aiguillettes de poulet grillées	122	23.7	3.8	1.4	0		
+3266980576820	Le Gaulois Filet de Poulet (4 Tranches)	110	21	0.8	2.4	0.5		
+3266980638740	Loué Cuisses de Poulet aux Herbes de Provence	166	19.2	2.2	8.9	0		
+3266980674694	Le gaulois Ma Salade Duo	277	22	1.2	20	0		
+3266980674854	Le gaulois Extra Grignottes Mexicaine	169	22	2.4	7.6	0.9		
+3266980675271	Le gaulois saucisses de poulet	193	16	0.8	14	0		
+3266980676773	Grignottes de poulet goût Barbecue	185	20	3	11			
+3266980676957	Le Gaulois Emincés de poulet rôti	175	24	1.1	8.1	0.6		
+3266980677558	Saveurs Forestières 2 Pavés de Zèbre marinés au Miel	99	20.2	2	1.1			
+3266980698690	Le gaulois magret de canard x1 s/vide	205	26.7	1.3	10.9	0		
+3266980715588	Le gaulois rôti de poulet orloff x1 s/at	212	19	1.8	15	0		
+3266980715618	Le gaulois escalope de dinde x1 s/at	106	24	0	1.1	0		
+3266980715632	Le gaulois cuisses de pintade sauce foie gras	193	19	0	13	0		
+3266980717636	Le gaulois Beignet de poulet x4	225	12	14	13	1.8		
+3266980718336	Le gaulois grignottes a la créole en sac	205	20	4.5	12	0		
+3266980718510	Le gaulois Des gésiers de volaille issus de volailles nées, élevées, préparées e	144	12	8	7.4	0		
+3266980764968	Reghalal Spicy de Poulet	184	17	10	8.2			400
+3266980765194	Blanc de dinde REGHALAL 6 tranches	92	16	3.6	1.5	0.5		
+3266980766177	Réghalal Saucirégal volaille goût boeuf	148	9.5	7	9			
+3266980770693	Le gaulois brochettes trad hauts de cuisses poulet colombo	232	17	0.6	18	0		
+3266980780456	Saveurs Forestières Emincés de Kangourou marinés aux 3 Poivres	100	20.2	2.9	0.8			
+3266980781576	Le gaulois panés milanaise fines herbes s/at x2	227	13	12	14	2.3		
+3266980781606	Le gaulois tendres grignottes nature	175	22	2	8.8	0		
+3266980781682	Le gaulois lot 2 étuis croq extra fromage	257	12	20	14	1.7		
+3266980781767	Le gaulois haches de canard crus x2	96	16	2.2	2.1	2		
+3266980781958	Le gaulois saucisses de poulet au chorizo	201	16	2.3	14	0		
+3266980782269	Le gaulois Plateau barbecue	202	17	0	15	0		
+3266980782375	Le gaulois filets de poulet extra-tendres pf s/at	95	21	1.2	0.6	0		
+3266980783440	Le gaulois escalopes de dinde extra-tendres pf s/at	97	23	1	0	0		
+3266980783686	Le gaulois chapon entier farci aux pommes du val de loire	177	20	1.8	10	0		
+3266980784454	Saveurs forestières Autruche avec Sauce Foie Gras	122	26	4.1	1.8	0		
+3266980784850	Le gaulois filet de poulet coupé aux couteaux rôti au four	119	27	0	1	0		110
+3266980785697	Le gaulois ribs de poulet buffalo	149	17	1.4	8.4	0		
+3266980785802	Le gaulois émincés de filet de canard laque	101	19	2.2	1.8	0		
+3266980785864	Le gaulois Crousty chicken pepit's doux	202	20	10	8.9	1		
+3266980785871	Le gaulois panés façon crêpe x4	261	8.5	23	15	1.2		
+3266980785925	Le gaulois lot 2 étuis nuggets jambon fromage	236	8.7	19	13	4.1		
+3266980785963	Le gaulois filet de canard a trancher fumé au bois de hetre	277	22	1.2	20.4	0.2		
+3266980786618	LDC Poulet rôti entier en sac	166	22	0	8.7	0		
+3266980786755	Le Gaulois Ma Salade Caesar	207	16.8	13.1	9.7	0		
+3266980795436	Le Gaulois Chick'n Twist	171	25	2.7	6.7	0		75
+3266980800970	LDC Eminces de poulet roti	176	23	1.1	8.8			
+3266980845315	Réghalal Croc régal	265	13	12	18			
+3266980862022	Le Gaulois Fines tranches de dinde au poivre	131	20	0	5.7	0		
+3266980862367	Le Gaulois Brochettes de poulet Thaï x3	141	17	1.4	7.5	0		
+3266980862398	Le gaulois cuisses poulet découpées saveur steakhouse PF	232	16	0.9	18	0		
+3266980862411	Le gaulois ailes poulet découpées saveur steakhouse PF	194	18	3.4	12	0		
+3266980862435	Le gaulois 4 morceaux de poulet steakhouse PF	232	16	0.9	18	0		
+3266980863289	Le gaulois 2 filet de Soja et blé	188	16	10	9.1	1.1		
+3266980864033	Le gaulois chichi de poulet bacon cheddar	266	10	19	16	3		
+3266980869151	Le gaulois haut de cuisse de poulet x 4 steakhouse s/at	232	16	0.9	18	0		
+3266980876395	Le gaulois 8+2 escalope cordon bleu de poulet	214	15	13	11	1.6		
+3266980881351	Le gaulois tournedos de canard x 2 operskin PF	141	18	0	7.7	0		
+3266980881405	Le gaulois tournedos de canard poivre x 2 operskin PF	137	18	0.7	6.9	0		
+3266980886936	Saveurs Forestières PAVES MARINES DE CHEVEUIL	103	20	1.8	1.7			
+3266980886943	Saveurs forestières 2 paves marines	115	21	2.3	2.4			
+3266980886950	Saveurs Forestières Sanglier émincés marinés aux 3 poivres	109	20	1.9	2.4			
+3266980886967	Saveurs Forestières Cerf	98	20	2.2	0.8			
+3266980886981	Saveurs Forestières Émincés marinés	121	21	2.6	2.8			
+3266980891367	le Gaulois Découpes de Poulet	109	19	0	3.7	0		
+3266980891381	Le Gaulois Les decoupes de poulet	110	22	0	2.4			
+3266980893095	Le gaulois Escalopes poulet grillé	100	20	0.9	1.8	0		
+3266980931551	Le gaulois Originales Grignottes	184	20	1.1	11	0		
+3266980963620	Le Gaulois Pilons de poulet rotis	148	21	1.2	6.4			
+3266980965174	Le Gaulois Sauté de dinde	124	20	0	4.9			
+3266980965242	Le gaulois 4 pavés de hauts de cuisse de poulet au poivre	163	20	0.6	8.9	0		
+3266980989279	Le gaulois Nuggets savoyard	237	9.4	23	11	2.8		
+3266989900596	Le Gaulois Rôti de chapon farci aux cèpes	245	13	1.1	21	0		
+3266989903368	Le Gaulois Kit pour farce de volaille	200	15	3.6	14	0		
+3267031040024	Gillot Camembert AOP Edition Gourmet	284	21	0.5	22	0		
+3267031040161	Gillot Camembert	284	21	0.5	22			
+3267031040178	Gillot Camembert de Normandie affiné	284	21	0.5	22			
+3267031040307	SAINT HILAIRE Camembert de Normandie au lait cru	284	21	0.5	22	0		
+3267031040413	Gillot Camembert de Normandie	280	20	0.5	22	0		
+3267031040659	Camembert	281	21	0.5	22			
+3267031040833	La Tradition Queso Camembert de Normandíe	234	21	0.5	22			
+3267031050610	Vache Pature Camembert 22 % Au Lait Cru	282	20.4	0.5	20	0		
+3267031050634	LSH Camembert au lait cru (22% MG)	279	20.4	0.5	20	0		
+3267031060633	Petit Normand Camembert au lait cru	280	20	0.5	22	0		
+3267031060763	LES ELEVEURS DE LA CHARENTONNAISE Camembert au lait cru	280	20	0.5	22			
+3267031060770	La Hermaniere Camembert au lait cru 45% M.G.	280	20	0.5	22	0		
+3267031060992	Camembert Petit Normand	267	19	0.5	21			
+3267031070564	Gillot Camembert BBQ	280	20	0.5	22			
+3267031070670	LE FIN NORMAND Camembert 22 %	258	19	0.5	20			

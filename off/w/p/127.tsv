@@ -1,31 +1,3 @@
-00671668	Marks & Spencer Messicani	353	12.2	71.4	1.4	3		
-0067186022028	Partialy skimmed milk 2%	52	3.6	4.8	2			
-0067186800138	Laiterie De La Baie Festin Ice Cream Chocolate Flavour	144	2.4	14.4	8.8	1.6		125
-0067200240858	Habitant Confiture Légère (fraise)	167	0	40	0	0		
-0067200240872	Confiture Légère (bleuets)	100	0	24	0			
-0067200250338	Cherry Jam	167	0	44.4	0			
-0067261113696	David Roberts mélange Cajun mix	540	16	42	36	6		
-0067264200003	Monari Federzoni S.P.A. Organic balsamic vinegar of modena	15	0	4	0			15
-0067275000357	CROFTER'S Wild Blueberry Just Fruit Spread	167	0	44.4	0	5.6	1 tbsp	18
-0067275000661	Crofter's Apricot Just Fruit Spread	30	0.1	8	0			15
-0067275006540	Crofter's Organic Concord Grape Fruit Spread	167	0	44.4	0		1 tbsp	18
-0067275006670	Crofter's Apricot Premium Fruit Spread	167	0	44.4	0			
-0067275007578	Crofter’s Premium Spread Berry Harvest Jam, Organic	167	0	44.4	0	0		18
-0067275007806	Crofter's Organic Blackberry Fruit Spread	167	0	44.4	0			18
-0067275007844	Crofter's Strawberry Premium Fruit Spread	167	0	44.4	0			
-0067300881005	Laura Secord Dark Chocolate	550	10	47.5	40	10		40
-0067300881029	Laura Secord DARK CHOCOLATE 85% COCOA DE CACAO	575	10	37.5	47.5	10	4 pieces	40
-0067300891264	Laura Secord Milk Chocolate Chips	533	6.7	60	30	0		
-00673013	Trader Joe's English breakfast bagged tea	1	0.1	0.2	0			
-0067311002154	Fruité Berry Freeze Limited Edition	28	0	7.2	0			250
-0067311011675	Oasis Jus De Fruits (pomme Du Verger)	44	0	11.2	0			
-0067311018322	Oasis, Jus Pur Déjeuner 8 x 200 ml	80	0	21	0			
-0067311038443	Oasis 100% Pure Orange Juice	48	0.8	11.2	0			
-0067311054894	Oasis health break antioxia	44	0.2	10.8	0			
-0067311057895	Oasis Jus De Fruits Smoothie (mangue Tropicale)	48	0	11.6	0	0		
-0067311062899	Oasis Green Activ Smoothie	44	0.4	10.4	0	0.4		250
-0067311083443	Oasis 100% pure orange juice avec pulpe	44	0.8	11.2	0			
-0067311141273	OASIS Apple calcium	43	0	10.7	0	0		300
 0067311151869	Jus pommes canneberge	40	0	10	0			
 0067311186151	oasis raspberry lemonade 1.5L	38	0	9.6	0			240
 0067311191315	Jus orange sanguine canne berger grenade	44	0.4	10.8	0	0		
@@ -88,9 +60,8 @@
 0067997020541	Farmers 1% Chocolate Milk	68	3.2	11.6	1	0	1 tasse	250
 0067997092401	Farmers Skim Milk	36	3.6	4.8	0	0		250
 0068000610988	Hershey's cookies n creme	533	6.7	57.8	33.3	0		45
-0068000714624	Hershey's Cookies 'N' Creme Snack Size Candy	70	1	8	3.5			
 0068000782753	Hershey Bridge Mixture	463	4.9	68.3	22	2.4		41
-00680042	Trader Joe's Crunchy Almond Butter Puffs Cereal	500	15	50	25			
+00680042	Trader Joe's Crunchy Almond Butter Puffs Cereal	500	15	50	25	6.5		
 0068062000123	Spaghetti	42	1.4	8.4	0.2	0.4		
 0068062021098	Italpasta Capellini	350	12.5	70.5	1.2	3.5		
 0068062021241	Italpasta Rotini	365	17.6	70.6	1.8	3.5		85
@@ -268,7 +239,7 @@
 0068700104404	Dairyland Dairy Protein Beverage	75	7.5	3.8	3.3	0		240
 0068700106408	MILK 2GO Chocolate Partly Skimmed Milk	190	10	31	3	3.6		
 0068700106514	Pro high protein milk shake	49	8	3.8	0.2	0.2	1 bottle	473
-0068700115004	Dairyland 2% Partially Skimmed Milk	130	9	12	5	0		250
+0068700115004	Dairyland 2% Partially Skimmed Milk	130	9	12	5	0		240
 0068700122002	Saputo Homogenized Milk	64	3.2	4.8	3.2	0		250
 0068700125003	Dairyland 2% Partiellement écrémé Milk	52	3.6	4.8	2	0		
 0068700282669	Dairyland 2% Lactose Free Partly Skimmed Milk	52	3.6	4.8	2	0		250
@@ -387,7 +358,7 @@
 0069593100825	Maison Orphée Sel de mer fin gris	0	0	0	0	0		1
 0069593120021	Maison Orphée Extra Virgin Olive oil Delicate	800	0	0	90			
 0069593120090	Maison Orphée Unrefined Canola Oil Organic	800	0	0	90			
-0069593120137	Maison Orphée Organic Extra Virgin Olive Oil Delicate	80	0	0	9			10
+0069593120137	Maison Orphée Organic Extra Virgin Olive Oil Delicate	800	0	0	90			10
 0069593120144	Maison Orphée Organic Unrefined Canola Oil Organic	800	0	0	90			10
 0069593120816	Maison Orphée Caesar Vinaigrette & Marinade	433	3.3	6.7	46.7	0		30
 0069593121066	Maison Orphée Organic Extra Virgin Olive Oil	80	0	0	9			
@@ -558,7 +529,6 @@
 0070353316240	Blue Runner Creole Cream Style Red Beans	100	6.9	16.9	0.8	4.6	0.5 cup	130
 0070381321759	Johnnys Ranch	400	0	6.7	43.3			30
 0070399100209	Alta Dena Vitamin D Milk	67	3.3	5.4	3.8	0		240
-0070404000104	Pompeian Robust Extra Virgin Olive Oil	800	0	0	93.3	0		15
 0070404001491	Pompeian White wine vinegar, white wine	13	0	0	0		1 tbsp	15
 0070404004539	Pompeian Avocado Oil	900	0	0	100	0		
 0070404005918	Pompeian Spanish Bold Extra Virgin Olive Oil	800	0	0	93.3	0		15
@@ -1202,7 +1172,7 @@
 0072071014125	La Spagnola vegetable oil	857	0	0	100		1 tbsp	14
 0072080043505	Golden Flake Chicharrones super strips	500	50	0	35.7	0		14
 0072080192883	Tortiyahs! Tortilla chips	494	7.1	56.4	28.2		9 chips	28.3
-0072080192999	Tortiyahs!! Nacho Tortilla Chips	140	2	16	7	2	9.0 chips	28
+0072080192999	Tortiyahs!! Nacho Tortilla Chips	500	7.1	57.1	25	7.1	9.0 chips	28
 0072092324128	Joy Cone Co. Count sugar ice cream cones	327	9.2	67	1.5	6.5		15
 0072100002123	Bagel Bites Three Cheese Pizza	205	6.8	30.7	5.7	1.1	4 pieces	88
 0072101011513	La victoria, suprema salsa, med	33	0	6.7	0	0	2 tbsp	30
@@ -1451,7 +1421,7 @@
 0072820331985	El Viajero Queso fresco fresh crumbling cheese	321	21.4	3.6	25	0	1 onz	28
 0072820341946	Queso panela	250	21.4	3.6	17.9			
 0072830000758	Tillamook Medium Cheddar Cheese	429	23.8	4.8	33.3	0		21
-0072830002028	Tillamook Sharp Cheddar Cheddar Cheese	120	6	1	10	0		28
+0072830002028	Tillamook Sharp Cheddar Cheddar Cheese	429	21.4	3.6	35.7	0		28
 0072830002035	Tillamook Monterey jack cheese	393	21.4	3.6	32.1			28
 0072830004336	Tillamook COLBY JACK	393	25	7.1	32.1	0	1 onz	28
 0072830004503	Tillamook Sharp white cheddar cheese	429	21.4	3.6	35.7	0	1 onz	28
@@ -1518,13 +1488,12 @@
 0072979004167	Seagram's Ginger Ale Soda	37	0	9.6	0			
 0072979004174	Seagram's GINGER ALE	37	0	10.1	0			
 0072979004433	Seagram's Ginger Ale	36	0	9.5	0			
-0072981001369	Rovira Export sodas crackers multigrains	60	2	11	2			
 0072981001734	Rovira export sodas	313	6.3	50	3.1	0		15
 0072992053340	Mauna Loa Dry Roasted Macadamias - Hawaiian Sea Salt	714	7.1	14.3	75	7.1	0.25 cup	28
 0072999199034	Musco Family Olive Co. Specialties martini with vermouth pimento-stuffed	133	0	6.7	13.3		2 olives	15
 0072999257031	Pearls Jalapeño Hand-Stuffed Queen Olives	150	0	5	15		2 olives	20
 0072999420039	Musco Family Olive Co. Reduced Salt Large Pitted Olives	100	0	6.7	10		4 olives	15
-0072999441034	Musco Family Olive Co. Medium Pitted California Ripe Olives	25	0	1	2		5 olives	15
+0072999441034	Musco Family Olive Co. Medium Pitted California Ripe Olives	167	0	6.7	13.3		5 olives	15
 0072999483034	Pearls Sliced California Ripe Olives	94	0	6.3	9.4		2 tbsp	16
 0073007001196	Columbus Sopressata Salame	321	21.4	3.6	25	0		
 0073007101957	Columbus Italian Dry Salame	357	25	7.1	25	0		28
@@ -2023,7 +1992,7 @@
 00755290	Trader Joe's Oat Chocolate Bars with Crispy Rice & Cocoa Nibs	560	4	56	36	4	1 bar	25
 00755375	Trader Joe's Guacasalsa	67	0	6.7	5	3.3		30
 0075545006183	Soft drink	28	0.2	6.8	0			240
-0075600000187	Pays Gourmand palets Bretons	158	1.9	19	8.1			31
+0075600000187	Pays Gourmand palets Bretons	510	6.1	61.3	26.1			31
 00756556	Marks & Spencer Starwberry flavoured milk	70	3.8	9.8	1.7			
 0075669106912	Iberia Red Kidney Beans	333	21.4	61.9	0	14.3	0.25 cup	42
 0075669107933	Iberia Chicken Ham	179	16.1	1.8	12.5	0	2 onz	56
@@ -2046,3 +2015,34 @@
 0075706153008	Urban Pie Pizza Co. Uncured Pepperoni & Sliced Chicken Sausage Pizza	221	10.3	18.6	11.7	1.4	1 quarter pizza	145
 0075706304080	Urban Pie thin artisian crust	265	12.1	19.7	15.9	0.8	0.25 pizza	132
 0075720445738	poland spring Zesty lime natural spring water, zesty lime	0	0	0	0		1 bottle	500
+00757430	Trader Joe's Joe’s O’s Cereal Bar	500	12.5	58.3	25	12.5	1 bar	24
+00757492	Trader Joe's COCONUT CHICKPEA CURRY	121	4.3	13.6	5.7	2.9		140
+0075760002014	Orange Sparkling Water	0	0	0	0			
+00757607	Fudgy Cookie Dough	276	3.3	30.9	16.3	0.8	0.666 cup	123
+00757676	Trader Joe's Grilled Chicken Strips Seasoned White Chicken Meat	131	23.5	2.4	2.9	0		85
+0075805726509	Saputo Freshly Shredded Asiago Medium Cheese	429	21.4	7.1	32.1	3.6	0.25 cup	28
+0075805874866	Stella Parmesan Cheese	393	32.1	0	28.6			28
+0075810001363	San-J Organic Tamari Gluten Free Soy Sauce	67	13.3	6.7	0			15
+0075810004258	San-J Organic Tamari Gluten Free Soy Sauce Reduced Sodium	59	11.8	5.9	0	0	1 tbsp	17
+0075810004265	San-J Organic Tamari Gluten Free Soy Sauce Reduced Sodium	67	13.3	6.7	0	0		
+0075810024263	San-J Tamari Lite 50% Less Sodium Soy Sauce	67	6.7	6.7	0			
+0075810041253	San-J Organic shoyu soy sauce	56	11.1	5.6	0		1 tbsp	18
+0075810112250	San-J Teriyaki Sauce	133	6.7	26.7	0			15
+0075810160251	San-J Sweet & Tangy Sauce	200	3.3	46.7	0	0		30
+0075810180259	San-J Gluten free orange sauce	200	3.3	46.7	0	0.5	2 tbsp	30
+0075820300005	Gayelord Hauser Nutritional Brewers Yeast	393	46.4	42.9	7.1	25		
+0075847870093	Carrefour bio Aceite de coco	819	0	0	91	0		
+00758499	Trader Joe’s Super Chocolatey Gluten Free Chocolate Chunk Cookie Dough	447	0	57.9	23.7	0	1 cookie	38
+0075856001204	Klondike Krunch Ice Cream Bars	305	2.4	34.1	17.1	0.6	1 bar	82
+0075856011470	Klondike Bars, Artificially Flavored Vanilla Light* Ice	294	2	33.3	16.7	0.5	1 bar	102
+0075856012217	Klondike Chocolatey Coated & Ice Cream Loaded Krunch Bars	253	2.7	32	13.3	0.3	1 bar	75
+0075856061055	Breyers Vanilla Bars	250	3.6	23.2	19.6	0	1 bar	56
+0075856078701	Klondike Oreo Ice Cream Sandwiches	309	2.9	51.5	10.3	1.5	1 sandwich	68
+0075880414148	Sqwincher Zero	250	0	50	0			
+0075900002409	Bob Evans Original Sausage Patties	356	22	0	30.5	0	2 patties	59
+0075900005264	Bob Evans Mashed Potatoes	107	2.1	14.3	5	1.4		140
+0075900005318	Bob Evans Macaroni and cheese	127	4.4	16.4	5.3	0.4		225
+0075900005332	Bob Evans Mashed sweet potatoes	86	1.4	18.6	0.7	2.1	0.5 cup	140
+0075900333312	Bob Evans Egg Whites	56	11.1	0	0	0	3 tbsp	45
+0075901382166	Fast Fixin' Chicken Nuggets	203	14.9	14.9	9.5	1.4	3 pieces	74
+0075925285207	Crystal Farms Sharp Cheddar Singles	333	19.1	9.5	23.8	0	1 slice	21

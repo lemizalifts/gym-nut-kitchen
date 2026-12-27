@@ -1,11 +1,3 @@
-8859559600467	Cha Cha Roasted Sunflower Seeds	600	30	15	45	10		20
-8859577502118	QminC Protein Smoothie	84	9.6	9.6	0.6	1.2		250
-8859577502224	QminC Chlorophyll Extract Drink	27	0	8	0	2		150
-8859577503184	Qminc Avocado Almond Milk Protein Smoothie	72	9.6	4.8	1.6	0.8		250
-8859585800251	Sauce piment sriracha	103	0.8	22	0.7	2.7		
-8859585800312	DEE THAÏ Sauce huitre	118	3.5	26	0	0		
-8859601300208	Cheese Baron Greek Yogurt with Probiotics	160	9	5	11	1		
-8859605700073	Ezy Fresh (Thailand) Grapefruit	44	0	11	0	1.6		200
 8859695600116	Plantae Plant Protein	51	8.9	2.6	0.7	0.6		350
 8859695600130	Planta Plant Protein	180	31	4	5	3		350
 8859720100260	LOFE Coconut Cream	213	1.3	2.5	21.3	0		
@@ -446,7 +438,7 @@
 8906005670441	Charliee Yellow Chana	120	6	20	2	4		30
 8906005910370	Tasty Peanut	624	19.2	24.9	49.7	4.6		
 8906006310131	Jeera Masala	20	0	5	0	0		
-8906006720497	Lion Layina Dates	83	0.4	20.3	0.1	1.8		25
+8906006720497	Lion Layina Dates	332	1.6	81.2	0.4	7.2		25
 8906006721555	Lion Mixed Fruit Jam	287	1	70.8	0	0.6		50
 8906006722187	Lion Dates	333	1.5	81	0.3	7.3		25
 8906006752689	Milkose Malto Vitaa Chocolate Satisfaction	408	11.5	77	6			
@@ -595,7 +587,7 @@
 8906165630842	Pepe Wafeez Vanilla Flavoured Wafer	490	4	69	22			
 8906165781995	FuelOne Whey Max	403	75	12.8	5.7		1 scoop	36
 8906166360229	Open Secret Un-junked Dates	366	1.9	77	5.6	6.2		30
-8906166360328	Open Secrets Butter Biscuits	74	1.4	9.5	3.3	0.3		15
+8906166360328	Open Secrets Butter Biscuits	493	9.3	63.3	22	2		15
 8906169990003	Sweet Karam Coffee Ribbon Pakoda	523	10.9	56.2	28	4		20
 8906169990430	Sweet Karam Coffee Kerala Tapioca Chips	563	2	36	43.5	9.5		20
 8906188960032	unibic fruit and nut cookies	449	6.4	63	19			
@@ -654,7 +646,7 @@
 8909081001192	sunfest Bounce pineapple cream biscuit	456	5.5	78.2	13.5			56
 8909081005619	Bingo Mad Angles Mystery Pickle	536	5.9	58.3	31.7			
 8909081005749	B natural Mixed Fruit	20	0.1	5	0	0.3		
-8909081008269	Sunfeast MOM'S MAGIC ghee roasted cashew & almond biscuits	96	1.4	13.8	4			20
+8909081008269	Sunfeast MOM'S MAGIC ghee roasted cashew & almond biscuits	480	7	69	20			20
 8909081009921	Bingo Onion rings	515	7.3	61.2	27.7	0		
 8909081011177	B Natural Low Calorie Cranberry Juice	18	0.1	4.5	0	0.1		
 8909106034938	Kwality Walls Magnum Chocolate Truffle	322	4.6	31.7	19.8	2.4		63
@@ -775,7 +767,7 @@
 8996001302620	Mayora Malkist	500	8.3	62.5	25			24
 8996001302941	malkist มอลคิสท์ รสบาร์บีคิว	464	7.1	67.9	17.9	3.6		28
 8996001305706	Mayora Malkist Chocolate Crackers	489	8.1	68.5	20.3		1 cracker	18
-8996001307380	Malkist	73	1.2	10.3	3			15
+8996001307380	Malkist	487	8	68.7	20			15
 8996001311455	มายอรา Malkist (ต้มยำกุ้ง)​	484	9.7	67.7	19.4	3.2		31
 8996001312179	Malkist มอลคิสท์ แครกเกอร์สอดไส้ช็อคโกแลต	500	8.3	63.9	22.2	2.8		36
 8996001321089	Kopiko ลูกอมรสกาแฟ - 60 g	333	0	83.3	0	0		6
@@ -1024,6 +1016,7 @@
 9002859111556	Gunz Bonbon bayern	392	0	97	0			
 9002859117206	Feiny Biscuits Wafer Sticks	467	3.9	76	16		1 stick	8
 9002859121890	Stiratini Panne croquante rosmarin	390	12	66	7.9	3.3		
+9002859123467	Woogle Strips Apple	372	3.3	81	2.7			
 9002859128790	FEINY BISCUITS CEREAL COOKIES	525	7.7	58	28	3.4		
 9002859134265	Gina Granola	431	11	59	15			1000
 9002975000536	Haribo Goldbears summer edition	343	6.9	77	0.5			
@@ -1181,7 +1174,7 @@
 9008684036798	Clever Ovesné vločky	402	13	68	6.9	7.2		
 9008684037962	Clever Mashed tomatoes	24	1.3	3.8	0.5			
 9008684038082	Billa Extra jam apricot	227	0.5	55	0.5			
-9008684038952	Clever porridge stawberry	390	10.5	65	8	7.8		65
+9008684038952	Clever porridge stawberry	390	10.5	65	8	7.8	1 packet	65
 9008684040009	Nice bites Nut mix roasted	623	22.1	12.7	52.2			30
 9008684040153	nice bites PEANUTS ROASTED, UNSALTED	606	26	9.3	49	12		
 9008684040788	BILLA Premium Tiramisu	228	4.2	30	8.7			
@@ -1890,6 +1883,7 @@
 9300605152144	KitKat Milk Chocolate Block	518	6.7	60.9	27.5		1 row	14.5
 9300605152786	Nestlé Rolo	509	6.2	60	26.9			24.3
 9300605152830	Cookie Dough Kit Kat	531	6.9	58.2	30.2		1 row	18.9
+9300605153790	Uncle Tobys Plus Fibre sultanas + apples	382	9	81.7	2	7.7		30
 9300605154407	Uncle Tobys Roll Ups Groovy Grape	352	0.6	72.4	3.2	5.8	1 roll up	15.6
 9300605155381	Uncle Tobys Oat Porridge Sachet	383	25.7	54.3	5.7	5.2	1 satchet	46
 9300605156838	Nestlé Nesquik Banana	413	0	99.1	0			11
@@ -1920,7 +1914,7 @@
 9300617408963	EUROPE HONEY LOG MED/BAR 40GM	485	4.5	64.3	22.8	1.6		40
 9300619513092	Aeroplane Jelly Lite Strawberry Flavour	6	1.2	0	0			125
 9300624005353	Coca-Cola Pump	0	0	0	0	0		
-9300624034162	Mount Franklin Lightly Sparkling Lime	1	0	0	0		1 can	375
+9300624034162	Mount Franklin Lightly Sparkling Lime	1	0	0	0	0	1 can	375
 9300624034308	Mount Franklin Lightly Sparkling Passionfruit	1	0	0	0	0		375
 9300624035114	Nations Hydration Mountain Framboise Lightly Sparkling	1	0	0	0			
 9300624364061	Mount Franklin 1.25	0	0	0	0	0		
@@ -2046,3 +2040,9 @@
 9300695003975	Old El Paso Stand 'N Stuff Taco Kit	278	4	35.7	12	4		30
 9300695007041	Betty Crocker Vanilla cupcake mix gluten free	391	2.6	83.6	4.4	0.1		27.4
 9300695007140	Fibre One Chocolate Fudge Brownie	371	4.2	49.4	12.5	21.2	1 bar	24
+9300695009175	Old El Paso Tortillas	324	7.5	55.8	6.8	2		40
+9300695009199	Old El Paso 6 Regular Tortillas Flour	324	8	55.5	7.3	2		40
+9300725011536	Hoyt’s cinnamon dutch ground	60	0.9	13	1	1.3		
+9300777090602	Chang's Original Oyster Sauce	81	2.3	16.5	0.1			25
+9305000010310	Guerro Homestyle Soft Taco	265	8.3	46.5	4.2	27.1		48
+9309001181000	Chery Creek Avocado Oil	825	0	0	93.3			15

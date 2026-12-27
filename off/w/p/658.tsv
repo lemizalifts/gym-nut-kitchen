@@ -1,3 +1,6 @@
+8906082000254	Parag Moong Punjabi Papad	308	20.8	54.7	0.5	13.5		12
+8906082000292	Parag Chana Papad	314	20.5	55.2	1.4	12.4		14
+8906082370029	Nic Roasted Almond Ice Cream	172	5.4	13.7	10.5	2		
 8906082370050	Nic Natural Sitaphal Ice Cream	129	3.7	15.4	5.9			76
 8906082370104	NIC Tender Coconut	143	4.3	14.9	7.4	0.6		
 8906082371309	NIC Sea Salt caramel Icecream	179	4.3	21.3	8.4	0		
@@ -79,6 +82,7 @@
 8906091685053	Paul and Mike Dark Chocolate 87%	602	10	44.7	42.7			30
 8906091686883	Paul And Mike 72% Dark Chocolate	580	11.3	43.7	41			30
 8906091687064	Kitchen Treasures Wheat Puttu	396	11.4	83.2	1.8	16.1		28
+8906091723502	Arabian Bee Natural Honey	331	0.7	82.1	0	0		
 8906091900750	Sattvik Raw Makhana (Foxnuts)	357	10.7	75	0.4	7.1		28
 8906093210499	BHUIRA black cherry PRESERVE	343	0.9	84.8	0	5.7		
 8906094320548	Krishbhog Ghari	563	8	38	42	7		
@@ -341,6 +345,7 @@
 8906131684770	Mille Yeast Protein - Coffee Hazelnut	368	65.5	22.6	3.2	6.3		38
 8906131685623	Mille Yeast Protein Coffee Hazelnut	366	64.5	22.7	3.2			
 8906131685630	Mille Yeast Protein	358	80.5	7.6	2.1	6.1		38
+8906131686446	Slurrp Farm Ragi Cruncheez Beetroot	450	6.7	58.6	21.4	5		30
 8906132697557	Dr. Morepen Skin Collagen, Hydrolyzed Type 1 Marine Collagen, Hyaluronic Acid, B	347	33.5	54.1	1.1	3		8
 8906132870004	Sahara Dates Keemaya Dates	316	3	75.9	0.1			
 8906133020002	Nakpro Whey Protein Isolate Unflavored	374	90	2.5	0.3		1 heaping scoop	34
@@ -360,7 +365,7 @@
 8906133027209	Nakpro Impact Whey (Vannila)	367	53.4	32.4	2.9			45
 8906133027339	NAKPRO Micellar Casein protein	364	72.3	16.8	0.8	0		36
 8906133312305	Karachi Bakery butter shortbread biscuit	550	6.1	57.1	33	3.9	1 biscuit	20
-8906133400590	Be Bodywise Vegan Plant Protein Powder	91	20.4	2	0.2			28
+8906133400590	Be Bodywise Vegan Plant Protein Powder	325	72.9	7.1	0.7			28
 8906133409241	Only What's Needed Whey Protein Concentrate (Cocoa Edition)	388	72.7	12.1	5.2	1.5		33
 8906133409661	Only What’s Needed Whey Isolate	363	77.4	7.6	1.8	0.5	1 scoop	31
 8906134790133	Eatopia Honey Jam Mixed Berry	284	0.7	70	0			15
@@ -476,7 +481,7 @@
 8906150472631	The Butternut Co Plant Protein Chocolate	382	73	12.7	4.4	7		35
 8906151000055	NutroVally Raw Pumpkin Seeds	14	1	1.6	0.1	1.5		
 8906151001021	Nutrovally Raw Sunflower seeds	585	24.2	6.2	51.5	1.3		
-8906151142793	Tata 1mg Marin collagen	372	75.1	17.9	0.1			
+8906151142793	Tata 1mg Marine collagen	372	75.1	17.9	0.1			
 8906151143028	Tata 1mg Ultra Clean Whey Protein - Natural Mango Flavour	377	68.1	18.3	3.4		1 sachet	36
 8906151143165	Tata 1mg Sea Buckthorn Turmeric Plus	85	0.6	9.6	3.8	5.8	1 spoon	5
 8906151143318	Tata 1mg 7x Strength Omega 3	33	0	0	3.7			3.7
@@ -500,6 +505,7 @@
 8906153090573	BLUE TEA Chamomile Flower Tea	49	3.6	4.2	0.8	5.6		
 8906153740812	TMI Colman Yellow Mustard Seeds	151	6.9	4.3	11.2	0.5		
 8906153742656	TMI COLMAN Zahidi Dates	287	1.8	64.7	0.3	7.3		
+8906153744056	TMI Colman Arabian Dates	287	1.8	64.7	0.3	7.3		
 8906153880310	Two Brothers Organic Farms Gulkand	391	0.9	95.8	0.4	3.5		
 8906153884509	Two Brothers Golden Milk Mix	391	6.6	70	10	22		5
 8906153884844	Two Brothers Organic Farms Multigrain Khapli Atta	384	14.6	71.4	4.6	12.6		50
@@ -676,9 +682,11 @@
 8906172546501	Huber & Holly Mango Icecream	115	1.6	18	4.2			70
 8906172784064	True elements Berried in bliss overnight oats	392	10.3	72.4	8.9	8.7		62
 8906172784071	True Elements High Protein Oats Indi Masala	392	21	57.6	10.2	12.3		62
+8906172784958	True Elements Millet Namkeen Pudina Punch	465	14.8	58.8	20	4.5		40
 8906173701442	bigmuscles clear protein	400	80.8	15.4	1.9		2 scoops	30
 8906173701596	Big Muscles Nutrition Nitra Isolate Protein	409	69.6	19.6	6.5	2.2	1 scoop	46
 8906173702371	Big Muscles Nutrition Whey PROTEIN POWDER	368	67.6	13.5	4.9			37
+8906173704702	Big Muscles Nutrition Pea Protein Isolate Natural Unflavoured	358	75	7.8	3			40
 8906173930606	Pommetos Shoestring Fries	135	4.5	23.3	3.2			
 8906173934444	Pommetos Hash Brown	191	4.8	27.3	7.5		1 patty	64
 8906174460270	ultra pop Cheese Garlic Flavoured Popcorn	441	7.2	79.8	10.3	11.9		
@@ -725,6 +733,7 @@
 8906191630052	Phabulous Strawberry Wafer Bar	378	25	17.8	23.5	2.4		40
 8906191630311	Phab Pocket Protein	390	20	46.6	15.6	14.1		25
 8906191630687	Phab Bhel Bar Curry Leaf	393	28.6	41.7	16.9	17.7		35
+8906191630830	Phab Choco Berry Crunch	336	20	59.8	4.9	12.6		50
 8906191631349	phab Choco Peanut Butter Protein Bat	311	30	28.2	12.8	18.5		50
 8906191631356	Phab Blueberry Cheesecake Protein Bar	318	30	27.2	13.3	15.4		50
 8906192260173	5:15PM Halim Seeds	445	23.4	33.6	23.8	8.3		
@@ -744,11 +753,12 @@
 8906197190079	Mycocomama Coconut Water	22	0	5.5	0			
 8906197300362	Melt n Mellow melt and mellow Mawa malai kulfi	191	4.3	20.3	10.3			30
 8906197490018	One Science Nutrition 100% ISO GOLD Whey Protein Isolate Chocolate Charge	348	83.1	1.5	0.9		1 scoop	32.5
+8906197940049	Subko Jaggery Infused Oat milk Latte	39	2.4	4.5	1.2			250
 8906198120136	Exalt Isolation Pure Whey Isolate With Digezyme	383	83.3	7.5	2			30
 8906198980426	TrueBasics Coffe Flavor Whey Protein Isolate+Concentrate	411	72	16.5	6.4			35
 8906198980570	True Basics Plant Protein	407	64.9	14.5	9.9			37
 8906198980587	MuscleBlaze Pre-Workout 200 Xtreme (Tangy Orange)	43	0	10.2	0.2		1 level scoop	6.5
-8906198981119	True Basics Whey Isolate	138	28	4.1	1.1		1 scoop	34
+8906198981119	True Basics Whey Isolate	406	82.4	12.1	3.2		1 scoop	34
 8906198981645	Muscleblaze Biozyme Iso Zero Low Carb	362	80.6	5.1	2			33.5
 8906198981652	MB Iso Zero Blue Tokai	361	80.6	5.1	2			33.5
 8906198982048	Muscle Blaze Rocky Road Fudge Protein	397	69.4	16.8	5.6		1 scoop	36
@@ -758,6 +768,7 @@
 8906198983427	Truebasics Whey Protein Isolate - Unflavoured	400	90	4.3	2.6			30
 8906198984974	Truebasics Yeast Protein	422	67.6	17.8	8.8			37
 8906198988118	Truebasics Whey Protein	398	72	16.8	4.7		1 scoop	35
+8906198988958	MuscleBlaze Yeast Protein Isolate Rich Chocolate Flavor	415	72	18	6.1		1 scoop	36
 8906198989788	MuscleBlaze X Naruto Protein Oats Cocoa Rich Chocolate	369	26	55.6	7.5	12.2		50
 8906199680257	The Func Lab Whey Protein Isolate (Chocolate)	374	82.9	6.3	1.7	1.1		35
 8906199680554	The Func Lab Chocolate Protein Powder	394	71.4	12.9	6.3	2.6		35
@@ -984,9 +995,9 @@
 8908007271008	Umadi’s Umadi's Groundnut Chetney	500	20	20	40	10	1 tbsp	10
 8908007322687	Getmymettle Cookies And Cream Protein Bar	397	33.3	44.5	9.3	13.3		60
 8908007323035	Hungritos Hash Brown	191	4.9	27.4	7.5			
+8908007323240	CMM Marketing Management Crinkle Cut French Fries	135	4.5	23.3	3.2	2.6		
 8908007323356	Hungritos Shoestring Fries	135	4.5	23.3	3.2	2.6		
 8908007323851	Hungritos Aloo Tikki Sliders	146	3.1	23.3	5.3	3.6		
-8908007323875	Hungritos Aloo Popcorn	160	2.3	25.6	6.1	3.6		
 8908007337100	Oven Classics Pizza Base	301	13.1	57.2	2.3	0.5		135
 8908007344382	SPRIG Vanilla Extract	370	1	88	0			
 8908007344405	Sprig Mango & Jalapeño Sauce	146	1.3	34.4	0.4			
@@ -997,6 +1008,7 @@
 8908008011795	Vita Paneer	290	18	3	23			
 8908008103469	The Butternut Co. Peanut Butter Unsweetened	640	32	15	50			15
 8908008221156	Blue Pearl Instant Ground Coffee	315	15.3	71.2	0.2	12.3	1 tbps	12
+8908008553264	MyFitFuel Advance MFF WHEY PROTEIN (chocolate Fudge)	397	70.9	13.1	4			35
 8908008683145	Weleet Jackfruit & Millet Cookies	485	8.1	70.4	18.7	3.1		
 8908008948015	Ajanta Baking Powder	160	3.2	35.2	1.4			
 8908008988011	Fresham Idly Dosa Batter	124	4.8	24.9	0.6			
@@ -1010,6 +1022,7 @@
 8908009059550	the health factory sourdough bread multigrain	269	12.5	45.1	4.4	10.5		
 8908009059567	The Health Factory Olive & Rosemary Sourdough	241	11.5	44	2.1	6		60
 8908009059598	The Heath Factory RuskPops (Cinnamon Rush)	401	11.6	82.2	2.8	9.7		
+8908009059628	The Health Factory Zero Maida Cake	435	6.1	53	22.1	6.6		35
 8908009059710	The Health Factory Zero Maida Atta Bread	241	13.4	44	1.3	6.3	2 slices	54
 8908009105929	The Health Factory Protein Pav	295	20.4	41.7	5.2	6		44
 8908009186461	Plix SPORT EVOLVE PERFORMANCE PLANT PROTEIN -TROPICAL MANGO	377	73.5	14.7	1.8			
@@ -1102,7 +1115,7 @@
 8908013252053	Granola happy berries 275gm Fit & Flex	440	5.1	78	12	7.4		35
 8908013252107	Flex Fit Granola	441	5.5	77.3	12.3	7.3		22
 8908013252121	Fit And Flex Crunchy Granola Happy Berries	455	5.5	77.3	14.5	7.7		22
-8908013252152	Fit flex Granola	94	1.9	16.8	1.1	1.3		22
+8908013252152	Fit flex Granola	427	8.6	76.4	5	5.9		22
 8908013252183	Fit & Flex Muesli Fruity Crunch	394	11	78	4.3	9.3		
 8908013252206	Fit & Flex Muesli Nuts	381	11	76	4.1	10		
 8908013252237	Fit & Flex Muesli high protein 450gm Fit&Flex	409	11	79	5.3			
@@ -1113,7 +1126,7 @@
 8908013326440	TopNut Black Salted Almonds	575	21.1	21.8	52.1	10.9		
 8908013328017	Open Secret Cookie	459	10.5	56.2	21.5	4		13.3
 8908013328024	Open Secret White Coco Cashew Nutty Cookies	456	10.3	62.4	21.2	8.6		12.5
-8908013328222	Open Secret Nutty Chips	153	4	15	8			30
+8908013328222	Open Secret Nutty Chips	510	13.3	50	26.7			30
 8908013398010	VegPro Soya Chunks	345	52	33	0.5			
 8908013470037	Gunsberg Ginger Ale	35	0	8.8	0			330
 8908013479368	The whole truth Coffee cocoa mini	128	7.4	10.1	6.4	2.8		27
@@ -1260,6 +1273,7 @@
 8908019333008	Inja Fit Chocolate Flavour Collgen	357	72	15	1			10
 8908019386462	Whey91 Protein Bar Choco Fudge	418	30.8	51.1	12.8	12.2		65
 8908019481181	Kottaram Rich Plum Cake	360	6	70	6	4	1 slice	50
+8908019489101	Cookd Pallipalayam Masala	317	11.4	51.5	7.4			6.3
 8908019489194	Cookd Madras 65 Masala	329	13.1	57.3	5.3			6.3
 8908019489415	Cookd Kerala Chicken Fry	337	2.2	64	5			12.5
 8908019489910	cookd. Tamil Nadu Lunch Sambar Masala	307	8.1	42.2	11.8			12.5
@@ -1320,7 +1334,6 @@
 8908021982072	Bell Fresh Wheat Parota	318	11.5	30.1	15.9	3.2		80
 8908022080098	Ashtavinayak Ghee	898	0	0	99.8	0		5
 8908022254048	Phab Double Chocolate Granola	343	7.8	65.9	8.5	14		35
-8908022254659	Phab Choco Berry Crunch	336	20	59.8	4.9	12.6		50
 8908022254956	Phab 10g Protein Milkshake Coffee Tiramisu	45	5	7.1	0.3	2.8		200
 8908022325038	Parag Pasteurised Homogenised Double Toned Milk	26	1.8	2.8	0.6			180
 8908022418037	Yellows And Whites Egg Whites	57	12.5	0.7	0			
@@ -1426,6 +1439,7 @@
 8908026538090	Wellbeing Nutrition 100% WHEY PROTEIN ISOLATE ULTRA PURE . FAST ABSORBING DARK C	368	74.9	13.8	1.4	2.9		35.5
 8908026553079	The Drill Bite	397	19.6	49.6	13.1	9.8		51
 8908026581003	OVO lites Egg Whites	45	8	1	0.1			
+8908026778151	Mattanchère Spice Plum Cake	423	5.3	52.2	21.5	1.7		49.9
 8908026791501	Troovy Potato Chips	424	12.4	72	10			
 8908026834000	Goat Life Overnight oats Mango Madness	348	26.7	46.7	6.7	6.7		75
 8908026834031	Goat Life Almond Kulfi Oats	380	26.7	49.3	8	6.7		75
@@ -1816,6 +1830,7 @@
 8935132523825	Organic spinach noodles	276	8.6	58	1.1			
 8935134590030	Latino Bella Extra Virgin 100% Natural Olive Oil	900	0	0	100			15
 8935210901927	Vietnamese Sour Plums	330	0.8	78.5	0			
+8935210951694	Hong Lam Chili Dried Mango	335	1.1	79.9	0.3			
 8935217400195	Sữa TH true milk có đường bịch 220ml	73	2.9	8.2	3.2			220
 8935217400966	TH True Yogurt Creamy	122	4	10.8	7			
 8935217404025	TH True Milk Fresh milk	65	3.2	4.6	3.7			
@@ -1903,7 +1918,6 @@
 8935311172363	Vifon Noodle soup	60	1.1	7.7	2.7			60
 8935311173001	Vifon Instant Noodle Soup	60	1.1	7.7	2.7			
 8935319207081	Choice L Daily Energy Cereal And Seaweed Tart	504	18	35	32			
-8935319710147	CP Delight Gà Popcorn Chiên Giòn	215	17.5	14.9	9.3			
 8935319710499	CP Crispy Fried Chicken Karaage	300	14.1	19.8	18.2			
 8935319711311	CPV FOOD Chicken Ring Nugget	336	12.2	22.2	22			
 8935319712226	Easy Snack Chicken Nuggets	244	14.9	15.2	13.7		1 pack	230
@@ -1911,7 +1925,6 @@
 8935319712264	CP Easy Snack Half-cut Middle Chicken Wing	336	17.5	11.8	24.2			
 8935319712295	CP Golden Battered Crispy Chicken Chunk	192	19.7	6.9	9.5			
 8935319712332	CP Spicy Chicken Middle Wing	213	19.1	2.3	14.2			
-8935319713193	CP Delight Gà Popcorn Chiên Giòn	213	17.5	14.9	9.3			
 8935324902353	Buts Talk Granola	412	9.8	74.5	9.8	7.8		51
 8935330202959	Vinu Spatkling NFC Juice	30	0	7.9	0	0	11 fl 	330
 8935330203383	Agua De Coconut Water	25	0	6.2	0	0	1 can	490
@@ -2033,16 +2046,3 @@
 8936034876200	Meat Deli Giò Lụa Hảo Hạng	223	13	3.8	17.2			
 8936034876651	Meat Delu Dồi Sụn	177	13.4	6.8	10.3			
 8936034876750	Ponne Bratwurst	268	14	5.3	21.2			
-8936034876798	Ponnie Sausage	229	15	8.2	15.2			
-8936034876866	Meat Deli Natural Smoked Sausage Hanns	168	10.2	9.7	13.2		1 piece	50
-8936034877665	O'lala Pork Jerky	351	30	40.4	7.7			
-8936034879034	Lonnie Xúc xích Bắp	179	10.4	12.8	9.5			
-8936035440011	Angst-Trường Vinh Ba Rọi Xông Khói	322	15.8	2.8	27.8			
-8936035440578	Ham	114	21	1.1	2.2			
-8936035440707	Angst Truong Vinh Smoked Superior Ham	100	16	1.5	2.6			
-8936035443029	Angst Truong Vinh Special Smoked Bacon	312	15.8	0.9	27.3			
-8936036020274	Custas Bánh trứng	100	1	11	6			
-8936036021172	Orion Marine Boy Snack Seaweed Favor	450	7	75	13		1 package	35
-8936036021738	Osta Kimchi Ostar Kimchi	550	6	54	35			90
-8936036021783	Delfi orion Choco Pie	433	3.3	70	15			30
-8936036025576	Swing Fried Potato Snack Grilled Beef With Black Pepper Favor	550	7	55	33			42

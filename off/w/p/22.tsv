@@ -1,5 +1,3 @@
-8001120776983	Coop Muesli	375	12	48	13	9.1		
-8001120891433	Fiorfiore Coop Italia S.C. Taralli	459	10	64	17	2.8		35
 8001120926920	Coop Seitan al naturale biologico	166	24	11	2.7	2.1		
 8001120936202	Coop Frollini con cacao e nocciole	478	7.4	66	20	3.5		8.4
 8001160003629	Pepsi Cola Zero LT 1,5	1	0.1	0.1	0			250
@@ -79,7 +77,6 @@
 8003712007338	Sarchio Fiocchi D'avena - 375G	365	14	56	6.9			
 8004030750036	RIO mare Insalatissime Σαλάτα με Τόνο	192	8.8	6.4	14	0		160
 8004030855038	RIO mare Insalatissime	300	18	22	18	8	1 can	160
-8004192103107	Lauretana Acqua minerale naturale	0	0	0	0			
 8004735107739	Le Nuove Donne del Cacao 100% cacao	598	11.9	5.5	54	0		
 8004983005481	Latteria sociale Merano Yogurt Latte fieno mango e maracuja	100	2.8	15	3.2			150
 80050025	Tic Tac Fresh Orange	400	0.1	96.7	0.7			
@@ -88,7 +85,7 @@
 8005110172168	Mutti Salsa Pronta di Datterini	46	1.4	6.7	1.1	0		
 8005121052404	Divella Фузили 40	347	14	64.5	2.2	6.5		
 8005658008233	L'Italie des Pâtes Ravioli au bœuf braisé	273	15	35	7.8			125
-8005658018058	L'Italie des Pâtes Agnolotti gorgonzola et noix	265	12	30	10	2.4		125
+8005658018058	L'Italie des Pâtes Agnolotti gorgonzola et noix	265	12	30	10	2.7		125
 8005709204072	ARMANDO IL RIGATONE trafialto al bronzo	354	14	70.3	1.3			
 8005850225100	Calvo Tonno al naturale	67	16	0	0	0.6		56
 8006040000477	Valsoia Sjokoladepudding	98	3.5	15	2.2	1.9		
@@ -476,7 +473,7 @@
 8710398160911	Lay's Oven Baked Barbecue Flavour	427	5.2	69	13	6		150
 8710398500410	Lay's Naturel Chips	513	6.2	53	30	4.3		30
 8710398523754	Doritos Dippers naturel	470	6.5	64	20	6.2		
-8710398524195	Lay's MAX PAPRIKA FLAVOUR	513	6.7	49	31	4.8		
+8710398524195	Lay's Lays max paprika	513	6.7	49	31	4.8		
 8710398535825	Lay&amp;#039;s 8710398535825	529	5.9	58	30	1		30
 8710398604316	Lay's Chips pickels XL	531	6	52	32	4.2		30
 8710412044043	Sultana muesli reep	385	6.3	72	6.9	6.2		25
@@ -484,7 +481,7 @@
 8710438133110	McCain Golden Allumettes	140	3.4	23	3.3	2.3		
 8710496978975	De Ruijter Chocoladehagel melk	450	5.7	72	15			20
 8710532467562	Chio Pom-Bär original	511	3	63.4	26.1	5		30
-8711000496251	Jacob’s 2 in 1	403	6.5	69.4	9.7	2.4		12.4
+8711000496251	Jacobs 2 in 1 Classic	403	6.5	69.4	9.7	2.4		12.4
 8711000539798	TASSIMO Café Dosette L'Or Café Long Classique	0	0	0	0	0		
 8711000581049	L’Or Expresso Coconut Iced, Espresso capsules	389	14.1	39.4	15.1	19.4		
 8711200398461	Hellmann's Classic Ketchup	107	1.2	24	0.5			
@@ -609,7 +606,7 @@
 9008700231299	Rauch 100% Zitrone	23	0.5	1.7	0.5	0.4		
 9020200023297	Joya Sugar Free Protein Almond Milk	44	3.2	0.7	3	0.7		
 90426704	Pfanner Juice	17	0	3.8	0			
-9044400231009	PEZ Bonbons 8er-Packung	34	0	8.1	0.1			8.5
+9044400231009	PEZ Bonbons 8er-Packung	400	0	95.3	1.2			8.5
 90474637	Red Bull	3	0	0	0			250
 90486739	Red Bull Redbull Peach	45	0	11	0		1 can	250
 90495434	Cappy Orange капи	48	0	11.5	0			
@@ -621,7 +618,7 @@
 9300613108614	WRIGLEY'S extra SUGARFREE SPEARMINT	24	0	0.4	0			28
 9300652811643	Sanitarium Extra Creamy Oat	50	0.6	6.2	2.5	0.4		250
 9310354980202	Jalna Greek Style Natural Yoghurt	115	3.3	3.8	9.5	0.3		60
-9310421000093	Nuttelex Buttery	57	0	0	6.5			10
+9310421000093	Nuttelex Buttery	570	0	0	65			10
 9310421000154	Nuttelex with Olive Oil	581	0	0	65			10
 9310432000006	OBENTO Udon noodles	167	6	35	0.7	1.3		
 9311493004293	passievrucht	47	0	11.5	0	0		
@@ -1007,7 +1004,7 @@
 20036157	Favorina Choco Gingerbread Hearts Stars Pretzels Milk Chocolate	390	6.3	65.5	10.9	2.4		27
 20037321	Milbona LECHE SEMIDESNATADA	46	3.1	4.7	1.6	0		250
 2004060090115	Aldi Queso fresco light	141	6.9	3	11	0.6		
-20041038	BACON AHUMADO NATURAL	250	16	1.5	20	0		
+20041038	Lidl BACON AHUMADO NATURAL	250	16	1.5	20	0		
 20042431	Snaktastic Salted Microwave Popcorn	484	10.7	53	23	10.8		
 20044701	fresh & easy Pound Cake	380	5	57	14	1		
 20047832	Golden Sun Couscous	349	12	69	1.8	4.2		
@@ -1209,7 +1206,7 @@
 26089485	BON ET BIO Purée en gourde pomme-poire	59	0.5	12	0.5	2.5		
 26098272	Fraises de Carpentras	39	0.6	6	0.5	3.8		
 26196350	Lindenhof Frischkäse	241	5.4	3	23	0		
-26796864	BÄCKERKRÖNUNG HIGH PROTEIN WRAPS	319	18	39	8.7	6.1		62
+26796864	Penny HIGH PROTEIN WRAPS	319	18	39	8.7	6.1		62
 27017685	Il Gusto Dell'Italia Sauce Aceto Balsamico di Modena IGP	228	0.6	54	0.5	0		
 27065624	Molenland Fromage d'abbaye light	264	30	0	16	0		33
 27065723	Fromage d Emma	345	16	0	31			
@@ -1228,7 +1225,7 @@
 29431205	M&S Blueberry yogurt bowl	141	6	17	4.7	3.4		200
 3014400222976	Sirop Sport Pêche	26	0	6.3	0			
 3017760290791	LU Napolitain l'original	428	4.2	58	20	2		30
-3017760599399	Belin Best Of	154	2.9	17	8.2	1		30
+3017760599399	Belin Best Of	513	9.7	56.7	27.3	3.3		30
 3017800069516	Petits pois extra fins Carottes d'aucy cart.3x130g	58	4	8.3	0	4.3		
 3017800246771	Haricots verts Bio engagé d'aucy 290g	24	1.8	2.3	0.2	2.9		
 3017800514719	Porc au cidre Paysan Breton 300g	91	6.7	6.2	3.8	2.5		300
@@ -1360,7 +1357,7 @@
 3119789831655	Desperados Virgin 0,0%	32	0	8	0			
 3123349012644	Joker Le Bio! Pomme	36	0.1	8.5	0	0.2		
 3123930711802	Entremont l'Emmental français	382	28	0.5	30			
-3123931281045	EntreMont Raclette sans croûte	341	23	0.5	28			
+3123931281045	EntreMont Raclette sans croûte	341	23	0.5	28	0		
 3123936132007	Meule d'Or Emmental râpé	369	27	0.5	29	0		
 3124480184337	Orangina - Cool Can	42	0.1	10	0	0.1		330
 3124480186515	Oasis Orange	38	0.1	9	0	0		33
@@ -1597,7 +1594,7 @@
 3250390630272	Monique ranou Museau de porc	140	6.2	1.6	12	0.2		300
 3250390682462	Pâturages Semoule au lait saveur Vanille	120	3.2	18.8	3.5	0.2		
 3250390815853	Pâturages Yaourt aux fruits 16x125g frutimax	89	3.3	11	2.8	0.3		125
-3250390817031	Bouton d'or Chips à l'ancienne saveur moutarde	567	5.5	51	37	3.8		
+3250390817031	Bouton d'Or Chips à l'ancienne saveur moutarde	542	5.8	51	34	4.2		150
 3250390822943	Paturages Riz au lait rhum raisin 4x115g	120	3.4	21	2.5	0		115
 3250390884033	Claude Léger Quiche lorraine surgelée 400g	236	9.6	23	11	0.7		
 3250391010486	Saint Eloi Purée de carottes 750g	41	0.9	4.9	1.3	2.9		187
@@ -1920,6 +1917,7 @@
 3266191018645	La Vie Claire Vinaigre de cidre, non pasteurisé, non filtré	3	0.1	0.6	0.1	0		
 3266191020709	Cacao maigre en poudre	326	25	19	11	28		
 3266191060477	La Vie Claire Tofu à griller citron gingembre	182	17	0.6	11	3.7		
+3266191061450	La Vie Claire Purée Pommes	61	0	13	0	0		
 3266191064956	La Vie Claire Coco 98% brassé nature	191	1.7	5.2	18	0.6		
 3266191085685	La Vie Claire Petit beurre choco lait	513	7.2	61	26	3.9		
 3266191100920	La Vie Claire Houmous pois chiche	226	5.5	7.1	18	7.2		
@@ -2012,7 +2010,7 @@
 3272610000382	Bonbons a l'eucalyptus CROIBLEU	384	0	95	0	0		
 3272770013543	Savencia Saint Moret	198	8	3.2	17			
 3272770017961	Minis St Môret	205	8.3	3	17.8			
-3272770092326	Bresso Feine Kräuter	337	9.2	3	32	0.2		15
+3272770092326	Bresso Feine Kräuter	337	9.2	3	32	0		15
 3272770097826	Savencia Spécialité fromagère allégée en matière grasse au lait pasteurisé	132	10	5	8	0		
 3272770098700	Savencia St Môret nature - Le Goût Primeur	205	8.3	3	17.8			20
 3273120027326	Happy Bio Mélange Boulgour - Quinoa	353	12	64	3.2	8.7		
@@ -2040,9 +2038,11 @@
 3276558108384	Carrefour Duo carotte et céleri AIL ET CIBOULETTE	102	0.7	4.7	8.3	2.6		
 3276558206721	Carrefour Lasagnes bolognaise	144	6.3	11	7.9	1.5		
 3276558578835	Carrefour Choucroute garnie	127	6.2	2.1	9.9	2.4		
-3276558754895	Myrtilles 300g provenance espagne	58	0.9	10.6	0.3	2.4		
+3276558754895	Myrtilles	58	0.9	10.6	0.3	2.4		
 3276558939209	Carrefour Tomates COCKTAIL en grappes	15	0.8	2.8	0.1	1.2		
 3276650015016	Riz Du Monde Riz Long Basmati	352	7.1	78.7	0.7	1.1		
 3276650026173	Sardines à la harissa	168	17	0.5	11			
 3276650059799	Samia Pates Piombi N12	356	12	72.2	1.5	3.5		
 3276650101306	Samia Citrons Confits	32	0.8	3.7	0.5	4.9		
+3276650111039	Haudecoeur Maïs Pop Corn	367	9.4	74.3	4.7	3.2		
+3276650128037	Profruit Arachides Sucrées	517	14.6	56.7	27	6.7		

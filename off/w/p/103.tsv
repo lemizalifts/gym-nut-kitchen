@@ -1,15 +1,3 @@
-4099100048308	Baker's Treat Honey Buns	420	6	50	22	1		
-4099100048452	BAKE SHOP bakery Cheese danish	420	4	50	22	0		
-4099100050226	Simply Nature Unsweetened Applesauce	40	0	11.1	0	1.6	1 tbsp	126
-4099100050912	Aldi Doppel keks	500	7.1	71.4	17.9	3.6	1 piece	28
-4099100051421	Specially Selected Feta, Garlic & Herb Hummus Crisps	393	7.1	60.7	14.3	3.6		
-4099100054996	veggie burger	225	7	23.9	11.3			
-4099100055368	Aldi cocoa cereal	405	4.8	88.1	3.6	2.4		
-4099100055665	Aldi apple juice	45	0	11.5	0			
-4099100056846	happy farms by ALDI MEDIUM CHEDDAR DELI-SLICED CHEESE	381	23.8	4.8	33.3	0	1 slice	21
-4099100056914	Aldi Orange juice	46	0.8	10.8	0	0	8 oza	240
-4099100059632	Simply Nature Apple Juice Drink from Concentrate	20	0	5	0			
-4099100059755	Southern Grove Mountain Trail Mix	526	13.2	47.4	31.6	5.3		
 4099100060850	12 grain bread	237	7.9	47.4	3.9			
 4099100061789	Simply Nature Whole Flax Seeds	615	23.1	30.8	38.5	23.1	2 tbsp	13
 4099100062663	Aldi Butter cookie	500	7.1	64.3	25			
@@ -579,7 +567,7 @@
 4104060027635	Andechser Natur Lassi Chai	80	2.4	11.8	2.5	0		250
 4104060028243	Andechser Natur Bio-Jogurt mild Blaubeere	91	3.8	11.9	3	1.5		
 4104060028250	Andechser natur Naturjogurt Mild, Heidelbeere	97	3.7	13.4	3			
-4104060028694	Andechser Natur Bio-Fruchtquark Himbeere	100	6.3	11.7	3	0.8		
+4104060028694	Andechser Natur Bio-Fruchtquark Himbeere	100	6.3	11.7	3	0.5		
 4104060029059	Andechser Natur - Joghurt mild Heidelbeere	97	3.7	13.5	3	1.6		
 4104060029103	Andechser Natur Yaourt Stracciatella	132	3.3	12.6	7.6			
 4104060029172	Andechser Natur FROMAGE DOUX CHEVRE TRANCHE SANS LACTOSE	371	23	0.1	31	0		
@@ -744,7 +732,7 @@
 4104420258372	Alnatura Haselnuss-Nougat-Creme	629	8.6	33	50	6.5		
 4104420258563	Alnatura Macadamia Creme	676	11	26	58	2.6		
 4104420258983	Alnatura Knäcke Snack Hafer Saaten	481	16	42	25	12		
-4104420259690	Alnatura Mango Sorbet	38	0.5	9.2	0.5	1.1	1 piece	49
+4104420259690	Alnatura Mango Sorbet	78	1	18.8	1	2.2	1 piece	49
 4104420259850	Alnatura Bowl mediterrane Art	130	4.3	20	3	2.7		125
 4104420260733	Alnatura Bio Rahmspinat 450 gr	54	2.6	2.1	3.5	2		
 4104420261174	Alnatura Bio Mini Burritos	205	6.4	27	6.9	4.6		
@@ -1041,7 +1029,7 @@
 4250073460362	followfood Bio Pesto Verde	332	3.6	4.2	33	2.8		
 4250073460898	followfood BIO MANGO	329	3	70	2.2	8.4		
 4250073462557	followfood Carbonara Style Noodles	140	4.3	22.9	3			563
-4250073462786	Followfood Thunfisch Premium Filets In Eugene’s Saft	115	27	1	0.7			80
+4250073462786	Followfood Thunfisch Premium Filets im eigenen Saft	115	27	1	0.7	0		80
 4250073462809	followfood Thunfisch Premiumfilets	196	25	1	11	0		
 4250073463653	followfood Pomodoro Classico	56	1.5	8.5	1.2	1.2		50
 4250085770299	Green Organics Hafer Drink	53	0.4	9.3	1.4	1.7		
@@ -2046,3 +2034,15 @@
 4305615677972	enerBIO Tofu Mandel-Nuss	178	17	0.7	11	4.1		
 4305615678528	ener Bio Käse Stangen mit Gouda	569	13	42	38	1.2		7.5
 4305615678597	enerBIO Knabber Sonnen	447	12	64	15	3.8		
+4305615678764	Ener Bio Riegel-Mix	585	17	33	41	8		
+4305615678931	Ener Bio Mandelschnitte	431	8.9	56	18			
+4305615685571	Rossmann Wellmix Sport 51% Protein	345	51	24	8.6	0.5		
+4305615685922	Genuss Plus Crunchy Cubes Schoko	533	14.1	31.1	36.1			30
+4305615693958	EnerBio Grünkern Burger	360	14	55	7.1			
+4305615708218	Rossmann Das Exquisite Marzipan zartbitter	500	8.9	43	31	2.7		
+4305615744810	Genuss Plus Knabberkram geröstet (Mandel, Cashew, Haselnuss, Pecanuss)	644	20	12	55			
+4305615760056	enerBIO Konjak Nudeln	5	0	0	0	4		
+4305615780900	enerBIO Dinkel Flakes	378	13	72	2.1	9.7		
+4305615780917	rossmann enerBiO Porridge Basis Bioland 500g 2,89€ 1kg 5.78€	386	14	55	9.8	11		
+4305615791289	Wellmix sport	464	31	35	22	2.8		
+4305615792194	enerBio Bio Zartbitter creme	546	7.5	42	36	8.9		

@@ -1,13 +1,3 @@
-7610827793356	Coop Qualité & Prix Bâtonnets aux noisettes	500	8	63	23	4.5		500
-7610827797538	Coop Jus de limette	12	0.5	2.5	0			
-7610827901010	Naturaplan Bio Mozzarella	242	19	1.5	18	0		75
-7610827911903	Coop fine food Pappardelle 4-eiernudeln	352	13	66	3	2.5		80
-7610827961397	Coop Weizenkeime	373	32	39	7	16.3		
-7610827963964	Coop Délicorn Cheese & Spinach	231	15	14	12	3.5		120
-7610829084421	Naturaplan Dinkelpops	393	8	80	3.5	4.5		30
-7610829127401	naturaplan Bio Jambon d'épaule	142	24	0	5.6			50
-7610829437883	Naturaplan Mélange de noix	626	23	12	53	8		30
-7610845131543	Coop Qualité & Prix Beurre De Choix	738	0	0	82	0		10
 7610845154641	Coop Cacahuètes grilles & salees Qualité & Prix	622	26	11	51	7.7		
 7610845342437	Coop Fine Food Gelato Fior di Latte	211	4	28	9	0		80
 7610845387797	Coop Zwieback	402	13	75	4.8	3.6		6
@@ -576,7 +566,7 @@
 7613037080858	Nestlé Chocolat en poudre gout caramel	386	6.3	71.3	6.8			
 7613037083552	Nestlé Céréales saveur Biscuit - au blé et à l'avoine complète	394	11	78.7	2.9	4.4		
 7613037084566	Nestlé Nesquik	380	3	70	1	7.7		13.5
-7613037084696	NESCAFE Capuccino unsweetened taste	27	0.9	3.6	0.9	0.4		
+7613037084696	Nescafé Capuccino unsweetened taste	27	0.9	3.6	0.9	0.4		
 7613037095944	Buitoni Pizza 4 fromages	237	12	27	8.6			
 7613037275032	Nestlé Naturnes courgette pomme de terre	33	0.7	6	0.5			
 7613037275049	Nestlé Naturnes legumes	55	2.2	6.7	1.8			
@@ -653,7 +643,7 @@
 7613269195368	M-budget Milchsch. Haselnuss&crispies	537	6	57	31	3		
 7613269195740	M Classic Cremina	484	3	62	24	4		
 7613269197447	M Classic Petits pois et carottes	64	3.5	9.3	0.5	4.3		130
-7613269197522	MClassic Erbsen	90	6	12	0.7	6		
+7613269197522	Migros Erbsen	90	6	12	0.7	6		
 7613269207849	M Classic Puff pastry lowered	410	6	37	26	2		
 7613269214717	Migros Yogourt fraise	108	3.9	15.5	3.3			150
 7613269250883	Anna's BEST Raw ham	291	15	34	10	2.5		
@@ -1543,7 +1533,7 @@
 7616800213033	Migros Emincé de veau	118	15	0.8	6	0.6		170
 7616800214061	Migros Pommes duchesse - Kartoffelprodukt - 01.05.2023	165	4.5	18	8	1.5		23
 7616800400419	Migros Léger Paprika Chips	479	9	56	23	6		30
-7616800705101	Fach 3 Ravioli Napoletani	106	3.5	15	3.4	0.7		350
+7616800705101	Migros Ravioli Napoletani	106	3.5	15	3.4	0.7		350
 7616800705156	M Classic Ravioli alla Napoletana	99	3	12	4	1.5		350
 7616800800073	Bischofszell Mushroom Mix	17	1.8	0.2	0.2	2		
 7616800820781	Bischofszell Appenzeller Rösti	149	5	18	6	1.5		250
@@ -1747,7 +1737,7 @@
 7622201810092	Mondelēz Lacta Mini	525	8.5	60	28		2 chocolates	20
 7622201812935	Milka	555	3.8	58	34	2.1		
 7622201817213	Galletas Oreo	485	6	67	18			
-7622201818692	Cadbury Yogurt frutilla	161	2.1	17	10	0.5		30
+7622201818692	Cadbury Yogurt frutilla	537	7	56.7	33.3	1.7		30
 7622201820596	Royal Gelatina Light	8	1.5	0	0			120
 7622201820992	Oreo enrobed white	532	1.8	70	25	1.8		
 7622201823634	Milka Popcorn et caramel	526	5.7	61	28	1.7		
@@ -1852,7 +1842,6 @@
 7622210067944	Philadelphia Grillad Paprika	129	6.3	5	9	0.7		
 7622210077691	Cadbury Dairy Milk Bubbly Milk Chocolate	531	8.6	58.6	29	2.1		29
 7622210079091	Győri Pilóta vaníliás karika	505	6.1	58.5	26.5	2.3		
-7622210110244	Vanilla Oreo Cookies	170	2	26	7	0		
 7622210117830	CÔTE D'OR Bouchée Truffée Puur	587	4.6	47	41	5.8		19.5
 7622210124357	Lu Choco Prince Duo Vanille 57G 2 Pièces	488	5.3	69	21	2.5		57
 7622210141699	Suchard Butter Karamell Feinherbe Schokolade	470	2.9	68	20	2.5		
@@ -2046,3 +2035,14 @@
 7622210926524	Cote d’or Chocolat lait gout banane	450	4.5	69	17			
 7622210926845	Côte d'Or Lait noisettes entières	559	9.5	46	37	4.3		
 7622210926944	CÔTE D'OR ZERO NOIR PUUR	536	3.6	41	49			
+7622210927002	Côte d'Or Noir pistache	454	2.8	68	18	4.2		47
+7622210928894	Milka Pralines Milchcreme - Dankeschön	567	5.3	54	36	0		
+7622210929730	cioco lacta kardoules	547	5.2	57	33	1.9		27.5
+7622210935960	Clorets	309	0.1	78	0.1			
+7622210937124	Barni duo căpșuni	371	5.4	61	13	1.4		
+7622210937223	milka i love you	547	5.2	57	33	1.9		5.5
+7622210937520	Fontaneda Cuidate mini	437	7.9	60	19	8.6		4.2
+7622210940032	Milka Egg'n' spoon oreo	563	6.7	53	35	1.4		
+7622210952745	LU Calèche - Sélection gourmande	510	6.8	62	25	2.9		
+7622210965448	Cadbury Galletas Cubiertas Con Chocolate Con Leche (52%)	466	7.3	53	25	1.6		
+7622210973573	Suchard Chocolate 70 % Bio Negro	580	9.1	36	42	10		30

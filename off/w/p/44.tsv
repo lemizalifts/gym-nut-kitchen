@@ -1,7 +1,3 @@
-3266191081021	La Vie Claire Pétales fruits rouges	372	12	70	2.3	12		
-3266191081083	La Vie Claire Granola aux graines	433	13	56	15	10		
-3266191081229	La Vie Claire Les craquines matine biscuitée	365	9.7	75	1.7	5.3		
-3266191085630	La Vie Claire Mini Cakes Aux Pépites De Chocolat	412	5.6	49	21	2.9		35
 3266191085968	La Vie Claire Barchoc choco lait	513	7.2	59	27			
 3266191089317	La Vie Claire Crème entiere fluide	294	2.4	3.5	30			
 3266191090078	La Vie Claire Boisson riz noisettes	71	0.7	10	3	0.6		
@@ -61,7 +57,7 @@
 3268750009118	Lardons Fumés	252	14.4	1.2	21.2			
 3269660001575	Gastromer Mogettes de vendee a la paysanne recettes	89	6.6	13	0.5			
 3269660016548	GASTROMER Les rillettes SARDINE au CITRON	301	15	1	26	0		
-3269660020385	Les émiettés Thon Piquant	290	8.6	3.9	26			
+3269660020385	Les émiettés Thon Piquant	290	8.6	3.9	26	1		
 3269710112862	Le voyage de mamabe Citron Beldis	22	0.7	2.9	0.5			
 3269710127965	Le voyage de Mamabé Pesto rosso	266	3.8	6.1	25	1.4		
 3269712401629	Le voyage de Mamabé Kisamvu	132	4.3	3.5	11	2.6		
@@ -245,7 +241,7 @@
 3273221096870	La bergerie Lait de Brebis	54	5.8	4.4	1.5	0		
 3273221113997	Tomm' pousse Le rouillé	404	13	11.3	34	0.5		
 3273221120506	Sojade Barista nature	51	3.3	4.7	2			
-3273221123125	Onctueuse nature	89	3.1	4	7			
+3273221123125	Onctueuse douceur nature	89	3.1	4	7			
 3273227082587	Sojade Altenative zu Quark	53	5.7	0	3.3	0		
 3273227082938	Sojade So soja kefir - myrtille cerise	48	2.4	6.6	1.3			
 3273227083324	OLGA Blueberry soya	78	3.7	10.5	2.2			
@@ -2046,3 +2042,7 @@
 3580288097765	l’épicerie des mélanges Dhal indien	341	23	50	3.5	11		63
 3580288098663	Savino Tomates Séchées Basilic	94	1.8	9.3	5.1	2		
 3580288100205	Agidra Sauce burger	253	0.7	15	21			30
+3580288107655	Maïs grillé saveur miel moutarde	438	8.1	69	13	6.1		
+3580288107990	Huile d olive vierge extra	900	0	0	100	0		
+3580288108386	AGIDRA Sauce Barbecue	120	0.5	29	0.5	0.5		
+3580288109888	Crackers Graines De Courge Emmental	448	20	46	18	11		

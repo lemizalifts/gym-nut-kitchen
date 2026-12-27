@@ -1,23 +1,3 @@
-8850188100205	โฟร์โมสต์ นมขาดมันเนย	33	2.8	6.1	0	0		180
-8850188130103	ผลิตภัณฑ์นมข้นแปลงไขมันหวาน ตราเรือใบ	350	5	60	7.5	0		20
-8850188250702	Foremost นมขาดมันเนย	36	2.7	6.2	0	0		225
-8850188806428	Foremost UHT Chocolate Flavoured Milk Product	85	2.4	11.5	3			165
-8850189013504	Flower Food Roasted Watermelon Kernels Salt	600	36	12	44	8		25
-8850189015584	Flower Food Roasted Almonds And Pecan No Salt	667	16.7	23.3	56.7	10		30
-8850189016499	Flower Food Roasted Pumpkin Almond	560	32	24	36	8		25
-8850189016512	Flower Food Roasted Pumpkin Kernels & Almonds	567	33.3	13.3	40	10		30
-8850189042573	Flower Food Nut And Tropical Fruit	567	16.7	40	36.7	16.7		30
-8850189071146	Flower food Sunflower Bar with Honey	640	20	28	48	8		25
-8850199587439	แกล้มเหล้า	300	10	47	12	2		
-8850201800211	Adella Melon Flavored Protein Shake	400	73.3	16.7	3.3	6.7		30
-8850201800235	Adella Chocolate Flavored Protein Shake	367	76.7	6.7	5	6.7		30
-8850203708232	Cream Filled Wafers	140	2	20	6			38
-8850206011018	เด็กสมบูรณ์ Thin Soy Sauce Preperation	43	7	4.2	0	0		15
-8850206016129	เด็กสมบูรณ์ ซีอิ๊วขาว สูตรลดโซเดียม 40%	0	0	6.7	0			15
-8850206112722	Sriracha hot chilli sauce	91	0	22	0			
-8850206231010	I-chef Hot Basil Stir Fry Sauce	160	2.5	16	9.3	1.1		28
-8850206250615	和園 Chili And Garlic Soy Sauce	51	4.2	8.4	0			700
-8850206252282	Sassy korean sauce	226	1.2	29	12			
 8850206252510	Sauce soja	48	7.4	4.4	0			
 8850206252541	Healthy boy brand Sauce Soja	31	2.2	5.5	0			
 8850206253548	เด็กสมบูรณ์ ซีอิ๊วขาว คีโต	0	6.7	0	0			15
@@ -90,7 +70,7 @@
 8850291102288	Tong Garden Salted Sunflower	567	21.2	42.4	33.3	6.1		33
 8850291102493	Tong Garden Salted Broad Beans	567	20	43.3	33.3	16.7		30
 8850291102677	Tong Garden Garlic Peanuts	600	23.3	26.7	43.3	10	0.5 package	30
-8850291103049	Tong garden Salted peanuts	240	8	19	15	2		45
+8850291103049	Tong garden Salted peanuts	533	17.8	42.2	33.3	4.4		45
 8850291103322	Tong Garden BBQ Flavor Coated Broad Beans	500	23.3	43.3	26.7			30
 8850291103605	Tong Garden Seaweed & Wasabi Cashew Nuts Mixed Macademias	667	16.7	23.3	56.7	0		30
 8850291103827	TONG GARDEN Chocolate with almonds cream stick	528	8.3	61.1	25	0		36
@@ -113,6 +93,7 @@
 8850291202285	Tong garden Salted Sunflower	187	7	14	11			
 8850291211560	Tong Garden (Mango Tango) Baked Nuts And Dried Fruits	536	14.3	42.9	35.7			28
 8850291531309	Tong Garden Cocktail Nuts (Salted)	667	20	20	56.7	10		30
+8850299145546	Meiji High Protein Milk Chocolate Flavored	60	9.4	3.7	0.7		1 bottle	350
 8850305310661	Bobbin gold twin	550	5	62.5	30	0		40
 8850309150164	Jack’nJill Cream-O	481	7.4	66.7	22.2	3.7	4 pieces	27
 8850309201705	Jack 'n Jill Dewberry Sandwich Cookies Blueberry	492	4.8	64.7	23.8		1 pack	27
@@ -322,7 +303,7 @@
 8850653199314	U-Farm อกไก่เบญจาบด (ตรา ยูฟาร์ม)	110	21	0.5	2.5			
 8850653205114	CP ไข่ตุ๋นคัพ ผสมไก่สับและน้ำซุปผัก	67	5.3	2.7	3.3			150
 8850653205510	CP เลือดหมู	35	7	2	1			
-8850653206555	CP Garlic And Pepper Tender Chciken Breast	106	21.2	3.5	0.6	1.2		85
+8850653206555	CP Garlic And Pepper Tender Chicken Breast	106	21.2	3.5	0.6	1.2		85
 8850653238846	CP Braised Pork	250	13	8	18			
 8850653430776	Benja Egg Cage-Free Egg	128	12.8	1.6	8		1 egg	62.5
 8850653530032	ซีพี ไก่ย่างบุลโกกิ	180	17	7	9	0		
@@ -407,7 +388,7 @@
 8850901100154	Chitralada โจ๊กไก่ จิตรลดา	44	1.8	7.7	0.7	0		340
 8850931031244	Glace noix de coco	105	0.5	21	2	0.5		80
 8850931040666	Madame wong Farine de Tapioca	0	0	0	0	0		30
-8850939200680	Tulip Dark chocolate compound chips	240	1	31	12		0.25 cup	45
+8850939200680	Tulip Dark chocolate compound chips	533	2.2	68.9	26.7		0.25 cup	45
 8850939921585	Tulip White Chocolatw Chips	525	2.5	70	25		3 tablespoons	40
 8850940014672	Tulip High Fat 24% Cocoa Butter	417	16.7	41.7	20.8			12
 8850940026484	ขนมบัวหิมะไส้ถั่ว - 50 g	380	4	72	7	2		50
@@ -439,6 +420,7 @@
 8850999020105	Masita Korean Topping Seaweed Korean Spicy Flavour	625	12.5	32.5	50	12.5	1 bag	40
 8850999027333	Haru Fruit Tea White Peach	9	0	2.3	0			440
 8850999027449	Masita Korean Style Furikake Rice Seasoning with Seaweed and Salmon	438	25	37.5	18.8			8
+8850999028217	Masita Sea Salt Flavour Crispy Seaweed	600	20	20	45			10
 8851004199984	ปาร์ตี้ ขนมทอดกรอบเคลือบเนยคาราเมล รสปังพริกเผา	464	3.6	71.4	17.9	0		28
 8851004417200	Tasto Japanese Seaweed	550	10	50	35			20
 8851004417309	เทสโต้ รสสาหร่ายญี่ปุ่น	464	7.1	53.6	25	3.6		28
@@ -478,7 +460,7 @@
 8851019001135	Glico Almond Milk	44	1.1	6.1	1.7	3.3		180
 8851019001746	Glico Milk Flavour Pocky	500	10	70	20			10
 8851019030760	Glico Teenie Strawberry	514	5.4	67.6	24.3			37
-8851019030906	กูลิโกะ เพรทซ์ รสน้ำจิ้มไก่	100	2	15	3			21
+8851019030906	กูลิโกะ เพรทซ์ รสน้ำจิ้มไก่	476	9.5	71.4	14.3			21
 8851019030913	กูลิโกะ เพรทซ์ รสน้ำพริกเผาไทย	476	9.5	71.4	14.3			21
 8851019100302	Glico Gochujang Flavor Pretzel Sticks	450	10	65	17.5			20
 8851019310251	Pocky (chocolate flavour)	478	8.5	70.2	18.1	37.7		22
@@ -755,6 +737,7 @@
 8852008305425	Koala’s March White	550	0	60	30			20
 8852008510225	Toppo Vanilla Pretzel Stick With Compound Chocolate Filling	500	7.1	59.7	25.9		1 bag	11
 8852008511338	Toppo Lotte Cocoa Flavored Pretzel Sticks With Compound Chocolate Filling	515	9.1	63.6	24.2	6.1	3 sachets	33
+8852014004855	Shinrai Super Snow Crab	100	11	11	1			
 8852014005227	Pfp Imitation Crab Claw	100	10	13	0	0		
 8852014005883	Pfp Breaded Shrimp Nuggets	150	12	12	6	1		
 8852014010696	PFP ปูอัดครีมชีส	150	10	13.3	6.7	0		30
@@ -781,7 +764,7 @@
 8852022092097	Kewpie Mayonnaise - 50% Reduced Fat	410	1.6	12.5	40.1			12
 8852023009520	Koh-Kae Broad Beans Crab Egg Flavour	525	17.5	47.5	30	7.5	1 bag	40
 8852023339511	โก๋แก่ ถั่วปากอ้าอบเกลือ	467	26.7	50	20	10		30
-8852023664217	โก๋แก่รสกาแฟ	100	3	8	6	1		17
+8852023664217	โก๋แก่รสกาแฟ	588	17.6	47.1	35.3	5.9		17
 8852023666006	Koh Kae Nori-seaweed	500	20	45.7	25.7	5.7		35
 8852023666273	Koh-Kae Peanuts	611	22.2	27.8	44.4	11.1	1 pouch	18
 8852023668628	Koh-Kee Salted Red Skin Peanuts	633	30	16.7	50	13.3		30
@@ -866,6 +849,7 @@
 8852044697966	TARO Fish Sheet Spicy Tamarind Sauce	333	20	60	3.3			15
 8852044828155	Taro Fish Sheet Spicy Cuttlefish Flavored	333	26.7	53.3	3.3	0	1 sack	15
 8852044849075	ทาโร่ คาโบนาร่าเผ็ดเกาหลี Taro korean Spicy cabonara	60	5	11	0	0		
+8852044995000	Taro Grilled Cheese Sandwich Flavor Fish Snack	389	22.2	38.9	13.9			18
 8852047326979	Toro Cheese And Onion	533	6.7	56.7	30			30
 8852052150101	Hanami ข้าวเกรียบกุ้งรวยเพื่อน	500	5	70	20	5		20
 8852052150200	RUAYPUAN Prawn Crackers	467	6.7	66.7	20		1 bag	30
@@ -1057,9 +1041,11 @@
 8853474083121	Chicken curry with rice	156	6.2	24.4	3.6			225
 8853474083145	My Choice Seafood Lasagna	160	8.5	13.5	8.5	2.5		200
 8853474085071	Very Very Tops ข้าวต้มปลากะพง Seabass Porridge	34	2.3	5.4	0.3			350
+8853474095599	O See Tuna Sandwich In Brine	100	23.3	0	0			60
 8853474190249	My Bite Mango with Chili and Salt	333	3.3	80	0		1 bag	30
 8853476000607	Silver Bell Mackerel In Tomato Sauce	104	15.6	2.6	3.3			77
 8853476001536	Tuna Paradise Yellowfin Tuna Chunk in Soya Bean Oil	143	21	0.9	6.1			
+8853602001379	Star Lion Rice Vermicelli	380	8	84	1	2	0.25 bag	50
 8853652011137	myChoice ปลาแซลมอนย่างซอสมิโซะ	280	22	2	21	2		
 8853652031227	King Chef ข้าวสวยหุงสุก Steamed Rice	147	3.3	33.3	0			150
 8853662008592	Bamboo Stripes	49	1.1	0.7	0.5			
@@ -1130,7 +1116,7 @@
 8854561003695	Upp Plant Protein Isolate	50	8.9	2.2	0.6			360
 8854575001519	Matcha green tea latte	90	1	15	3			
 8854575010191	Slinmy Matcha Greentea Latte 3in1	443	2.1	83	11			23
-8854651008845	Recipe Mango wafers	180	2	20	10			33
+8854651008845	Recipe Mango wafers	545	6.1	60.6	30.3			33
 8854657002366	Tamarind candy	383	0.6	95.1	0			
 8854669287898	Bonora Petit-beurre Biscuits	435	8.1	69.4	12.9	0.5	1 biscuit	6.2
 8854671003813	Thai Pattana Crispy Rolls - Original Flavor	425	2.5	85	8.8	0		40
@@ -1221,7 +1207,7 @@
 8856082006728	Jelly Me X Ener+G	100	0	23.3	0		1 piece	30
 8856082008289	HandyHerb G'nite Gummy Magnesium Mixed Berry Flavor	227	9.1	45.5	0		2 pieces	11
 8856128700030	โกลเด้นท์ เครื่องดื่มข้าวกล้องรสกาแฟ	433	6.7	80	10	3.3		30
-8856136004878	Fruit King Namdokmai Mango Stick Dipped Dark Chocolate	148	1.4	19.5	6.6	2.6	1 bag	80
+8856136004878	Fruit King Namdokmai Mango Stick Dipped Dark Chocolate	149	1.4	19.5	6.6	2.6	1 bag	80
 8856136005059	Fruit King Monthong durian freeze-dried bar, chocolate-flavoured coated	486	5.7	71.4	20			35
 8856274002729	Galette de riz	350	0.4	86.8	0			
 8856274003382	Fish sauce- Sauce de poisson	54	11	2	0.1			
@@ -1344,7 +1330,6 @@
 8857124252554	Guyvy Chicken Breast Stick	138	28.8	0	2.5			160
 8857124252646	Guyvy Crispy Protein Bar Vanilla Flavor	235	35	5	5			20
 8857124252684	Guyvy Chicken Breast Sausage With Chil Paste	138	28.8	0	2.5	0		160
-8857124252752	Guyvy Whey Protein isolate cookies	235	40	0	5			20
 8857124252967	Guyvy Protein Bar Strawberry	314	70	4	2			50
 8857124715042	Pawenee’s Chocolate Nuts Butter	611	22.2	27.8	44.4			18
 8857124715561	Paweenee’s Chocolate Nut Butter	600	26.7	26.7	40			15
@@ -1374,6 +1359,7 @@
 8857125607704	Skinny Original Bun Bun	292	10.4	45.8	8.3	12.5		24
 8857125609999	NOBU Multigrains Toast	265	9.3	46.5	5.1			43
 8857125610070	Skinny Bites Beet root & Cranberry Pat Bread	297	10	48.3	5.8			60
+8857125610094	SkinnyBites Wholewheat Oat Bread	280	10	48	5		1 slice	50
 8857125610513	Skinny Bites Dark Cocoa Quinoa Bread	275	5	47.5	6.3	2.5		40
 8857125610605	Skinny Bites Whole Wheat Quinou Bread	233	4.7	44.2	4.7	2.3		43
 8857125610612	Skinny bites Green Veggies Quinoa Bread	152	2.5	27.8	3.2	3.8	1 slice	79
@@ -1667,6 +1653,7 @@
 8858731200006	NASPAC Mix Fruit Jelly with Nata De Coco	71	0	18	0		1 cup	108
 8858731200235	Nanaco Jumbo pudding Mango Flavour	79	0.5	18.7	0.3			380
 8858735501246	แซนเซน น้ำทุเรียน 30%	88	0.6	20.6	0.5	0.6		330
+8858735501383	三麟椰子水	16	0	3.8	0			330
 8858750200223	King Power Selection Thai Chocolate Chip Butter Cookies	500	6.7	66.7	23.3		2 pieces	30
 8858752602339	ตะวันแดง สาหร่ายกรอบเผ็ด	400	20	60	0	20	1 packet	5
 8858753742164	Coconut	180	3	30	5			290
@@ -1765,6 +1752,7 @@
 8858867830436	EZY Sweet Brand By VAN HOUTEN PROFESSIONAL Caramel Cream	375	5	33.8	25			80
 8858867830443	EZY Sweet Thai Tea Eclair	240	3.1	22.9	14.6		1 container	96
 8858867830474	EZYGO Four Cheese Burger with Double Ham Cheese	278	9.3	30.6	13		1 container	108
+8858867830573	EZYGO Hot Dog with Meatballs White Sauce	262	12.1	27.1	11.2		1 servings	107
 8858867830597	EZY Sweet Matcha London Cake	286	5.7	30	15.7			70
 8858867832386	Bake A Wish Chocolate Whipped Cream Choux Cream	256	4.4	22.2	15.6			90
 8858867832430	NSL Selection Bake A Wish Brownie Mousse Cake	411	5.6	35.6	27.8			90
@@ -1872,7 +1860,7 @@
 8858984837813	Kitchen Joy Thai Cube Pad Kaprao Chicken	124	6.4	21	1.2	1		
 8858984838018	Easy Snack CP chicken rib Roasted	255	17.2	5.6	18.2	0		
 8858984838278	Meat Zero Asian Series - Thai Green Curry Vegan Chicken With Rice	166	5.7	21.6	6.3	0.9		320
-8858984838308	Kitchen Joy Panang Curry Chiken	152	6.1	21	4.6			350
+8858984838308	Kitchen Joy Panang Curry Chicken	152	6.1	21	4.6			350
 8858984838315	Kitchen Joy Thai Cube Red Curry	137	5.7	21	3.2	0.9		350
 8858984838346	Kitchen Joy Thai Cube Creamy Green Curry	154	6.7	15	7.1	1.5		320
 8858984838360	Kitchen Joy Sweet Chili Chicken Terayaki Thai Cube	144	5.9	28	0.7	0.9	1 container	350
@@ -1892,6 +1880,7 @@
 8858984841933	CP Delight Charcoal Grilled Chicken Inner Fillet Piri Piri	135	22.6	4.3	3	1		
 8858984842237	Kitchen Joy Tom Yum Shrimp Wonton Noodle Soup	62	2.4	9.2	1.6	0.5		240
 8858984842244	Kitchen Joy Tom Kha Noodle Soup	158	5.9	23	4.6	1		240
+8858984842268	Tom Yum Nuddelsuppe med Wontons	244	7.3	34	8.6	1.7		130
 8858984842640	Kitchen Joy Red Curry Chicken	137	5.7	21	3.2	0.9		350
 8858984842671	Kitchen Joy Butter Chicken	121	6	18	2.7	1		350
 8858984842695	Thai Cube Chicken panang	152	6.1	21	4.6			
@@ -1926,7 +1915,6 @@
 8859003204784	Mingo Custard Brown Sugar Boba Ice Cream Stick	167	1.7	21.7	8.3		1 stick	60
 8859003207709	Mingo Chocolate Ice Cream 1 small packet	468	7	58.5	23			40
 8859003207716	Mingo Strawberry Ice Cream	503	6.6	62	25.4			35
-8859003207730	Mingo Lime ice cream	154	0.9	30	3.4			40
 8859003207914	Mingo 南洋香芋	199	2.5	26.2	9.8			60
 8859013101745	Homedy	50	0	12	0	0		
 8859014000252	KCF Egg	133	11.7	1.7	8.3	0		60
@@ -1963,7 +1951,7 @@
 8859043102026	Cup my day Green tea matcha	100	3	18	2	2		125
 8859047701645	biovitt Whey Protein Chocolate Flavor	400	72.5	15	5	10	1 scoop	40
 8859047701836	Biovitt Whey Protein Hokkaido Milk Flavor	400	72.5	15	5	7.5		40
-8859047701843	Biovitt Whey Bubble Tea	160	29	6	2.5	3		40
+8859047701843	Biovitt Whey Bubble Tea	400	72.5	15	6.3	7.5		40
 8859047701881	biovitt PEA isolate protien	400	77.5	12.5	3.8	5	1 scoop	40
 8859048315513	Nuttarin Pure Coconut Flower Syrup	368	7.4	88.2	0			13.6
 8859049300525	Super Fresh Salad Mix	30	0.9	6.4	0	6.4		110
@@ -2046,3 +2034,15 @@
 8859194206888	Beanbag Almond Protein Powder Strawberry	371	77.1	11.4	4.3	2.9		35
 8859194208257	Beanbag Plant Protein Chocolate Flavor	371	77.1	11.4	2.9			35
 8859197402973	Boisson à l'aloe vera et au citron	120	0	30	0			
+8859209800438	Morrel Тунец рубленый	102	24.2	0	0.6			
+8859212602647	7-11 Chili And Lime Chicken Breast	111	20	3.3	1.1			90
+8859218351129	MAE BUA CHAN Rice Cracker - Original Flavor	350	2.5	52.5	15		0.167 pack	40
+8859220400914	Ally Drink	42	7.4	3.4	1.3	3.3		380
+8859220410005	Ally Bowl Overnight	141	8.8	24.7	2.9	5.9	1 container	170
+8859220410029	Ally Overnight Oat Morning Cereal	135	8.8	24.7	2.6	5.9		170
+8859220412696	3Avery Ally plant base protein caramel macchiato flavor	46	7.1	4.9	0.6	3.7		350
+8859220412979	Ally plant base protein matcha	46	7.1	4.6	1.1	3.4		350
+8859222300137	Royal Taste Jasmine Rice	350	6.4	79.8	0.6	0		50
+8859228205764	Sun Valley Brand Fried Inner Chicken Fillet	182	15.2	12.1	9.1			66
+8859232700453	JP Porkhouse Crispy Pork - Salted Egg Flavor	450	65	15	12.5			20
+8859237001876	Cafe Amazon Casew Nuts Coated With Coconut Flakes	550	15	45	35			20

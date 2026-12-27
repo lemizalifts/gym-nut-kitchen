@@ -1,8 +1,3 @@
-5400141277685	BONI Betterave rouge	34	1	5.8	0.5	1.5		
-5400141278545	boni Groente-Macédoine de légumes	39	2.7	4.9	0.5			
-5400141278958	Boni zoete Maïs doux	69	2.5	11	1.2	3.1		
-5400141282085	Boni Hosties acidulées	349	0.5	87	0.5			
-5400141282375	Boni Pilchards	200	16	1.3	14			
 5400141285437	Boni Farfalle	358	13	72	1.5	3		
 5400141286151	Boni Choco'biscuit	484	5.4	69	20			
 5400141286557	Boni Selection Mayonnaise aux œufs recette belge	728	1	1	80	0.5		
@@ -309,6 +304,7 @@
 5410056181083	DEVOS LEMMENS saus bearnaise	543	1.5	6.6	57			15
 5410056181144	Devos Lemmens Curry	653	1.3	4.1	70	0		15
 5410056181151	Devos & Lemmens Devos lemmens mayo ei	743	1.3	1.6	81.1	0		15
+5410056181168	Devos Lemmens Mayonnaise	739	1.5	1.8	81	0		
 5410056185968	Aïki Chicken Noodlees	205	4.2	23	10.7	0.4		317
 5410056186156	Royco Minute soup classic Kip BEL	21	0.3	4	0.3			200
 5410056186163	Royco 4 x 10, 7g	22	0.2	3.7	0.6			
@@ -316,7 +312,7 @@
 5410056187467	Royco Minute Soepen Veloute Gevogelte (doos 20 Stuks)	51	0.5	6.7	2.4			
 5410056192317	Liebig Julienne légumes avec boulettes	26	1	2.5	1.2	0.8		
 5410056195363	LIEBIG minestrone brik	29	0.9	4.9	0.4	0.9		
-5410056196117	Imperial Sucre Vanille	40	0	9.9	0	0		10
+5410056196117	Imperial Sucre Vanille	400	0	99	0	0		10
 5410059759036	Jacques Melkchocolade	559	8.1	49.8	35.9	0		
 5410059759913	Jacques Matinettes Lait	559	8.1	49.8	35.9			
 5410063010512	Cereal Céréal Crusties Red Sweet Paprika Multi-céréales	401	9.5	73.9	6.5	4.6		
@@ -1516,6 +1512,7 @@
 5701977400125	Naturli' Pro barista almond	25	0.5	2.6	1.3			
 5701977550707	VEGAN SPREADABLE	666	0.5	0.5	75			
 5703161803040	Easis Chips salt	401	24	54	7.6	8.6		
+5704000000729	Stryhn's Fransk postej	266	12	5.9	22			
 5704000494337	Graasten REMOULADE Original	408	0.9	14	39	0.8		
 5704000502278	Stryns Leverpostej	245	11	5.3	20			
 5704025011557	Emborg Cooking Cream	210	2.8	4	20			20
@@ -1546,8 +1543,8 @@
 5706516031495	Popz Light salted microwave popcorn	399	9.5	64	14	11		80
 5706680041917	Samsø Agurkesalat	62	0.5	14	0.5	0		10
 57067537	3-Stjernet Kalkun spegepølse	171	22	0.5	8			
-5707196160192	Tulip Pulled Pork - Slow Cooked	133	17	2.5	6	0		
-5707196179194	Det grønne slagter Kyllingebryst	104	21	1.5	1.5	0.7		10
+5707196160192	Tulip Pulled Pork - Slow Cooked	133	17	2.5	6	0.3		
+5707196179194	Den Grønne Slagter Kyllingebryst	104	21	1.5	1.5	0		10
 5707196180718	Tulip Slow Cooked Spareribs Barbecue	223	16	6	15			
 5707196357332	TULIP KYLLING TOMAT & TIMIAN	109	20	3.3	1.7	0		90
 5707381001507	Machandel Peanut Butter (creme)	592	25.7	7.6	49	8.5		
@@ -1733,7 +1730,7 @@
 5900125009054	Good Food Papryka	407	7.5	77	7.1	2.9		
 5900125009115	good-food Wafle kukyrydziane	381	9.8	72	4.4	7.1		5
 5900125009627	Pano Wafle kukurydziane	380	10	71	4.2	9		15
-5900130030678	Nestlé Salted Caramel & Australian Macadamia 3er-Packung	360	3.8	38	21	0.9		68
+5900130030678	Nestlé Salted Caramel & Australian Macadamia 3er-Packung	360	3.8	38	21	0.8		68
 5900130030876	Nestlé Dark chocolate & nordic berry	358	3.8	32	23	3.3		66
 5900130034911	Nestlé Caramel White Chocolate & Texan Pecan Ice Cream	374	5.2	36	23	0.6		
 5900130036588	Nuii White Chocolate Almond & Vanilla	370	6.5	34	23			67
@@ -1791,7 +1788,7 @@
 5900334014450	Tymbark Mus mango, jabłko, banan	65	0.5	14	0.5	1.3		120
 5900334016928	Tymbark Lemoniada Cytryna-Limonka	20	0	4.9	0	0		
 5900334017734	Nestea lemon	17	0.5	4	0.5			
-5900334025708	Tymbar k	19	0	2.2	0	0		
+5900334025708	Tymbar k	19	0	3.4	0	0		
 5900340012815	Pano Tost pełnoziarnisty	240	10	43	2	5.6		23
 5900340015342	Oskroba Chleb żytni pełnoziarnisty z dodatkiem siemienia lnianego	227	6.9	33	5.4	9.5		
 5900344009934	Pasta Jajeczna z Kurkami	425	3.3	6.3	43			80
@@ -2046,3 +2043,6 @@
 5901886025611	Riviva Sok pomarańcza 100%	44	0.6	10	0.5	0.3		200
 5901886035627	Herbarium Syrop o smaku malina	312	0.5	78	0.5			440
 5901886038215	Riviva Sok 100% pomarańcza	43	0.6	9.8	0.5	0.3		
+5901888021307	Go active Baton wysokobialkowy karmelowy	390	32	37	16	2.7		40
+5901888021314	Go active Baton bialkowy malinowy	368	30	30	16	12		40
+5901888029174	Biedronka Candi	334	5.4	76	0.2			

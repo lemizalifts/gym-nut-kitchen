@@ -1,383 +1,3 @@
-8480017255204	Yaourts	53	4.2	5	1.5			
-8480017255730	Dia Doce de pêssego extra	197	0.5	48	0			
-8480017255761	Dia Doce de Framboesa extra	197	0.5	48	0			
-8480017256317	dia pão de forma integral	238	9.5	40	2.8	7.4		
-8480017256645	Delicious Almendras con chocolate con leche	135	2.5	11	8.8	1.4		25
-8480017257444	Dia Higos secos	310	3	74	0.3			
-8480017257505	Zumo de tomate	17	0.9	3.3	0	1.2		
-8480017257529	Zumosfera	59	0.4	14.3	0			
-8480017257543	Zumosfera Nectar de Melocoton	46	0.2	11.3	0			
-8480017257710	Dia Dulce de membrillo	260	0.3	63	0			
-8480017257796	Dia Palomitas snack	517	9.8	59.3	25	0		
-8480017257802	Dia Patatas paja	594	6.9	45	37	0		
-8480017258304	Dia Mini panettone clásico	365	7.6	51	14			
-8480017258335	Dia Roscon nata con tres chocolates	368	5.5	37	22			
-8480017258892	Dia Nachos TexMex	498	6.8	61	24			
-8480017259240	Dia Salsichas Baviera	220	12	1.4	18.5			
-8480017260109	Dia arvejas	111	2.6	23.8	0.5	3.1	1 taza	130
-8480017260215	Dia Lentejas secas remojadas	88	2.6	23.8	0.5	3.1		130
-8480017260291	Pan tostado integral de trigo	393	15	62	7.3			
-8480017260376	Dia Mini biscotes	396	11	70	7.1			
-8480017260833	Dia Solomillo de cerdo marinado con manzana, piña, paté y almendras	195	16	2.9	13			
-8480017261038	Dia Roti pollo con bacon y queso	169	18	1.7	10	0		
-8480017261526	Dia De la huerta	42	1.3	6.4	1.2	0		400
-8480017261779	Tomate frito bio Dia	73	1.4	9.1	3.3	1.2		
-8480017261823	Placer Inme Día Temptation	353	4.6	36.9	20.3			
-8480017261861	Tarrina crema cacahuete	301	10.8	20.9	18.8			
-8480017262028	Dia Láctea Líquido Piña	30	3	4.2	0.1			
-8480017262448	Dia Codillo asado con patata pochada en aceite de oliva	115	18.1	3	3.4			
-8480017264039	Guisantes	84	6	9.8	1			
-8480017264053	Dia Mezcla de pimientos	31	1.2	5.2	0.3			
-8480017264138	Dia Muesli Frutas	442	8.1	61.3	16.7	7.5		
-8480017264152	Fibres Flakes	371	10.6	71.9	2.4	9.8		
-8480017264404	Upss	19	0.1	4.6	0			
-8480017264688	Zumosfera Mojito	45	0	11.2	0			
-8480017265258	Dia Alubias blancas	69	5.3	12	0			
-8480017266057	Dia Cacao instantáneo	384	5	81.5	2.7			
-8480017266361	Dia Ensalada pasta al punto	136	7.9	9.6	7	1.8		
-8480017267207	Meias noites	325	10	55.7	6.4	0		
-8480017267221	preparado em pó para leite	384	5	81.5	2.7			
-8480017267320	Sorbets pomme clémentine	70	0.1	17	0	0		
-8480017267641	Molho Bechamel	116	3.8	13.5	6.6	0.9		
-8480017267757	Dia Amendoim torrado com casca	598	28	10	47			500
-8480017267825	dia Chorizo sarta extra picante	495	26	1	43			
-8480017267832	Dia Pesto rojo	262	4.6	6.2	24.2	1.7		
-8480017268662	Dia Fusilli carbonara	408	13	64	10			150
-8480017268686	Dia Mezze maniche	351	14	70	1	3		
-8480017268716	Dia Ravioles con masa integral: calabaza y cebolla	229	8.1	41	3.6	4.7		
-8480017268914	Los Kingsecos	457	12.5	47.4	22.3			
-8480017268952	Dia Crema de alcachofas	108	1.3	9.4	6.8			
-8480017269072	Dia Lima limón	26	0	6.5	0			
-8480017269232	Crema de Hongos	38	0.9	3.2	2			
-8480017269263	Verduras crema	37	1.3	3.3	1.9			
-8480017269287	Dia Setas nameko	20	1.6	2	0.5			
-8480017269355	Dia Pepperoncini rellenos de queso	173	2.5	13.1	11.8			
-8480017269362	Dia Surtido de setas	26	1.7	2.2	0.5			
-8480017270481	Dia Paté jamón	200	15	3.5	14			
-8480017270498	Dia Paté de pollo	183	14.3	5.6	11.5			
-8480017271044	Dia Pan de higo con almendras	338	4.7	71	5			
-8480017271099	Dia Maíz Frito	438	7.6	71.9	11.8			
-8480017271150	Gordal	125	1.6	0.3	12.2			
-8480017271587	Dia Surimi con gambas	244	7.7	5.4	21			
-8480017272188	Dia Gofres con azúcar	458	6	53	24.2		1 gofre	55
-8480017272799	Dia Croissants rellenos de crema de cacao y avellanas	505	5.5	50	31			45
-8480017274113	Vegecampo Palmito	34	2.5	3.5	0.7			
-8480017275066	Dia Tablitas (con semillas)	483	10	60	23	5		30
-8480017275103	Rebuçados caramelos de leite	400	2.2	78	8.8			
-8480017276414	Dia Mix Feijão de Soja e Adamame	411	45	15	15	18		
-8480017276599	NATURMUNDO Avellanas al natural	654	15	7	60.8	9.7		
-8480017276612	Dia Nuez Pecana	691	9.2	4.3	72	9.6		
-8480017276896	Al Diante MACCHERONI VEGETAL	354	12	70	2	4		
-8480017277039	Dia Penne Rigate	344	12	68	2	3		
-8480017277237	Dia Cœurs d'artichauts	34	1.5	6.5	0.2	4.9		120
-8480017277244	Kombucha bio	24	0	5.9	0	0		
-8480017277312	Dia Bolachas Crackers com Sal à Superfície	427	10	68	12			37.5
-8480017277572	Dia Burguer pollo y queso	157	16.9	4	8.2			
-8480017277589	Dia Lentejas	299	25	32	2.1			
-8480017277664	Dia Helado Drácula	122	1.2	23	2.7			
-8480017278388	El Cencerro (Dia) Insólito	465	25.1	1.5	39.9			
-8480017279040	Día Mezcla De Frutas Deshidratadas	423	2.4	67	15			
-8480017279262	Día Longaniza sin tripa	206	13	2.5	16			
-8480017279552	Dia Liegeois	151	2.6	20.5	6.5			
-8480017280602	Dia Pétalos de jamón serrano gran reserva 50% duroc	300	30	0	20			
-8480017281265	El Diablo sabor piña-coco	21	0	4.9	0			500
-8480017281647	Dia Paté de hígado de cerdo intenso	262	12.2	2.2	22.4			
-8480017283146	Dia Pasta de harina de maíz, harina de arroz y remolacha	349	7.5	77	1.7	2.3		125
-8480017284372	Dia Taquitos de mar	85	19.2	0.1	0.9			
-8480017284389	Día láctea Nata, ligera para cocinar, textura espesa	164	2.8	4.3	15			
-8480017284495	Día Churros crujientes	130	3.3	29	0.5			
-8480017284815	Día Patatas fritas sabor caramelo salado	504	6.4	54	28	0		
-8480017285560	Dia Medallon de Soja Rellenos	192	12.6	28.6	3.1	3.5		87.5
-8480017285744	Dia Crema Queso y Anacardos	163	7.3	11.7	9.7			
-8480017286024	Iogurte liquido morango	67	2.4	10.9	1.6			
-8480017286505	La Punto CALDO SABOR CARNE	252	11	9	19			5
-8480017286512	Dia Sopa maravilla	328	11	66	1.5			90
-8480017286529	Dia Sopa de pollo	308	11	61	1.6			71
-8480017286772	Dia Chipá	212	6.8	12	15	0.8		
-8480017287083	Yogur cremoso con fresa	97	3.9	12.9	3			
-8480017287090	Yogur cremoso con melocotón y maracuyá	93	0.1	12	3	3.9		125
-8480017287205	Dulce Noel Dolce noel turron de pistacho	584	7.1	46	40.7			
-8480017287212	Dia dulce noel turron lotus	553	4.3	59	32.9			
-8480017287311	Dia Crema de Leche Pasteurizada	353	0	0	39.3	0		15
-8480017287342	Dia Rulo de vaca	293	16	1	25			150
-8480017287359	Dia Medallones De Queso De Cabra	298	15.1	2.7	24.1	0		
-8480017289179	dia turron crujiente clasico	514	6	61.1	26.9			
-8480017290137	Dia Flautas	253	10.1	31.7	9.5			275
-8480017290144	Fajitas Al Punto Dia bandeja 275 g	252	8.8	30.7	10.5			
-8480017290991	Dia Batido de chocolate	52	2.5	8.5	0.8	0		
-8480017291738	Dia Barritas de Cereales, Frutos rojos & Yoghurt	444	8	56	20.8	1.2		25
-8480017291790	Dia ganchitos	518	5.9	65	26			
-8480017291912	Dia Farinha De Milho	346	6	76	1.4			50
-8480017292711	Día Pan de perritos	275	9.1	45	5.6	3.1		55
-8480017294982	Dia Iogurte Líquido Morango	67	2.4	10.9	1.6			180
-8480017294999	Dia Iogurte Líquido Banana	69	2.4	11.2	1.6			160
-8480017296313	Dia Dulce de Leche libre de Gluten	330	6.5	60	7	0		20
-8480017297402	DA Pizza Burger	208	9.4	25	7.4			445
-8480017297495	Delicious Dia Aceitunas verdes en salmuera	150	0	0	16.5	3		20
-8480017297501	Delicious Dia Aceitunas negras en salmuera	100	0	0	11	6.5		20
-8480017297747	Dia Papas Baston	112	2.1	17.6	3.6	2.4		85
-8480017297846	dia Fideo grueso	358	11	74	1.5			
-8480017298614	Dia Tostadoras Livianas	392	11.7	79.2	3.8	3.3		24
-8480017298737	Dia Frutas variadas en almíbar	80	0.3	18.9	0.1			
-8480017299062	Dia Pollo al curry	100	2.9	16.5	2.4			300
-8480017299079	Dia Jugo de Naranja con Pulpa	41	0.7	9.5	0	0		200
-8480017299567	Dia Pan sin gluten blanco	276	1	46.5	7.7	8.1		23.3
-8480017300287	Dia Risotto de hongos	374	5.4	88	0	0		50
-8480017300645	Dia Yogur descremado batido - Vainilla	51	5.3	7.5	0	0		125
-8480017300669	Dia Postre sabor vainilla	112	3.1	19.2	2.5	0		120
-8480017303677	Dia Cabecero De Lomo Curado	272	30	2	16			
-8480017303899	Dia Verduras para paella	93	3.6	16.8	0.3			
-8480017304179	Natillas de Vainilla con galleta	132	2.5	23	3.3			125
-8480017304803	Dia Pizza atún y bacon	241	12	29	8.3	6.5		
-8480017304810	dia Pizza 4 Quesos	272	13	29	11.5			
-8480017305732	Mari Marinera Merluza Del Cabo	74	16	0	1.1			400
-8480017305930	Jamón día	322	30	1	22			
-8480017305947	Dia Loncheado de paleta de cebo ibérica 50% raza ibérica	350	28	1	26			
-8480017306340	Dia Riz Thaï	349	7	78.1	1	1.1		60
-8480017306692	Dia Natillas, High Protein, Caramelo	89	10	9	1.4		1 envase	150
-8480017308382	Berberechos mediano	61	10.4	3.6	0.5			
-8480017308672	DIA Flan de Caprichoso	174	4.1	23.5	7.1			
-8480017309884	Dia Sucre en poudre	400	0	100	0	0		
-8480017309907	Dia Sucre cristallisé en moreaux	400	0	100	0	0		6
-8480017310040	Dia Láminas chocolate Blanco y limón	548	4.8	60.9	31.4			
-8480017310095	Mini mantecados canela sin gluten	497	7.2	56.9	26.7			
-8480017310118	Dia Turrón Crema de Cacahuete Toque de Sal	550	14	43	36			
-8480017310651	Dia surtido de pralinés	545	4.1	57	32			
-8480017310798	Dia Havarti	386	21	0.1	33	0		
-8480017311443	Dia Taleggio DOP	300	16.9	2.1	24.9	0		
-8480017311498	Dia Brioche tranchée pur beurre	346	7.6	52.7	11.3			31
-8480017311696	Dia Cremosas de queso azul y cebolla caramelizada	232	6.8	21.9	13			
-8480017311795	Vegecampo Yemas de espárragos	18	1.1	1.8	0.4			
-8480017312013	Dia Patatas Fritas Gourmet Extra Crujientes	497	7.4	54.6	26.4	1.3		40
-8480017312143	Dia ARROZ NEGRO	100	4.2	17	1.4			
-8480017312419	Dia Grains de blé précuits	356	13.5	68.2	1.7	6.8		62.5
-8480017312624	Día Hamburguesa Crunchy Bacon Queso	203	12.3	17.6	9.3			
-8480017313010	Dia Kambucha Frutos rojos	15	0	2.2	0			
-8480017313102	Dia Maasdam	343	25.4	0	27.1		1 slice	20
-8480017313201	Dia Acelga supercongelada	27	1.8	3.5	0	2		
-8480017313232	Dia Chauchas cortadas	19	1.2	3.6	0	2.8		
-8480017313270	Dia Brócoli supercongelado	20	3	2	0	3.1		
-8480017313430	Dia Harina de garbanzo	337	20.5	49	6.6	10.8		
-8480017313515	Dia Bocadito Marmolado	419	4.6	56	19			
-8480017313577	DIA Rollitos de Primavera congelados	136	3.9	26	1.3			320
-8480017313713	Dia Mini Mix	512	5.7	62	28			34
-8480017313744	Dia Quinoa	368	11	72	3	4.1		
-8480017314727	Dia Fromage blanc nature (3% MG)	72	6.9	4.3	3	0		
-8480017314819	Día Potito Tres Frutas	53	0.5	12	0			
-8480017314840	Dia Fruta Variada Con Avena	62	0.8	14	0			130
-8480017316042	EL CEN Queso de oveja semicurado	442	26	1.3	37	0		
-8480017316523	DIA Croquetas De Jamón Leche Fresca	206	7.7	20	10			
-8480017316837	Alacena Pétalos Jamón Cocido	111	20	1	3			
-8480017317063	Día Pistacho Cheesecake Icecream	298	4	28.9	18.4			
-8480017317414	Dia Nuggets De Pollo	225	11	13	14			
-8480017317438	Naturmundo Dia Energy	51	0.9	11	0			
-8480017317643	Dia Fiambre maxi york	111	12	10	2.5			
-8480017317872	Dia Avena Instantánea	107	4	17	2.5	3.2		30
-8480017318138	Día Hola Cola Zero	0	0	0	0			
-8480017318152	Dia Rambler's Session	23	0.1	2	0.1			330
-8480017318176	Dia Radler 0.0% con Zumo de Limón	35	0.2	8.5	0			
-8480017318558	Al Diante ESPIRAL DE LENTEJA	312	22	49	1.8	6		
-8480017318800	Dia Flan De Clara De Huevo	66	10	5.9	0.3			
-8480017319081	Naturmundo Nuez De Brasil	659	14.3	4.2	67.1			150
-8480017319715	Dia Salpicon De Marisco	3	0.3	0.1	0.2			
-8480017320636	Dia Tortello De Carne	213	11.5	31	4.2	2.1		125
-8480017320650	Selección MunDial Gran Tortello De Proscuitto	307	14.8	34	11.6	3.3		250
-8480017321091	Día Trio De Brotes	21	1.9	1.6	0.4			
-8480017321244	Dia Dubai Style Chocolate Bites	532	5.6	59	30			
-8480017322289	Nuestra ALACENA Lomo Embuchado Ya cortado	214	41	0.6	5.3			
-8480017322302	Dia Chocolate Dubai	581	13.2	38.6	41.1			22
-8480017322739	Deli Magic Dia Gélatine Fresa 0%	8	0.1	0	0			
-8480017322937	Sobrasada de mallorca	603	10.5	0.8	62			
-8480017323125	Dia Couscous	149	5.9	29.5	0.3			
-8480017323712	Aromas del Día	22	1.3	2.7	0.5		1 coffee	180
-8480017324160	Caprichoso Chocolate Mousse Dubai Style	385	3.7	35.5	25.4			
-8480017324429	Dia Pimientos Asados en Tiras	39	0.6	8.2	0.5			60
-8480017325075	Día Granola semillas de calabaza y chocolate negro	450	23	53	15	5.5		
-8480017325358	Dia Frosty Pop-dough	265	3.2	32	13.8			
-8480017325716	Día Temptation Crunchy Salted Caramel And Chocolate Ice Cream	248	2.9	30.7	12.5			
-8480017325761	Tortellini	325	10.3	52.7	7.6			
-8480017326553	Dia Pommes rissolées	151	2.3	23.5	4.8	1.7		125
-8480017326577	Hélice vegetal	350	12	70	1.7	3.6		
-8480017326768	Kéfir Bebida de limón	3	0	0.8	0			
-8480017326997	Dia Ice Tea Mango	1	0	0.2	0			
-8480017327413	Día Láctea Yogur Líquido Mango Piña	60	2.5	10	1			
-8480017328571	Dia World Burger Tour	152	17.8	8.3	5.3			
-8480017329424	Dia Brócolis	34	2.4	3.5	0.5	3.3		200
-8480017329653	Dia Galletas canela y jengibre sin gluten	453	2.8	62.5	21.1	0.9		
-8480017330765	Dia Barrita de chocolate, caramelo y galleta	505	5.3	66	24			
-8480017330826	Huevos de chocolate con leche	541	3.7	59	32			
-8480017330833	dia Huevos de chocolate con leche	549	5.1	57	33			
-8480017330970	Dia Cacahuètes grillées à sec	552	25.5	19.8	39.4	9.1		25
-8480017332127	Dia Sandwich york	129	10	11	5			
-8480017332219	Dia Cacahuètes enrobées goût paprika	503	12.6	41.4	31	3.6		30
-8480017332561	Dia Pois chiches	118	6.2	13.4	3.1	6		106
-8480017332851	Cookies au chocolat et pepites de chocolat	502	6.5	58.5	26			
-8480017333094	Dia Sauce Bolognaise	82	4.3	6.8	4	1.8		
-8480017333131	Dia Emmentaler Im Stück 250 gr.	369	27	0.1	29			
-8480017333148	Dia Lardons fumés (Qualité supérieure)	285	17	1	23.5			50
-8480017333452	Dia Farine de blé	338	9.8	70	1.3	3.5		
-8480017333810	Dia Thym	0	0	0	0	14		
-8480017333872	Dia Moulin de poivre noir	330	13.3	39.5	7.5	25.7		
-8480017334107	Dia Chips exra-fines	547	6.3	48.4	35.4	1.1		25
-8480017334145	Dia Le ravioli à l'Italienne pur bœuf	88	3	13.5	2.5			400
-8480017334787	Al punto de sal	543	6.8	50	34			
-8480017334886	Dia Arroz parboilizado	346	6.6	76	0	0		50
-8480017334978	Dia Feijão preto	333	23.3	53.3	0	26.7		60
-8480017336323	Dia Farinha de trigo enriquecida com ferro e ácido fólico	344	10.6	72	1.4	2		50
-8480017338112	Dia Callos con chorizo	164	12	2	12			
-8480017339188	zare Mandarinas Clementinas	0	0	0	0			
-8480017346094	Dia Calcio Leche semidesnatada UTH	52	3.9	6	1.6			250
-8480017346902	Dia Café moulu	397	14.4	40.2	15.4	19.8		
-8480017347190	Dia Chocolat au lait aux amandes entières	565	11	45	37	0		
-8480017347220	Dia Chocolate con leche y avellanas	560	8.8	49	36	2.5		28
-8480017347268	Dia Chocolat noir aux écorces d'oranges confites	491	5.1	53	27	7.6		20
-8480017347695	DiaDE FANTASIA Nubes de azúcar	341	4.2	81	0			
-8480017347930	Dia 15 Bâtonnets Panés de Poisson, Surgelés	172	12	14	7.5			
-8480017348449	Dia Haricots blancs à la sauce tomate	86	4.3	13.3	0.6	4.9		
-8480017348531	Dia Haricots Verts	25	1.6	2.8	0.2			
-8480017348784	Dia Flageolets Verts Extra-Fins	88	5.2	12.1	0.8	6		130
-8480017348999	dia Chili con carne	90	7.1	8.1	2.2	4.7		
-8480017349101	Dia Choucroute garnie au jarret de porc et au vin blanc	81	3.9	2.7	5.6	2.1		400
-8480017350572	Dia Croque monsieur jambon-fromage	193	9.1	19.3	8.2	2.8		140
-8480017350763	Dia Emmental français râpé	377	28.4	0	29	0		25
-8480017352446	Dia Pur jus d'orange d'Espagne	45	0.5	10.4	0.2	0.3		200
-8480017352637	dia Bifidus Nature	64	3.7	4.1	3.5	0		
-8480017354884	dia Naranja sin gas	26	0	6.5	0			
-8480017363374	Dia Yaourts aux Fruits (12 pots)	96	3.4	14.8	2.6	0		125
-8480017368089	Dia Filets de maquereaux (Marinés au vin blanc et aux aromates)	154	16.1	0.8	9.6	0.2		80
-8480017370372	Dia Morango	73	2.8	13.8	0.7			
-8480017372390	Dia Marmelada Extra	248	0.1	59.1	0.8	1.8		40
-8480017379627	Dia Lardons Nature (Qualité Supérieure)	285	17	1	23.5	0.5		50
-8480017394873	Dia Tortilla de patata con cebolla	160	5.5	10.6	10.4			
-8480017399977	Dia Paté a la pimienta	308	12.4	0.9	28.3	0		
-8480017403803	Dia Pan de hamburguesas	276	9.5	46	5.2			
-8480017404138	Dia Galleteca Chocolate negro	496	6	64	23	4.3		25
-8480017405647	Dia Sorbete limón	149	1.2	30.2	2.4	0		
-8480017408921	Nectar frutkids tropical	39	0.2	9.5	0			
-8480017410962	Dia Anillas de Pota Argentina	48	10.2	1.2	0.3			
-8480017413604	Dia Poires	75	0.5	17.5	0			
-8480017415028	Dia Tomates entières pelées au jus	17	1.1	3	0.1	0.8		
-8480017417060	Dia Feijão Encarnado	94	7.5	11	0.7	6.8		
-8480017417077	Dia Feijão Preto	104	6.2	15.7	1			
-8480017419781	Dia Chapelure	381	10	80	1.7	8.3		
-8480017419965	Dia Waffer recheio sabor baunilha	523	3.9	63.6	27.7			25
-8480017419972	Dia Barquillo con relleno de cacao	530	4.3	59.4	30			
-8480017421876	Dia Galletas con mantequilla	499	5.6	64	24	0		
-8480017422026	Dia Turron Tres chocolates	608	5.7	51	42			
-8480017422873	Dia Con fresa y platano	73	2.8	13.8	0.7			
-8480017428769	Dia Atún claro escabeche	142	19.7	0	7			
-8480017429322	dia Chopped por. Porco	163	11	5	11			
-8480017429360	Dia Salchichón Extra	400	18	3	35			
-8480017429377	Dia Salami extra	460	16.4	4.5	41.8			
-8480017431356	Surtido de encurtidos Dia	61	0.8	1.8	4.9	3.1		30
-8480017431486	Dia Biscuits pour le petit-déjeuner aux céréales et au chocolat	458	8	65	17	6.5		50
-8480017431493	Dia Bolachas cobertas com chocolate de leite	498	6.9	68	21.5	2.2		40
-8480017432292	Dia Jus d'orange	40	0.7	8.7	0.5			
-8480017432551	Dia Pastas de té	479	5	63	23			
-8480017435828	Dia Bebida de zumo de frutas y zanahoria	19	0.1	4.6	0	0.1		
-8480017436368	Dia Batatas fritas onduladas	533	5.9	53	32			
-8480017436849	Día Tónica	19	0	4.4	0			
-8480017438690	Dia Refresco de limón	32	0	7.9	0			
-8480017438706	dia Resfresco limón	29	0	7.1	0			
-8480017441454	Dia Helado Stracciatella	217	2.8	30	9.4	0.5		
-8480017441478	Dia Helado frutas del bosque	170	2.5	27	5.6			
-8480017441485	dia Helado de tiramisú	203	2.4	32	7.2			
-8480017443144	dia Refresco de Lima Limón	16	0	6.5	0			
-8480017443694	Dia Magdalenas redondas	401	5	54	18			
-8480017444035	Dia Trucha ahumada	174	21	0	10	0		50
-8480017446091	Ensalada Mediterránea de Atún	183	8.8	9.2	11.9	2.7		
-8480017446190	Dia Gelatina sabor fresa	73	2	15	0.5			
-8480017446237	Dia Gélatine Saveur Pêche	73	2	15	0.5			
-8480017448910	Purée d'epinard	76	3	7.4	3.3			87.5
-8480017452917	Dia Galleta fibra	459	7	67	17			
-8480017453686	dia Snack fantasma kepchut	511	2.1	68.8	24			
-8480017454096	Dia Arroz Agulha Europa	343	7.4	75.9	0.7	1.8		
-8480017457226	Dia Brownies aux pépites de chocolat	439	5.1	53.3	22.8			30
-8480017458711	Dia Parmesan	298	22.5	11.5	18			
-8480017460103	Dia Onduladas	477	5.7	67	20			
-8480017461971	dia Pizza campestre	206	8.3	33	4.2			
-8480017462398	Aceitunas verdes enteras &quot;Dia&quot; Variedad Manzanilla	194	1.4	5.1	18.2	3.3		
-8480017465863	Dia Guisante muy fino	94	5.8	14	0.6			
-8480017465948	Pimientos rojos asados Dia	23	0.6	4	0.3			
-8480017465955	Dia Pimientos rojos enteros	19	0.5	3.8	0.2	1.6		
-8480017474056	Dia Langostino crudo grande 32/48 piezas	93	20	0	1.4			160
-8480017474599	Dia Huevos XL	141	12.7	0.7	9.7			
-8480017489029	Dia Sopa de pollo con fideos	22	0.9	4.1	0.1			
-8480017496089	Dia Ketchup	96	1.3	22	0.5	0.9		
-8480017498946	Dia Aceite Refinado de Girasol	827	0	0	92			
-8480017504371	Dia Picadillo	18	1.2	2.6	0.3	2.2		
-8480017505675	Dia Agua	0	0	0	0			1000
-8480017505712	dia Refresco de té al limón	20	0	5	0			
-8480017505736	dia Naranja Sin Gas	8	0	2	0	0		
-8480017505965	Dia Mejillones en escabeche	184	20	1.3	11			
-8480017506535	dia Quesos especial pizza con queso azul	345	24	1	27			
-8480017507549	Dia Mini Tostas	384	11.8	76.9	2.4			
-8480017507839	DIA% Pan Rallado con ajo y perejil	375	10	80	1.7	7.5		
-8480017509710	Dia Fideo Entrefino	349	12	70	1.5	3.6		
-8480017511768	Dia Pipas de calabaza	576	21.6	16.3	45.9	5.5		25
-8480017512093	Dia Lazos	350	12	70	1.7	4		
-8480017512420	Dia Tostas integrales	410	13.8	65	8.7			
-8480017512635	Dia Tacos pota en aceite de girasol	184	21.7	1.4	9.4			
-8480017512666	Dia Filetes de caballa del Sur en aceite de oliva	197	25.2	1.5	10	0		63
-8480017516336	Dia Champiñones laminados	26	1.9	2.7	0.3			
-8480017516763	Dia Menestra especial	47	2.6	8.3	0.4			200
-8480017516794	Dia Salteado de espinacas y gambas	36	3	3.4	0.6			
-8480017517135	Dia Cebolla cortada	36	1.6	5.7	0.4	1.8		200
-8480017518828	Dia Biscuits fourrés à la framboise et nappé de chocolat	384	3	69	10	2		26
-8480017519795	Dia Queso Semicurado	411	25	0	34.5	0		
-8480017519801	Dia Queso curado	403	25.3	0.1	33.5			
-8480017519818	Dia Queso tierno	377	20	1.9	32			
-8480017520722	Pomme de terre Dia 530 g	53	1.2	10.4	0.3			
-8480017520753	Dia Sauce Béarnaise Estragon et échalotes	359	0.7	7.2	36.4	0.1		15
-8480017521927	Dia Conos sabor fresa y limón	245	2.3	38.5	8.9			
-8480017528681	Dia Bifidus edulcorado 0%	39	3.9	5.6	0.1			
-8480017528735	Dia L. Casei Fresa	67	2.6	10.6	1.4			
-8480017529718	dia Canelones de atún	117	3.7	11.8	5.9			
-8480017529749	dia Croquetas de jamón	200	6.9	23.6	8.1			
-8480017529756	Dia Croquetas de pollo	209	6.3	21	9.6			
-8480017531995	Dia Ensalada china	36	1.3	6.5	0.2			
-8480017535627	Dia Vital	541	0.1	0.1	60			
-8480017535818	Lisan Pomelos	40	0.3	8	0.3	0.8		
-8480017537188	Dia Filets d'anchois à l'huile d'olive	197	23	1.6	11	0		
-8480017538703	Dia Pizza forno di pietra 4 quesos	243	10.8	26.9	10			
-8480017540621	Dia Rillettes de Thon	249	20	0	18.8	0		
-8480017541475	Dia Fromage à tartiner nature (25,1% MG)	257	5	2.8	25.1	0		
-8480017542137	al Punto Bacon y Atun Pizza Horno de Piedra	234	10	27	8.9	4.9		
-8480017542175	Dia Pizza Massa Fina 4 Estações	218	8.2	25.9	8.8			87
-8480017545077	Dia Queso Havarti en lonchas	434	23	0.1	38			50
-8480017546081	Dia Nata para cocinar	189	2.5	4	18			
-8480017547798	Dia Get move	20	0	4	0			
-8480017552464	Liégeois Saveur Chocolat Dia	142	3.3	20.5	5.2	0.9		
-8480017558176	Dia Atún desmenuzado en aceite y agua	108	14	4.2	3.8			60
-8480017560506	Dia Pan rallado	382	10	80	1.7			
-8480017560582	Dia Yogur descremado con copos de maíz	54	5	8.1	0	0		160
-8480017566645	Dia Mini Goûters 4x6 biscuits	500	5.7	66	23			
-8480017567802	la hornada del dia Croissant Mantequilla 6 unidas	1	1	1	1			
-8480017571229	Dia Atun claro girasol (thon albacore)	155	25.4	0	5.9			
-8480017574657	Acelgas	14	0.8	1.5	0.5	1.8		
-8480017577009	Dia Sucre glace	400	0	100	0	0.2		
-8480017577900	Dia Tapenade noire	255	1.7	6.9	24.5			
-8480017578846	Deleite de la Huerta Cebolla morada	39	1.1	6.3	0.6	1.7		
-8480017579379	Dia Paté de cerdo ibérico	372	10.4	0.8	36.3			
-8480017579386	Dia Paté de campaña	311	12.2	0.9	28.7			
-8480017579652	Dia Cacao Soluble Día	378	4.9	81	2.3	6.4		
-8480017590466	Dia Mini barrita chocolate y cacahuete	504	9.8	52	28			
-8480017592088	Dia Pan Dulce	326	4.3	56.2	9.4	1.8		80
-8480017592392	Dia Preparado para paella	76	7.8	4.3	2.6			
-8480017598943	Dia Atún desmenuzado al natural	107	18.3	0	3.7	0		60
-8480017601483	Lait demi-écrémé Bio Dia	46	3.2	4.8	1.5	0		250
-8480017602541	Dia Semi Curado Queso	405	20	2.3	35			
-8480017602879	Dia chocolate familiar	508	4.8	68	24			25
-8480017610140	Dia Biscoito Maria	387	9.7	70	7.7	2.7		30
-8480017610522	Caramelos menta sin azúcar	384	0	96	0	0		
-8480017613189	Dia Alubia negra - Frijoles negros - caraotas	390	22.3	61.3	1.4			
-8480017621535	Dia Pannetone de frutas	356	5.8	53	13			
-8480017637680	Pão de Fôrma Integral - Dia - 400g	234	8.8	44	2.2	4.6		50
-8480017641328	Dia Biscoito Maisena	410	8.3	76.7	7.7			30
-8480017643513	día molho bechamel	153	3	10	11	0.8		
-8480017644497	Diablo Energy Drink	22	0	4.9	0		1 can	250
-8480017646927	Dia Preparado en polvo sabor naranja	15	0.1	3	0.1			
-8480017646941	Dia Preparado en polvo sabor Naranja y Fresa	16	0.1	3.6	0.1			
 8480017654175	Dia Rollitos de primavera	122	3.6	23.6	1			112.5
 8480017666420	Dia Yogurt Bifidus fibra y cereales	102	3.1	14.7	2.6			125
 8480017674319	dia pan de molde rustico	261	9.2	46	3.8			31
@@ -2012,7 +1632,7 @@
 8586009037404	Slovakia Zemiakové lupienky s príchuťou paprika	526	6.2	49	32	4.9		30
 8586009037442	cipsi slovakia slanina	592	5.9	51	32	4.5		
 8586009037541	slovakia Patatas fritas cebolla	536	6	49	34			
-8586009038180	Slovakia chips chips solené	142	2	17	6.9			30
+8586009038180	Slovakia chips chips solené	473	6.7	56.7	23			30
 8586009038661	Slovakia Chipsy Šošovicové	470	14.7	56.7	19.3	7.7		30
 8586009038821	Slovakia Zemiakový snack s príchuťou barbecue	440	5.4	72	13	5.4		65
 8586009039040	Slovakia Tycinky Slane	378	11	72	3.7	6		30
@@ -2046,3 +1666,383 @@
 8586011131015	ady horseradish pickled	157	1.8	16.1	9.1	1.9		
 8586011132876	Gustito Směs pod svíčkovou	30	0.8	5.3	0.5	2		
 8586011214909	Kompava Best tasting vegan protein	390	60	26	6.5	5.2		
+8586011300527	Dobré časy Sušienky špaldové kokos	556	7.6	50.9	35	4.8		
+8586011330333	Rajec púpava	16	0.5	3.9	0.5			
+8586011330487	Kofola Vinea bílá	38	0.5	9.5	0.5			
+8586011332443	Rajec Materina duska	16	0.5	3.9	0.5			400
+8586011332511	Kofola Vinea	38	0.5	9.5	0.5			
+8586011332757	Semtex Original	50	0.5	12	0.5	0		
+8586011332771	Semtex Focus	40	0.5	9.2	0.5			500
+8586011332979	Kofola Citrus	23	0	5.6	0			
+8586011333105	Rajec mateřídouška	16	0.5	3.9	0.5			
+8586011504284	Nalepek Vianocka Premium	314	7	59.3	4.9	2.1		
+8586012612520	Snico Horčica kremžská	146	5.6	17	5.1			450
+8586012613343	Snico Musztarda kremska / Kralovska Horcica	146	5.6	17	5.3			1
+8586012820970	Banánové plátky	516	1.9	58	30	5.1		
+8586012827139	Sušené švestky	252	1.6	54	1.1	11		
+8586012827245	Dr. Ensa Màk Mlety	526	21	7.6	43	16		
+8586012827450	ENSA Arašídy pražené solené	600	26	6.6	50	12		
+8586012828365	encinger romania Pistachios roasted salted	600	24	8.9	50	9.4		
+8586013540884	Medas Včelí med	333	0.5	82	0.5			
+8586013541256	Včelí Med Honey	333	0.3	80.7	0.1			
+8586013541478	Medas Med květový s lipovým	333	0.5	82	0.5			
+8586013541911	Včeli Med Honey (Lipovy)	333	0.5	82	0.5			
+8586013542024	Zlatý úl Květový med	333	0.3	81.7	0.1			
+8586014350741	Rice noodles	349	7.3	78	0.7	0.7		50
+8586014356712	Thymos Fried onion	561	5.8	42	41			
+8586014357634	Vifon instantná rezancová polievka kuracia príchuť / instantní nudlová polévka k	474	8.3	54	25	0		
+8586014954635	Cacaotica Mliečna čokoláda s malinami, čučoriedkami, mandľami	560	7	51	36			70
+8586015136382	Tomcio Paluch Kebab z kurczaka	273	8.2	29	13	2		215
+8586015136399	Tomcio Paluch BBQ STRIPS - pikantny strips z kurczaka, sos barbecue, cebula dymk	263	9.7	28	12	0.9		
+8586015136443	Grotto Debrecin Baguette	296	8.4	31.8	13.7			150
+8586015136870	Tomcio Paluch Golden mayo & strips	262	9.8	32	9.9	2.3		
+8586015136931	Tomcio paluch Bagietka BBQ Ranch Chicken	307	12	31	15	2.5		
+8586015172663	Ovko BIO karotkové pyré	16	0.8	5.6	0.2	2.7		
+8586015414015	Ryba košice Treska s humusom	309	8.7	8.2	26.8			140
+8586015878084	DR. ENSA Mandle V Mliečnej Čokoláde A V Škorici	572	9.3	46	38	38		
+8586015878244	Dr.Ensa Brusnice v horkej čokoláde	441	3.1	64	18	6.1		
+8586015878619	Dr Ensa Kešu Solené	610	21	16	50	8.5		
+8586015910005	Tami Yoghurt white	75	4.2	6	3.8			180
+8586015910074	Tami Živý Jogurt Jahod	101	3.4	14.8	3.1	0.4		180
+8586015910289	jednota jogurtik s lentilkami	160	3	15.1	9.8			
+8586015910951	Coop Mlieko 0,5%	37	3.3	4.8	0.5			
+8586015910968	Coop Plnotučné Mlieko	64	3.2	4.6	3.6	0		
+8586015911125	Tami Grecky jogurt	87	4	6	5			150
+8586015911811	Coop Jednota Tomu Ver Proteín Dezert Tvarohom s malinami	130	4.8	14	6.2			150
+8586015911866	agro tami cream cheese spread	317	3	6.6	31	0		
+8586015912368	Žitný jogurt - jahoda	100	3.4	15	3	0.5		150
+8586015912917	Pomazánkové máslo	318	3.1	6.7	31			33
+8586015913006	tami Kúsky tvarohu protein lesné ovocie	134	5	15.1	6			
+8586015913556	coop jednota Bezlaktózové mlieko 1.5%	45	3.2	4.7	1.5			
+8586015913716	Coop jednota Tvaroh odtučnený roztierateľný	66	12.1	3.9	0.2			
+8586017250437	Tofu naterka	255	7	6.7	22	1.3		75
+8586017250451	Lunter Tataráčik	150	4	11	10			
+8586017252219	lunter Tofu (Original)	133	13	1.5	8	1		200
+8586017254749	Linter Smoked Tofu	146	15	1.9	8.5	1		
+8586017255685	Lunter Krémová nátierka s cesnakom	266	4	4	26			115
+8586017256354	Lunter Plant drink čokoláda	87	3	12	3			
+8586017256392	Lunter Plant drink jahoda	78	3	13	1.5			
+8586017256538	ALFA BIO s.r.o. Tofu na gril - sweet chilli	147	13	4	8.5	1		
+8586017256996	Lunter Rastlinna prazenica s cibulkou	173	9.5	4.6	13			
+8586017257054	Lunter Rastlinná koložvárska Zelný nákyp	148	5	14	8			200
+8586017257108	Lunter Tofu sausages jemné	225	12	2.7	18			
+8586017257122	Lunter Tofu pikantní párky	225	12	2.7	18	2		
+8586017257573	Lunter Skvarkova	287	8.1	5.8	25	3	1 tube	120
+8586017257771	Lunter Tofu na pánev Toscana	142	13	2.5	8.9			
+8586017257979	Lunter Tofu uzené	139	14	1.9	8	1		
+8586017258013	Lunter Poctivé marinované Tofu	133	13	1.8	8	1		
+8586017258037	Lunter Bazalkové tofu	129	13	1.8	7.5	1		
+8586017258679	Go Vege Tofu Marynowane o Smaku Wędzonej Papryki	128	12	2.5	7.5	1		60
+8586017258686	Go Vege Tofu z bazylią	129	13	1.8	7.5	1		60
+8586017258747	Lunter Parówki z tofu	225	12	2.7	18	2		50
+8586017258921	Lunter Curry tofu	130	13	0.8	8	1.5		
+8586017259478	Lunter Tofu do salátu	121	12	1.3	7.3	1.2		
+8586017259676	Lunter Seafoo tofu mediterranean	140	14	1.8	8.3	1		
+8586017259690	Lunter Seafoo tofu	140	14	1.8	8.3	1		
+8586017259737	Lunter Smoked Tofu	146	15	1.9	8.5	1		
+8586017259751	Lunter Marinated Tofu	137	14	1.8	8	1	1 block	180
+8586017330160	grana natura Croissant hazelnut filling	453	6.8	46	27	2.5		60
+8586017331648	Croissant double vanilla flavour and blueberry fillings	452	5.4	50	25	3		60
+8586017486355	Natural Nutrition Peanut Butter	580	25.7	11.9	46.1	7.3		
+8586017716636	Coop Česnek granulovaný	111	5.3	18.6	0.3	5.8		
+8586017716957	Coop Čína	355	9.8	60.5	7.8	10.9		
+8586017717022	Coop Gyros - kořenící přípravek sypký	279	9.3	52.6	5.7			
+8586017717060	Coop Kuře - kořenící přípravek sypký	182	6.9	28.3	5.1			
+8586017717084	Dle Gusta Mleté maso	248	9.6	44.5	4.1	3.8		
+8586017717183	Gustito Bobkový list	464	9.4	71	5.4			
+8586018181174	Naturalia Sušené švestky	252	1.6	53.6	1.1	10.5		50
+8586018181198	Naturalia Cranberries	336	0.5	78	1.6	4.5		50
+8586018183888	Ensa Kuskus Špaldový	350	11	70	2			
+8586018185714	Dr. Ensa Pečené kaštany (jedlé) loupané, sterlizované	187	4	37	1			
+8586018187718	Dr. Ensa Dr. Müsli	360	15	66	6.4	10		
+8586018189910	Naturalia Arašídy pražené	541	25	12	45	11		
+8586018189934	Naturalia Dýňová semínka pražená solená	612	33	6.6	50			20
+8586018951852	bonitas Sušené švestky	283	2	65	0.2	6		
+8586018956062	Bonitas Kokosové chipsy opékané	665	7.4	16.9	60.5			
+8586018956086	Bonitas Kokosové chipsy s javorovým sirupem	671	6.3	32.1	58.6			
+8586018956109	Bonitas Kokosové chipsy s kakaem	609	6	44	45			
+8586019020168	pestrec mariansky drveny	292	20	8	23			
+8586019164039	Ovko Plus Jablkové pyré	60	0.5	14	0.5			
+8586019164510	Day Up+ Wake & Go, Sweet Apple	98	1.2	20	1.1	2.4	1 pouch	120
+8586019164541	Day Up Oatmeal with apple, mango, banana, oats and passion fruit	106	1.3	22	1.1			120
+8586019505115	mecom gombasek 🌭	551	20.1	2.4	51.2			
+8586019509021	Finonimo Paprikás Szalámi	499	16	1.2	48			
+8586019509557	Mecom Dusená Šunka 90%	93	15	2.2	2.5			
+8586019560688	Biopurus Flax Seed Oil	879	0	0	99.5	0		
+8586019831092	Kofola Kláštorná Kalcia	0	0	0	0	0		
+8586020100019	Tomcio Paluch Bagietka andaluzyjska	265	9.3	22	15			210
+8586020102044	Pierre Baguette Debrecínska Chilli	230	8.5	19	13			
+8586020102402	Pierre Baguette Caesar Wrap	240	13	20	12			
+8586020102884	Pierre Baguette Sandwich	251	11	23	14			200
+8586020103034	Pierre Baguette Sandwich thon	248	11	19	15			
+8586020103553	Tomcio paluch Szynka & Jajko	222	9.5	22	11	1.2		200
+8586020103591	Anker/Westbahn Wrap Hot Strips	308	7.1	22	21			175
+8586020103768	Tomcio Paluch Pasta jajeczna, por, jajko gotowane	264	14	8.5	19	3.5		
+8586020104062	Pierre Baguette Active & Fit Proteinbrot	202	13	5.5	13	6.6		
+8586020104505	Tomcio Paluch Pieczony bekon, sałata, jajko	262	6.7	21	17			
+8586020105076	Pierre Baguette Active & Fit Egg	232	13	6.5	16	6.9		200
+8586020105083	Tomcio paluch Kanapka trójkątna chleb proteinowy, szynka drobiowa, ogórek, sałat	214	12	11	13	2.9		200
+8586020105144	Tomcio paluch Kanapka troj pro/susz pom	233	14	13	13	3.3		
+8586020105540	Tomcio Paluch High 24g protein	173	12	14	7			200
+8586020105823	Tomcio Paluch Kanapka Trójkąt Pastrami	203	9.3	21	8.9	1.4		195
+8586020106042	Tomcio Paluch Sandwich Cheddar & Ajvar	249	7.2	25	13	1.4		205
+8586020106097	Tomcio Paluch Kanapka tuńczyk	238	12	21	12	0.8		200
+8586020106165	Tommy BITES Sandwich Pui Copt	235	10	23	11			
+8586020106431	Tomcio paluch Bagietka Capricciosa	245	11	27	10	2.1		225
+8586020106455	Tomcio Paluch CHICKEN BITES - Bagietka pszenna ze smażonymi kawałkami kurczaka w	292	11	29	15	1.5		240
+8586020106752	Pierre Baguette Asian Street Bageta	284	7.8	28	15			260
+8586020780853	Matyšák Hroznová šťáva červená	65	0.3	15.6	0.5			
+8586021151959	nature line čučoriedka tyčinka	412	5.6	53	18	7.9		
+8586021960063	naturalia kešu	594	20.5	24.6	46.6			
+8586021960308	Naturalia Směs ořechů a ovoce	493	11	40	31	5.8		30
+8586021965204	Dr.Ensa Mandula sós karamellás tejcsokoládéban	570	9.2	46	38	3.6		
+8586021965709	Dr. Ensa Banana freeze-dried	346	4.4	75	0.7	6.8		30
+8586021965785	Dr. Ensa Raspberries freeze-dried	394	7.1	87	1.7	28		30
+8586021968571	Enjoy Mandle V Hořké Čokoládě	558	10	40	38	8		
+8586022085444	Vegee Nátierka pórová	343	46	24	4.7	11		
+8586022085482	Vegee Nátierka špenát	361	48	31	4.8	1.1		
+8586022085505	Mäspoma Vegee nátierka	380	50	20	10	5.3		
+8586022210075	GymBeam Liquid Egg Whites	50	10.2	1	0.5			50
+8586022210488	Gymbeam Zero Spaghetti	7	0.1	0.2	0.1	2.6		
+8586022210648	GymBeam Protein popped chips sea salt	400	21	63	7.5	3	1 bag	40
+8586022210990	Gymbeam Inghetata	400	53	27	9.3			
+8586022211119	GymBeam Beef Jerky	264	40	14.2	5.5			50
+8586022211461	GymBean Just Whey Unflavored	377	76	6.7	5.7			30
+8586022211577	GymBeam ReCharge energy gel	157	1.8	37	0		1 sachet	75
+8586022211713	Vanavita Pea Protein Unflavored Bio	375	80	0	5			30
+8586022211812	Almarost	293	4	35	3	55		10
+8586022211829	Vanavita Bio matcha powder	305	24.8	33.8	3.2	29.8		3
+8586022212031	Gymbeam Protein Cookie Blueberry White Choco	403	22	45.1	14	4.5		75
+8586022212079	Cashew butter blueberries	596	9.1	31.4	45.3	7.1		
+8586022212086	GymBeam Cashew Butter Chocolate Banana	567	15.5	29.5	42.5	4		
+8586022212192	GymBeam Pure Ghee	882	0.1	0.1	99.8	0		
+8586022213588	GymBeam Protein Granola	411	21	46	15	4.3		
+8586022213984	Gymbeam Articular Drink Raspberry	0	0	0	0			13
+8586022214318	GymBeam Solid Tuna in Brine	140	24	1.7	4.9		1 can	84
+8586022214325	Gymbeam Tuna in olive oil - drained	167	28	0	6.3			
+8586022214349	Gymbeam Sardines in olive oil	326	20.4	0.5	27			
+8586022214530	GymBeam BIO tahini	671	27	1.7	60	8.3		
+8586022214776	Gymbeam Maple Syrup	365	0	91	0.2			
+8586022214851	GymBeam JustWhey Blueberry Joghurt 2000g	377	74.8	6.6	5.6			30
+8586022214974	GymBeam Protein popped chips	400	21	60	8.5	4		40
+8586022214998	Just whey Vanilla icecream - GymBeam - GymBeam	377	74.9	6.6	5.6			30
+8586022215018	Beastpink Yum Yum Whey Strawberry	382	68	12	5	6.6		30
+8586022215070	Gymbeam MCT Oil	899	0	0	100			
+8586022216114	Gym Beam Beef Jerky Bar	336	52	25.5	2.5		1 bar	28
+8586022217562	GymBeam Daily Fiber With Lyo Strawberries	243	2.9	25.7	1.4	64.3		7
+8586022218194	Moj Mucca Moi müv protein wafer strawberry	561	29	27	37	1.7		
+8586022218200	GymBeam Moi Müv	555	30	24	37	4.3		40
+8586022218217	Gym Beam Moi Müv Protein wafer	560	29	27	37	2.4		
+8586022218347	GymBeam Cookies & Cream Whey Protein	387	74	14	4			30
+8586022218927	GymBeam Moi Muv	395	23	42	14			75
+8586022219078	GymBeam Pure IsoWhey Protein Unflavoured	360	86	0.8	1.2			
+8586022219559	GymBeam Just Whey blueberry Yogurt	377	74.7	6.7	5.7			30
+8586022219719	GymBeam Fit Asian Style Chicken With Rice	132	7	20.2	2.6	0.7		420
+8586022771729	MECOM GROUP Hydinové párky	203	12.2	2	16.3			
+8586022774683	finonimo sertés sonka	93	15	1	3.2			
+8586022775499	Kaiser Sülthagymás Májas	262	9.6	4.6	23			
+8586022777547	Finonimo Pork Deli Slices	93	15	1	3.2			
+8586022777875	Mecom Klobásy Bavorské Provensálske Korenie	305	15.5	1.3	26			
+8586022779916	Mecom Mini snacks original	573	22	1.2	53			
+8586024280021	Natwig Premium Bio Muesli Cacao Choc	411	11.9	51.7	15.4	10.1		
+8586024420090	GoVege Tofu naturalne	138	14	1.5	8	2		180
+8586024420199	lunter baked & marinated tofu	137	14	1.8	8	1		
+8586024420281	LUNTER Sweet Chilli BBQ TOFU	149	13	4	8.5	2		
+8586024420625	Luntetx Tofu Jaternica	208	8.9	17	11	2.7		
+8586024420649	Lunter Tofu Koložvárska	145	5	12	8	2.3		
+8586024420687	Lunter Tofu no-egg breakfast	147	12	1.9	9.6	2.3		
+8586024420823	Lunter tofu sekaná	137	10	11	5	4.8		
+8586024421035	Lunter Tofu	139	14	2	8.1	1.6		
+8586024421592	Lunter Paté de tofu Cranberries	253	6.5	7.9	21	3.3		75
+8586024422117	Lunter Tofu spread Smokey creamy	347	5	1.2	35	2		140
+8586024422377	Lunter Tofu po grecku	134	13	1.6	8	13		
+8586024422841	Lunter Wok&Bowl Tofu	220	16	1	17		1 packaging	160
+8586024422872	Lunter Cicerová Rastlinná Nátierka	179	5.8	8.5	13	2.3		
+8586024422964	Lunter Tofu pomazánka papriková krémová	271	5.8	1.9	26	2.9		
+8586024423145	LUNTER TOFU MILD GERÄUCHERT	146	15	1.9	8.5			180
+8586024423299	Luner Marinated Tofu Soy Sauce	137	14	1.8	8	1		
+8586024423558	LUNTER Marinierter Toufu Teriyaki-Style	138	14	2.1	7.7	2.2		
+8586024471931	Farmland Směs lyofilizovaného ovoce	268	7.3	47.2	2.3			
+8586024610026	Sójové kocky (Kostky)	266	50.3	13.6	1.2	20.8		
+8586024620209	Gymbeam Cashew Butter - Cinnamon Rolls	552	14.8	35.1	42.2	2.5		
+8586024620865	Gymbeam Light maionnaise	342	0.4	8.5	34			10
+8586024620964	GymBeam Chicken breasts is brine	126	26.9	0.5	2			155
+8586024621688	GymBeam True Whey	380	76	6.8	6			25
+8586024621893	GymBeam FueRide Watermelon-Strawberry	344	0	87.5	0			32
+8586024622081	Gym Beam Tofu, Smoked	126	14.4	0.1	7.6			
+8586024623606	GymBeam Nut Butter 2GO	587	24.4	21.3	49.7	8.4		
+8586024660205	LIPTOV Bryndza bez laktózy	280	16	2.2	23			110
+8586024660236	Liptov Oštiepok	273	25	0.5	19			30
+8586024660243	Liptov Oštiepok Neúdený	303	27.8	0.6	21.1			90
+8586024660274	LIPTOV EIDAM neúdený plátky	310	23	0.5	24		1 slice	18
+8586025570251	Bodyworld Arašidove Maslo Smooth	635	27	10	52			
+8586025570787	BodyWorld Performance Quantum Whey Rich Chocolate	397	72	7.7	6.7			30
+8586025608831	Gymbeam Protein cookie blueberry and white chocolate	403	22	45.1	14	4.5	1 cookie	75
+8586025608855	Gymbeam Protein cookie double chocolate	385	20	47	11.5	5.2	1 cookie	75
+8586025628709	GymBeam Just Cheese	467	47	7.1	27.8			30
+8586025628730	GymBeam Hummus	203	7	12	14	4.1		
+8586025700146	Vlašská jádra	686	17	5	66	6		50
+8586025703321	Coop Mandle Blansirovane Prazene	634	26	6	55	6.8		
+8586025950176	GymBeam Chicken Breasts In Tomato Sauce	101	19.4	1.2	2		1 can	155
+8586025953177	GymBeam Just Whey Banana	403	75	9	5.7			30
+8586026392838	gym beam Asap raw bar	424	9.9	58.6	15			
+8586026393552	Moi Muv GymBeam lemon and white chocolate protein cookie	404	22.7	45.3	14.7			75
+8586026398779	GymBeam Asap Protein Cookie	386	29	34.6	18.1	6.6	1 cookie	70
+8586026890600	GymBeam Moni protein cookies peanut butter and chocolate	472	16.6	20.2	31.4	21.5		
+8586026898279	GymBeam Peanut Butter Chocolate Biscuits	576	21	33	39	3.5		
+8586026898446	gymbeam moxy power+ Mango maracuja flavour	4	0.8	0	0			330
+8586026899887	GymBeam Zero Syrup Apple & Cinnamon	8	0.1	2	0			5
+8586027390727	Gymbeam Protein Cookie Salted Caramel	395	23	42	14	4.5		75
+8586027394312	Gymbeam Soy Protein Isolate - Banana	364	86	3.9	0.5	0.5		
+8586027395692	GymBeam 20g Protein Bar Cookies & Cream	380	38.2	30.9	14	3.1		55
+8586027396606	Gymbeam Asap Nut Bar	540	20	35	35	6.5		40
+8586027396842	Gymbeam Oat bran	353	16.1	53	7.5	15.6		
+8586027407616	GymBeam Veinz Pre-Workout	0	0	0	0			20
+8586028135785	Gymbean Protein Waffer	552	31.6	19.6	38.8			25
+8586028591727	GymBeam Gluten-free Gnocchi	124	2	28	0.2	1.5		
+8586028593233	GymBeam Just Whey Gourmet Vanilla	377	74.9	6.6	5.6			30
+8586028750421	mecom Mini snack Black pepper	573	22	1.2	53			
+8586028763322	GymBeam Protein Fusion Fragola	378	77	7.2	4.6			
+8586028771983	GymBeam yum yum whey	387	73.3	5.7	8			30
+8588000001071	Sedita Pafino	389	9	75	5	2		
+8588000001507	Sedita Seditky	400	11	79	4	2		15
+8588000001699	Seditky	380	10	70	6	3		55
+8588000001712	Andante Biszkopty typu Ladyfingers	380	10	70	6	3		
+8588000001767	Andante Biszkopty	387	11	74	5	2		
+8588000001828	Andante Biszkopty ladyfingers	380	10	70	6	3		10
+8588000003020	Liptov Bryndza	280	16	2.2	23			25
+8588000003037	Delaco DeSenviș Cașcaval feliat	300	25	2.6	21	0.4		
+8588000003297	Liptov PARENICA Z HORSKÉHO MLIEKA	265	23	0	19			
+8588000003471	Liptov Eidam	318	23	2.5	24			
+8588000003556	Liptov Parenica	252	21.9	0.5	18.1			105
+8588000009701	Graviola 250ML Corex	40	0	10	0			
+8588000013876	pepe 137273 chrumky arasidove	520	13	49	30	2.7		
+8588000013975	Coop Jednota Mamičkine dobroty Zemiakové lupienky biele, fritované, solené	549	2.8	60	33	0.9		75
+8588000016037	ADY Süßkirschen	69	0.5	15.4	0.3			
+8588000026555	GEIA FOOD AS Minimi Skumpinner Mais og Hirse 40g	380	8.5	75.6	3.2	0		
+8588000027576	Manya Hrozienka	322	2.3	75	0.5	5.5		
+8588000027637	Mánya Rýže	348	8	77	0.5			1000
+8588000027750	Mánya Šošovica	327	23	52	0.6	11		
+8588000033119	Kokosova zmes	489	6.6	63	23	2		
+8588000057139	Babicka Smotana pochúťková kyslá 14%	155	2.9	4	14			
+8588000057191	Levmilk Niva Melted Cheese	250	12	3	21			
+8588000066414	MLYN POHRONSKÝ RUSKOV Ovsená múka celozrnná	375	13.1	68.1	6.9	7.2		
+8588000185337	Kukkonia Kakao trvanlivé	85	3.2	10.7	3.3	0.5		
+8588000185429	Kukkonia Žitnoostrovský Smotanový Jogurt Čierna Čerešňa	141	5.3	11.1	8.4			150
+8588000185948	Kukkonia Mlieko 1,5%	46	3.3	4.8	1.5			
+8588000250677	Preto Ryba Žilina Treska Cottage Exklusiv	178	10	8.8	13			
+8588000276264	Mánya Tarka leveskeverék	327	19.6	60.1	1	7.8		
+8588000276660	mánya Jačmenné krúpy	337	8.9	65	2	11		
+8588000282210	AGRO TAMI Smotanový jogurt biely	120	3.2	4.2	10			150
+8588000282227	Smotanový jogurt	139	2.7	12.9	8.5	0.5		150
+8588000282678	Coop Kyslá Smotana 10%	118	3	4	10			
+8588000282746	Smotanový Jogurt Lesná Zmes	138	2.7	12.9	8.5	0.5		150
+8588000289530	Sun And Sea Tuna Chunks In Brine	102	24	0	0.7			
+8588000361137	Tami Pata	280	11.1	30	12.6	0		70
+8588000363698	Luveto Tvarohová mriežka	281	10	44	6.7	0.5		
+8588000367849	uart Q-Lada	15	0	4	0	0		
+8588000415090	Kazu Onigiri Tuna and Mayo ONIGIRI	213	4.3	33	7.2			110
+8588000435227	Preto Salát s příchutí goudy	259	1.4	7.1	24			140
+8588000435609	Ryba Zilina Treska Cottage Exklusiv s feferonmi	180	8.8	6.7	13		1 pack	140
+8588000458042	Oplátky	409	9.9	84.8	3.4			
+8588000458066	Tina Bryndzové dukáty slané	396	13	73	5.8			
+8588000510184	SlovChips s.r.o. 128011 Gazdovské tyčinky	427	9.8	74.3	9.4	3.2		
+8588000526215	McLloyds Biosaurus Cheese	456	7.8	65	17.6	3.7	1 bag	30
+8588000526598	Quinoa organic sea salt	412	7.7	78.2	8.3			
+8588000526666	Pea Organic sour cream & onion	404	9.9	77.7	7			
+8588000536528	Manya Kuskus Celozrnny	343	15	64	2.5			
+8588000604128	Preto Saláma plátky	76	3.7	1.3	4.8			
+8588000604210	Preto Vegan Exclusiv	227	1.9	8.8	20	3.8		
+8588000642038	oravsky korbacik 🧀 orava	264	28.7	3.2	15.3			
+8588000669233	Zvolenská Slatin Bryndza	294	18.8	2.3	23.3			
+8588000695041	Koliba Tradičné Maslo	746	1	1	82			
+8588000714070	Bageta Talianska Pekaren Kyjevsky Chlieb	207	4.5	42.2	0.7			
+8588000720026	PD Vlára Nemšová 100% sheep whey drink	95	3.2	3.9	7.3	0		
+8588000993161	Popradský 361034 Mäta pieporná	0	0	0	0	0		30
+8588001028039	McCarter a. s. 100% Jablková šťava vyrobená z koncentrátu	45	0.1	11.2	0.1	0		1000
+8588001124717	Sissy Bryndza	295	21	1	23			125
+8588001139346	Cukrárska výroba filová s.r.o. Slané tyčinky s posypom syra a rasce	507	5.5	38	37			
+8588001189174	Picolky viaczrnné	359	10	53	11	3.9		
+8588001585068	Ryba Zilina Treska s feferonami exclusive zilina	222	7	3.8	20		1 plastic cup	115
+8588001585075	Ryba Zilina Treska Exklusiv Tuna Salad	263	8.7	3.3	24			145
+8588001585112	Preto Ryba Žilina Treska Exclusiv Nepravý Losos	263	8.7	3.3	24			145
+8588001667863	Syrmix Zázrivské vojky delaktózované	246	23.2	3.1	15.7			
+8588001884352	Andaco Kapustnice bílá	17	1.4	3.1	0.1	0		
+8588001887100	Kulis Čalamáda	21	0.7	4.2	0			
+8588001939311	Pierre Baguette Fresh sandwich szynka	302	8.3	24	19			210
+8588001962661	Grotto Rostlinný Boloňský sendvič	193	13	8.1	11			198
+8588002083037	Promenáda Tradičné Tatranské oblátky plnené krémovou náplňou (čokoládové)	523	7	60	28			
+8588002113369	Nika Tvarohacik	183	7.9	20.6	7.5			80
+8588002158278	Ady Pikantná Čalamada	36	0.7	6.9	0.1	1.3		620
+8588002193170	TAURIS 100 g ŠUNKOVÁ PENA MAŤKO	198	7.6	4.3	16.7			
+8588002193330	Taurus Austria	472	14.7	2.8	45.4			15
+8588002218026	Sun & Sea Tuna In Olive Oil	195	26	0	10		1 can	80
+8588002218422	sokra mackerel in olive 🪔	385	13.7	0	36.7		1 pack	115
+8588002218477	Fresh Tuniak V Paradajkovej Omáčke	174	19	4.4	8.7	0.8		80
+8588002218705	Baltaxia Fishburgs in Tomaten sauce	146	10	14	5.8			
+8588002218996	Sokra Chickpeas in brine	116	6.6	14	2.3			
+8588002311130	TatraMelky	432	4.4	64	16.6	3.3		
+8588002636158	PRETO Radoma Vegan nárez s medvedím cesnakom	91	3.8	8	4.9			
+8588002679018	Coop Jednota Sladká mletá paprika	33	1	5.6	0.3	1.8		
+8588002708091	Farma Bardy Kozí jogurtový nápoj	76	2	10.5	2.6			500
+8588002767074	Sojaprodukt Tempeh Smoked	215	21	10	12	5.4		
+8588002767081	Sojaprodukt Kika rýžový dezert vanilka	99	0.5	18	2.8			
+8588002767098	Sojaprodukt Rýžový dezert malina	99	0.5	18	2.8			
+8588002767128	Soja produkt Sojolka	267	1.2	8.4	25.5	0.2		
+8588002767319	Sojaprodukt Cesnačka	381	6.7	4.9	37.2			
+8588002767333	Sojaprodukt Soy cut with vegetables	296	7.7	18.7	21.2			200
+8588002767562	Sojaprodukt Tofu na gril	158	17	0.7	9.7			
+8588002767678	Sojaprodukt Tofu	127	14.4	0.1	7.6			
+8588002767784	Sojaprodukt Opékačky	338	4.5	9.9	31.3			
+8588002767791	Sojaprodukt Vegárky	398	6.4	6.7	38			
+8588002767807	Sojaprodukt Zeleninové vegárky	365	8.7	5.2	34.5			
+8588002767814	Sojaprodukt Vegárky De Luxe	397	6	6.5	37			
+8588002964411	TAMI Cmar	39	3.5	4.6	0.7			
+8588003127143	Preto Radoma Vegan	162	3.2	5.7	13			
+8588003127471	Radoma Parizsky Feferonovy Salat	143	3.7	5.4	12			
+8588003231505	Dobrý kuchár Puding s čokoládovou arómou	346	2.9	78	1.7			
+8588003256393	Slovatys Coleslaw	126	1.1	10.4	9			
+8588003263773	Ravita Pšeničné Zrná S Medom	399	9.4	76	5.2	5.2		
+8588003317476	Preto Ryba Žilina Treska exklusiv	264	8.1	4	24			
+8588003339096	maXsport Slim zone - choco, cranberries & goji	318	18	56	5.6	5.7		
+8588003339102	MaXsport Slimzone, Vanilla & Nuts	319	18	52	7.3	6.7		
+8588003339300	Maxsport Protein Bar Chocolate Flavour	425	25	40	16.7	6.8		60
+8588003339331	Maxsport Protein Chocolate & Nuts	439	25	39	19		1 bar	60
+8588003339379	Maxsport protein vanilla	374	25	31	16			60
+8588003339560	Proteine Shake Vanille Stevia	52	6.8	3.6	1	0.7		
+8588003339577	Protein Shake,Chocolate	56	6.5	3.7	1.5			
+8588003353726	Mäsiari Spod Tatier Debrecínska Pečienka	100	17.5	1.5	2.5			200
+8588003558268	Aloe Vera Peach	29	0.1	7	0.1			
+8588003559197	tami cream 12%	137	3.1	4.2	12			
+8588003559883	Tami Tatranské horské bio polotučné mlieko	46	3.2	4.9	1.5			114
+8588003643070	Vishu Instant rezancová polievka s kari-kuracou príchuťou / Instant tészta leves	453	8.1	65	18	3.6		60
+8588003651211	Coop Ryža Lúpaná Guľatozrnná	341	7.3	75	0.7	2.2		
+8588003656865	Coop Premium Tuna In Brine Vo Lastnom Naleve	80	19	0.5	0.5			
+8588003656872	sokra salmon fillets in brine	162	18	0	10		1 can	119
+8588003656896	Svokra Salmon Fillets In Spicy Cream	177	9	6	13			170
+8588003656957	Coop Premium Tuna In Olive Oil	370	18	0	33			80
+8588003671783	fresh cracklings	732	25	0	74			
+8588003842497	Gold plus Cereální tyčinka	402	6.2	80.2	5.8	2.3		40
+8588003894700	horti sour kraut	18	0.9	2.4	0			
+8588003970534	Liptov Pološtiepok	311	22	2.1	24			
+8588003998590	Coop Cheese - Plesnivec	302	21	2	23			90
+8588004031562	staromestska masiaren mangalica rinds	570	29.1	0	51.3	0		
+8588004113121	Chilli Gourmet Tortilla de maíz 15cm	226	4.8	43.9	2.5	3.4		
+8588004269330	Namex 137504 Kukuričné chrumky (nesolené)	380	8.2	83	1.5	1.7		
+8588004269422	Fresh Snack Slanina	508	6.8	57	27			50
+8588004269743	Fresh Snack Syrovy	523	5.4	56	30			50
+8588004269828	Namex Extra Snack Kečup a bazalka	495	2.8	61	26	3.1		
+8588004372573	Loading…	467	7.1	65	20			
+8588004490161	Fresh Mlieko Polotucné 1.5%	46	3.2	4.9	1.5	0		
+8588004490352	Tami tatry cheese 🧀 balcan type	292	16	3.1	24			
+8588004490901	tami Paťa kakaová pena	196	7.8	21	8.8			
+8588004509351	Liptov Pareničky	286	26	0.5	20			16.6
+8588004509375	Savencia smoked sticks	280	24	2.3	19			75
+8588004518124	Collagen 1000mg	21	0	5	0			
+8588004533011	Vaječný protein s tvarohem	74	12	1.5	0.3	3		
+8588004533028	Vaječný protein	74	12	1.5	0.3	3		
+8588004552074	Good Nature Rastlinná šunka Debrecín	227	24	9.1	10	1.8		
+8588004552104	Good Nature Chrumkavá Vegbejkn	220	35.6	13	2	3.5		
+8588004552135	Good Nature Vegčrízo	278	28.2	8.4	13.9	10.7		
+8588004552142	Good Nature Klobaňky exclusive klasik	298	29.1	12	14.3	2.9	1 piece	52
+8588004552586	Good Nature Veg Bresaola	223	31.7	14.8	3.3	3.4		

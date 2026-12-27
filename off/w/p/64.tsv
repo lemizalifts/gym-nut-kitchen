@@ -224,7 +224,7 @@
 0078895160802	Kung Fu Dragon hoisin sauce	200	1.2	44	1.9			
 0078895405576	Lee Kum Kee Minced Garlic	258	4.7	22	16	2.6		6
 0078895761566	Lee kum kee, black bean sauce	163	8	15	7.6			
-0078907500749	El Sabroso Spicy Guacachip	500	7.1	57.1	28.6	3.6		28
+0078907500749	El Sabroso Guacamole Tortillas Spicy Guacachip	500	7.1	57.1	28.6	3.6		28
 0078982625955	House Recipe Fancy Tomato Ketchup	118	0	29.4	0	0		
 0079113350333	Smart Seed & Nut trail mix	210	8	7	18			
 0079176002200	Unsalted sweet cream butter	714	0	0	78.6			14
@@ -312,14 +312,14 @@
 0084253240475	Imagine Tomato Creamy Soup	38	0.8	7.5	0.2	0.8		240
 00842952	Marks & Spencer Chocolate Cornflake	478	6.2	66.3	20.1	3.6		
 0084380958045	St. Dalfour Blackcurrant Fruit Spread	211	0	52.6	0		1 tbsp	19
-0084380958243	St. dalfour Marmalade, Ginger & Orange	50	0	13	0	1.2	1 tbsp	22
+0084380958243	St. dalfour Marmalade, Ginger & Orange	227	0	59.1	0	5.5	1 tbsp	22
 0084587009526	Odyssey FETA TRADITIONAL CHUNK IN BRINE	214	17.9	3.6	14.3	0	1 onz	28
-00847865	Marks & Spencer Mandarin marmelad	261	0.5	63.6	0.3	1		83
+00847865	Marks & Spencer Mandarin marmelad	261	0.5	63.6	0.3	1	1 cup	83
 0084909005465	Cock Brand Green Curry Paste	108	1.8	16.8	5.1	5.8		50
 0084909015860	Cock Chilli sauce spring roll	213	0	52	0.6	1	2 tbsp	30
 0085239042670	Great Value Organic White Corn Tortilla Chips	500	7.1	67.9	21.4	7.1	1 onz	28
 0085239056424	Good & Gather organic honey	326	0.6	81.7	0	0		21
-0085239078129	Good & Gather Southwest-Style Tortilla Strips	35	0	4	2	0	2 tbsp	7
+0085239078129	Good & Gather Southwest-Style Tortilla Strips	500	0	57.1	28.6	0	2 tbsp	7
 0085239078419	Good & Gather Plain Greek Nonfat Yogurt	59	10.6	3.5	0	0	0.75 cup	170
 0085239084571	Good & Gather Agave	286	0	76.2	0	0		
 0085239085509	Good & Gather Raw Whole Almonds	571	21.4	21.4	50	14.3		28
@@ -366,6 +366,7 @@
 0087703146433	SAMJIN GLOBALNET ASIAN STYLE NOODLES	150	3.6	28	2.7			200
 0087703166820	yogo vera	44	0.3	10.8	0	0		
 0087703179592	Wang Korea Olive Oil Crispy Sea Snack	500	20	0	50			
+0087800000737	Blue Moon Belgian White	47	0.5	4	0		1 bottle	354.9
 0088177227758	SOY VAY VERI VERI TERIYAKI	237	5.3	42.1	5.3	0		19
 00881937	Marks & Spencer No peel orange marmalade	261	0.2	64.6	0.1	0.7	1 tbsp	15
 0088444004747	Grahams Skyr Superberry	88	10.2	9.8	0.4			
@@ -409,7 +410,7 @@
 0093966002058	Organic Valley Pasteure-Raised Whole Milk Yogurt	200	3.3	6.7	16.7	0	2 tbsp	30
 0093966002218	Organic Valley Lactose Free 2% Reduced Fat Milk	54	3.3	5	2.1			240
 0093966002270	Organic Valley Finely Shredded 3 Cheese Mexican	393	21.4	3.6	32.1	3.6		28
-0093966004397	Organic Valley Whole Milk	62	3.3	5	3.3	0	1 cup	240
+0093966004397	Organic Valley Whole Milk	67	3.8	5.4	3.8	0	1 cup	240
 0093966008326	Organic Valley Unsalted Butter	714	0	0	78.6			14
 0093966009422	Organic valley Raw sharp cheddar	381	23.8	4.8	33.3	0		21
 0093966010015	Organic Valley 2% Reduced Fat Milk	54	3.3	5	2.1	0		240
@@ -436,14 +437,13 @@
 0096619025374	Kirland Noix de Cajou grillées non salé	613	17.8	22	49	6		
 0096619055432	Kirkland Signature Corn chip dippers with Sea Salt	560	6	56	34	4	16 chips	50
 0096619058259	Kirkland Signature Pistachios	605	21.3	15.5	49.6	7.3		30
-0096619077557	Kirkland Organic whole milk A2 protein	67	3.3	4.6	3.8			
+0096619077557	Kirkland Organic whole milk A2 protein	67	3.3	4.6	3.8	0		
 0096619099290	Kirkland Chicken Tortilla Soup	49	4.5	5.3	1.4	0.8	1 cup	245
 0096619102938	Costco Hand Pulled Rotisserie Chicken Breast Meat	129	23.5	0	2.9	0		85
 0096619124169	Kirkland Signature Organic Fruit & Vegetable Pouches	56	0.4	14.4	0.1	1.1	1 pouch	90
 0096619142569	Kirkland Agua gasificada	0	0	0	0	0		
 0096619158997	Kirkland 100% JUICE (not from concentrate)	50	0	12.5	0	0		240
 0096619163014	Kirkland Organic Whole Milk	63	3.3	5	3.3			240
-0096619170463	Kirkland Signature Organic Balsamic Vinegar of Modena	300	0	66.7	0	0		15
 0096619170593	Kirkland Vita Rain Zero	0	0	0	0		20 fl oz	591
 0096619183289	Kirkland Signature Whole Fancy Cashews	571	17.9	28.6	46.4	3.6		28
 0096619190546	Costco Organic Kombucha Ginger Lemonade	19	0.1	4.7	0.1	0.8	1 bottle	473
@@ -653,14 +653,14 @@
 0194346525645	Great Value Honey Nut O's	390	7.3	80.5	4.9	4.9	1.25 cup	41
 0194346528646	Great Value Multigrain Tortilla Chips	500	7.1	60.7	25	7.1	11 chips	28
 0194346532834	Bettergoods Hamburger Buns	320	8	58	6	2	1 bun	50
-0194346570287	Better Goods Handcrafted Strawberry Fruit Spred	45	0	11	0	0		19
+0194346570287	Better Goods Handcrafted Strawberry Fruit Spred	45	0	11	0	0	1 tbsp	19
 0195464122662	Always Delicious European Cookies	517	6.9	58.6	31	3.4	2 cookies	29
 0196633796479	Kirkland Signature Shredded Mozzarella Cheese	286	25	3.6	21.4	3.3	0.25 cup	30
 0196633818232	Kirkland Signature Dinner Franks	370	16	3.3	31	0	1 link	123
 0196633820464	KIRKLAND Signature MIXED NUTS Roasted & Salted	600	17.8	35.6	42.2	8.9		45
 0196633839329	Kirkland Applesauce Pouch	50	1.1	13.3	0	1.1		
 0196633860934	Kirkland Mini muffin bites	404	4.3	55.3	19.1	2.1		47
-0196633884183	Kirkland Signature Extra Lean Uncured Ham	107	17.9	3.6	1.8	0		28
+0196633884183	Kirkland Signature Extra Lean Uncured Ham	382	63.9	12.9	6.4	0		28
 0196633891891	Kirkland Tunafish (8 Cans) 1 Can Per Servinng	124	27.5	0	1	0		153
 0196633892478	Kirkland Manchego Cheese	433	23.3	0	36.7	0	3 cm cube	30
 0196633892713	Kirkland Organic Matcha	5	0	1.1	0	0		1.5
@@ -1172,7 +1172,7 @@
 0747599611759	Ghirardelli Sea Salt Almond Dark Chocolate	520	8	56	32	8	2 pieces	25
 0747599616990	Ghirardelli Double chocolate hot cocoa mix, double chocolate	375	4.2	91.7	4.2	8.3	2 tbsp	24
 0747599624667	Ghirardelli Chocolate Intense dark chocolate cocoa nibs	500	5.3	57.9	34.2	7.9	3 sections	38
-0748162111942	Sister Schubert's Dinner Yeast Rolls	324	8.1	48.6	9.5	2.7		37
+0748162111942	Sister Schubert's Dinner Yeast Rolls	324	8.1	48.6	9.5	1.4	1 roll	37
 0748252174604	TUNATURAL YELLOWFIN CHUNK LIGHT TUNA -IN WATER-	110	16	10	1	1		
 0748404471056	Seeds of Change Organic Spanish Style Rice with Quinoa, Peppers & Corn	193	4	37.3	3	3.3	1 cup	150
 0748485150079	coco mama 200ml	220	2	6	22	2		
@@ -1221,7 +1221,7 @@
 0770333019061	fontaine santé Yellow Beet & Quinoa Salad	180	4	17	6	3		
 0770333021019	Fontaine santé Tartinade de Tofu	300	10	3.3	30	0		30
 0770333021309	fontaine santé Trempette aux epinards	333	3.3	6.7	33.3	0		30
-0770333024010	Fontaine Santé Humm! Hummus Cocktail Roasted Pine Nuts	70	2	5	5	1		30
+0770333024010	Fontaine Santé Humm! Hummus Cocktail Roasted Pine Nuts	233	6.7	16.7	16.7	3.3		30
 0770338100047	Adonis Pita Bread	244	8.9	48.9	1.1	2.2	1 pita	45
 0770795051357	Dan D pak Cashews	600	18	36	42	2	0.333 cup	50
 0771098011482	Canada true Maple cream cookies	478	4.3	69.6	21.7	0	1 cookie	23
@@ -1577,7 +1577,6 @@
 0844218040522	Isigny Ste Mère Spécialité laitière au fromage blanc	133	6.7	6.7	8.3			30
 0846203004731	Chitale Kaju Katli Classic	480	10	58	23	1		14
 0846548086560	Nature’s Garden Probiotic Strawberry Yoggies	404	1.8	75.4	14	14	1 package	57
-0846548087635	Nature's Garden Probiotic Apricots	100	1	25	0	3	4 pieces	40
 0846548089417	Nature's Garden Probiotic Mega Immune Mix	529	14.7	38.2	38.2	5.9	1 package	34
 0846702009138	Jiffy corn muffin mix	410	5.1	71.8	11.5	2.6		78
 0846836007727	The Spice Lab Pink Himalayan Salt	0	0	0	0	0		
@@ -1645,7 +1644,7 @@
 0850022543043	Fruitist Jumbo Blueberries	54	0.7	14.2	0.3	2.7		148
 0850025807258	Petit Pot Dark Chocolate	180	4	17	11	1		
 0850025895095	Vista Hermosa Flour Tortillas	333	16	42	12.3	2.5		81
-0850026969306	OWYN Elite Pro Plant Protein	64	9.7	0.9	2.4	0.9	1 drink	329.7
+0850026969306	OWYN Elite Pro Plant Protein	64	9.7	0.9	2.4	0.9	1 drink	330
 0850026969689	OWYN Plant Protein Chocolate	61	9.1	0.9	2.1	0.9	1 container	330
 0850027702049	OLIPOP Tropical Punch	45	0	16	0	9	1 can	355
 0850027702186	OLIPOP Cream Soda	14	0	5.4	0	2.5	1 can	355
@@ -1681,7 +1680,7 @@
 0850043234111	Ugly Sliced & Dried White Peaches & Plums	275	5	70	1.3	10		40
 0850044456734	Just Ingredients Protein powder chocolate	422	66.3	12	18.1	0		33
 0850044667130	the Ryl co.™ Southern Sweet Ice Tea	1	0	0	0	0	1 can	473.2
-0850045887124	Cookies and cream Spyit	90	20	1	0	0		325.3
+0850045887124	Cookies and cream Spyit	28	6.2	0.3	0	0		325
 0850045947590	Lesser Evil SPACE BALLS OUTER PLANET PIZZA	464	7.1	64.3	21.4	3.6		28
 0850046273087	heavenly hunks Minis OATMEAL CHOCOLATE	441	5.9	58.8	23.5	5.9	1 pack	34
 0850046663079	TOP SEEDZ CRACKERS - SEA SALT	536	10.7	46.4	39.3	7.1		28
@@ -1738,7 +1737,7 @@
 0850067374459	Lesser evil Moonions	471	5.9	64.7	23.5	5.9	1 bag	17
 0850068174164	Smash Kitchen 100% Pure Avocado Oil Spray	900	0	0	100	0		
 0850075024049	ICE CREAM FOR BEARS CHOCTURNAL Triple Chocolate French Ice Cream	274	4.3	23.9	14.5	5.1		117
-0850075778133	Barebells Choco milk drink	40	7.4	0.6	0.6	0.3	1 can	325
+0850075778133	Barebells Choco Milk Drink	42	7.7	1	0.6	0.3	1 can	325
 0850075778539	Barebells Banana Bread Protein Bar	400	36.4	32.7	16.4	5.5	1 bar	55
 0850075778546	Barebell Orange Creamsicle	382	36.4	36.4	12.7	5.5	1 bar	55
 0850080626085	Ari cherry nova postbiotic energy drink	3	0	0.6	0		1 can	355
@@ -1766,7 +1765,7 @@
 0851492002108	nutiva Coconut Secret coconut aminos Soy-Free Soy Sauce Alternative	100	0	20	0			5
 0851492002863	nutiva Coconut Secret coconut aminos Original	100	0	26.7	0	0		15
 0851510008372	Baba's Hummus	233	7.1	17.9	12.5	3.6		28
-0851554006440	Noka superfood smoothie super berry	94	4.2	19.2	1.3	2.5		120
+0851554006440	Noka superfood smoothie super berry	100	4.2	19.2	1.3	2.5		120
 0851562007170	The GOOD Crisp Company OUTBACK BBQ POTATO CRISPS	500	7.1	60.7	25	7.1	12 pieces	28
 0851562007828	The GOOD Crisp Company SEA SALT & VINEGAR POTATO CHIPS	500	7.1	57.1	28.6	3.6		28
 0851562008375	SKINNY DIPPED DARK CHOCOLATE COCOA ALMONDS	500	14.7	44.1	35.3	17.6	1 package	34
@@ -1816,7 +1815,6 @@
 0854420003499	Chicas Tortilla Chips	536	7.1	64.3	25	7.1	6 chips	28
 0854442007499	Alexandre Family Farm A2/A2 Organic 100% Grass-Fed Probiotic Lowfat Kefir	46	4.2	3.8	1.8	0		240
 0854596000070	Spry dental defense	1	0	0.5	0			
-0854675005002	P.A.N. PRE-COOKED WHITE CORN MEAL	367	6.7	76.7	3.3	6.7	1 unit	30
 0854693000102	Mutti Tomato Paste	94	3.1	15.6	0	3.1	2 tbsp	32
 0854693000270	Mutti Organic Whole Peeled Tomatoes	24	0.8	4.8	0	1.6		
 0854693000645	Mutti Baby Roma Tomatoes	20	0.8	3.2	0	1.6		125
@@ -1844,7 +1842,7 @@
 0855712008789	Dot's Homestyle Pretzels Honey Mustard Seasoned Pretzel Twists	464	7.1	71.4	17.9	0		28
 0855868002297	Zoup! Chicken Noodle Soup	53	3.1	4.8	2.4	0.2		454
 0856069005674	sweet thins mint chocolate	467	6.7	60	20	6.7		30
-0856069005834	Simple Mills Soft Baked Almond Flour Bars Peanut Butter Chocolate Chip	150	4	15	9	2	1 bar	34
+0856069005834	Simple Mills Soft Baked Almond Flour Bars Peanut Butter Chocolate Chip	441	11.8	44.1	26.5	5.9	1 bar	34
 0856072004459	Taza Chocolate Cacao Crunch Organic Dark Chocolate	629	11.4	42.9	45.7	11.4	0.5 package	35
 0856088003859	Seven Sundays Maple Almond Protein Oats	400	18.3	60	10	11.7		60
 0856216006035	Coco Joy	24	0	6	0	0		250
@@ -2046,3 +2044,5 @@
 0899055001267	Firehook Mediterranean Baked Crackers - Multigrain Flax	321	10.7	64.3	3.6	7.1	1 onz	28
 09116399	Pelican Tintenfischringe	487	26	46	21	5		
 0941458001846	KitKat	438	6.4	47.4	24.8			9.2
+0986614900106	SPOT ON OK Hyderabadi Veg Biriyani	521	6.7	61.7	27.6			
+0990312305705	Grounded Plant based unseasoned pea protein	350	65	20	7.5	10		20

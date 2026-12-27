@@ -1,30 +1,3 @@
-0057000013042	CRAVE Spicy Szechuan Style Fried Chicken on Rice	147	5.3	21.7	4	1.3	1 package	300
-0057000018153	Heinz Hot & Spicy Tomato Ketchup	133	1.3	33.3	0	0		15
-0057000025014	Heinz Cereales melangees	367	16.7	63.3	6.7			
-0057000025052	Heinz Baby cereals	400	16.7	60	11.7			
-0057000034627	Heinz Beans British Style	88	4.8	18.4	0.4	5.6		125
-0057000036454	Santa Fe Style Rice & Beans	122	4.3	21.6	2	3.5		
-0057000132408	Heinz Scooby-Doo Pasta	90	2	15.6	2.3	1	1 can	398
-0057000330019	Classico Fire-roasted Tomato & Garlic Pasta Sauce	48	1.6	8	1.2	2.4		125
-0057000330132	Classico TOMATO ALFREDO	64	3.2	7.2	2.8	1.6		125
-0057000330248	Classico Mushroom Alfredo Pasta Sauce	75	1.7	5	5	0		60
-00570060	Trader Joe's Matcha Green Tea	0	0	0.4	0	0	1 can	245
-00570251	M&S Collection Perfectly Matured Iced Christmas Fruit Cake	359	3.5	67.4	8.1	1		80
-00570701	Trader Joe's Organic unsweeten coconut chips	733	6.7	20	70	13.3	0.25 cup	30
-0057072001954	Holiday Luncheon Meat	211	12.3	5.3	15.8	0		57
-00571593	Trader Joe's Matcha Green Tea Powder	5	0	1.1	0	0	1 packet	1.5
-0057174000848	Tetley Camomile Spearmint Orange Herbal Tea	0	0	0	0			
-0057174011004	Tetley Raspberry and Cranberry Cold Infusions	0	0	0	0	0	1 bottle	500
-0057174024400	Tetley Green Tea	0	0.1	0.6	0	0		175
-0057174024486	Tetley Green Tea Pure	0	0.1	0.6	0	0		
-0057174201245	tetley Peppermint herbal tea	0	0	0	0	0		250
-0057174201313	Tetley Blueberry Ginseng Herbal Tea	0	0	0	1			
-0057197048384	Rooster Lait De Coco	83	1.7	1.7	8.3			60
-0057197755558	ROOSTER Instant Noodles	350	11.3	73.8	1.9	3.8		80
-0057197891430	Rooster Scented Jasmine Rice	333	6.7	80	0	2.2	0.25 cup	45
-0057271162722	Gatorade Cool Blue	25	0	6.5	0	0		
-0057271163088	Gatorade Zero Sugar Fruit Punch	1	0	0.3	0	0		
-0057271163200	Muscle Milk Protein	41	6	2.7	1.2	1.4	1 bottle	414
 0057271163392	Gatorade Strawberry Kiwi Electrolyte Beverage	8	0	2.4	0	0	1 bottle	591
 0057271163415	Gatorade Cherry Lime Electrolyte Beverage	10	0	2.4	0	0	1 bottle	591
 0057271163460	G Fit Watermelon Strawberry Electrolyte Beverage	3	0	0.5	0	0		375
@@ -676,7 +649,7 @@
 0060383020170	President's Choice Garlic, Parmesan & Herb Flavour Baked Pita Crackers	467	13.3	70	15	3.3	10 crackers	30
 0060383021528	President's Choice World of Flavours Korean Barbecue Flavour	500	8	60	26		21 chips	50
 0060383022129	President's Choice SALSA VERDE	33	1.7	6.7	0			
-0060383022327	Pink salmon	64	21.8	0	1.8	0		
+0060383022327	Pc Blue Menu Pink Salmon Canned B/L, S/L	64	21.8	0	1.8	0	0.5 can	55
 0060383022426	President's Choice Orange Blossom Honey	300	0.5	80	0	0		20
 0060383022891	Simple Check pain blanc / white bread	253	9.3	48	2.7	2.7	2 slices	75
 0060383024079	President's Choice Twice the fruit	167	0	40	0			
@@ -714,7 +687,7 @@
 0060383045708	no name whole kernel corn	70	2	13	1.5	2.4		125
 0060383046354	Guacamole	48	1	2	4	1		
 0060383046439	President's Choice Salsa	25	1.7	5	0	1.7		60
-0060383046552	President's Choice Raw Walnuts Halves & Pieces	210	5	4	20	2		30
+0060383046552	President's Choice Raw Walnuts Halves & Pieces	700	16.7	13.3	66.7	6.7		30
 0060383046590	President's Choice Graines de citrouille salées biologique	310	14	8	25	3	0.333 de tasse	50
 0060383046859	President's Choice California Almonds	580	20	26	48	14		
 0060383046880	President's Choice Pumpkin seeds	600	30	10	50	6.7		
@@ -840,7 +813,6 @@
 0060383175474	Simple pizza mozzarella cheese	333	23.3	3.3	26.7	0		30
 0060383178383	President's Choice Belgian Chocolate Biscuit Collection	500	3.8	65.4	26.9			
 0060383180041	President's Choice CHICKEN PAD THAI	121	7.1	17.3	2.7	0.8		365
-0060383182229	No Name Roasted Peanuts	36	1.5	1	3	8.9		56
 0060383182410	President's Choice Chicken Tikka Masala	91	6.3	14.9	1.3	1.7		350
 0060383183615	President's Choice Stevia natural source calorie-free sweetener	0	0	0	0	0		
 0060383183639	Sans nom 100% Corn Starch	350	0	90	0		3 tsp	10
@@ -1625,7 +1597,7 @@
 0064144030958	Nonstick original cooking spray	0	0	0	0	0		
 0064144040759	Chef Boyardee Mac and Cheese, 15 oz, 15 OZ	91	3	12.1	3.5	0.9	1 cup	232
 0064144047178	Chef Boyardee Spaghetti & Meatballs	104	3.3	12.7	4.2	0.9	1 bowl	212
-0064144080373	Maypo Instant Maple Oatmeal	150	5	27	2.5	4	0.5 cup	44
+0064144080373	Maypo Instant Maple Oatmeal	341	11.4	61.4	5.7	9.1	0.5 cup	44
 0064144090020	Congra Brands פאם תרסיס על בסיס שמן זית לבישול, טיגון ואפייה	877	0	0	99.2			
 0064144102358	Crunch 'n Munch Buttery Toffee Popcorn & Peanuts	484	6.5	77.4	16.1	3.2		31
 0064144285525	RO*TEL Diced Tomatoes & Green Chilies Original	16	0.8	4	0	1.6		125
@@ -1737,7 +1709,7 @@
 0064947140038	Wonder White Hamburger	263	9.8	51	3.9	2	1 bun	51
 0065000116113	Carnation Mélange à chocolat chaud	360	4	84	8	4		
 0065000133615	Gerber Oat Banana & Mango	429	10.7	67.9	12.5	7.1		28
-0065000133981	Nestlé Hot Chocolate - Marshmellow	100	1	21	2	1		25
+0065000133981	Nestlé Hot Chocolate - Marshmellow	400	4	84	8	4		25
 0065000138160	Gerber Multigrain Oatmeal & Fruit	429	12.5	64.3	16.1	3.6		
 00650564	Trader Joe's Cookies	450	5	67.5	20	2.5	1 cookie	40
 0065100006048	maquereaux grillés Saupiquet natures	206	18	0	15			
@@ -1871,7 +1843,7 @@
 0066010070280	Demi Sel	0	0	0	0			
 0066013141505	Original sour crem	45	1	2	4			
 0066013143677	Gay Lea Sour Cream	67	3.3	6.7	3.3	0		30
-0066013583657	Gay Lea Real Whipped Cream Light	200	6.7	20	10		4 tbsp	15
+0066013583657	Gay Lea Real Whipped Cream Light	200	6.7	20	10	0	4 tbsp	15
 0066013592260	Gay Lea Grass-Fed Salted Butter	700	1	0	80	0	2 tsp	10
 0066013592277	Gay Lea Grass-Fed Unsalted Butter	700	1	0	80	1.4		10
 0066022000909	Ocean Spray Blueberries Bleuets	58	0.9	10.6	0.3	2.4		
@@ -2046,3 +2018,31 @@
 0067123148507	Whyte's Coronation Sweet Green Relish	10	0	3	0	0		15
 0067140701211	ZIPLOC large freezer bags	365	12.9	71.8	2.9	2.4		85
 00671620	Fusilli	283	9.8	57.2	1.1			
+00671668	Marks & Spencer Messicani	353	12.2	71.4	1.4	3		
+0067186022028	Partialy skimmed milk 2%	52	3.6	4.8	2			
+0067186800138	Laiterie De La Baie Festin Ice Cream Chocolate Flavour	144	2.4	14.4	8.8	1.6		125
+0067200240858	Habitant Confiture Légère (fraise)	167	0	40	0	0		
+0067200240872	Confiture Légère (bleuets)	100	0	24	0			
+0067200250338	Cherry Jam	167	0	44.4	0			
+0067261113696	David Roberts mélange Cajun mix	540	16	42	36	6		
+0067264200003	Monari Federzoni S.P.A. Organic balsamic vinegar of modena	15	0	4	0			15
+0067275000357	CROFTER'S Wild Blueberry Just Fruit Spread	167	0	44.4	0	5.6	1 tbsp	18
+0067275000661	Crofter's Apricot Just Fruit Spread	30	0.1	8	0			15
+0067275006540	Crofter's Organic Concord Grape Fruit Spread	167	0	44.4	0		1 tbsp	18
+0067275006670	Crofter's Apricot Premium Fruit Spread	167	0	44.4	0			
+0067275007578	Crofter’s Premium Spread Berry Harvest Jam, Organic	167	0	44.4	0	0		18
+0067275007806	Crofter's Organic Blackberry Fruit Spread	167	0	44.4	0			18
+0067275007844	Crofter's Strawberry Premium Fruit Spread	167	0	44.4	0			
+0067300881005	Laura Secord Dark Chocolate	550	10	47.5	40	10		40
+0067300881029	Laura Secord DARK CHOCOLATE 85% COCOA DE CACAO	575	10	37.5	47.5	10	4 pieces	40
+0067300891264	Laura Secord Milk Chocolate Chips	533	6.7	60	30	0		
+00673013	Trader Joe's English breakfast bagged tea	1	0.1	0.2	0			
+0067311002154	Fruité Berry Freeze Limited Edition	28	0	7.2	0			250
+0067311011675	Oasis Jus De Fruits (pomme Du Verger)	44	0	11.2	0			
+0067311018322	Oasis, Jus Pur Déjeuner 8 x 200 ml	80	0	21	0			
+0067311038443	Oasis 100% Pure Orange Juice	48	0.8	11.2	0			
+0067311054894	Oasis health break antioxia	44	0.2	10.8	0			
+0067311057895	Oasis Jus De Fruits Smoothie (mangue Tropicale)	48	0	11.6	0	0		
+0067311062899	Oasis Green Activ Smoothie	44	0.4	10.4	0	0.4		250
+0067311083443	Oasis 100% pure orange juice avec pulpe	44	0.8	11.2	0			
+0067311141273	OASIS Apple calcium	43	0	10.7	0	0		300

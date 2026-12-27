@@ -1,7 +1,3 @@
-26043081	Aldi Haricots Verts, Extra Fins	26	1.4	2.7	0.5	2.4		110
-26044118	L'olivaé Olives farcies à la pâte d'anchois	87	0	22	0			5
-26045504	Regalo Tapenade noire	262	2.2	2.4	26	5		20
-26046532	BISTRO VITE Sandwich Poulet Roti Salade	191	8.6	23	6.6	3.3		145
 26048222	Golden Seafood Filet de saumon	211	19	0	15	0		125
 26048611	Ursi Coupe À La Liégeoise	186	3.9	20	9.7	1.4		
 26048871	Les Doris Petites sardines au thym et au citron	289	18	0	24	0.8		
@@ -433,7 +429,6 @@
 3073781169065	Nurishh Spread Nature	223	7	4	18.5	6.1		30
 3073781190960	Kiri Spreadable Cream Cheese	306	9.6	2.4	28.8			16.7
 3073781194463	Kiri Fromage frais	305	9	2	29			
-3073781194500	Kiri	50	1.5	0.3	4.7			16.3
 3073781194524	Fromage Kiribati x12	305	9	2	29			16.7
 3073781195835	La vache qui rit Preparation à base de fromage fondu	228	11.5	6	17.5			
 3073781217490	Quesitos Babybel Rico En Proteina	240	26	0.1	15.5			20
@@ -1113,7 +1108,7 @@
 3250390118503	Saint Eloi Carottes extra fines - 4/4	27	0.6	4.5	0.2	2.5		132
 3250390137115	Saint Eloi Bouton d'or pom' sautées	113	2.2	18.7	3.3	1.7		
 3250390165477	Ivoria Tablette bloc chocolat au lait aux amandes caramélisées pointe de sel - 2	540	8.8	55	31	2.8		20
-3250390188513	Paquito Ananas en morceaux	46	0	11	0	0.8		135
+3250390188513	Paquito Ananas en morceaux	55	0.4	13	0	0.7		135
 3250390190295	Monique ranou Ranou Scsse Courbe	411	28	2.7	32	0		
 3250390224259	Intermarché LAIT CHOCOLATE BQ 6X20CL - P'tits Prods	51	3.5	8.2	0.5	0		200
 3250390244868	Bouton d'or Sauce hollandaise 32g	163	1.6	5.6	14.7	0.7		
@@ -1354,6 +1349,7 @@
 3250393479786	Paquito Smoothie super fruit grenade	45	0.3	9.1	0.5	1.2		150
 3250393483363	Monique Ranou Blanc de dinde	104	22	1.1	1.3	0		40
 3250393483578	Itinéraire de nos Régions Chips de sarrasin au sel de Guérande	546	9.5	48	34	5.1		30
+3250399883570	Intermarché Pommes de terre Grenailles	81	1.8	16.8	0.3	1.8		
 3250399915578	L'aube des champs (Intermarché) Pomme de terre	81	1.8	16.7	0.3	1.8		
 3250552511500	Ermitage Le petit Brie	375	18	1	33			
 3251516193008	EntreMont Pasta Verde	197	7.5	21	8.9			
@@ -1698,7 +1694,7 @@
 3256229860247	Ananas en morceaux au jus d'ananas, 245g	51	0.5	12	0.5	0.7		
 3256477039457	Maison Larzul Escargots de Bourgogne	89	16.8	2.1	1.5			
 3256540000247	Pasquier Pains au lait x 10	365	9.3	55	13			
-3256540001893	Pasquier Pitch choco barre	162	2.9	21	7			38.8
+3256540001893	Pasquier Pitch choco barre	418	7.5	54.1	18			38.8
 3256540002937	Pasquier Brioche tressée Bio tranchée x 11 tranches	352	8.2	53	12	2.1		
 3256540010857	BRIOCHE PASQUIER 8 pitch beignets goût chocolat	409	5.3	48	21			43.8
 3256540034419	Pasquier Pitch a la confiture de fraise	330	5.4	56.2	9.2	0		34
@@ -2046,3 +2042,7 @@
 3266191074238	La Vie Claire Seitan pané	287	17.5	19	15.3	2		
 3266191074320	La Vie Claire Veggie Mini	269	31	3.7	15	3.8		
 3266191080895	La vie claire Corn flakes nature	387	7	86	0.9	6.4		
+3266191081021	La Vie Claire Pétales fruits rouges	372	12	70	2.3	12		
+3266191081083	La Vie Claire Granola aux graines	433	13	56	15	10		
+3266191081229	La Vie Claire Les craquines matine biscuitée	365	9.7	75	1.7	5.3		
+3266191085630	La Vie Claire Mini Cakes Aux Pépites De Chocolat	412	5.6	49	21	2.9		35

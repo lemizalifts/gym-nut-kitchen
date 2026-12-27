@@ -67,7 +67,7 @@
 8000500243657	Kinder Eggs Noisettes x12 oeufs fourrés	584	8.9	50.9	37.9	0		10
 8000500311585	Confetteria Raffaello Raffaello	627	7.4	38.6	48.3		1 box	80
 8000500362266	Biscuits Kinder Happy Hippo lait et noisettes x5 - 103,5g	588	8.5	50.3	38.9			20.7
-8000500447130	Kinder Kinderini	126	1.5	17	5.8			25
+8000500447130	Kinder Kinderini	504	6	68	23.2			25
 8000965155632	Consilia Fiocchi di Avena BIO	363	12	57	7	12		
 8001120448149	Coop Kefir bianco naturale da bere	44	3.5	4	1.5	0		240
 8001120701695	Coop Cioccolato Fondente	610	11	23	50	12		20
@@ -83,7 +83,7 @@
 8002190002644	Galbusera Riso Su Riso	433	10.3	70.9	11.3	3		7.9
 8002580010945	Parmalat Zymil Alta Digeribilità	34	3.3	4.9	0.1	0		
 8002670169621	Granarolo	47	3.2	5	1.6	0		
-8002885003086	FIORENTINI SI&NO SUPER PROTEIN MINI GALLETTE CON LENTICCHIE E CECI	496	26	46	10	9.7		
+8002885003086	FIORENTINI SI&NO SUPER PROTEIN MINI GALLETTE CON LENTICCHIE E CECI	415	25	50	11	7	1 pack	80
 8003130604515	San Carlo Crostini Dorati	533	8	54	31	2.9		
 8003170041318	Conad Piacersi Fiocchi di riso cioccolato fondente	388	8.6	74	5	6.4		
 8003170060104	Conad Bevanda a base di avena	53	0.4	9.3	1.4	0.8		
@@ -96,7 +96,7 @@
 8005110551284	Pizza sauce mutti	35	1.6	6.6	0.5	0		
 8005153004204	Aia Prosciutto Crudo Stagionato	242	29	0	14	0		
 8005153004310	Aia Montorsi Prosciutto Cotto ALTA QUALITÀ	136	21	0	5.8			
-8005658008813	L'Italie des Pâtes Marguerites Ricotta Epinards	234	11	31	6.9	2.1		125
+8005658008813	L'Italie des Pâtes Marguerites Ricotta Epinards	234	11	31	6.9	2.3		125
 8006040480040	Valsoia Almond Drink Zero Sugar	13	0.4	0.4	1	0.3		
 8007141516812	Snello Rovagnati Fesa di Tacchino al forno	93	19	1.8	1.1	0		
 8007290133120	Bio Granoro spaghetti	353	12	71	1.6	3.1		
@@ -262,7 +262,7 @@
 8695077000729	Cardella Fusilli	352	11.2	76.5	0.2			
 8699270023585	Kahve Dünyası Tambol Ekstra Bol Sütlü Çikolata	564	8.7	51	35.7	2		77
 8710398502285	Lay's Grills gerookt	493	6.6	60	24	2.9		30
-8710398507990	Hunky baked granola nuts & seeds	431	9.6	71.1	10.7	6.9		45
+8710398507990	Quaker Hunky baked granola nuts & seeds	431	9.6	71.1	10.7	6.9		45
 8710502179020	Merba Cookies triple chocolate	510	5.9	59	27	2.5		
 8711000300008	Senseo Cappuccino (8 Coffee Pads)	37	0.4	4.6	1.8	0		
 8711000522998	Maxwell House Café décaféiné	369	13.1	78.5	0.2	0		
@@ -341,7 +341,7 @@
 0041192102110	Kellogg's Raisin Bran	322	8.5	79.7	1.7	11.9	1 cup	59
 0041271025644	Danone Coffee Enhancer French Vanilla International Delight	233	0	33.3	10	0	1 table spoon	15
 0041383090738	Lactaid Whole Milk Lactose Free	67	3.3	5.4	3.3	0		240
-0041449003153	Krusteaz Light & Fluffy Buttermilk Complete Pancake Mix	154	2.9	33.8	0.8	0.6		59
+0041449003153	Krusteaz Light & Fluffy Buttermilk Complete Pancake Mix	154	2.9	33.8	0.8	0.6	0.5 cup mix	59
 0043000000373	Log Cabin Original Syrup	367	0	90	0			30
 0048001354500	Hellmann's REAL MAYONNAISE	714	0	0	78.6	0		14
 0049000014273	Fanta Pineapple Flavored Soda	51	0	13.5	0	0		355
@@ -377,7 +377,7 @@
 0689544080602	FAGE Total 5% Milkfat	93	9.3	3.3	5.3	0	1 container	150
 0709586514894	poppi Raspberry Bubbly Soda	8	0	1.5	0	1.1		330
 0715756200115	Driscoll's Strawberries	0	0	0	0	0	1 cup	113.4
-0722252194138	CLIF ZBAR Chocolate Brownie	140	2	25	4	3	1 bar	36
+0722252194138	CLIF ZBAR Chocolate Brownie	389	5.6	69.4	11.1	8.3	1 bar	36
 0722252194985	CLIF ZBAR ICED OATMEAL COOKIE	429	5.6	69.4	13.9	5.6	1 bar	36
 0737282363010	Jordans Morning Crisp Granola Dark Chocolate	444	8.9	64.4	15.6	5.6		90
 0747599607219	GHIRARDELLI INTENSE DARK 72% CACAO DARK CHOCOLATE	525	8	44	44	12	2 pieces	25
@@ -404,7 +404,7 @@
 20012274	J. D. GROSS Belgian Chocolate	550	7.6	52.6	33.8			11
 20017088	Chef Select Pulled Pork	144	18	2	7	0		
 20025960	Milbona Assorted fruit yogurts	86	3.7	13.8	1.4	0		125
-20033033	Milbona Apricot yogurt	86	3.4	14.2	1.3	0.2		250
+20033033	Milbona Apricot yogurt	81	3.5	12.7	1.4	0.2		250
 20036850	Lidl Cappucino	59	3	8.6	1.3	0.3	1 bottle	330
 2004060115849	Milsani HIGH PROTEIN NATILLAS SABOR CHOCOLATE	92	10	7.6	2.3			125
 20040710	Milbona Fruchtzwerge	87	5.6	10.5	2.5	0		60
@@ -543,7 +543,7 @@
 3068230013440	Color Foods Dattes moelleuses	277	2	62	0.3	7.9		
 3068230016793	SUN fruits secs Amandes décortiquées	634	23	5.4	58	9.6		
 3068235504677	Sun Raisins secs Golden	313	2.6	72	0.6			
-3073781091687	Apéricube Incontournables de l'Apéro 48C	244	12	5	19.5			
+3073781091687	Apéricube Incontournables de l'Apéro 48C	243	12	5	19.5			
 3073781115635	Leerdammer L'Original 12 tranches	352	26	0.1	27.5	0		25
 3073781193169	Avaca que ri Queijo fresco light	145	11	6	8.5			15.6
 3075310441208	VIRAUDON Sucre complet bio	387	1.2	95.6	0	0		
@@ -675,7 +675,7 @@
 3250391571581	Paquito Pj multifruit pet 1,5l	45	0.2	11	0	0		150
 3250391590650	Odyssée Thon albacore au naturel tranche 265g 185g (1/3) emboité cru	127	27	0	2.1	0		185
 3250391635313	Chabrior Crousti' pétales 375g - P'tits Prods	383	6.1	86.6	0.8	2.3		30
-3250391802647	Salaisons du Lignon Le Mathurin L'avance	255	37	1.9	11	0		
+3250391802647	Monique Ranou Le Mathurin L'avance	255	37	1.9	11	0		
 3250391835744	Pâturages Sauce bechamel uht bq 50cl	97	2.8	8	5.9	0.5		125
 3250391866212	Odyssee Filet de colin d'alaska meuniere 400g msc	143	13	10	6.3	0.8		
 3250391906086	Bouton d'Or Tuiles bacon	509	4.4	60	27	4.1		170
@@ -883,7 +883,7 @@
 3302740719028	Fleury Michon PETITES GAMBAS CURRY COCO	112	7	16	5.7	1.4		280
 3329488211201	Markal Graines De Courge Bio	540	35	0.7	41.6	11.3		30
 3329757005029	Pure Via Chocolat noir & eclats noisettes	465	8	33	42	15		
-3329757005319	Barres Nuts, chocolat et pointe de sel	174	4.6	8.1	12	8.4		35
+3329757005319	Barres Nuts, chocolat et pointe de sel	497	13.1	23.1	34.3	24		35
 3329770063747	Panier de Yoplait, yaourt sucré aux fruits, aromatisé, 100% de morceaux de fruit	90	3.3	12.4	2.3			130
 3329770071421	Petits filous pots Goût fraises banane framboise	93	5.3	11.9	2.4	0		50
 3329770072466	YOPLAIT Yop saveurs des îles parfum banane kiwi	65	3	10.4	0.8	0		
@@ -1228,7 +1228,7 @@
 3850108040913	Zbregov mliječni puding s okusom čokolade	81	10	6.4	1.6			180
 4000186032204	Leimer Soup Pearls	514	8.7	51	30	0		
 4000417626011	Ritter Sport Fine Extra Dark Chocolate 70%	615	7.7	38.5	48.7	7.7	14 pieces	39
-4000417708007	Ritter Sport ريتر سبورت شكولاته دارك لوز كامل	557	9.6	38.4	40		4 squares	25
+4000417708007	Ritter Sport Dark Whole Almonds	557	9.6	38.4	40		4 squares	25
 4000540003871	Kölln Schokomüsli 30% weniger Zucker	400	11.1	57.7	11.3	10.5		40
 4001242003022	Chio Dip! Hot Cheese	144	1.8	14.5	8.6			30
 4001513000620	Gerolsteiner Wasser Medium Kiste	0	0	0	0	0		1000
@@ -1240,7 +1240,7 @@
 4002334115814	Layenberger High Protein Pudding Salted Caranel	83	11	6.4	1.5			
 4002334118822	Bauer kefir+	60	3.4	8.5	1.4			
 4002359636554	Sauce aigre-douce Suzi Wan 400g	69	0.5	16	0.5	0.7		
-4002468180825	Simply V Veganer Streichzart Natur aus Mandel	233	4.8	1.2	23	1.8		150
+4002468180825	Simply V Veganer Streichzart Natur aus Mandel	233	4.8	1.2	23	1.9		150
 4002971345605	Ehrmann High Protein Creatine Chocolate Flavour Pudding	75	8.7	5.5	1.5			230
 4003586002914	funny-frisch Kesselchips Sweet Chili & Red Pepper	490	6.4	55	26	4.8		30
 40056531	Maggi Gemüse Bouillon Bio	3	0.1	0.6	0.1	0.1		150
@@ -1726,7 +1726,7 @@
 8021018006657	Pasta Piccinini Ravioli cacio e pepe	224	9.9	33	5.8			
 8024884501400	COURMAYEUR Eau Minérale Naturelle 6 x 1.50 L	0	0	0	0	0		
 8029689025830	Bio Organica Italia Pesto Rosso à l'huile d'olive	442	2.4	12	42			
-80321637	Organic whole milk yogurt from haymilk TSG in a jar - 150g - Natural	73	3.8	4.7	4.3	1.5		150
+80321637	Organic whole milk yogurt from haymilk TSG in a jar - 150g - Natural	73	3.8	4.7	4.3	0		150
 8032998906905	Dailybread Pain épeautre	233	9.2	39	4	6.1	1 slice	62.5
 8033247770001	Le cose buone Kefir	60	3.3	3.5	3.6			
 8034066307287	Milk Kefir	70	3.5	11	1.3			

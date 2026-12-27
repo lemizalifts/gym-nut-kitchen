@@ -1,3 +1,27 @@
+9300633999759	Woolworths Select Lime Marmalade	277	0.6	67.6	0.1			15
+9300639603025	Devondale Skim Milk	34	3.3	4.9	0.1			250
+9300639604985	Devondale Smart Milk	110	9	14	2			236.6
+9300639605654	Devondale High calcium smart milk	47	3.8	5.9	0.8			
+9300639618685	Devondale Full Cream A2B-Casein Instant Milk Powder	506	24.3	38	28.6			
+9300641000980	Queen Gluten free glucose syrup	323	1	79.9	0			
+9300641005299	Queen Original Maple Flavored Syrup	198	0	48.7	0			15
+9300641005671	Queen Original Maple Flavoured Syrup	220	0	54	0			10
+9300641005848	Queen vanilla flavoured essence	25	0	4.9	0			5
+9300644015608	Campbell’s Campbell's mushroom pottage 300g	70	2.4	8.5	2.8			
+9300644027014	Cream of chicken soup, Campbell brand	87	1.5	9.4	4.8			
+9300644704205	Campbell's 金寶 Japanese Style Sweet Corn Condensed Soup 日本甜粟米湯	80	1.5	13	2.4			152.5
+9300644704434	Campbells Japanese Style Minestrone	67	4.1	9.7	1.3		1 can	305
+9300644705530	Campbells Moroccan Chicken and Chickpea	12	2.6	8	0.8	1.2		
+9300644705561	Campbell's Chunky New England Clam Chowder	62	2.1	6.1	3.2			168.3
+9300644705769	Campbell’s ABC Vegetable soup	66	2.2	12.5	0.3			
+9300644705776	Campbells Cream Of Chicken	80	1.3	7.5	4.9		1 can	300
+9300644705806	新英倫 New England 新英倫周打蜆湯Clam Chowder	85	2.6	8.4	4.4			300
+9300644705882	Campbell Chicken Stock	5	0.4	0.6	0.1			
+9300644706216	Campbell’s Mushroom With Seafood	63	1.7	7.9	2.6			75
+9300644706223	Campbell's 牛尾湯 Oxtail Soup	64	3.1	10.6	0.8			150
+9300644706261	Campbell Borsch	52	1.5	10.3	0.2			
+9300645017236	Nizhyn Eggplants Greek Style	102	1.5	9.4	5.8			
+9300650422391	Philadelphia Cream for cooking	244	4	4.7	23.1			
 9300650451605	Philadelphia fresh creamy	225	4.8	4	21.6			
 9300650452534	Oreo Dark Choc Mudcake	511	4.7	68.1	23.7		2.0 cookies	23.2
 9300650452800	Oreos Oreo Family Pack Original	489	4.7	70.3	20.3		3 cookies	27.6
@@ -286,7 +310,6 @@
 9310072032764	Arnotts Tim tam Deluxe Raspberry Tart	470	4.1	66.7	19.6	4.1		
 9310072033662	Arnott's Farmbake Orange Chocolate Chip Cookies	476	3.2	70.4	19.6	2	2.0 biscuits	25
 9310072034867	Arnott's Santa's Cookies Chocolate Chip	489	4.7	63.5	23	3.4		14.8
-9310072035178	Arnotts Salted Caramel Almond Chunky Cookies	110	1.5	11.9	6.2	0.7		
 9310072035208	Arnotts Soft Bake Cookies	461	5	60.4	22.3	1.2		
 9310072035215	Arnott’s Soft Bake White Choc And Macadamia	492	5.6	51.6	28.8	1.9		21.5
 9310072035420	Arnotts Chunky Cookies	442	11.6	36.3	27.1	4.4		25.1
@@ -620,7 +643,6 @@
 9324306012705	Nutters Honey’n’Soy Snack Mix	597	14	25	48.3	5.7		30
 9324306012767	Market Lane Cranberry Yoghurt + Nut Mix	304	5.6	28.4	18.8	3		50
 9324306012804	Scalzo Peanut Butter Pretzels	471	14.3	60.7	18	3.7		30
-9324306013047	Market Lane Honey Peanuts	261	8.6	20.4	16.3			
 9324306013191	FreshLife 4 Seed Mix	574	24	3.3	50.7	11.7		30
 9324306013238	Market Lane Fruit And But Mix	507	13.3	34.7	33.7	5.9		
 9324306013351	market lane peanut butter pretzels	455	14.3	57	18		16 pieces	30
@@ -663,7 +685,7 @@
 9329000003974	JCs Original Healthy Nut Mix	536	16	34.3	37.3	7		30
 9329000017001	JC's Paleo Mix	469	10.3	49.3	25.7			30
 9329427002123	Moondarra Sweet Chilli Cream Cheese	348	8.2	5.6	32.5			25
-9329427004011	Moondarra Apricot And Almond Cream Cheese	108	2.4	3.7	9.4			30
+9329427004011	Moondarra Apricot And Almond Cream Cheese	360	8	12.3	31.3			30
 9329427044017	Moondarra Cream Cheese Apricot And Almond	359	8	12.4	31.2			25
 9329490000064	Fu Yuan Food Crab King Wonton	225	8.6	26.7	9			
 9329521001817	Fortune cookies	410	6.6	84.4	4.2			
@@ -686,9 +708,11 @@
 9331275007137	Café De Lucca Créme Filled Wafer Rolls	464	4	76.4	16	1.2		25
 9331275012452	Redondo Choc Hazelnut Creme Wafers	467	3.6	74.8	17.2	2.4		25
 9331275012575	Redondo Creme Wafers	451	5.2	78.2	13.3	3.3		33
-9331275013367	Tento Brownies Wafers	133	1.3	21.9	4.4			29
+9331275013367	Tento Brownies Wafers	459	4.5	75.5	15.2			29
 9331275013701	Monetta Luxury Creme Filled Wafer Rolls Strawberry	466	4.2	75.8	16.3		2 pieces	24
 9331275013725	Monetta Luxury Creme Filled Wafer Rolls Choc-Hazelnut	467	3.3	75	17.1		2 pieces	24
+9331275015194	Corinthians Flavored Cream Wafers	466	4.2	75.8	16.4	1.2		33
+9331275015293	Café De Lucca Assorted Luxury Creme Filled Wafer Rolls	452	5.2	78.2	13.3	3.3		33
 9331543010722	Kalos Kalamata Olives Whol	229	1.8	10	20			20
 9331543019213	Yarde Farm Low Fat Milk	45	3.6	4.6	1.3			250
 9332100003317	Godiva Hot Cocoa Dark Chocolate	373	8.2	63.3	9.7			
@@ -793,7 +817,7 @@
 9339687396863	Woolworth Scroggin Mix	476	12.7	33.3	31.7	5.3		30
 9339687419708	Woolworths Cookie Dough Cheescake	379	6.3	37.7	22.5			75
 9339687441518	Woolworths Chicken Fettuccine Arrabbiata	107	5.5	13.5	3.1	1.2		350
-9339687445189	Woolworths Cheese And Spinach Ravioli Chips	300	8.6	34.3	13.6	3.6		28
+9339687445189	Woolworths 8 Cheese And Spinach Ravioli Chips	300	8.6	34.3	13.6	3.6		28
 9339687455126	Woolworths WOOLIES Chicken Schnitzels	206	12	15.2	10.6	0.9	1 schnitzel	125
 9339687459513	Woolworths Chicken Korma with Rice	137	4	19.9	4.5	0.3		375
 9339709003274	Loving Earth Raw Organic Creamy Coconut Mylk Chocolate	192	1.8	11.7	15.3			30
@@ -801,6 +825,7 @@
 9339709006930	Superfood Chocolate Lemongrass Davidson Plum Gubinge Chocolate	590	6.5	45.9	42			4
 9339775000023	The Biltong Man Chilli Bites Spicy & Extra Dry Beef Stix	347	66.7	6.7	6.7			30
 9339844007205	moo greek style yoghurt	95	5	7.8	4.8			
+9339944002261	Honest to Goodness Organic Cacao Nibs	631	12	29	52			10
 9339944004203	Honest To Goodness Organic ABC Raw But Mix	624	17	8	57.5			10
 9339944006597	ORGANIC	54	0	13.4	0			
 9339944008768	Honest to Goodness Organic Coconut Meat Extract	100	1	1.6	10			50
@@ -930,6 +955,7 @@
 9347043002822	Cadbury Dairy Milk Minis	368	4.4	31.3	25.1			39
 9347043002907	Cadbury Dairy Milk inspired by crunchie	343	4.1	33.9	21.1			61
 9347043002921	Oreo Ice Cream	248	2.9	34	10.9			65
+9347216000624	Get Farmed! Lime & Cracked Pepper Yippea! Chickpea Puffs	398	18.7	47.3	13	7.7		30
 9347545003174	Bare Blends Strawberries & Cream Fava Protein	403	69	10.7	8	4.7		30
 9347874000011	Green rice	345	8.4	71.9	2.6	4.1		
 9348082048062	CRACK’d Certified Organic Walnut Butter	720	13.5	18.5	66.9	10.1		17.8
@@ -937,6 +963,7 @@
 9348207002863	PassionFruit	1	0	0	0	0		
 9348219002066	Chewy muesli	365	7.1	60.8	8.3	7.9		
 9348219002073	Organic	425	11.8	50.3	17.8			
+9348370099813	Biteriot 100% Cherry Juice	58	0.8	13.3	0.2	0		200
 9348378003027	Nutrabalance Protein Drink	322	67.4	17	0	8.7	1 serve	23
 9348641030156	Dolce Segrego Panettone with Chocolate Chips	404	8.7	48	19			
 9348641030194	Dolce Segreto Pandoro	398	7.6	47.6	19.5			82
@@ -1069,7 +1096,6 @@
 9357031000501	Mandole Orchard Spanish Roasted Capsicum, Tomato, Paprika & Almond	206	4.6	7.2	16.8	5.5		65
 93571012	Oblea Margherita Deli Style Dip	226	6	7.5	19.5	5		20
 9357109000006	Crumbed Scallops	140	13.9	18.9	0.8			
-9357204000468	Chief. Whey Protein Smooth Chocolate	118	22	3.4	2.2	2.1		13
 9357204000857	Choc Berry thankful bar - Chief	400	11	37	16.3	29		
 9357273002011	Icon Honey Australian Bush Honey	335	0	82	0			15
 9357668000387	Potato Utopia Potato Gratin - Spinach and Ricotta	157	2.5	13	10			
@@ -1774,7 +1800,7 @@
 9403146726222	Punjas Masala Paparu	460	18	46	22	8		50
 9403601014369	Hacendadl Choco avena	44	1.2	5.1	1.9	1		
 94040401	Gemoss Macadamia In Chocolate	514	5.6	33.6	39.1	2.5		
-9404044400160	Qnt whey protein	78	14.7	2	1.3	0.7		20
+9404044400160	Qnt whey protein	390	73.5	10	6.5	3.5		20
 9404176344912	Pan blanco	237	6.3	41	3.5	4		
 94042115	Gemoss Peanuts In Sweet Chili Shell	514	13.4	45.8	28.8	9.1		10
 9404380041690	Asparagus	28	2.9	2	0.6	1.7		
@@ -1787,7 +1813,6 @@
 9405612051661	Carrefour Pain au lait brioché	380	8.7	53	14	2		35
 9406000043435	Atria Jauheliha 15%	209	19	0	15	0		
 9406038986605	Trader Joe’s Ham rosemary	60	11	5	1			56
-9406070441223	Trader Joe’s Hummus dip	60	2	4	4.5	2		30
 9406320546050	John West tuna pasta salad	102	7.6	11	2.8	1.3		
 9408608415126	Mr mix sorvete de cookies	162	4	23	6	0.2		70
 9408951189927	Spécial K Protéines	423	23	44	16	5.6		28
@@ -1799,7 +1824,6 @@
 9410140198047	Rice bar milk chocolat	534	8	58	30	3.5		
 9410150267054	Pirkka Peanut Butter	369	31.1	28.9	16.7	8.4		45
 9410506170748	Karo Chà Bông	470	10	46	27	2		26
-9410780020074	Whey protein	119	21	4.2	1.7	0.8		30
 9411488101027	El Horno Mercadona Torrijas/Rabanadas	263	9.8	49	2.7	3		30
 9412580934056	Bosphorius Wrap durum	297	7.8	50	6.5	3.5		
 94127737	Hershey's chocolate flavored syrup	277	1.3	66.6	0.6			30
@@ -2022,27 +2046,3 @@
 9414169508115	Markwell Frozen Tempura Battered Fish Fillets	193	8.8	21.5	8			125
 9414169509716	Shore mariner Lemon crumbed fish	214	10.8	19.2	10.1			71
 9414169524917	Shore Mariner Mussel Fritter	146	12.3	14.2	4			120
-9414169538716	Shore Mariner Skin On Salmon Portions	230	20.5	0	16.7			130
-9414169545011	Shore Mariner Hot Smoked Salmon	229	21.4	0	16.2			50
-9414169556215	Shore Mariner Raw Scallop	56	11.6	0.6	0.7			
-9414169556512	Noix de Saint-Jacques avec corail	77	13.8	2.6	1.2			
-9414169671215	Shore mariner Seafood marinara mix	68	13.9	0.8	1			
-9414169671314	Shore Mariner Seafood Marinara Mix	58	11.4	1.6	0.6			
-9414169671512	Shore Mariner Frozen Raw Seafood Marinara	58	11.4	1.6	0.6			150
-9414169672717	Sea Breeze Raw Seafood Marinara	95	17.3	2.7	1.5			
-9414169682518	Shore Mariner Natural Squid Rings	50	10.8	1	0.2			
-9414169684611	Shore Mariner Crumbed Squid Rings	218	8.9	21.2	10.6			
-9414169685618	Shore Mariner Lemon Pepper Squid	177	12	8.9	10.4			
-9414169687018	Shore Mariner Squid Tentacles	48	10.6	0.1	0.5			
-9414169688718	Shore Mariner Cajun Popcorn Squid	174	10.8	8.6	11.3			
-9414169702216	Sea Breeze Surimi Salad Mix	125	6.9	21.7	1			
-9414169822112	Shore Mariner Fish Balls	68	6.1	10.6	0.1			
-9414169822211	Shore Mariner Hotpot Variety Mix	93	7.8	13.5	0.9			
-9414169822419	Shore Mariner Cuttlefish Balls	84	6.9	13.2	0.4			
-9414169822914	Shore Mariner Lobster Flavoured Balls	105	8	12.8	2.4			
-9414169826912	Shore Mariner Prawn Hargow	153	3.7	23.7	4.5			
-9414169827018	Share Mariner Prawn Hargow	153	3.7	23.7	4.5			
-9414169827513	Shore Mariner Takoyaki Octopus Balls	158	4.6	18.1	7.4			
-9414169828817	Shore Mariner Seasoned Seaweed Salaf	65	0.9	10.1	2.3			
-9414169971117	SB Frozen Strawberries	26	0.7	3.9	0.2	2		
-9414169972015	SB Frozen 4 Way Mixed Berries	0	0	0	0			

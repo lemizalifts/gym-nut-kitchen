@@ -1,9 +1,3 @@
-4070308066400	REWE Bio Mandelmus Braun	595	21	9.1	50	13	1 pot	250
-4070308068794	Peaceful Delicious Tempeh Sesam-Knoblauch	189	19	9.1	9.8	6.2		
-4070308074238	Rewe Bio Hähnchen-Lyoner	230	13	1	19	1		
-4070308113524	Brüggen Dinkel Crunchy	446	11	69	13	6.7		
-4070308129839	Rewe Burger Patties	203	15	8	13	3		113.5
-4070308150017	REWE Bio Linsen Waffeln mit Meersalz	378	25	70	2.2	11	1 waffel	8
 4070757027236	MILSANI Yoghurt mild 3,5%	66	4.5	4.1	3.5	0		125
 4070757038058	Aldi Cappuccino Choco	35	0.8	5.5	1	0.5		
 4070757049887	CUCINA MINI PINSA	269	9	45.4	4.9	3.6		130
@@ -588,7 +582,7 @@
 4820000456531	Kvas Taras Dark kvas	34	0.5	7.4	0	0		360
 4820001314366	Торчин Гірчиця міцна	162	6.1	15	7	3.7		
 4820001314441	Торчин Гірчиця французька	186	6.4	20	7.4			
-4820019495125	Біло Крем-сир &quot;Original&quot;	222	8.5	3	19.6			
+4820019495125	Біло Cream Cheese	193	10.2	2	16			
 4820045706363	Молокія Yoghurt &quot;White&quot; dense, 3.0% fat	65	4.8	4.7	3			
 4820060040022	Majola Slunečnicový olej	829	0	0	92			11
 4820179256956	Reeva Supa la plic cu gust de legums	247	4.5	30.9	11.3			60
@@ -678,7 +672,7 @@
 5037583001358	Westbridge foodd Escalopes de poulet crues, marinées nature	153	27.6	0.1	4.7	0.5		
 5038862000901	innocent super smoothie défense berry	51	0.4	11	0.2	1.4		
 5038862130721	innocent pastèque, framboise, pomme & citron vert	41	0	10	0	0		150
-5038862137034	Innocent jus de pomme	41	0.1	10	0	0		150
+5038862137034	innocent Jus de pomme	46	0	11	0	0.5		150
 5038862137270	innocent Jus pomme & fruits rouges	45	0.4	10	0	1.2		150
 5038862162708	innocent 100% oranges sans pulpe	36	0.7	7.8	0	0.7		150
 5038862235938	innocent Smoothie - Kiwi, Apfel & Limette	49	0.8	11	0	1.1		250
@@ -1398,7 +1392,7 @@
 5941209014076	Danone Iaurt 3,5 % Grăsime	60	3.1	3.9	3.5	0	130 grame	130
 5941265020875	Crist Tim cristimSalam de sibiu	437	29.2	0.5	39.5			
 5941265031581	cristim cris-tim cremvusti piept pui	243	16	0.5	20.1			
-5941300011837	Boromir Cozonac Crema decNuca	220	7	25	10	0		
+5941300011837	Boromir Walnut Cream Sweet Bread	210	5	25	10	10		
 5941300013060	croissant boromir cacao	432	7.5	51	22		1 croissant	60
 5941311001698	Viva cereale vanille	470	6	70	18	2		
 5941311011956	Viva choco Rolls	479	7.3	64	20.5	4.8		
@@ -1545,7 +1539,7 @@
 6130695111270	Hamoud Boualem Selecto	41	0	10.3	0	0		330
 6130759000748	Lactel Fromage frais	89	8.6	4.3	3.5			
 6130760005848	Soummam 250da Crème Légère	144	2	6	12	0		
-6130834000038	Sidi Saada Camembert	246	21	0	18			
+6130834000038	Sidi Saada Camanbert	246	21	0	18			
 6131972000164	Mon jardin Bio Galettes de riz	385	4.5	51.3	18			
 6132175402564	Bifa premium story chocolat pistache	542	8.6	50.4	34			
 6132175403165	Bifa STORY Chocolat noir 70% Cacao - 100g	573	6.7	31	46.9	0		
@@ -1581,13 +1575,14 @@
 6194008534019	MAJOR	476	5.6	69.4	19.1	2.6		58
 6194008543028	CHOCOLATE FLAVOURED WAFERS	530	4.6	66.4	26.7	3.3		
 6194043403257	Warda Les Integrales	340	11.8	65	1.8	8.3		
+6194055500272	Harissa du Cap Bon Sicam	72	3	12.6	1	4		
 6221031497872	Lay's Chips	50	0.8	5.1	3			
 6221134030525	Galaxy Smooth Milk	547	6.3	56.7	32.3	1.7		30
 6223000350065	Juhayna full cream milk	57	3	4.5	3			200
 6223000495124	MOLTO MAGNUM	463	7.4	48	27			68
 6224001105005	Lamar Full cream milk	59	3.1	4.8	3	0		
 6281007120401	Almarai المراعي حليب	61	3.1	4.8	3.2			250
-6281014110020	Goody Peanut butter	205	8.7	3.8	17.4	2.1		32
+6281014110020	Goody Peanut butter	641	27.2	11.9	54.4	6.6		32
 6281018320876	nada ندى باور ميلك شوكولاتة	87	9.5	12.5	0.1			
 6281022134049	YOPRO يوبرو شوكولاتة	70	10	5	0.2	0		
 6281055065778	Hanaa whole grain oats	408	10.5	70.5	9.3	8		
@@ -1611,7 +1606,7 @@
 6420155000061	Helios Ulei rafinat de floarea soarelui	828	0	0	92			
 6424286001324	Savori din stup Miere de tei	330	0.4	81	0	0.2		
 6430081491277	Oddlygood Oat Barista Hazelnut	62	1.1	7.6	3	1		
-6437005040986	Vaasan ISO Paahto Graham	268	9.3	49	2.5	4.5		26
+6437005040986	Vaasan ISO Paahto Graham	249	8.8	46	2.4	4.3		25
 6902083881085	Wahaha Vitamin A&D and Calcium Soft Drink	36	1.4	5.9	0.9			220
 6902265504412	Haday Superior Light Soy Sauce	112	9.9	18	0			
 6921168509256	Nongfu Spring NONGUF SPRING	0	0	0	0			
@@ -1752,7 +1747,7 @@
 7610095011886	Zweifel Chnoblibrot Chips	520	6.1	51	31	6		
 7610095011947	Zweifel Joy Linsen Sour Cream	416	13	48	18	5.2		30
 7610095070005	Zweifel Wave Chips Inferno	521	6	52	31	5		30
-7610095107305	Zweifel Moutarde Original Chips	534	6.3	48	34	5.7		30
+7610095107305	Zweifel Moutarde Original Chips	520	6.5	50	31	6.3		30
 7610100007071	Thomy Senf Moutarde Mild/Mi-Forte	102	6.3	3.8	5.6	2.9		10
 7610100033247	Nestlé Kakaopulver	368	19.5	11.1	21	28.4		17
 7610100055607	Thomy Hollandaise	233	0.8	5.1	23	0.5		
@@ -2046,3 +2041,8 @@
 7622300200312	Milka Milk chocolate with whole hazelnuts	561	7.9	48	36	3.5		
 7622300248987	O'boy The Original	379	3.9	82	2.6	5.7		18
 7622300414399	Mondelez norge Melkesjokolade Kvikk Lunsj 200g Freia	537	8.1	57	30	2.3		25
+7622300443269	Belvita Chocolate Breakfast	440	7.9	66	14	6.8	1 csomag	50
+7622300491161	OREO BAÑADAS BLANCO	507	4.9	63.4	24.4	1.5	1 cookie	20.5
+7622300587789	Côte d'Or Palet intense Noir aux éclats de fèves de cacao	525	5.4	57	29	5.7		10
+7622300710613	Toblerone	524	6.5	59.2	29.2	3		25
+7622300721459	Marabou Daim XL cookies	505	4.9	61	27	1.5		23

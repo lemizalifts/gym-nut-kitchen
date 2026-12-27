@@ -1,24 +1,3 @@
-8801115337270	서울우유 아침에주스	48	1	11	0			
-8801115338444	아침에 주스 블랙라벨 ABC Juice	46	1	11	0			
-8801115338598	Seoul Milk Angpang Organic ABC Juice	53	0	13.3	0			120
-8801115339250	Black Label Mango Juice	52	0	13	0			
-8801115382003	Starbucks Cafe latte	78	1.9	8.4	4.1		1 container	320
-8801115382102	Starbucks Vanilla Latte	80	1.9	9.1	4.1			320
-8801115632009	서울우유 짜지 않아 건강한치즈	344	20	0.2	29.4			18
-8801115633785	Seoul Milk High Protein Cheese	333	24.4	0.2	26.1			18
-8801117001124	오리온 스윙칩 바베큐갈비라면맛	617	5	48	42			
-8801117001148	오리온 찍먹 예감 스모키홀그레인소스맛	468	5.3	52.6	26.3			76
-8801117001155	오리온 찍먹 예감 치미추리소스맛	492	5.3	52.6	28.9			76
-8801117001179	오리온 꼬북칩 바베큐&치미추리소스맛	527	3.3	53.3	33.3			30
-8801117001223	오리온 Swing Chip	585	7.3	49.1	40			55
-8801117001322	Orion 초코송이 말차	524	4	64	28			25
-8801117001421	오리온 지지미 부추전맛	538	4	63	30		1 bag	112
-8801117001445	오리온 지지미 김치전맛	538	4	63	30		1 bag	112
-8801117001605	닥터유 Dr.You PRO 62g	73	13.8	2.7	0.8			450
-8801117084905	Orion Korepab Snack (Chicken Flavour)	432	6.2	77	11.4	4.3		37
-8801117112905	Orion 썬 대파크림치즈	490	6.7	63.3	23.3			30
-8801117124106	Oh! Nature Oh! Granola bar	426	5.7	71.4	13.1			35
-8801117124519	오리온 고래밥 볶음양념맛	465	10	75	14			20
 8801117140809	오리온 초코칩쿠키 말차라떼맛	498	6	69	22			104
 8801117144500	Sun Chips Mexican Grilled Taco Flavored Chips	491	6.3	68.8	21.2			80
 8801117149819	Market O Nature Digest	475	6	72	19	4		
@@ -66,7 +45,7 @@
 8801117958909	오리온 꼬북침	567	4.5	57.5	35.2			80
 8801117974800	Orion Steak Wasabi Turtle Chips	561	7.1	53.2	35.7			28
 8801117994600	Orion Choco churros	533	6.7	63.3	26.7			30
-8801117995904	Choco Mont Chocolate mushroom	190	2	23	10			36
+8801117995904	Choco Mont Chocolate mushroom	528	5.6	63.9	27.8			36
 8801118005381	Chefood Frozen Bimbim Bap	157	3.7	32.7	1.8	2		245
 8801118015120	Theory Of Sicsa Chicken Cutlet Bites	290	12	18	19			
 8801118250910	Lotte Rich Choco Fudge Ice Cream	221	2.9	30	10			70
@@ -159,6 +138,7 @@
 8801133010575	Murgerbon Oil Fried And Salted Peanuts	613	30	20	45			40
 8801133010582	Murgerbon Coffe Peanuts	513	17.5	57.5	22.5			40
 8801133010889	Murgerbon Dry Roasted & Seasoned Peanuts	588	27.5	25	42.5			40
+8801133011381	머거본 MIX땅콩	515	13	56	26			500
 8801133011763	Murgerbon Hazelnut Coffee Peanuts	515	14	57	25			
 8801133011947	Meogeobon Candied Walnut Snack	640	13	33	52			
 8801133012067	Murgerbon Dry Roasted & Seasoned Peanuts	590	28	24	43			
@@ -213,6 +193,7 @@
 8801189204577	Cocobruni Cold Brew Latte	65	3	9	1.9			200
 8801189205444	VILAC Wellness Cream Choco Latte	77	3.6	10.9	1.5			110
 8801204008661	Chewy Chocolate chip rice cake cookie	79	0.7	14	2.5			20
+8801204009569	청우식품 알찬보리건빵	431	8.9	78.9	8.9		1 container	90
 8801204205480	Good Today Hotteok Cookies	421	5.4	66.3	15.1			258
 8801206001516	서주 Mint Rich Bar	143	1.4	25.7	3.9			70
 8801206003794	Icecream	132	2.1	20	5	2.1		140
@@ -313,6 +294,7 @@
 8801392161810	Bibigo Pork & Pepper Mandu	173	8.3	14.5	9			400
 8801392163326	CJ 육공육 잠봉 슬라이스	135	18	2	6			40
 8801392171499	CJ 매콤달콤 양념 듬뿍 닭강정	290	12	27	15			270
+8801392173431	백설 Dwaenjang stock pill	190	12	27	3.9			64
 8801392176234	백설 흑백요리사 치폴레토마토 파스타 소스	65	1	12	1.3			
 8801392176579	백설 흑백요리사 콰트로치즈크림 파스타 소스	150	2	8	12			
 8801392177941	Bibigo Kimchi & Gat Mandu	173	8	18.8	7.3			400
@@ -589,7 +571,7 @@
 8806002017051	Kwangdong Taurine 2000	58	0.8	13.3	0		1 bottle	120
 8806011437956	Xtend BCAA Blood Orange	373	66.7	26.7	0	0		15
 8806012820313	고려은단 허니&유자 비타민C	54	0	13.6	0			140
-8806049798029	La boulangère Tartine quinoa graine	119	3.4	16	4.1	2		37
+8806049798029	La boulangère Tartine quinoa graine	322	9.2	43.2	11.1	5.4		37
 8806107004086	Alliance Global Liven Alkaline Coffee	429	4.8	85.7	4.8			21
 8806124203622	Soy milk	70	6	2	2.8			190
 8806200671048	Macarrão parafuso	122	4.1	25	0.7	0.7		
@@ -621,7 +603,7 @@
 8807780880875	Hana Busan fish cake	90	5	16	0.3			50
 88078687	Mcennedy american way Pulled pork	122	19	1.2	4.5			
 8807999035424	CU 한입카다이프찰떡	367	5.7	57.1	12.9			70
-8807999079275	Tot	95	3	18	1.2			25
+8807999079275	Tot	380	12	72	4.8			25
 8808024030711	Cafe Réal Sweet Grape	66	0	16.2	0	0	1 pouch	320
 8808024031459	Samyang	3	0	0.4	0			500
 8808024031558	No Brand Colombia Americano Black	4	0	1	0			
@@ -678,7 +660,7 @@
 8809027556963	YOU US GS Retail Butter Garlic Pop-corn Corn	564	5.7	52.9	35.7			70
 8809027558646	no brand Salt Popcorn	533	6.7	56.7	30			30
 8809027558738	Delight Project Onion Cheese Pretzels	514	8.6	61.4	25.7			70
-8809027559438	HBAF Honey Butter Popcorn	160	1	20	8			30
+8809027559438	HBAF Honey Butter Popcorn	533	3.3	66.7	26.7			30
 8809027559476	PBICK 카라멜 팝콘	527	4	68	26.7			75
 8809029032229	삼진식품 야채네모	100	11	12	1.1			
 8809029032304	삼진 어묵 어부의바 야채맛	100	10	11.2	1.6			80
@@ -1011,7 +993,7 @@
 8809296090564	HAECHOMIIN TOFU NOODLE	19	1.7	2.2	0.3			180
 8809296811947	NFC ABC+	39	1.4	8.6	0			70
 8809296880936	Youus Gonghwachun	320	7.2	42.3	14.4	2.1		97
-8809296885023	팔도비빔면 : 매운맛	408	6.9	62.3	14.6			130
+8809296885023	Paldo 팔도비빔면 : 매운맛	408	6.9	62.3	14.6			130
 8809296888772	Pororo Tropical Fruits Flavor	55	0	13.6	0	0		
 8809298581084	SuperNuts Peanut butter crunchy	595	31	24	42	0		
 8809298581091	SuperNuts Smooth Peanut Butter	595	26.2	29.6	41.3			
@@ -1806,7 +1788,7 @@
 8809975695301	아워홈 온다고 불맛가득 오징어제육 덮밥	193	7.2	23.1	7.9			290
 8809975695554	Ourhome Tomato-Braised Pork Rice BOWL	178	5.7	24.7	6.3			300
 8809975695806	아워홈 정통 일식 규동	170	4.8	25.9	5.2			270
-8809975696551	Onthego Spicy Chicken Rice Bowl With Cheese	171	5.5	23.1	6.2			290
+8809975696551	Onthego Spicy Chicken Rice Bowl With Cheese	171	5.5	23.1	6.2		1 container	290
 8809975697985	Ourhome Chinese Style Noodles (Fresh)	128	4.1	27	0.6			
 8809977010140	7 Select Chicken Thigh	183	20.7	2.7	10			150
 8809977010188	CU Chicken Steak	202	20	8	10			120
@@ -1946,9 +1928,7 @@
 8850096844512	Blue Diamond Almonds Almond Breeze Almond Milk Unsweetened Original	14	1.1	0.6	1.4	0.6		180
 8850096848541	Blue Diamond Almond Breeze Almond Milk - Latte	33	0.6	5.6	1.1	0		180
 8850096860093	Blue Diamond Almond salt	633	23.3	23.3	50	13.3		30
-8850096870153	Blue Diamond Mixed Nuts	200	8	9	15			
 8850096870177	Blue Diamond Almonds Almonds: Dark Chocolate Flavor	550	20	30	40	15		20
-8850096920292	Peanuts Barbecue	160	4	11	10			
 8850096940023	Cashew Nuts Roasted Salted	600	20	28.6	45.7			
 8850096940078	NutWalker Pumpkin Seeds	230	15	5	17	3		
 8850096940214	Nut Walker Peanuts Roasted & Salted	593	28	10	47	9.7		50
@@ -2046,3 +2026,23 @@
 8850187011694	ริ-โอ้ ขนมอบกรอบ	514	5.7	54.3	31.4			35
 8850187012974	Asian tiger Riz	350	6.7	79	0.7			
 8850187013827	Kitchen Joy Thai Ho Mali Rice	350	7.3	78	0.8	1.3		
+8850188100205	โฟร์โมสต์ นมขาดมันเนย	33	2.8	6.1	0	0		180
+8850188130103	ผลิตภัณฑ์นมข้นแปลงไขมันหวาน ตราเรือใบ	350	5	60	7.5	0		20
+8850188250702	Foremost นมขาดมันเนย	36	2.7	6.2	0	0		225
+8850188806428	Foremost UHT Chocolate Flavoured Milk Product	85	2.4	11.5	3			165
+8850189013504	Flower Food Roasted Watermelon Kernels Salt	600	36	12	44	8		25
+8850189015584	Flower Food Roasted Almonds And Pecan No Salt	667	16.7	23.3	56.7	10		30
+8850189016499	Flower Food Roasted Pumpkin Almond	560	32	24	36	8		25
+8850189016512	Flower Food Roasted Pumpkin Kernels & Almonds	567	33.3	13.3	40	10		30
+8850189042573	Flower Food Nut And Tropical Fruit	567	16.7	40	36.7	16.7		30
+8850189071146	Flower food Sunflower Bar with Honey	640	20	28	48	8		25
+8850199587439	แกล้มเหล้า	300	10	47	12	2		
+8850201800211	Adella Melon Flavored Protein Shake	400	73.3	16.7	3.3	6.7		30
+8850201800235	Adella Chocolate Flavored Protein Shake	367	76.7	6.7	5	6.7		30
+8850203708232	Cream Filled Wafers	140	2	20	6			38
+8850206011018	เด็กสมบูรณ์ Thin Soy Sauce Preperation	43	7	4.2	0	0		15
+8850206016129	เด็กสมบูรณ์ ซีอิ๊วขาว สูตรลดโซเดียม 40%	0	0	6.7	0			15
+8850206112722	Sriracha hot chilli sauce	91	0	22	0			
+8850206231010	I-chef Hot Basil Stir Fry Sauce	160	2.5	16	9.3	1.1		28
+8850206250615	和園 Chili And Garlic Soy Sauce	51	4.2	8.4	0			700
+8850206252282	Sassy korean sauce	226	1.2	29	12			

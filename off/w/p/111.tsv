@@ -1,12 +1,3 @@
-7070841005819	Lerum Hushaldningssaft	8	0.1	1.8	0			
-7070841006120	Lerum Zeroh! Fizz Candy	1	0	0	0			
-7070866028572	Orkla health as Maxim Proteinbar Hunky Peanut 55g	394	35	28	17	9.5		55
-7070866028602	Orkla health as Maxim Proteinbar Hero Chocolate 57g	369	34	29	15	9.1		57
-7070866036416	Maxim Cookie Dough, Level Up** protein bar	379	36	28	16	8.7		55
-7070866039806	Maxim Protein Bar Cookie Dough	358	29	39	15	3.9		55
-7071319020136	Bonaventura Sales AS Mylk Havre & Mandel 1 l	58	1.8	7	2.4	0.7		200
-7071319023144	Bonaventura sales Yokos Naturell 350g Berit	89	1	0.5	8.3	5.3		
-7071322969842	Salma smoked	222	22.1	0.5	13.6	0.1		
 7071688003556	Sørlands Chips Havsalt & Ramsløk	473	5.7	53	25			
 7071688004775	Sørlands Chips Poppa Spansk Paprika Potetchips	433	5.7	69	14	4.3		25
 7071688004973	Rifla Sørlandschips med smak av Rømme & Pepper	473	6.8	53	25			
@@ -42,7 +33,7 @@
 7201490019319	Violife sabor mozzarella	298	0	21	24	0.2		
 7201490021121	Violife Original flavour Creamy	239	0	8	23			
 7290000042435	תנובה חלב טרי	43	3.4	5.1	1	0		
-7290000042855	שוקו בסקית	49	3.1	5.5	1.5			225
+7290000042855	יטבתה שוקו בסקית	49	3.2	5.3	1.5			225
 7290000044248	תנובה רויון	45	3.6	4.3	1.5			517
 7290000048185	Tnuva 5% Gavina Levana	98	9	4.3	5			250
 7290000056845	תנובה Milk 3%	60	3.3	5	3			
@@ -98,7 +89,7 @@
 7290019555018	Rilbite Tresbis kebab	104	20.1	1.9	0	7.7		
 7290102398065	טרה whole milk 3%	60	3.3	4.9	3	0		
 7290102398072	Tara Milk 3%	60	3.3	5	3			
-7290104508943	אסם بمبا اوسم بالفول السوداني 200gm	534	17	49	30		1 bag	200
+7290104508943	אסם بمبا اوسم بالفول السوداني 200gm	534	17	49	30	5.9	1 bag	200
 7290104570087	King Solomon Dates Medjoul Datiles Naturales	284	2	71	0.3	5.5		
 7290106572393	Yarden Aubergines à la grecque	144	1.7	6	12	2.8		
 7290106576537	צבר חומוס מסעדה	185	7.9	14	10.8	7.9		15
@@ -155,7 +146,7 @@
 7300322511004	Kronfågel Innerfilé Kyckling	90	20	0.5	1	0		
 7300400117869	wasa Fibres	332	13.5	42.5	5.5	29		10
 7300400126533	Barilla norge Rugsprø Havre 180g Wasa	355	11.5	62	3	17		10
-7300400130295	wasa Havre knekkebrød	65	2.1	11	1	1.8		17.5
+7300400130295	wasa Havre knekkebrød	371	12	62.9	5.7	10.3		17.5
 7300400293501	OLW klassiska salta jordnötter	630	28	9.5	53	8.2		30
 7300400362306	OLW Saltade Jordnötter	580	25	9.7	46.7			30
 7300400382205	Orkla Cheez Doodles	531	10	53.1	30			35
@@ -1029,7 +1020,7 @@
 7441029507249	Bimbo Rapiditas Integrales	308	10	51.2	7.2	5.2	1 tortilla	25
 7441029522228	Marisela Pingüinos cookies cream	410	5.3	54.5	19	1	1 pieza	40
 7441029522686	Bimbo Cero Cero Blanco	258	10.5	49.8	1.8	2.5	1 rebanada	27.5
-7441163400611	Tosh Galleta fusion de cereales	116	2	18	4	1.5		28.5
+7441163400611	Tosh Galleta fusion de cereales	407	7	63.2	14	5.3		28.5
 7441163412447	Tosh Bebida Vegetal Coco Coconut	29	0.4	3.8	1.5	1.7		240
 7441163414311	Galletas cacao	516	6	63.5	23.8	4		
 7443007132344	Tumbis Naturmix	472	3	70	20	7		
@@ -1160,7 +1151,6 @@
 7501010409461	Great Value Sal Yodada Fluorurada	0	0	0	0	0		1.5
 7501011102095	Sabritas ruffles	541	5.4	53.3	34	2.2		
 7501011104099	Ruffles Queso	532	5.2	52.7	33.4	2		
-7501011115231	Doritos Nachos	463	6.7	53.3	23.3	6.7		30
 7501011123588	doritos nacho	498	8.8	57.9	25.9	5.8		
 7501011135581	sabritas Botana Tostitos sabor flamin hot	495	6.9	53.3	28.2	6		
 7501011142299	Sabritas Crujitos	487	6	56.3	26.4	5.5		
@@ -1346,7 +1336,7 @@
 7501059285040	Nestlé Yoghurt Griego sabor Moras	139	3.4	14.5	7.5	0		125
 7501059287228	Nestlé Coffee mate caramelo	240	0.9	36.6	9.9	0		15
 7501059289819	Nestlé Fitness	274	10.3	45.6	5.6	30.5		30
-7501059296305	Chocolate Morelia Presidencial	43	0.5	10	0.2	0.3		13
+7501059296305	Chocolate Morelia Presidencial	331	3.8	76.9	1.5	2.3		13
 7501059299443	nestle larin nuez	538	5.9	55.1	32.3	3.2		24
 7501062700622	La Morena Chiles Chipotles Adobados	77	2.1	6.4	4.8	6.7		50
 7501069213446	Tres estrellas Harina de trigo preparada para hot cakes	352	7.7	73.3	2.4	3.2		
@@ -1708,7 +1698,7 @@
 7610036413397	Villars Noir amandes caramélisées	545	6.1	43	35	7.8		
 7610036413908	Villars Noir 30% de noisettes entières d’Italie	595	8.1	33	45	8		
 7610041006959	Munz Lait Touristique 100 GR	553	8.4	52	34	0		
-7610041071551	Minor : Chocolate confectionery with roasted hazelnuts chips	572	9.8	43	38	3.8		22
+7610041071551	Minor : Chocolate confectionery with roasted hazelnuts chips	572	9.8	43	38	4		22
 7610041080904	Munz Chocolat noir avec noisette grillées 20%	559	8	36	41			
 7610041479470	Minor Crunchy	562	8.2	48	37			22
 7610046110002	Kägi Crisp'n Cream	514	6	41	35	2.1		5.5
@@ -2046,3 +2036,13 @@
 7610827336782	Coop Prix Garantie Mayonnaise	634	1	2	70	1.5		15
 7610827600913	Naturaplan Jogurt myrtille	98	4.1	13	3.3	0.5		180
 7610827701993	Coop Instant soupe Flädli Célestine	325	14	60	2.5	1.5		14
+7610827793356	Coop Qualité & Prix Bâtonnets aux noisettes	500	8	63	23	4.5		500
+7610827797538	Coop Jus de limette	12	0.5	2.5	0			
+7610827901010	Naturaplan Bio Mozzarella	242	19	1.5	18	0		75
+7610827911903	Coop fine food Pappardelle 4-eiernudeln	352	13	66	3	2.5		80
+7610827961397	Coop Weizenkeime	373	32	39	7	16.3		
+7610827963964	Coop Délicorn Cheese & Spinach	231	15	14	12	3.5		120
+7610829084421	Naturaplan Dinkelpops	393	8	80	3.5	4.5		30
+7610829127401	naturaplan Bio Jambon d'épaule	142	24	0	5.6			50
+7610829437883	Naturaplan Mélange de noix	626	23	12	53	8		30
+7610845131543	Coop Qualité & Prix Beurre De Choix	738	0	0	82	0		10

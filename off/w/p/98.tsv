@@ -1,18 +1,3 @@
-3760239183437	Sélection des comptoirs Boisson vegetale de riz	61	0.5	13	1			
-3760239183444	Sélection des Comptoirs Boisson végétale de riz calcium	57	0.5	12	1	1.9		
-3760239183475	La Sélection des Comptoirs Boisson végéale d'avoine	51	1	9	1			
-3760239184748	Sélection des comptoirs Kombucha gingembre	16	0	4	0			
-3760239184762	Sélection des comptoirs Emmental	373	28	0.5	29			
-3760239184908	Mes Trésors Bio Chocolat Noir 60% Degustation aux Noisettes	568	8.7	33	44	8.2		
-3760239210010	Ferme du moulinet à St mère église	77	4.4	6.9	3.8			
-3760239451116	Bingoil Huile de tournesol	884	0	0	100			
-3760239453462	Dibon sucre en poudre	400	0	100	0			
-3760240581789	Lioravi Gnocchi nature	190	4.3	40.6	0.4	3.1		
-3760240720133	Le bio de Manon Lentilles vertes	240	28	30	2			
-3760240720201	Le bio de manon Sésame Bio	598	21	25	53	0		
-3760240720522	Le Bio De Manon GINGEMBRE CONFIT	229	3.1	53	0.8	0		
-3760240720546	Le bio de manon	513	1.9	65.2	27.5			
-3760240720645	Le Bio De Manon Graines de courge	559	30.2	4.7	49	0		
 3760240720713	Le bio de manon Baies de goji	370	11.7	67.7	8.2			
 3760240721994	Le Bio De Manon Mélange spécial salade	554	22	36	30			
 3760240722403	Le Bio de Manon Noix de Cajou	553	18.2	30.2	43.8	5.7		
@@ -545,6 +530,7 @@
 3760395610518	Riso Integrale Nero	378	7.5	79	2.8	3.4		
 3760401110490	jolly mama! BANANA GLOW	423	16	47	21	7		45
 3760405070004	LE PASTIS D AMELIE	346	5.8	47	15			
+3760414140262	Tea Shop Thé vert énergie orange & gingembre	45	1.4	6.2	0.9	3.4		
 3760416840795	Tribu Chocolat noir Pérou 100%	614	13	14	54			
 3760428590138	Croc'animaux Goûters Fourrés	508	7.2	62	25	3.7		
 3760431670049	Pickles twist salad	57	0.9	10	0.5	0		
@@ -1534,6 +1520,7 @@
 3830039119292	Fleury Michon Colin sauce beurre blanc, écrasé de pomme de terre	135	8	7	8			
 3830039119322	Fleury Michon Gratin	136	8	9	7			
 3830039153241	Mercator BenQuick Cacao, 30% less suggar	327	7.2	53.8	3.4	26.2		15
+3830049080018	Diamant Šećer	400	0	100	0	0		
 3830052950469	Peanut Butter	578	30	16	42			
 3830052954825	natures finest Collagen	348	47	40	1	0.4		10
 3830052955129	Golden curcuma	409	2.4	81.3	4.5	0		
@@ -1960,7 +1947,7 @@
 4000417296009	RITTER SPORT Schokolade Bunte Vielfalt Gebrannte Mandel	539	7	58	30	0.5		
 4000417601919	Ritter Sport Knusper-Nuss	546	8	51	33	3.2	5 pieces	31
 4000417611000	Ritter Sport Helle Freude Weiß + Crisp	531	5.4	62	29			25
-4000417620514	Ritter Sport Caramel Biscuit	553	6.2	53	35			6.3
+4000417620514	Ritter Sport Caramel Biscuit	549	6.4	54	34			6.3
 4000417620712	Ritter Sport Kakaokeks-Nuss	528	6.4	57	30			
 4000417629012	RITTER SPORT Bunte Vielfalt Weiße Spekulatius	553	5.4	58	33	0.5		
 4000417651709	Ritter Sport Schokowürfel	573	6.5	50	38			
@@ -2046,3 +2033,16 @@
 4000521031763	Dr. Oetker Milchreis Vanille Geschmack	114	3.6	22	1.3			391
 4000521033699	Dr. Oetker Vitalis Schoko Porridge	125	4.8	20	2.3	2.6		186
 4000521033712	Dr. Oetker Vitalis poridge	114	4.8	19.3	1.4	2.2		181
+4000521034627	Dr. Oetker Konfetti Muffins	413	4.6	51	21	1.1		
+4000521035723	Dr. Oetker Vitalis Knusper Müsli Brownie Style	436	9.4	63	14	7.6		
+4000521035853	Dr. Oetker Vitalis Früchte Müsli	332	8	63	2.8	9.6		
+4000521040642	Dr. Oetker Vitalis Schoko Müsli Duo	432	10	60	15	7.7		60
+4000521040727	Dr. Oetker Vitalis Knusper Müsli Schoko + Banane	454	9.4	64	16	7.9		
+4000521041830	Dr. Oetker Seelenwärmer Vanille Erdbeere Pudding	110	2.8	21	1.4	1.4		186
+4000521042547	Dr. Oetker Kokos Mandel Müsli	473	9.5	61	19	7.6		
+4000521042592	Dr. Oetker Zimt Kuchen kleine Kuchen	454	4.9	58	23	1.2		35
+4000521042783	Dr. Oetker Tassenpudding Schoko	103	3.4	12	3.2	8.1		
+4000521047719	Vitalis Knusper Plus Nuss	489	11	55	23	7.1		
+4000521047733	Dr. Oetker Vitalis knuspermüsli	435	11	57	15	14		
+4000521131203	Dr. Oetker Puddingcreme backfeste	94	2.9	17	1.4			
+4000521142810	Dr. Oetker Backaroma Rum 4er-Packung	647	0	0	72			2

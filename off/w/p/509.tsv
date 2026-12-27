@@ -1,384 +1,3 @@
-8430803041061	SuperSol Bebida de avena	46	1.4	8.3	0.8	0		250
-8430803041153	superSol Pan Rayado con Ajo y Perejil	366	9.6	77	1.2			
-8430803041207	superSol Turrón de chocolate con almendras	553	9	46	36			
-8430803041238	superSol Croisant	469	6.8	47	28			
-8430803041245	superSol Alubias cocidas blancas	86	5.4	12	0.6			
-8430803041269	superSol Lentejas cocidas	82	5.8	12	0.5			
-8430803041283	superSol Leche entera	63	3	4.6	3.6			
-8430803041306	superSol Leche Semidesnatada CALCIO	48	3.9	4.5	1.6			
-8430803041337	superSol Leche semidesnatada sin lactosa	45	3.1	4.5	1.6			
-8430803041344	superSol Leche sin lactosa desnatada	34	3.2	4.7	0.5			
-8430803041528	superSol Pan maxi burguer	285	9.4	49	5			
-8430803041542	Supersol Pan de Sándwich Cereales y Semillas	253	7.5	44	2.5			
-8430803041788	supersol Colines de Pan	392	12	83	0.5			
-8430803041818	superSol Zumo de manzana	46	0.5	11	0.5			
-8430803041832	superSol Zumo de piña, uva y manzana	55	0.5	13	0.5			
-8430803041849	Supersol Zumo de tomate	24	0.8	4.7	0.5			
-8430803041863	superSol Zumo de melocotón, uva y manzana	49	0.5	11	0.5			
-8430803041900	superSol Nectar de naranja	24	0.5	5.3	0.5			
-8430803042129	superSol Leche condensada	318	7.4	54	8			
-8430803042167	SUPERSOL SPAIN S.L.U Arroz Vaporizado NUNCA SE PASA	371	6.7	83	1.3			
-8430803042174	superSol Flan de huevo	144	4.9	24	3.2			
-8430803042389	Supersol Isocitric	20	0	4.8	0			
-8430803042396	Isocitric naranja	22	0	5.3	0			
-8430803042402	Gaseosa Cero Azúcares	0	0	0	0			
-8430803043034	SuperSol Corazones de alcachofa	26	1.4	4	0			
-8430803043119	SuperSol Chocolate negro 72%	563	8	34	40	13		20
-8430803043126	SuperSol Chocolate negro 85%	573	10	24	45	16		20
-8430803043133	superSol Chocolate con leche sin azúcares añadidos	471	6	56	33			
-8430803043140	SuperSol Chocolate negro	452	6	48	32	10		20
-8430803043928	superSol Yogur estilo griego stracciatella	156	2.8	16	9			
-8430803043966	superSol Pizza Fresca - Barbacoa	249	11	32	8.4			
-8430803043980	superSol Pizza fresca jamón york y queso	221	12	26	7.7			
-8430803044611	SuperSol Mostaza	81	2.9	11	2.8			
-8430803044635	SuperSol Ketchup	82	1.1	19	0.5	0.5		
-8430807000156	Alimerka Aceite refinado de girasol	827	0	0	92			
-8430807000194	Café molido descafeinado mezcla	322	13	13	12	56		
-8430807000200	Alimerka Café soluble	297	15	49	0.5			
-8430807000217	Alimerka Café soluble descafeinado	297	15	49	0.5			
-8430807000224	Cafe soluble descafeinado	290	16.2	46.7	0.3			
-8430807000286	Alimerka Aceitunas manzanilla verdes deshuesadas	167	1	0	17			
-8430807000361	Alimerka Leche desnatada	34	3.2	4.8	0.3			
-8430807000446	Alimerka Frutos secos - Pistachos tostados salados	576	22	7.9	48	14		125
-8430807000484	alimerka Avellana tostada	712	17	3.8	68			
-8430807000491	Alimerka Bonito del norte - Atún blanco en aceite de oliva	245	25	0	16	0		
-8430807000507	Alimerka Mejillones de las rías gallegas en escabeche	154	15	4.7	8.4			
-8430807000538	Alimerka Atún claro en aceite de girasol	281	24	0	20			
-8430807000545	Alimerka Atún claro en aceite de girasol	210	28	0	11			
-8430807000743	Alimerka Spaghetti	344	12	68	2			
-8430807000750	Alimerka Tiburón	344	12	68	2			
-8430807000767	Alimerka Fideo cabellín	344	12	68	2			
-8430807000774	Alimerka Fideo entrefino	344	12	68	2			
-8430807000811	Alimerka Pan rallado con ajo y perejil	373	10	79	1.2			
-8430807000910	Alimerka Sobaos	441	5.4	56	21.3			
-8430807000934	alimerka Pan de leche	399	8	53	17	2.8		
-8430807001054	Alimerka Tacos de pota en aceite de girasol	170	24	0	8.1			
-8430807001061	Alimerka Tacos de pota al ajillo	170	24	0	8.1			
-8430807001078	Alimerka Calamares en salsa americana	138	12	4.3	7.7			
-8430807001115	Alimerka Espárragos blancos extra calibre grueso	15	1.2	1.8	0			
-8430807001146	Alimerka Chocolate con leche extrafino	526	6.9	57	26.6	2.2		
-8430807001160	Alimerka Chocolate blanco	539	6	59	31	0		
-8430807001184	Alimerka Chocolate a la taza	494	4.7	65	23			
-8430807001191	Alimerka Crema al cacao con avellanas 1 sabor	542	3.5	60	31.5	2		
-8430807001207	Alimerka Crema al cacao con avellanas 2 sabores	546	3	62	31.5			
-8430807001214	Alimerka Agua Mineral Natural Manantial San Joaquín	0	0	2	3	0		
-8430807001238	Alimerka Guisantes al natural muy finos extra	94	5.8	14	0.6			
-8430807001276	Alimerka Judía verde extra	17	0.8	2.7	0.5			
-8430807001306	Alimerka Galletas tostadas	432	6.9	77	10			
-8430807001313	Alimerka Galletas artesanas	472	6	70	18			
-8430807001337	Alimerka Anillos de galleta y chocolate negro	510	6	61	26			
-8430807001344	Alimerka Galletas con chispas de chocolate	503	5.6	67.1	23.3			
-8430807001375	Alimerka Mermelada de fresa	196	0.5	48	0			
-8430807001382	Alimerka Mermelada de melocotón extra	196	0.5	48	0	1.1		
-8430807001429	Alimerka Champiñones enteros	22	2.4	1	0	2.3		
-8430807001436	Alimerka Champiñones laminados	22	2.4	1	0			
-8430807001467	Alimerka Gaseosa	1	0	0	0			
-8430807001474	Alimerka Cola	5	0	1	0			
-8430807001481	Alimerka Bebida de limón	5	0	1	0			
-8430807001627	Alimerka Pimientos del piquillo enteros extra	30	1.5	5.4	0			
-8430807001634	Alimerka Pimientos del piquillo enteros con ajo	30	1.5	5.4	0			
-8430807001702	alimerka Figuritas de mazapán	407	5	70	12			
-8430807001719	alimerka Harina de trigo	352	9.1	71	2			
-8430807001801	Alimerka Alubias blancas cocidas	81	5.3	12	0			
-8430807001825	Alimerka Lentejas cocidas extra	87	6.6	15	0			
-8430807002303	Tomate triturado extra	25	0.9	3.6	0.5			
-8430807002310	Alimerka Magdalenas artesanas	486	5.8	50	29			
-8430807002327	Alimerka Sardinillas en salsa de tomate	168	17	2.2	10			
-8430807002334	Alimerka Arroz extra	348	6.8	78	0.7			
-8430807002389	Patatas alimerka	461	4.6	59	22	4.3		
-8430807002426	Alimerka Huevos Frescos A	132	12.5	0.6	8.9	0		68
-8430807002488	alimerka Barra de vainilla chocolate y nata	169	1.9	21	8.5	0.5		
-8430807002648	Alimerka Judía verde plana troceada	44	1.8	7.5	0.5			
-8430807002686	Alimerka Menestra de verduras ultracongelada	58	3.1	8.6	0.5			
-8430807003201	Alimerka Queso fresco natural	184	11	3.6	14			
-8430807003300	Alimerka Pan tostado	388	11	73	4.6			
-8430807003355	Alimerka Muesli crujiente con frutos secos	455	7.5	65	17			
-8430807003386	Alimerka Croissants rellenos de crema de cacao y avellana	484	5	49	29			
-8430807003423	Alimerka Yogur natural	59	3.9	4.9	2.6			
-8430807003447	Alimerka Yogur natural azucarado	82	3.1	13	1.9			
-8430807003454	Alimerka Yogures sabor fresa plátano	83	3.1	13	1.9			
-8430807003461	Alimerka Yogur sabor fresa	75	3.1	11	1.9			
-8430807003485	Alimerka Yogur natural desnatado	38	4.1	4.6	0.4			
-8430807003492	Alimerka Biactiv cremoso con fresas	97	3.7	14	2.7			
-8430807003508	Alimerka Biactiv cremoso con frutas del bosque	84	3.8	9.9	2.8			
-8430807003515	Alimerka Biactiv natural	63	3.5	4.4	3.5			
-8430807003546	Alimerka Biactiv cremoso desnatado con kiwi	41	4.3	5.4	0.2			
-8430807003553	Alimerka Biactiv cremoso desnatado con ciruelas pasas y muesli	51	4.6	7.1	0.4			
-8430807003577	Alimerka Aliactiv fresa	68	2.6	10.6	1.4			
-8430807003607	alimerka Flan de huevo	137	5.5	24	2			
-8430807003669	Alimerka Filete de merluza argentina sin piel	89	16	0	2.8	0.1		
-8430807003683	alimerka Espirales vegetales	344	12	67	2			
-8430807003690	alimerka Macarrones vegetales	344	12	67	2			
-8430807003706	Alimerka Lazos vegetales	344	12	67	2			
-8430807003935	Alimerka Edulcorante líquido	0	0	0	0	0		
-8430807003942	alimerka Edulcorante comprimidos	0	0	0	0			
-8430807004048	Alimerka Turrón de Alicante calidad suprema	560	16	37	36	4.5		
-8430807004055	Alimerka Turrón de Jijona calidad suprema	560	17	34	38			
-8430807004093	Queso fresco bajo en sal	166	11	3.6	12			
-8430807004109	Alimerka Queso fresco 0%	60	10	3.9	0.5	0		
-8430807004383	Alimerka Vinagre balsámico de Módena	64	0.3	11	0.1			
-8430807004451	Alimerka Pan de molde blanco	253	9.3	47	3			
-8430807004475	Alimerka Pan de molde blanco sin corteza	261	8.1	45	4.5			
-8430807004505	Alimerka Cacahuete frito con miel	592	23	22	45			
-8430807004550	Alimerka Pizza fresca 4 quesos	266	15	26	11			
-8430807004604	Alimerka Galletas digestive	483	6	66	21	3		
-8430807004611	Alimerka Galletas craker	491	6.9	64	20			
-8430807004925	Alimerka Tacos de pota a la marinera	144	20	2.5	6			
-8430807005007	Alimerka Magdalenas	459	5	55	24			
-8430807005014	Alimerka Leche entera	64	3.1	4.7	3.6	0		
-8430807005144	Alimerka Natillas chocolate	127	3.5	21	3.1			
-8430807005182	Alimerka Agua sabor manzana	1	0	0	0			
-8430807005298	Alimerka Dulce de membrillo	233	0.2	55	0.3			
-8430807005311	Alimerka Yogur griego azucarado	149	2.8	12	9.9			
-8430807005427	Alimerka Aceite de oliva virgen extra	900	0	0	100			
-8430807005465	Alimerka Melocotón en almíbar extra	58	0.4	15	0.5			
-8430807005540	Alimerka Banderillas Picantes	31	1.2	1.1	2			
-8430807005557	Alimerka Pepinillos sabor anchoa	19	1.3	2.3	0.5	0.6		
-8430807005571	Alimerka Guindillas al vinagre de vino	41	2.9	7.1	0.4			
-8430807005595	Alimerka Brotes germinados	35	2	7.2	0.1			
-8430807005717	Alimerka Aceitunas hojiblanca negras deshuesadas	125	0.5	0	13			
-8430807005724	Alimerka Aceitunas manzanilla rellenas de anchoa	146	1.3	0	15			
-8430807005762	Alimerka Alijulas	119	10	9	4.5	1		
-8430807005793	Alimerka Mejillones de las rías gallegas al natural	82	12	3.5	2.4	0		
-8430807005823	Alimerka Pan de molde integral sin corteza	251	7.9	43	4			
-8430807005830	Alimerka Pan hamburguesas	285	9.2	49	5			
-8430807005854	Alimerka Albóndigas	161	8.3	6.9	11.1			
-8430807005939	Alimerka Mostaza	80	2.9	11	2.8			
-8430807006011	Alimerka Leche desnatada	35	3.2	4.8	0.3			
-8430807006059	Alimerka Yogur desnatado con piña	50	5.3	6.9	0.1			
-8430807006127	Alimerka Yogur sabor limón	83	3.1	13	1.9			
-8430807006134	Alimerka Yogur desnatado con manzana	56	5.2	6.8	0.2			
-8430807006158	Alimerka Aliplus light	1	0	0	0			
-8430807006172	Alimerka Chicharricos	634	46	0	50			
-8430807006189	Alimerka Crema bombón	101	3.2	19	1.2	0.3		
-8430807006196	Alimerka Biactiv cremoso con avellanas	123	3.8	17	3.9			
-8430807006202	Alimerka Zanahoria en tiras agridulce al vinagre de vino	39	1.9	8.6	0.2			
-8430807006219	Alimerka Mayonesa sabor suave	612	0.5	2.5	67			
-8430807006226	Alimerka Menestra de verduras	19	1	2.5	0.3			
-8430807006233	Patatas enteras cocidas	39	0.9	8.1	0.5			
-8430807006240	Alimerka Macedonia de verduras	31	1.4	5.5	0	1.8		
-8430807008725	Alimerka Aliactiv fresa y plátano L casei	69	2.6	11	1.4			
-8430807008770	Néctar de manzana ligero	24	0.1	5.3	0.1			
-8430807008824	Alimerka Mejillones al ajillo	240	18	3.7	13			
-8430807008831	Alimerka Mejillones de las rías gallegas en escabeche picantes	154	15	4.7	8.4			
-8430807008886	alimerka Cocktail cáscara	467	18	45	22			
-8430807008992	Alimerka Palomitas de maíz sabor mantequilla para microondas	442	10	54	18			
-8430807009036	Alimerka Panecillos tostados con ajo y perejil	503	8.7	59	25			
-8430807009210	Alimerka Queso semicurado	384	23	1	32			
-8430807009487	Alimerka Caldo de pollo	5	0.5	0.5	0.5	0.1		
-8430807009494	Alimerka Caldo de pescado	16	0.5	0.5	0.5			
-8430807009500	Alimerka Galleta de cacao rellena de crema	464	4.5	72	17	2.7		
-8430807009524	Alimerka Aliplus sabor naranja light	0	0	0	0			
-8430807009838	Alimerka Salchichón ibérico	454	23	1.8	40			
-8430807009920	Alimerka Emmental lonchas	347	26	0.5	27	0		
-8430807009937	Alimerka Queso en lonchas Gouda	357	24	0.5	29			
-8430807009944	Alimerka Edam en lonchas	311	26	0.5	23			
-8430807009975	Alimerka Queso semicurado en lonchas	371	22	1	31			
-8430807010223	Alimerka Patatas fritas gourmet	533	7	45	37			
-8430807010230	Alimerka Turrón de chocolate con almendras	533	9	46	36	4.5		
-8430807010292	Alimerka Trufas fantasía	577	5.6	44	40	6.5		
-8430807010544	Alimerka Uvas pasas sultanas	303	3.1	69	0.5			
-8430807010568	Alimerka Ciruelas pasas sin hueso	203	2.2	43	0.6			
-8430807010643	Alimerka Tiras de maíz sabor barbacoa	573	6.6	47	39			
-8430807010650	Aligusis de maíz	434	6.6	69	14			
-8430807010728	Alimerka Nuez sin cáscara	685	16	5.3	65			
-8430807010742	Alimerka Edam light lonchas	260	26	0.5	16			
-8430807010759	Alimerka Havarti light en lonchas	273	29	1	17			
-8430807010834	Alimerka Margarina ligera	363	0.5	0.5	40			
-8430807010889	Alimerka Mayonesa Suave	610	0.9	1.5	67			
-8430807010896	alimerka Tomate frito casero	89	0.5	14	3.3			
-8430807010933	Alimerka Palmeritas de cacao	533	4.8	57.4	30.9			
-8430807010971	Alimerka Leche semidesnatada sin lactosa	46	3.1	4.8	1.6			
-8430807011008	Alimerka Orejones de albaricoque	245	2.3	53	0.5	7.7		
-8430807011039	Alimerka Muesli crujiente con chocolate	460	8.1	64	17.6			
-8430807011121	Alimerka Burger meat vacuno y cerdo	122	18	2.6	4.4	0.3		
-8430807011244	Alimerka Mermelada de fresa diet	13	0.5	3.6	0			
-8430807011268	Alimerka Mermelada de ciruela extra diet	28	0.5	7.2	0	1.5		
-8430807011275	Alimerka Galletas de mantequilla con tableta de chocolate blanco	491	6.6	66	22			
-8430807011312	Alimerka Anilla de pota argentina ultracongelada	47	9.3	1.2	0.6			
-8430807011329	Alimerka Anillas a la romana	199	7.3	20	10			
-8430807011466	Alimerka Cacao instantáneo	387	4.3	80.2	4			
-8430807011701	Alimerka Patatas paja	530	7.4	46	34			
-8430807011718	Alimerka Plum cake mármol	439	4.6	57	21			
-8430807011732	Alimerka Pimientos del piquillo tiras primera	30	1.5	5.4	0			
-8430807011756	Alimerka Arroz largo vaporizado	321	7.1	70	0.9			
-8430807011794	Alimerka Masa de empanada	370	5.8	43.6	19.2	1.2		
-8430807011886	Alimerka Masa de hojaldre	395	5.9	36.5	23.4			
-8430807012166	Alimerka Turrón praliné trufa	538	8	46	34			
-8430807012401	alimerka Pizza fresca atún y bacon	232	12	27	7			
-8430807012418	Alimerka Salmón ahumado de Noruega	205	21	0	13			
-8430807012432	Alimerka Té sabor limón	22	0	5.4	0			
-8430807012456	Alimerka Tortilla de patata con cebolla	146	3.4	12	8.8	2.5		
-8430807012487	Alimerka Atún claro en aceite de oliva	225	24	0	14			
-8430807012548	Zumo de melocoton y uva	54	0.7	12	0.1			
-8430807012562	Alimerka Zumo de manzana a partir de concentrado	44	0	11	0	0		
-8430807012579	Alimerka Zumo de naranja	48	0.7	11	0.1			
-8430807012609	Alimerka Bebida de naranja sin azúcar	24	0.3	5.6	0			
-8430807012623	Alimerka Bebida de piña - sin azúcar	28	0.2	6.5	0.1	0.1		
-8430807012630	Alimerka Fruta y leche mediterráneo	32	0.4	7.7	0	0.2		
-8430807012647	Alimerka Fruta y leche tropical	53	0.5	12	0.1	0.1		
-8430807012722	Alimerka Atún claro al natural	100	20	0	0.6			
-8430807012777	Alimerka Almendra largueta	622	25	3.8	57			
-8430807013002	Maíz tierno fino	401	7.3	59	13	9.3		
-8430807013033	Alimerka Harina de trigo especial repostería y condimentación	339	11	71	0.8			
-8430807013040	Alimerka Pan rallado	382	10	80	1.7			
-8430807013064	alimerka Almendra sin piel cruda molida	637	25	3.5	56			
-8430807013071	Alimerka Almendra marcona salada	597	23	4.7	51			
-8430807013095	Alimerka Cocktail mix	455	13	51	20			
-8430807013101	Alimerka Maíz gigante frito y salado	431	5.1	72	12			
-8430807013118	Alimerka Coco rallado	633	6	6	62			
-8430807013125	Alimerka Anacardo frito salado	596	20	23	46			
-8430807013323	Alimerka Copos de teigo chocolateados	376	10	73	2.9			
-8430807013347	Alimerka Cereales chocolateados rellenos de chocolate	439	7.3	67	15			
-8430807013354	Alimerka Copos de trugo integral con frutas	398	9	69	7.5	9		30
-8430807013361	Alimerka Arroz inflado chocolateado	392	5.4	86	2.5	2.2		
-8430807013538	Alimerka Brócoli ultracongelado	38	3.3	2.3	0.9			
-8430807013637	Alimerka Jamón curado	212	30	0.6	10			
-8430807013644	alimerka Lomo curado	242	35	0.7	11			
-8430807013668	Alimerka Ketchup	129	1.2	30	0.5			
-8430807013682	Alimerka Gominolas	337	5	78	0.2			
-8430807013729	alimerka Nubalis	334	4.8	79	0			
-8430807014221	Alimerka Varitas de merluza	160	11	21	3.9	0.8		
-8430807014443	Alimerka Patatas fritas onduladas	554	6.7	44	38			
-8430807014450	Alimerka Patatas fritas tradicionales	542	6.7	51	33			
-8430807014467	alimerka Aperitivo cocktail	465	3.6	56	23			
-8430807014481	alimerka Conos de maiz con sabor a bacon y queso	509	5.6	57	28	3.5		
-8430807014603	Alimerka Arroz largo basmati	343	7.4	76	0.7			
-8430807014757	Alimerka Pechuga de pavo finas lonchas	88	13	4.2	2.1			
-8430807014832	Alimerka Panecillos tostados integrales	419	11	64	11			
-8430807014887	Alimerka Leche desnatada sin lactosa	35	3.2	4.8	0.3			
-8430807015068	Alimerka Queso rallado en polvo	305	21	8	21			
-8430807015099	Hamburguesa vacuno alimerka	109	18.3	4.2	2.1			
-8430807015174	Alimerka Helado de turrón con sirope de toffee	262	3.6	35	12			
-8430807015198	alimerka Tónica	27	0	6.4	0			
-8430807015228	Alimerka Galletas maría integral	440	7	74	12			
-8430807015273	Gamba cruda pelada	76	17	0	0.9			
-8430807015617	Alimerka Chorizo extra	398	23	1.8	33			
-8430807015648	Alimerka Chocolate negro 55% de cacao con almendras	567	9	45	38	4.5		
-8430807017710	Alimerka Pipas de calabaza tostadas con sal	479	23	11	34			
-8430807017727	Alimerka Pipas gigantes tostadas con sal	360	13	2.8	24	3.2		
-8430807020086	Alimerka Queso rallado Mozzarella	304	23	1.7	22	2		
-8430807020093	Alimerka Queso fundido rallado con emmental	306	14	7.5	24			
-8430807027504	ALIMERKA Pan de molde blanco familiar	266	9.7	45	4.6			
-8430807027634	Alimerka Chocolate negro 72% de cacao con edulcorante	523	8	28	44	14		
-8430807027788	Alimerka Yogur griego con fresa	135	2.3	14	7.4			
-8430807028105	Alimerka Cono vainilla y chocolate	298	3.2	35	16			
-8430807028136	Alimerka Yogur líquido fresa y plátano	66	2.6	11	1			
-8430807028358	Alimerka Filetes de caballa del sur en aceite de oliva	316	20	0.5	26	0		
-8430807028648	Alimerka Queso de cabra tierno en lonchas	371	22	1	31			
-8430807028679	alimerka Croissants	469	7	47	28			
-8430807028693	alimerka Arroz con leche	130	1.7	23	3.7			
-8430807028709	Alimerka Chocolate negro 72% de cacao	551	9.1	35	39	12		
-8430807028747	Alimerka Zumo 100% naranjas exprimidas	48	0.6	11	0.1			
-8430807029027	Alimerka Pepinillos tradicionales	15	0.7	2.2	0.5	0.9		
-8430807029287	Alimerka Chocoalis	503	6.3	64	24			
-8430807029355	Alimerka BiActiv cremoso desnatado con melocotón	44	4.5	5.4	0.1			
-8430807029508	Alimerka Bacalao congelado	60	14	0.1	0.3	0.1		
-8430807029621	Alimerka Pan de leche	352	9.2	51	12	1.8		
-8430807029942	Alimerka Jamón de cebo ibérico 50% raza ibérica	311	32	1	20			
-8430807029973	Alimerka Magdalenas 0% azúcares añadidos	419	5.3	53	25			
-8430807030078	Alimerka Mini croissants bañados de cacao	501	6.3	50	30	2.9		
-8430807030139	Alimerka Aceite de oliva virgen extra	819	0	0	91			
-8430807030344	Alimerka Cereales rellenos de leche	444	10	65	15.4	2.9		
-8430807030351	Alimerka Copos de arroz y trigo integral con chocolate	412	8.8	77	6.9			
-8430807031112	Alimerka Galletas de canela	463	6.4	70	17	2.2		
-8430807031921	Alimerka YOGURT FRESA	135	2.9	13.4	7.7			
-8430807032034	Alimerka Yogur estilo griego stracciatella	156	2.8	16	9			
-8430807032102	Alimerka Pizza jamón y queso ultracongelada	260	10	27	12	3		
-8430807032140	Alimerka Atún claro en aceite de oliva	297	18	0	25	0		
-8430807032263	Alimerka Magdalena Valenciana	449	5.6	54	23	1.7		
-8430807032294	Alimerka Palmeras	518	5.1	60	28	2.6		
-8430807032386	Pan tostado bajo en sal sin azúcar	394	13	72	5	4.7		
-8430807032485	Alimerka Pechuga de pavo finas lonchas	102	16	2.5	3.3	1.1		
-8430807032492	Alimerka Jamón cocido finas lonchas	100	18	2.5	2	0		
-8430807033543	Alimerka Harina Integral de trigo	335	11	60	2.2	11		
-8430807033895	Alimerka Bebida de almendras	29	0.5	3.5	1.4	0.5		
-8430807033901	Alimerka Bebida de avena	46	1.4	8.3	0.8	0.5		
-8430807034342	Alimerka Natillas vainilla con galleta	132	2.5	23	3.3			
-8430807034489	Alimerka Queso Rallado Curado	357	24	0	29			30
-8430807034755	Alimerka Arroz integral de grano medio	343	7.8	70.3	2.5	4.1		
-8430807034809	Alimerka Lenteja parda	299	25	32	2.1	27		
-8430807034830	Alimerka Chocolate negro con naranja	495	8.1	44	31	10		
-8430807034946	Nueces	685	16	5.3	65	7.3		
-8430807036537	Alimerka Crema de leche con avellanas	558	4.6	59	33	1		
-8430807036735	Alimerka Yogur estilo griego con nueces	139	2.7	14	8.1			
-8430848660074	Smint Mint kiss	6	7	0	0			
-8430992113389	Angelini Leotron defensas vitamina C	0	0	0	0			
-8430992880014	Juanola Pastillas	361	2.7	84	0.5	4.4		
-8430992990683	Juanola Perlas balsámicas sin azúcares sabor clásico	211	1.3	49	0.5			
-8430992990690	Juanola Perlas balsámicas limón verde	208	1.2	48.3	0.1			
-8430992990706	Juanola Perlas balsámicas	211	1.2	49	0.5			
-8431043130010	Vegajardin Tortas de aceite con limón y canela	470	11.4	63.7	18.7	0.5		30
-8431081000207	Cola de Caballo	3	0	0	0			
-8431081003079	Bescorp Health Batidos saciantes sabor chocolate	359	24.6	59.4	1.9			
-8431081003093	Bescorp Health Batidos saciantes sabor fresa	349	23	58.7	0.6	35.3		
-8431092023585	Proteina	368	87	0.5	2			
-8431092036028	Vegenat Vegestart complet	102	0.2	11	1.8	4.2		200
-8431092036516	T diet 2	200	10	21.3	7.8			
-8431092036530	vegenat Tdiet2	200	10	21.3	7.8	2.5		200
-8431108105359	Bragulat	20	0	2.7	0			
-8431108105427	Limón	20	0	2.6	0			
-8431108105465	bragulat BEBIDA CON FRUTA JENGIBRE CON LIMON	18	0	2.4	0			
-8431108105632	Bragulat Bebida de fruta	0	0	2.6	0			
-8431108106851	Rose Marshmallow	320	0	80	0			
-8431108106905	Bebida con fruta	18	0	2.5	0	0		
-8431131007149	Smart Blend Protein WAFER	381	80	4.3	2.1			
-8431131020018	Nutrienjoy Avena shake	376	13	62	7.1			
-8431131031229	nutrienjoy Peanut butter choco	559	26	11	44			
-8431216001215	Rosquillas	433	4.9	59.4	19.5			
-8431216001505	El Guijo Picos ochitos	382	10.6	79.7	1.9			
-8431216001574	El Guijo Corazones de almendra	398	7.5	52.3	17.4	1.5		
-8431216001826	Pestiños de miel andalusi	487	3.5	54.4	28.4			
-8431216001833	Pan especial torrijas	265	9.1	49	3.1			
-8431216001871	el guijo Picos ochitos integrales	385	10.9	79.7	2.2	5.1		
-8431216001956	Bastones con salvado	397	11.6	78	4			
-8431216001963	el guijo Salsa Mojo Picón	163	2	8	14			
-8431216002045	El Guijo Palitos crujientes de pan artesano	395	12.1	78.5	3.7			
-8431216002878	El Guijo Gordon crujientes integrales	404	13.1	69.7	8.1			
-8431216002960	El Guijo Patatas fritas	577	6.8	47.9	39	3.5		
-8431216003097	el guijo Palmeras	562	5.1	58	34			
-8431216003103	El Guijo Lazos	562	5.1	58	34			
-8431216003363	el guijo Bizcocho Limon	403	5.5	48.5	22.8	0		
-8431216003677	El Guijo Regañás integrales	474	12.1	59	19.8			
-8431216005404	El Guijo Palmeritas de chocolate	543	4.4	62	30			
-8431216006654	El Guijo Hojaldres de astorga	409	3.3	63	15	2.2		180
-8431216007460	Vol Au Vent	580	7	46	40			
-8431216008269	Galletas	448	2.6	64.3	20			
-8431216008818	El Guijo Chapatón	267	9.9	46.3	4			
-8431216008917	el guijo Varitas	380	11.6	76.4	2.9			
-8431216008955	el guijo Regañas	469	8.4	57.2	21.6			
-8431216009174	Magdalenas elaboradas con aceite de oliva	437	4.5	54.5	22.1			
-8431216009228	Picos Aritos con Sésamo	417	10.5	77.2	7.3			
-8431216009358	el guijo Varitas integrales	342	8.9	79.9	1.3			
-8431216009792	Rosquillas trenzas	309	8.6	70.6	1.1			
-8431216009808	El Guijo Almendritas de Regañá	375	12.2	78.4	1.5	7.1		
-8431216011276	El Guijo Picos Violines	382	8.6	70.6	1.1			
-8431248004567	Raisin de table blanc sans pepins	73	0.8	16.6	0.5	1		
-8431270101890	Locura Energy Coco	49	0.5	11	0.5			
-8431270102002	Locura Rebelde	46	0.5	11	0.5	0.5		
-8431300971318	hacendado Yogur sabor galleta	76	3	11.4	2			
-8431303000022	Auchan Pecaditos del mar	95	9.6	7.2	3.1			
-8431418004496	Solen Gold coco	384	4.6	4.8	36.5	9		
-8431438006678	Roncari blue	368	19	0.7	32			
-8431438007293	Queso Azul Desmigado	337	19	0	29	0		
-8431444000035	San jose Patatas	531	7.9	49.2	32.5			
-8431444000059	San Jose Patatas Fritas San José	531	7.9	49.2	32.5			
-8431523103527	La masia de Burga Miel	326	0.6	81.7	0	0		
-8431523180078	Muria Caramels amb mel i llimona	391	0.1	96.5	0.5			
-8431523182065	Muria Caramelos de miel y eucalipto	398	0	99.2	0	0.6		
-8431562010114	Cascajares Muslos de pato confitados	711	7.2	1	60			
-8431562060041	cascajares PISTO ECOLOGICO	91	2.1	9.8	4.8			
-8431562060072	Cascajares Fabada	157	6.2	6.6	11.7			
-8431562060096	Cascajares Lentejas con verduras	75	2.5	7.2	3.6	9.1		
-8431562060102	Cascajares Ternera a la jardinera	77	7.7	3.7	2.9			
-8431562090024	Cascajares Cochinillo Asado	317	12	0.5	29.7			
-8431562090192	Cascajares Pularda trufada	182	22	0.6	10			
-8431562090383	Carrillera Cascajares	153	17.8	5	6.9			315
-8431562090406	Jarreton de Ternera Lechal Cascajares	143	24.8	0.7	4.9			
-8431562180329	Cascajares Costillas de cerdo con salsa barbacoa	241	22.5	1.4	16.1			
-8431562181654	Muslo de Pavo	133	18	0.4	6.3			
-8431562182514	Cascajares Pollo al curry con arroz basmati	153	13.6	3.7	9.3			
-8431572011019	dia Burger meat de vacuno	198	16.4	1.8	13.1			
 8431572040200	Burger meat vedella	198	16.4	1.8	13.9			
 8431572050360	Villas Burger Halal	159	16.3	3.8	8.8			
 8431572050926	Ametller Origen Burger de vacú	167	17	3.2	9.4	1.9		110
@@ -2046,3 +1665,384 @@
 8431945708263	Sanchez Alcaraz Jamón serrano tranches 500g	232	30	1	12			
 8431945708287	sanchez alcaraz Lomo de cerdo ibérico	285	35	1	16			
 8431945806648	Sanchez Alcaraz Chorizo ibérico Extra	440	26.2	0.5	37.2			
+8431945807508	Del Monte Jamón de cebo ibérico 50% raza ibérica	322	30	1	22			
+8431947132936	Queso de cabra tierno	345	25	0.5	27			
+8432022000034	Bonnatura Tortitas de arroz de chocolate	497	6.7	62.2	24	2.7		
+8432022000089	bonnatura Pasta fresca al huevo	287	9.6	54	3			
+8432022000096	Bonnatura Ravioli quesos	274	9.5	47	4.9	1.9		
+8432022000102	bonnatura Tortellini Carne	304	11	50	6.3	1.8		
+8432022000119	bonnatura Ravioli ricotta y espinacas	280	9	43	5.5	2.7		
+8432022000287	Yogur estilo griego	121	3.4	8.7	8.1			
+8432022000553	Margui Ice coffee Latte Macchiato	83	3	11	2.1			
+8432022000560	Ice coffee cappuccino	67	3	11	1.2			
+8432022000607	Bonnatura Tortitas de trigo sarraceno quinoa y lino	386	12	72	4.2			
+8432022000652	margui 6 quesos	355	24.1	2.6	27.6			
+8432022000669	margui Requesón	103	13	3	4.5			
+8432022000690	margui Queso rallado gouda	370	24.3	2.6	29.1			
+8432022000751	Margui Skyr fresa	53	6.9	5.9	0.2			
+8432022000782	Margui Quinoa & Aveia	44	4.6	6	0.2			
+8432022000898	Bonnatura Tortitas de arroz con chocolate negro y naranja	484	6.1	58	24	6		
+8432022000911	Auchan Grana Padano do rallado queso	398	33	0	29			
+8432022000928	Postre Vainilla	66	10	4.7	0.8			
+8432022000942	Auchan salchichas alemanas	277	13	0.5	24.7			
+8432022000966	Auchan Parmigiano Reggiano Dop	402	32	0	30			
+8432022001062	Margui Batido de vainilla	66	10.6	5.5	0.2		1 bottle	330
+8432022001109	margui Yougur con fresa	100	3.1	16	2.6			
+8432022001123	margui Yogur con melocotón y maracuya	100	3.1	16	2.6			
+8432022001161	margui El clásico yogur con Arándanos	90	3.2	12	3.1			
+8432022001192	Bonnatura Pizza 4 quesos	238	9.1	30	8.8	1.4		
+8432022001222	margui Fundir y gratinar	332	5.1	17	27			
+8432022001246	Margui Mozzarella rallada	296	25	2.6	21			
+8432022001253	margui Queso emmental	386	29	0	30			
+8432022001260	Queso Gouda Formato Ahorro 300g	370	25	0	30	0		
+8432022001277	Queso havarti	327	23	0	26			
+8432022001321	bonnatura Tortitas BIO arroz	494	7.1	62	24	2.6		
+8432022001369	Auchan cafe latte machiato	83	3	11	3			
+8432022001437	Auchan Ravioli Gorgonzola	249	10	33	8.1			
+8432022001444	Auchan Mezzelune Calabaza, Mascarpone y Salvia	216	7.5	34	4.8			
+8432022001475	Pan de molde blanco sin tapas	262	9.1	50	2.7	1.7		
+8432022001499	Bonnatura Pan blanco sin corteza	239	8.1	44	3	2.2		
+8432022001505	Bonnatura Sin corteza	239	8.1	44	3	6.5		
+8432022001512	Bonnatura Pan integral sin corteza	265	10	44	4.3	5.2		
+8432022001567	Hot Dog Brioche	312	9.7	53	6.8	3		
+8432022001758	Margui Yogur Proteínas Fresa	51	8.2	4.4	0			
+8432022001871	Margui Yogur Liquido	52	7.5	4.7	0.5			
+8432022001918	Auchan Protein + Paltano	72	10	4.5	1.5			200
+8432022001925	Auchan Postre Lácteo Sabor a Cacahuete	72	10	4.5	1.5			200
+8432022001949	Auchan Protien Plus Avela Sobermesa	72	10	4.5	1.5			
+8432022002083	Copa De Chocolate Con Nata	79	1.9	14	1.5	1.7		
+8432022002113	MARGUI Yogur estilo Griego ligero natural	58	5.8	4.2	2	0		125
+8432022002465	Margui Cottage Cheese	103	13	3	4.5			125
+8432028013038	Dat'Cha Dattes naturelles branchées	290	2.7	65	0.4			
+8432040210064	Nectalia Oranges à jus LANE LATE	46	0.8	8	0.5	2.7		
+8432089101422	Simply Greek Hummus con pimiento del piquillo asado	308	5.6	7.2	26.8	7.8		240
+8432089108018	Simply Greek Hummus Receta clásica	306	6.4	8.7	25.5	8		
+8432089108292	YGriega Hummus Clásico	303	6.3	6.6	26.3	7.2		
+8432089113913	YGriega Hummus Sabor a barbacoa	273	5.6	10.6	21.4	7.7		
+8432089114118	Simply Greek Hummus receta clásica	0	0	0	0	0		
+8432089114170	RENSIKA S.L.U. Hummus sabor barbacoa	293	6	9.9	23.3			
+8432089115108	YGriega Hummus con zanahoria y cilantro	262	5.4	5.8	22.2	8.8		
+8432089115276	Simply Greek Hummus de lentejas	258	6.6	10.3	19.4	7.6		
+8432089115467	YGriega Hummus clásico plus	290	6.7	7.5	24	8.6		
+8432089115474	YGriega Hummus receta clásica	302	6.8	7.5	25.3	8.4		
+8432089116358	YGriega Hummus receta clásica bio	304	6.9	9	25.6	5.1		
+8432089117591	Hummus con aguacate	255	5.4	4.3	22.2	8.4		
+8432089134185	YGriega Tsatsiki salsa fresca a base de yogur griego y pepino tarrina	188	4.9	6.8	15.6	3		180
+8432089166544	ygriega FALAFEL plus HUMMUS RECETA CLASICA	220	8.6	15.4	12.5			
+8432089166742	YGriega Falafel	219	8.1	16.3	12.4	4.6		
+8432094011266	Quiexo Tetilla	298	18.8	0.1	24.8			
+8432094011273	Queso	291	19.3	0.3	23.6	0		
+8432094303064	Auchan Lonchas de queso	303	25	2.4	22			
+8432094304177	sorrangos Queso edam	303	24.9	2.4	21.5			
+8432094403740	Tronco Bretan Bacon Ahumado Natural	228	18	0.7	17			
+8432094500067	cerro la cota Crema de membrillo	234	0.2	57	0	3.1		
+8432094520010	Queso Mezcla tierno	375	23.4	2.2	30.3			
+8432094520119	Cerro La Cota Queso mezcla semicurado	433	26.3	1.8	39.3			
+8432094520867	Fuente Los Angeles Queso de cabra	321	19.3	3.1	28			
+8432094522151	fuente los angeles Queso de Mezcla Semicurado	433	26.3	1.8	39.3			
+8432094522168	Queso viejo	453	25.6	1.8	39			
+8432094523158	Queso mezcla semicurado La Vecería	433	26.3	1.8	39.3			
+8432094524506	La Patúa Queso curado	453	25	2	39			
+8432094524513	Queso tierno la patúa	433	26.3	1.8	39.3			
+8432094524568	Queso Añejo	460	24.9	2	39.2			
+8432094525183	Fuente Los Ángeles Queso curado	453	25.6	1.8	39			
+8432094551113	Auchan Queso mezcla Tierno	375	23	2.2	30			
+8432094552110	Auchan Queso mezcla semicurado	466	26	1.8	39			
+8432094553117	Auchan Queso mezcla curado	461	26	1.8	39			
+8432095067583	Norteños Preparado de carne picada de vacuno	172	19.8	2.2	9.3			
+8432117009140	Sans Marque Citrons	40	0.8	3.1	0.7			125
+8432117249232	Mandarine clemenvillla	47	0.8	9.2	0.5	1.7		
+8432117678124	Poivrons Rouges Doux	15	1	1	1			
+8432117981712	Bio U Clementine	0	0	0	0			
+8432124008228	La Santiña Wrap & Go Jamón y Quesos	280	7.3	32.5	12.6			
+8432124008242	La Santiña Flautas jamón y bacon	272	14	27	12	3.1		
+8432124008297	La Santiña Wrap de Kebab	258	13	29	10			
+8432124008433	la santiña Wrap&go de Pollo y quesos	262	6	33.2	10.9			
+8432124008440	la santiña Wrap Jamón y Bacon	287	15.4	23.9	14.5			
+8432124008631	Tacos & Go	262	6	33.2	10.9	3.6		
+8432124220019	La Santiña Dunis de chocolate sin gluten	489	1.8	33.5	37.9			
+8432124220033	La Santiña Churros de lazo sin gluten	169	1.6	26.7	5.5			
+8432124230018	La Santiña Empanadillas de atún sin gluten	236	5.1	32.2	9.1			
+8432124240017	la santiña Canelones de Carne	115	4.2	14.9	4.3			
+8432136002078	Hamburguesas de vacuno angus	195	15	0	15			
+8432136002542	Preparado de carne picada de vacuno	154	20	0	8.2			
+8432136002757	el encinar de humienta Vacuno extremeño	216	15	3	16			
+8432136002764	El Encinar de Humienta Original burguer mini	216	15	3	16			
+8432136002856	Burguer Meat	147	17	5.3	6.2			
+8432136003303	El Encinar de Humienta Hamburguesa carne vacuno eco	191	13.8	5.5	12.6			
+8432136003907	Auchan Hamburguesa de carne de vacuno Villa del Monte	154	18	0	8.5			
+8432136093656	el encinar de humienta Preparado de carne vacuno	217	17	1.8	16			
+8432136093724	Auchan HAMBURGUESA DE VACUNO	132	19	0	6.2			
+8432136096459	Hamburguesa Ecologica Mini	169	19	0	10			
+8432145004735	Calamar	206	6.6	27.3	7.3			
+8432145005947	Vedenemo Панирани Формовани Калмари	232	6.6	25.2	11.2	2		
+8432175130381	Cozumel Coco	358	3.3	6.2	33.5	9		
+8432175139612	Cultivar Kiwi sungolg	79	1	15.8	0.3			
+8432175149888	Dátil Medjoul con hueso	284	2	76.5	0.3	5.5		
+8432225088785	Orofluido Elixir	0	0	0	0			
+8432286000030	Castillo de Salobreña Vino sin alcohol	15	0.1	3.8	0.1			
+8432286000047	castillo de salobreña Mosto sin alcohol	16	0	4	0.1			
+8432286007053	yemavin Mosto blanco	18	0	4.5	0.1			
+8432286008524	Espadafor Paw Patrol Party Drink	14	0.5	3.6	0.5	0		
+8432286008746	Vitafrut mandarina	8	0.3	0.5	0.5			
+8432286009187	Vitafrut limon	8	0.3	0.5	0.5			
+8432306000040	Hao Chi Fideos de arroz vermicelli	381	7.5	85	1.2			
+8432317037424	Mandarine origine espagne	47	0.8	9.2	0.5	1.7		
+8432317161341	Orange Valencia-Late Origine Espagne	46	0.8	8	0.5	2.7		
+8432425002000	Kaiku Postre Gelificado	76	0	19	0			
+8432425002017	Kaiku Postre Gelificado Limon	71	0	18	0	0		
+8432425002055	Kaiku Postre gelificado	9	0	2.2	0			
+8432425012818	Kaiku Leche Begetal de Arroz	52	0.5	10	1.2			
+8432425013198	Beyena Bizkaiko esnea gaingabetua	34	3.1	4.7	0.3			
+8432425013716	Kaiku Leche enriquecida con calcio + vitamina d	51	3.9	5.2	1.6			
+8432425015048	Kaiku Leche semidesnatada sin lactosa	44	3	4.6	1.5			
+8432425015826	Kaiku PROteina	47	6	5.2	0			
+8432425018483	Kaiku Soja vit	46	3.5	3.6	1.8			
+8432425018513	Kaiku Bebida Vegetal	25	0.7	0.5	2.2			
+8432425040064	Kaiku Begetal de almendra con vainilla	73	1.4	8.7	3.3	0.6		
+8432425040378	Kaiku Begetal de almendra con lima	88	2	8.5	4.7			
+8432425040583	Kaiku BEGETAL de almendra natural	77	2	4.2	5.3			
+8432425040613	Kaiku Yogur natural sin azucares añadidos	54	3.4	3.7	3.5			
+8432425042860	Kaiku Gurea yogur griego	137	4.5	9.8	8.9			
+8432425042921	Kaiku bifi	93	3.6	15	2			
+8432425044086	Kaikucol frambuesa	45	2.9	3.8	1.8			
+8432425044246	Kaikucol granada limón	45	2.9	3.8	1.8			
+8432425044802	Kaiku Minis griego ligero con una capa de fresa	112	3.2	14	4.8			
+8432425045038	Kaiku koko zaporea	74	3.5	11	1.8			
+8432425045045	Kaiku Yogurt macedonia	74	3.5	11	1.8			
+8432425045434	Kaiku Begetal de avena natural	91	0.8	15	2.8	0.2		
+8432425045441	Kaiku Bifi con trocitos de manzana	84	3.5	13	2			
+8432425045557	Kaiku Yogur Gurea Natural	75	4.6	5.2	4			
+8432425046288	Kaiku Bifi yogur natural desnatado 0% edulcorado	33	3.9	4.1	0.1			
+8432425046592	kaiku Begetal	66	0.5	8.7	3.3			
+8432425046622	Kaiku Natural sin lactosa azucarado	86	3.3	9.9	3.7			
+8432425048657	Kaiku Sin lactosa yogur con piña	41	4.3	5	0.1			
+8432425048664	kaiku S/L melocotón	41	4.3	5.5	0.1			
+8432425048718	Kaiku leche fermentada aromatizada sin lactosa y muesli	94	4.4	8.7	2.1			
+8432425048725	Kaiku Yogur sin lactosa mix fresa y muesli	99	3.9	16	2			
+8432425048800	Auchan Yogurt sin lactosa sabor fresa	86	2.8	12	3			
+8432425049005	Kaiku Begetal de Almendra	61	1.6	4.3	3.8			
+8432425049319	Kaiku Yogur griego ligero con limón sin lactosa	108	3.2	13	4.8			
+8432425049685	Kaiku GUREA	76	4.6	5.3	4			
+8432425049692	Kaiku Yogur con leche fresca de caserio	100	4.8	11	3.9			
+8432425049708	Kaiku Yogur gurea sabor limon	98	4.8	11	3.9			
+8432425049715	Yogur gurea kaiku	98	4.8	11	3.9	0		
+8432425049722	Auchan Yogurt	97	4.2	13	3.1			
+8432425049906	Kaiku Sin lactosa griego ligero stracciatella	129	3.3	15	6.1			
+8432425049944	Kaiku sin lactosa. Natural sin azúcar para beber	61	3.2	4	3.6			
+8432425050087	Kaiku Begetal	86	3.4	11	0.9			
+8432425050117	Kaiku Lactosa coco	86	3.3	9.8	3.7			125
+8432425050131	Yogur con mango y maracuya base de Coco	71	0.6	6.7	4.5	0.6		
+8432425091448	Kaiku sin lactosa protein	79	13	9.8	0			
+8432425091455	Kaiku Sin lactosa protein con fresa	78	9	9.6	0			
+8432425091691	Kaiku Caffé latte méxico edition café arábica con leche	54	2.6	8.1	1.2			
+8432425091882	Kaiku Begetal de Almendra Natural	101	2.3	10	5.7			145
+8432425092087	Kaiku Caffé latte colombia edition café arábica intenso	53	2.9	7.4	1.2			
+8432425093657	Kaiku Caffé latte caramelo	59	2.6	9	1.2	0.1		
+8432425094005	Kaiku Begetal TIRAMISU	246	1.9	35	9.3	34		
+8432425094012	Kaiku Bebida de Almendra Sabor Chocolate	69	8	0.8	3.2		1 bottle	330
+8432425094340	Kaiku Caffè Latte Cremoso	79	2.7	7.9	4			
+8432425094388	Kaiku Cremosísimo natural sin lactosa	59	5.4	4.8	1.8			
+8432425094944	Kaiku Caffé Latte Espresso	55	3	8	1			
+8432425098720	Kaiku Caffè Latte Descafeinado	72	2.7	8.3	3			
+8432425099185	Kaiku Natillas sabor chocolate sin lactose	117	3.5	19.5	2.8			
+8432425099239	Kaiku Caffè latte capuccino	60	2.9	9.2	1.2	0		
+8432425118503	Kaiku Leche de almendra UHT	25	0.7	0.5	2.2			
+8432430000213	Zumo de manzana BIO	54	0.1	13.1	0.1			
+8432430000350	Bio Cesta Cookies	505	6.6	62.7	25.3			
+8432430000411	Bio Cesta Arroz rojo	347	6.1	79.6	0.4			
+8432430000459	Bio Cesta Corn Flakes	380	8.7	81.6	1.3			
+8432430000503	Arroz inflado sin edulcorantes	347	7.4	73.6	2.6			
+8432430000602	Bio Cesta Lino triturado	381	36.6	12.2	15.7	22.1		
+8432430000688	Bio Cesta Crema de Almendra	589	19.1	6.2	54.7			
+8432430000701	Bio Cesta Tahín Sésamo blanco	624	20.5	2.5	56.5			
+8432430000909	Bio Cesta Sirope de Agave	300	0.5	75	0.5			
+8432430001722	Bio Cesta Avena en grano	356	11	60	8			
+8432430001913	Mijo pelado en grano	378	11	65	4.2			
+8432430001920	bio cesta Trigo sarraceno	348	9.6	71	2.6			
+8432430001951	BIO CESTA Polenta instantánea	350	7.6	74	3			
+8432430002064	Bio Cesta Lentejas rojas de agricultura ecológica	354	27.1	60.4	1			
+8432430002224	Cus cus integral	330	10.5	68	2			
+8432430002774	Bio Cesta Puré tostado de cacahuetes	620	25.6	15.8	48.9			
+8432430003900	Bio Cesta Biscotes de espelta	396	11	70	6.7			
+8432430004518	Bio Cesta Arriz Basmati Blanco	342	8.8	75	0.9	1.1		
+8432430004648	Bio Cesta Macarrones integrales	361	12.3	68.5	2.3			
+8432430006093	Bio Cesta Mermelada albaricoque orgánica	220	1.3	51.6	0.9			
+8432430006161	Bio Cesta Mermelada fresa	195	1.1	47	0.3			
+8432430008011	Bio Cesta Tahín Sesamo blanco	623	20.5	2.5	56.5			
+8432430008882	Bio Cesta Branflakes	347	12	61	2.5			
+8432430008905	Bio Cesta Bio Panela	312	0	90	0			
+8432430008912	Bio Cesta Choco Balls	385	7.5	81	3			
+8432430009209	Bio Cesta Muesli Crunchy Natural	423	8.5	64	13.2			
+8432430009278	Bio Cesta Bebida Vegetal Soja	43	3.5	2.8	1.8			
+8432430009285	Bio Cesta Organic bebida vegetal avena	48	1.2	8.4	0.9	1.5		
+8432430009292	Bio Cesta Veggie Burguer Setas y Manzanas	221	19.3	10.2	10.8	2.8		
+8432430009346	bio cesta Tofu ahumado	140	12.6	1.4	8			
+8432430009353	MASTER TERRA VERDA S.L. Organic tofu japones	126	12.3	0.7	8			
+8432430009377	Seitán de espelta	95	20.5	3	1.2			
+8432430050058	Bio Cesta Copos de avena	370	14	56	7.6			
+8432430050089	Burguers vegetal	233	7.6	33.2	6.8			
+8432430050249	Bio Cesta Aceite de oliva virgen extra	900	0	0	100			
+8432430080109	Master Terra Verda Espirulina	359	64.7	10.6	7.3			
+8432430080604	Terra Verda Azucar de caña	395	0.3	98.1	0.3			
+8432430100029	Puchi tea	1	0.1	0.2	0			
+8432430100180	Cúrcuma + pimienta negra	385	1.1	91.4	1.7			
+8432430100302	Bio Cesta Semillas de Chia	444	22.3	37.4	30.5			
+8432430100784	Bio Cesta Copos de avena finos integrales	343	10.2	58.5	6	10.6		
+8432430100838	Garbanzo	96	6	15.1	1.7			
+8432430101149	Yogurt drops	341	5.8	76.2	0.8			
+8432430101194	Bio Cesta Ositos con fruta natural 100% vegetal	322	0	78	0.1			
+8432430101347	Tamari	64	10	6	0.1			
+8432430101545	Magdalenas con pepitas de chocolate	385	4.8	47.8	18.8	2.8		
+8432430101729	Bio Cesta Pan de centeno	183	4.3	33.9	1.4			
+8432430102146	terra verda Cubitos fruta y fibra	331	2.7	75.9	1			
+8432430102238	Bio Cesta Maiz para palomitas	394	9	70	7.6			
+8432430102276	Bio Cesta Semillas de amapola	525	18	8.6	41.6			
+8432430102450	L-carnitina	295	73	0	0			
+8432430102528	Whey protein 80 chocolate	380	73.3	13.2	3.8			
+8432430102702	Bio Cesta Wakame	169	17	3	2	34		
+8432430102795	Organic zumo de zanahoria	47	0.5	10.3	0			
+8432430103112	Dr. Goerg Aceite de coco	900	0	0	100			
+8432430103136	Vinagre de manzana	0	0	0.9	0			
+8432430103358	Bio Cesta Bizcocho con cacao	436	6.5	45	25			
+8432430103365	Bio Cesta Magdalenas con pepitas de chocolate	415	7	55	18			
+8432430103372	Bio Cesta Quinoa hinchada	378	9.9	71.6	4.7			
+8432430103402	Trigo sarraceno	364	9.3	75.9	1.7			
+8432430103488	Salsichas Tofu Frankfurt Largas	260	20	17.1	16.8			
+8432430104027	Organic Sac Espirulina ecológica en polvo	364	69	4.4	6.4	6.6		
+8432430104102	organic sac Matcha Té Verde Ecologico	323	20.8	36.8	3.1			
+8432430104379	organic sac Cafe instantaneo soluble	315	21	47	0.3			
+8432430104386	ESPELTA Soluble	349	5.9	74	0.1			
+8432430104393	Green Sun Colágeno Marino	354	88	0.1	0.1			
+8432430104423	organic sac Copos de avena	373	14	58	7.5			
+8432430104751	Crema para untar de chocolate y avellanas	559	2.5	58	34.7			
+8432430105406	Bio Cesta Puré de sésamo negro	573	17.4	11.6	49.7			
+8432430105437	Seitán	101	17.2	6.5	0.5			
+8432430105475	Organic Mayonesa	737	1.3	4.3	79.4			
+8432430105482	Mostaza fina orgánica	150	7.1	6.7	9.8			
+8432430105499	Mostaza gruesa	156	7.5	6.2	10.5			
+8432430105505	Master Terra Verda Organic Crema de Cacahuete Crunchy	589	25.6	7.6	48.9			
+8432430105642	healthy universe Proteina gainer chocolate	393	19	77	0.5			
+8432430105758	Healthy Universe Glutamina+ bcaas	359	75	14.9	0			
+8432430105802	Bio Cesta Mermelada frutas del bosque	125	0.6	29.4	0.5			
+8432430105819	Mermelada orgánica de fresa	118	0.6	28	0.5			
+8432430105826	MASTER TERRA VERDA S.L. Chips de garbanzos	493	9.1	53.9	25.7			
+8432430105833	Chips de lentejas	473	11.2	57.6	21.2	3.7		
+8432430105840	Organic Sac Palitos de verdura	487	4.1	63.2	23.6			
+8432430106069	Bio Cesta Hummus	190	5.8	14.8	11.9			
+8432430106175	Granola Eco con Manzana	369	8	72	3.8			
+8432430106182	organic sac Granola frutos del bosque	369	8.4	71.6	4			
+8432430106205	Bio Cesta Kefir Cabra Natural	71	3.1	8	4.4			
+8432430106243	Organic Sac Espirales de Lentejas	343	23	56	1.7	5.9		
+8432430106274	Espaguetis de maíz y arroz	353	7.1	77	1.4			
+8432430106595	Bio Cesta Jengibre	347	9.1	70.8	6	12.5		
+8432430106625	Azúcar de caña integral de agricultura ecológica	407	0	100	0			
+8432430106632	Organic Sac Aceite de coco	900	0	0	91			
+8432430106786	Bio Cesta Quinoa tricolor	368	12.9	69.9	4.1			
+8432430107165	Copos de trigo sarraceno sin gluten	348	10	70	2.6			
+8432430107226	Manteca de cacao	898	0	0	99.8			
+8432430107615	Kefir de cabra	84	4	4.6	5.5			
+8432430107769	Bio Cesta Mijo pelado	378	11.2	64	4.2			
+8432430107783	Bio Cesta Lentejas rojas	354	27.1	60	1			
+8432430107875	Organic Sac Chips de banana deshidratada	537	2	58	29			
+8432430107967	Aciete de olivo	900	0	0	100			
+8432430108131	Bio Cesta Veggie burguer setas y algas	218	17.3	12.4	10.8			
+8432430108209	organic sac Leche coco bio	163	1	1.5	17			
+8432430108926	Organic Sac Aritos de chocolate	342	5.2	74.8	2.1			
+8432430108940	Organic Sac Cornflakes natural	372	9.3	78.4	1.6			
+8432430108995	Aloe vera puro jugo ecologico	60	7.9	3.4	1.4			
+8432430109251	Copos de Avena	364	14	56	6.9			
+8432430109336	Bio Cesta Snack de lentejas 3 qinoas y lino	401	16	72	5.1			
+8432430109398	Crema de cacahuete crunchy	590	25.6	7.6	48.9			
+8432430109794	Bio Cesta Espelta hinchada	361	14	66	2.5			
+8432430109978	Chips de banana	537	2	35	29			
+8432430110325	Leche de cabra	72	3.5	4.3	4.6			
+8432430110653	Bio Cesta Vinagre de Manzana Organic	0	0	0.9	0			
+8432430110721	Bio Cesta Zumo de manzana con jengibre	43	0	10.3	0			
+8432430110769	Hummus de Garbanzos	213	5	12.3	16.1			
+8432430110912	Bio Cesta Tableta de cacao ecológico	596	12.3	7.3	54	15.7		
+8432430110950	Bio Cesta Tableta de Chocolate 75% con Almendras	593	13	25.1	43	14		
+8432430110967	Crema de chocolate negro	527	3.7	55.2	27.6	17		
+8432430110974	Crema cacao y avenallas	523	5.6	58	27.3	3.1		
+8432430111063	bio cesta Burguers vegetales 5 verduras	161	10.7	18.5	4.8			
+8432430111131	Bio Cesta Galletas con trigo Sarraceno Bio y Sin Gluten	446	4.9	39.9	28.2	9.5		30
+8432430111155	Bio Cesta Picos con trigo sarraceno sin gluten	414	7.1	71	10	5.8		
+8432430111216	Organic Sac Levadura nutricional copos ecológica	429	47	39	10	34		
+8432430111322	Codonyer & March Miel de eucaliptus cruda	333	0	83	0	0		
+8432430111605	Bio Cesta Tableta blanco vegano 35% Ecológico	653	1.2	45.6	50	3		
+8432430111698	Tableta chocolate 74% con coco	551	8	43	42	7.2		
+8432430112473	Bio Cesta Trigo Sarraceno	336	9.5	68.5	1.5	5		
+8432430113555	Biocesta Coconut Oil	900	0	0	100	0		
+8432430115528	Bio Cesta Tempe Ahumado	176	19	14	5.5	3		
+8432450458667	DIY blocks	0	1	1	0			
+8432450483720	Posits	13	4	0	1			
+8432580000415	La Masía Masfrit	827	0	0	92			
+8432580011602	Carrefour Aceite oliva suave 5 aceitunas	900	0	0	100	0		
+8432580111036	La Masía Aceite de oliva	824	0	0	92			
+8432580121035	Aceite de oliva summum	824	0	0	92			
+8432580131027	La Masía Aceite de oliva virgen	824	0	0	92			
+8432580133311	Oli Verge Extra Premium La Masia	824	0	0	92			
+8432580181015	La Masía Aceite de orujo Lindoliva La Masia	824	0	0	92			
+8432580261083	Cuida-T	827	0	0	92			
+8432580271112	La Masia Aceite de Lino	900	0	0	100			
+8432603552013	Pascual Gaseosa	0	0	0	0			
+8432762320461	Isidro Lubina finas hierbas	104	19.5	1.4	2.3			
+8432920804017	Ortiz Mejillones en escabeche	145	19	0	7.6			
+8432920804031	Ria de Arosa Mussels in escabecho sauce fried in olive oil	182	18.5	4	10	0		20
+8432947502057	sgm FRESH CITRUS & Co. Oranges sanguine	46	0.8	8	0.5	2.7		
+8432984001100	Coupe mensuelle	4	1	2	2			
+8433237100007	valles unidos Leche UHT entera	63	3.1	4.8	3.6	0		
+8433237100069	Leche entera de vaca	63	3.1	4.8	3.6			
+8433237101004	Valles Unidos Leche UHT semidesnatada	46	3.1	4.8	1.6	0		250
+8433260101309	Huile d’olive	124	0	0	13.9			
+8433260405339	La Rambla Balsamic Di Modena Vinegar 250ML.	14	0	2.8	0			
+8433262001348	Tesco Raspberries juicy & delicate	49	1.2	5.8	0.8	4.3		
+8433262004172	Tesco Blueberries	3	0	0.5	0	0.1		
+8433262100126	Arándanos	1	0	1	0			
+8433308000014	Crema de verduras	47	1.1	2.9	3.3			
+8433308000137	Fideua	173	6.3	19.5	7.6			
+8433308000229	Tortilla aux courgettes	147	9.7	2.1	10.8			
+8433308004593	Spaghetti carbonara	120	4.2	10.2	7.1			
+8433308004791	Steack haché avec des pommes de terre au four	160	7	9.7	9.2			
+8433308027639	Macaronis	181	7.6	29.9	3.5			
+8433308027943	Salade de pois chiches	177	8.3	16.5	8.6			
+8433308247006	Salade de thon	50	6.7	1.9	1.7			
+8433308249703	Nostrum Poulet au curry	71	7.6	6	1.7			
+8433308310007	Nostrum Goulash de boeuf hongroise	134	7.8	14.3	3.9			
+8433329000574	Aliada Patatas fritas lisas en aceite de oliva	553	6.4	50.3	36.2	3.6		
+8433329000864	Aliada Agua mineral narutal	0	0	0	0	0		1000
+8433329000888	Aliada Aceitunas negras con hueso (DESCATALOGADO)	151	0.5	0.1	16.5	4.3		
+8433329001090	El Corte Inglés Salmón ahumado en lonchas	205	21	0	13			
+8433329001236	Langostino salvaje crudo	90	19	0.4	0.9			
+8433329001243	El Corte Inglés Langostino salvaje crudo	90	19	1.5	0.9			
+8433329001618	Guinas de aguinaga individual	170	9.2	7.6	11			
+8433329001786	Aliada Garbanzos	95	5.4	12	1.9			
+8433329001793	Aliada Alubia blanca cocida	81	5.3	12	0	6.1		
+8433329001816	Aliada Alubia judión cocida	99	5.4	15	0.8			
+8433329001861	El Corte Inglés Magdalenas cuadradas artesanas sin lactosa	473	5.8	46	29			
+8433329002288	El Corte Inglés Turrón de Jijona	572	20	33	40	6.9		
+8433329002363	El Corte Ingles Torta Turrón De Alicante	559	16	41	36			
+8433329003339	Aliada Figuritas de mazapan	463	9	50	25			
+8433329004176	Queso de cabra semicurado graso elaborado con	388	21.6	1.9	33			
+8433329004268	Aliada Caldo de cocido con aceite de oliva virgen extra sin gluten envase 1 l	10	0.6	1	0.5			
+8433329004275	Aliada Caldo de verduras con aceite de oliva virgen extra sin gluten envase 1 l	6	0	0.9	0.5			
+8433329005548	Aliada Mayonesa suave	599	0.5	1.7	66			
+8433329009089	El Corte Inglés Garbanzos cocidos	82	4.9	9.1	2			
+8433329009096	El Corte Inglés Alubias blancas cocidas	107	7.3	16	0.5			
+8433329009317	Salchichas frankfurt de cerdo sin gluten	210	16	0.5	16			
+8433329010405	El Corte Inglés Langostino crudo	71	14	0.6	1.4			
+8433329010450	El Corte Inglés Huevos frescos grandes	138	12.5	0.7	9.5			
+8433329010474	El Corte Inglés Huevos frescos supergrandes	138	12.5	0.7	9.5			
+8433329010733	El Corte Inglés Aceitunas Manzanilla rellenas de anchoa del Cantábrico	164	1.2	3	17			50
+8433329011167	El Corte Inglés Jamón cocido extra selección	116	20	1	3.6			
+8433329011174	Jamón cocido extra selección lonchas sin gluten	116	20	1	3.6			
+8433329011259	El Corte Inglés Lomo de pavo lonchas sin gluten	192	33	1	6.2			
+8433329012645	El Corte Inglés Pechuguita de pollo	160	26.8	0	5.8			
+8433329014045	El Corte Inglés Pimientos del piquillo rellenos de bacalao	86	3.2	7.3	4.6	0.8		
+8433329014069	El Corte Ingles Pimientos del piquillo rellenos de gambas y merluza	72	2.5	7.8	3.2			
+8433329014519	El Corte Inglés Zumo de naranja Valencia Late sin pulpa	47	0.5	9.6	0.1	0.3		
+8433329015738	El Corte Inglés Ciruelas pasas con hueso	221	1.8	49	0.7			
+8433329015851	El Corte Inglés Mayonesa	660	0.8	3.4	71			
+8433329015950	El Corte Inglés Remolacha rallada en hilos	31	0.9	6.4	0.2	1.4		
+8433329016155	El Corte Inglés Tomate natural triturado calidad extra	26	0.8	5.1	0			
+8433329016162	El Corte Inglés Tomate triturado extra	26	0.8	5.1	0.5			

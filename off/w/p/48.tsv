@@ -1,6 +1,3 @@
-5942207000184	Frutti Fresh - Tutti Frutti	34	0.5	8.2	0.5			
-5942207011678	frutti fresh	45	0	11.2	0	0		
-5942219000059	Borsec, regina apelor minerale apă minerală, natura carbogozoasă	0	0	0	0	0		1000
 5942289000713	Tedi T	54	0.4	12.5	0.1	1.2		
 5942289004841	Eau a la pomme	18	4.4	4.4	0	0		
 5942289006173	Tymbark Ananas	20	0.5	4.9	0.5			
@@ -610,7 +607,7 @@
 7501639305731	Bové Leche orgánica deslactosada semidescremada	44	3	4.3	1.6	0		
 7501761810394	Quaker 3 Minutos	37	1.2	6.2	0.8	1.4		267
 7501791613682	Great Value Leche de Coco	27	0.4	0.5	2.7	0		
-7502219838809	Aires de Campo Avena organica en hojuelas	117	4.7	19.5	2.2	3.6		30
+7502219838809	Aires de Campo Avena organica en hojuelas	390	15.7	65	7.3	12		30
 7502223776012	ACH FOODS MEXICO S DE RL DE CV Aladino	618	23.4	26.6	46.5	7.2		30
 7502252483578	Nature's Heart Almond y Coconut	30	2.5	1.5	2	0.5		200
 7503008669055	A de Coco Alimento Líquido de Coco	22	0	1.3	1.9	1.1	1 cup	240
@@ -653,7 +650,7 @@
 7610073957274	Läckerli Huus Baseler Läkerli	374	6	73	6	4.6		
 7610095009456	Zweifel Kezz Atlantic sea and vinegar	492	6	56	26	6		
 7610095012029	Zweifel Corn Taquitas Spicy Fajita	502	6	59	26	4		30
-7610095053008	Zweifel Provencale	537	5.9	49	34	5.5		30
+7610095053008	Zweifel Provencale	516	6.2	51	31	5.8		30
 7610095125002	Zweifel Snacketti : Paprika Shells	445	5	67	17	3.5		30
 7610095171009	Zweifel Zwifel Corn Chips original	488	5.4	63	24	3		30
 7610095210609	Zweifel Kezz Extra Crunchy Chips Sweet Barbecue	493	6.8	57	25	6.3		30
@@ -974,7 +971,7 @@
 7613312488355	Migros funky monkey cookies	496	6	58	26	3.3		25
 7613312494516	Blevita Meersalz	430	13	63.3	12.7			30
 7613312496237	MClassic Frelitta	560	7	50	36	4.1		
-7613312518175	MIGROS ROGGEN/SEIGLE	351	13.3	41.9	1.9	19.9		
+7613312518175	MIGROS ROGGEN/SEIGLE	351	12.2	64.4	5.6	13.3		9
 7613312523957	Migros Bio Rosinen	329	3.3	75	0.8	4.5		
 7613331014993	Coop Multi Fruit Juice	44	0	11	0	0.5		200
 7613331127501	Qualité & Prix Chocolate	106	4.5	14	3.6			180
@@ -1095,7 +1092,7 @@
 7622201144586	Prince polo xxl black	523	5.6	58	29	4.8		
 7622201149765	Côte d'Or Mini Roc praliné	533	7.1	55	31	3.8		19.2
 7622201384708	Toblerone Chocolate	527	5.9	58	29	3.4	3 pieces	24
-7622201391652	7 Days Cream & Cookies Max Croissant	287	3.7	28.2	17.4	0.9		60
+7622201391652	7 Days Cream & Cookies Max Croissant	478	6.2	47	29	1.5		60
 7622201391775	7 days 7days Spumante Flavour 60g	455	5.7	43	28	1.4		60
 7622201392017	7days double coconut max	440	5.7	42	27	1.7		
 7622201392192	7 days mondelez Кроасан Peanut Max фъстък какао	474	7	43	30			80
@@ -1359,7 +1356,7 @@
 7707365170623	Dejamu Yogurt griego entero Natural Sin dulce	99	6.3	5.2	5.9	0		160
 7708854058835	Justo y Bueno Bebida con Té Helado Mangostino, Piña & Menta Verde	0	0	0	0	0		240
 7709829613653	Milk Cao Peanut Crunchy	667	26.7	13.3	56.7	10		30
-7730117002798	Los sorchantes pan integral light	121	6.6	22	0.7	2.5		50
+7730117002798	Los sorchantes pan integral light	242	13.2	44	1.4	5		50
 7750151008150	Laive Leche light	98	6	9.6	4			
 7750151008945	Laive Leche de tarro Sin Lactosa	119	6	9.3	6.4			
 7750236000239	Coca Cola Inca Kola	43	0	10.7	0	0		300
@@ -1543,7 +1540,7 @@
 8000430386516	Galbani Paesano	499	43	3	35			
 8000430393361	Galbani Queso Grana Padano Dop Rallado	398	33	0	29	0		
 8000483163058	Victoria purée de tomates	22	1.3	3	0.2	1.5		
-8000500061626	Kinder Chocolat - 4 batônnets	566	8.7	53.5	35	1.2		12.5
+8000500061626	Ferrero Kinder Chocolat - 4 batônnets	566	8.7	53.5	35	1.2		12.5
 8000500090046	Nutella KREM DO SMAROWANIA	539	6.3	57.5	30.9			15
 8000500119792	kinder cocos	473	5.7	40.3	31.7			30
 8000500182116	Ferrero Barre Chocolatée Kinder Bueno Chocolat au Lait x12 - 516g	572	8.6	49.5	37.3	4.7		
@@ -2046,3 +2043,6 @@
 8004690129166	la molisana Pâtes Orecchiette Pugliesi	351	14	70	1	3		
 8004690950029	La Molisana Pomodorini	24	1.5	4.1	0	1.3		
 8004690950036	La Molisana Rajčata	26	1.3	4	0.1	1.3		250
+8004735020878	Zàini Chocolat emilia	527	4.9	51.4	31.6			
+8004735102031	Zàini cioccolato fondente extra 70%	541	8.6	31	39	0		
+8004800003799	Gastone Lago lago poker Lemon Wafer	526	4.1	67	26.7	0		

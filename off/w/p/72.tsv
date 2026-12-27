@@ -1,5 +1,4 @@
-4031446863719	XOX Snack Apfel Chips	358	2.2	79	0.4	14.7		
-4031446887654	XOX Cocktail mix	485	8.2	62.7	21.8	5.1		
+4031446887654	XOX Cocktail mix	485	8.2	62.7	21.8	5		
 4032277000120	Wheaty Vegan La Rossa	264	31.3	5.5	13	0		
 4032277008102	Wheaty Faux-mage Classic	272	0.5	19.4	21.4			
 4032277008669	Wheaty Faux-cisson à l'ail	260	22.2	14.1	11.9			
@@ -56,7 +55,7 @@
 40365749	Neuburger Coupe Danube	85	1.9	15.8	1.6			200
 4036577910264	Dilek Baby peperoni	22	1.2	7.3	0.6			
 4036577929501	Dilek	514	27	23	30			
-4036577929914	Kurbiskerbe	489	30	11	40			
+4036577929914	Kurbiskerne	489	30	11	40			
 4036577938411	Anatol Geröstete Teigfäden - Engelshaar / Kadayif	352	9.2	78	0.4	6.9		
 4036701710326	Hähnchen-Mozzarella Salat	94	7.3	3.4	5.5	0.6		
 4037300103793	Erasco Erbsen-Eintopf mit Würstchen	91	5.7	11	1.9	4.2		400
@@ -95,6 +94,7 @@
 4038934978689	K Classic Pinienkerne	690	17	12	63	4		
 4039400226716	Sonja	630	0	0	70			
 4039401084346	Karls Erdbeer Bananen Traum	163	0	39	0	0		
+4040328002382	Baktat SUNTAT	193	13	1.5	15	0		
 4040328033416	Suntat Tranche de volaille	244	12	1.7	21	0		
 4040328036677	Baktat Erzincan Kasari	337	25.6	0.6	25.8			
 4040328037131	Kervan Combi Extra 20%	262	10	1.5	24			90
@@ -357,7 +357,7 @@
 4056489040446	Freshona Persil ciselé surgelé	76	3.9	3.2	4.4			
 4056489040620	Lidl Harengs fumés au bois de hêtre	174	18	0.5	11			
 4056489040958	Lidl Terine	362	15	1.1	33			
-4056489041016	Lidl Navarin de la mer	120	9.2	4.2	7.2	0.7		
+4056489041016	Lidl Navarin de la mer	138	9.3	4.1	9.4	0		
 4056489041122	French Style Салам с орехи	486	24	3.1	42	0.5		
 4056489042730	Lidl Petto di tacchino al forno a fette	88	18	2.6	0.6			120
 4056489043003	Lidl Crostata con confettura di albicocca	394	5.4	65	12			
@@ -577,7 +577,6 @@
 4056489237570	Lidl La limonata	34	0	7.4	0			
 4056489237846	ocean sea King Prawns White Tiger Garnelen	73	16	0	0.9			
 4056489238133	Solevita Multi fruit	45	0.2	10.4	0.1			
-4056489238584	Vemondo Peanut & cookies	258	3	29.2	14			
 4056489241911	Chef Select STUFFED RED CHERRY PEPPERS	182	2.4	11.6	13.5			
 4056489242512	Fin Carré Chocolat vegan éclat de noisettes	572	3.3	55.3	36.9	2.8		
 4056489244684	Vemondo Barista	63	1.1	6.7	3.4			
@@ -972,7 +971,7 @@
 4056489640165	Dulano Baked cured chicken breast	103	20	1	2			
 4056489640189	Milbona Milch laktosefrei	46	3.4	4.8	1.5			
 4056489640585	Kania Kečup	110	1.7	23.5	0.5			
-4056489641216	Italiamo Saucisse italienne	311	17	0	27	0		
+4056489641216	Italiamo Saucisse italienne	311	17	0	27	0		60
 4056489644781	Sondey Choco Crock barre chocolat nappée de chocolat au lait	497	6.5	62	24	3.7		
 4056489644811	Snack Day Kesselchips Sweet Chili Geschmack	488	6.2	54	26	4.5		
 4056489644859	Freeway Eistee Pfirsich	21	0	5	0	0		250
@@ -1002,7 +1001,7 @@
 4056489675754	Lidl Gemüse Lasagne	137	4.2	14	6.7	2.1		400
 4056489676607	Alesto mélange tropical	379	3.2	71.3	8.1	3.8		
 4056489677123	Lidl Viande haché	133	22	0	5	0		
-4056489677482	Plein Sud Sirop de Violette	315	9	77	0.1			
+4056489677482	Plein Sud Sirop de Violette	315	0.1	77	0.1			
 4056489677505	PLEIN SUD Sirop de Pêche-Abricot	336	0.5	82.3	0.5			
 4056489677512	Sirop de citron vert pur sucre	310	0.1	74.1	0.1	0		
 4056489678649	Le Césarin Mini Saucissons nature	528	29	4.1	44	0.5		
@@ -1325,7 +1324,6 @@
 4056489999744	Lupilu Saqueta Fruta Pêra	58	0.4	13	0.4	1		90
 4056489999751	Lupilu Apple and Pear Puree	56	0.3	13	0.2	0.9		
 4056546011112	Tadim Graines de tournesol salés	512	27.5	23.7	31.2			
-4056546011815	Tadim Sonnenblumenkerne	512	28	24	31			
 4056652019231	Busse currywurst	225	9	13	15			
 4056700201854	Frutis Molke	19	0.5	4.2	0.1			
 4056924001889	Bedda Block british style	281	0	23	21			
@@ -1436,7 +1434,7 @@
 4061458009607	Aldi bio Knusperknäse-snack	431	14.8	55.7	14.6			
 4061458009867	Speisezeit Thai-Suppe	35	1.5	3.7	1.5			400
 4061458010177	Desira Frucht auf Joghurt, Pfirsich-Maracuja	91	2.8	13.2	3			
-4061458010368	Aldi Sesamöl Bio, kaltgepresst	828	0.5	0.5	92	0		
+4061458010368	Asia Green Garden Sesamöl Bio, kaltgepresst	828	0.5	0.5	92	0		
 4061458010634	meine METZGEREI Frische Hähnchen-Innenfilets	104	22	0	1.8	0		
 4061458011402	Gut Bio Bio-Gemüsepfanne - Französische Art	52	1.9	6.4	1.5			
 4061458011709	Aldi Bio-Weizenvollkornmehl	324	11.7	62	1.9	6.8		
@@ -1519,7 +1517,7 @@
 4061458044189	Alpenmark Räucherscheiben Käse Buchenholz geräuchert	335	21	2	27			
 4061458044318	Bayernland Wildberger	416	24	0	35.5			
 4061458044400	Bonifaz Kohler Do NOT add English if Barcode is sold only in German-speaking cou	382	19	0.5	34			22
-4061458044608	MILSANI Schmelzkäsezubereitung mit Gouda	234	12	6.8	18			
+4061458044608	Milsani Gouda Schmelzkäse	234	12	6.8	18	0		
 4061458045988	BBQ Brat- und Grilltaler mit Gouda	280	18	6.9	20	0		70
 4061458045995	Aldi Brat- und Grilltaler - Paprika-Chili	280	18	7.1	20	0.3		70
 4061458046046	ALDI Nord GOLDÄHREN Französisches Steinofen-Baguette Zum Aufbacken 1.19 250-g-	251	8.3	50	1	3.4		
@@ -1582,7 +1580,7 @@
 4061458109765	WINTERTRAUM Gefüllte Lebkuchenherzen - Zartbitterschokolade 300g 2.19€ 1kg 14.80	358	4.3	66	7.7	3.8		15.5
 4061458116619	Gutbio Tomatensauce Arrabiata	57	1.5	8.7	1.6	1.1		
 4061458119238	Aldi Marzipankartoffeln	429	6.4	68	14	2.7		
-4061458119641	Asia Green Garden Erdnussöl geröstet	819	0.5	0.5	91			
+4061458119641	Asia Green Garden Erdnussöl	819	0.5	0.5	91			
 4061458127400	Aldi Baumkuchen - Vollmilchschokolade	458	7	47.9	26.7	2		
 4061458128841	Aldi Dinkel schnitte	278	11	36	8.2	8.2		
 4061458131278	Aldi Dinkelmehl 1050	346	13	68	1.3			
@@ -1832,7 +1830,7 @@
 4061461375232	Aldi Fit & Crunch Chocolate	406	8	75	6.8	5.8		
 4061461377601	Aldi Bio Sonnenblumenöl kaltgepresst	824	0	0	91.6			20
 4061461416652	Cucina farfalle	354	12	72	1.3	3.1		
-4061461424817	Biscotto Kekse Dänisches Buttergebäck	501	5.4	66	23	3.9		
+4061461424817	Biscotto Dänisches Buttergebäck 4061461424817 Dänisches Buttergebäck mit Butter 	501	5.4	66	23	3.4		
 4061461430177	Delikato Pommes-Sauce	367	0.7	9.5	36	0.1		10
 4061461450427	Maissstange	374	7.3	83	1.2			
 4061461458928	Cucina Nobile Amarena Dolce - Kirsche	392	9.3	56	15	3.6		
@@ -2046,3 +2044,5 @@
 4061463079411	Benton's Italian Choco Wafers	542	4.2	58.3	29.2	4.2	1 wafer	24
 4061463093264	Bibigo Kimchi & Tofu Kimbap	159	4.7	26.7	4.1	2.3	3 roll	86
 4061463098146	MILSANI COTTAGE CHEESE	73	12	5	0.5			
+4061463106537	Aldi Dinkelbrot	244	9.2	45	2.2	3.5		57
+4061463165534	Aldi Mangostücke XXL	52	0.7	10.4	0.6	1.1		150

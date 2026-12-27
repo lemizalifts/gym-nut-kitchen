@@ -1,12 +1,3 @@
-0060383758486	President's Choice Almond cantuccini mini biscotti	469	12.5	62.5	18.8	3.1		32
-0060383758882	President's Choice Organic Tomato Ketchup	133	1.3	33.3	0	0		15
-0060383774578	PC Traditional Naan	288	8.8	48.8	7.2	2.4		125
-0060383778675	President's Choice Blue Menu Celeb original margarine	700	1	0	80	0	2 tsp	10
-0060383781842	Simply rotini	365	10	78.8	1.8	4		85
-0060383784591	President's Choice Memories Of Sicilia	0	0	0	0	0		1
-0060383789336	President's Choice Mango & Lime Medium Salsa	50	0.8	13.3	0	1.7	4 tbsp	60
-0060383859374	MENU Bleu Pois Chiches	88	4.8	14.4	1.6	3.2		125
-0060383859398	Blue Menu White Kidney Beans	64	5.6	12	0			
 0060383859404	Blue Menu Black Beans	72	4.8	14.4	0.4	5.6		125
 0060383867553	President's Choice Feta cheese in brine	300	20	0	23.3			
 0060383869113	President's Choice Sirop Chocolat	110	1	25	0	1		
@@ -182,7 +173,7 @@
 0063211191585	Campbell's Chicken Noodle Soup	40	2.4	5.6	1.2	0.8		125
 0063211283617	Campbells New England Clam Chowder	100	2.5	8.3	6.3	0.8		240
 0063211283808	Campbell's Chicken Noodle Soup	44	3.2	5.6	1.2	0.4		250
-0063211290028	Campbell’s concentrated chocken broth	8	1.7	0	0	0	0.25 container	60
+0063211290028	Campbell’s concentrated chicken broth	8	1.7	0	0	0	0.25 container	60
 0063211311075	Habitant SOUPE MINESTRONE traditionnelle	40	1.6	8	0	1.2		250
 0063211311211	Habitant SOUPE AUX LÉGUMES du jardin	28	0.8	7.2	0	1.2		250
 0063348003034	Dare Whippet original vrai chocolat	441	2.9	70.6	14.7	2.9		
@@ -208,7 +199,7 @@
 0063549027648	Saputo MOZZAFINA FRESH MOZZARELLA FRAÎCHE	267	16.7	3.3	20			
 0063549104912	Saputo Ricotta di campagna	182	9.1	7.3	12.7	0	0.25 cup	55
 0063549107524	Saputo Fromage Havarti	406	21.9	3.1	34.4			
-0063549109979	Saputo Provolone	393	22.7	4.5	22.7	0		22
+0063549109979	Saputo Provolone	393	22.7	4.5	22.7	0	1 slice	22
 0063549112016	Fiorella Ricotta Giorella	127	14.5	3.6	6.4	0		55
 0063549331806	Saputo Pizza Mozzarella Light	267	26.7	0	16.7	0		30
 0063549510836	Saputo Fromage Bocconcini Cocktail	267	20	3.3	20			30
@@ -289,7 +280,6 @@
 0064300228601	Irresistibles Fèves au lard foncées à la mélasse	128	5.6	25.6	1.2	5.6		125
 00643139	Trader Joe's Organic Creamy Cashew Cultured Yogurt Alternative Vanilla Bean with	100	2	13.3	4	0.7		150
 0064331757309	Mr. Freeze Freezie	47	0	12	0	0	1 pop	150
-0064396544173	Shirley biscuits coconut/coco	170	2	26	7	1		
 0064420000200	Sealtest Whole milk	64	3.6	5.2	3.2	0	1 tasse	250
 0064420010148	Natrel Partly Skimmed Milk	52	3.6	4.8	2			250
 0064420320131	Natrel 2% Vanilla Milk with Protein	63	7.5	5.4	1	0		240
@@ -401,7 +391,7 @@
 00663397	Trader Joes Vegetable stir fry	45	1.8	8.2	0.9			
 0066343050928	Old Dutch Popcorn Twists Salted Toffee	540	4	52	36	2		50
 0066343137124	Old Dutch BBQ Potato Chips	540	4	56	32	4	30 chips	50
-0066343212258	Old Dutch Salt And Vinegar Chips	250	2	32	13	2	27 chips	50
+0066343212258	Old Dutch Salt And Vinegar Chips	500	4	64	26	4	27 chips	50
 0066343216164	Ridgies assaisonnée	480	6	60	26	4		
 00665216	Trader Joe's California OLIVE OIL	800	0	0	93.3			15
 0066536193807	Le Miel d'Emilie Miel liquide	326	0.6	81.7	0	0		
@@ -706,7 +696,7 @@
 0070404001170	Pompeian Mild Taste Olive Oil	800	0	0	93.3	0		15
 0070404001965	Pompeian Organic Robust Extra Virgin Olive Oil	800	0	0	93.3			15
 0070404004355	Pompeian Organic Red Wine Vinegar	0	0	0	0			1
-0070404007936	Pompeian 100% Californian Extra Virgin Olive Oil	120	0	0	14	0	1 tbsp-portion	15
+0070404007936	Pompeian 100% Californian Extra Virgin Olive Oil	800	0	0	93.3	0	1 tbsp-portion	15
 0070404007967	Pompeian 100% Spanish Extra Virgin Olive Oil	800	0	0	93.3	0		15
 0070404008186	Pompeian Organic EVOO	800	0	0	93.3	0		15
 00704250	Trader Joe's Organic Cayenne Pepper	313	0	83.3	0			
@@ -738,7 +728,7 @@
 0070475000416	Giorgio Mushrooms pieces & stems	27	2.7	2.7	0	2.7	1 can drained	113
 0070475656897	Giorgio White Mushrooms	106	21.2	3.5	0.9	0		56.7
 0070552401105	Winco Foods Mexican Style Blend Cheese	393	21.4	3.6	28.6			
-0070552502000	Winco Foods Pretzel sticks	393	10.7	78.6	3.6			
+0070552502000	Winco Foods Pretzel sticks	400	10	80	3.3	6.6	42 pretzels	30
 0070552602373	WinCo Foods Green Beans cut	15	1	3	0	1	0.5 cups	120
 0070552701373	WinCo Foods Ketchup	118	0	23.5	0	23.5		
 0070552704329	WinCo Foods Black Beans	88	4.8	14.4	0	3.8		130
@@ -939,7 +929,7 @@
 0072030960647	Entenmann’s Clsssic Glazed Buttermilk Donuts	412	3.9	56.9	19.6	0	1 donut	51
 0072058634230	Cocoa Classics Coco Classics Chocolate Supreme Cocoa Mix	68	1.4	12.6	1.2	0.5		
 0072080410093	Tortiyahs superior dipping chips	500	7.1	57.1	28.6			
-0072100024002	Imperial Sugar Extra Fine Granulated Pure Cane Sugar	30	0	8	0	0		8
+0072100024002	Imperial Sugar Extra Fine Granulated Pure Cane Sugar	375	0	100	0	0		8
 0072101015290	La Victoria Green chile enchilada sauce mild	25	0	5	0	1.7	0.25 cup	60
 00721592	Trader Joe's Bamba puffed peanut & corn snacks	571	10.7	53.6	32.1	7.1		
 0072180639790	Freschetta PEPPERONI Pizza	256	10.9	31	10.9	1.6	0.167 pizza	129
@@ -947,6 +937,7 @@
 0072220001815	Franz Hot Dog Buns	271	8.3	50	3.1	2.1	1 bun	48
 0072220008821	Breadlover’s Bread	250	12.5	46.9	4.7	6.3	1 slice	32
 0072220010046	Franz Gluten Free Seven Grain	220	4.9	43.9	3.7	2.4	1 slice	40
+0072220101485	Seattle International Baking Company Classic French Bread	257	11.4	48.6	2.9	2.9		35
 0072220110708	Naked Classic White	256	9.3	44.2	2.3	2.3		43
 0072220110807	Naked Organic Bread Bare White Bread	263	10.5	47.4	2.6	2.6	1 slice	38
 0072220110890	Naked Organic Hamburger Buns	264	9.4	47.2	3.8	1.9	1 bun	53
@@ -1281,7 +1272,7 @@
 0075669115150	iberia 100% coconut water	17	0	4.2	0	0		236.6
 0075720000616	Poland Spring Water	0	0	0	0	0		1000
 0075805204038	Creek extra sharp cheddar cheese	393	25	3.6	32.1	0		
-0075810001257	San-J Organic Tamari Brewed Soy Sauce	56	11.1	5.6	0	2.4	1 tbsp	18
+0075810001257	San-J Organic Tamari Brewed Soy Sauce	56	11.1	5.6	0	2	1 tbsp	18
 0075810023266	San-J Gluten Free Reduced Sodium Tamari Soy Sauce	100	13.3	6.7	0			15
 0075810140253	San-J Thai Peanut Sauce	267	10	36.7	11.7	3.3	2 tbsp	30
 00758178	Trader Joe’s Cheddar Jalapeño pull apart bread	286	10.7	33.9	10.7	1.8		56
@@ -1338,7 +1329,7 @@
 0076800006962	Lender's cinnamon raisin swirl bagels	284	8	44	1.5	2.5		81
 0076808006520	Barilla WHOLE GRAIN ELBOWS	321	12	62	2.5	6.5		56
 0076808006889	Barilla Enriched macaroni product, elbows, spaghetti, penne	357	12.5	75	1.8	5.4	2 onz	56
-0076808009460	Barilla Red Lentil Spaghetti	180	13	34	1.5	6		56
+0076808009460	Barilla Red Lentil Spaghetti	321	23.2	60.7	2.7	10.7		56
 0076808010794	Barilla CHICKPEA ORZO	339	21.4	60.7	6.3	14.3		56
 0076808011029	Barilla Capellini	353	12.9	74.1	1.8	3.4		
 0076808011111	Barilla RIGATONI	353	11	63	1.5	5		
@@ -1483,7 +1474,7 @@
 0078742011271	Big & Buttery Crescent Rolls	349	4.7	41.9	16.3	0	1 crescent roll	43
 0078742013756	Watermelon, grape, strawberry fruit-flavored snacks	348	0	78.3	2.2	0	1 pouch	23
 0078742014142	Great Value Tartar Sauce	200	0	13.3	15	0.5		30
-0078742014838	Great Value Sharp Cheddar	110	6	2	9	0		28
+0078742014838	Great Value Sharp Cheddar	393	21.4	7.1	32.1	0		28
 0078742014937	Great Value Peppermint Starlight Mints Hard Candy	400	0	100	0	0	3 pieces	15
 0078742015170	Great Value Easy melt cheese	214	21.4	10.7	12.5	0	1 onz	28
 0078742017112	Great Value Extra Creamy Dairy Whipped Topping	333	0	16.7	33.3	0		
@@ -1827,7 +1818,7 @@
 0082592011060	Naked Variety 12-pack	61	0.3	11.5	0	1		
 0082592012050	Naked Tropical Green Fiber	31	0.2	8.7	0	2		450
 0082592012067	Naked Double Berry Protein Smoothie	49	4.4	7.6	0	1.3		449.5
-0082592012517	Naked Blueberry Cheesecake Protein Smoothie	56	4.4	8.2	0.6	1.3		449.5
+0082592012517	Naked Blueberry Cheesecake Protein Smoothie	56	4.4	8.2	0.6	1.3	1 bottle	450
 0082666000099	popchips BBQ	464	7.1	71.4	16.1	3.6		28
 0082666000105	Popchips Sour Cream & Onion	429	5.4	75	14.3	3.6		28
 0082666500902	popchips BBQ Flavored	464	7.1	71.4	16.1	3.6		28.3
@@ -1868,7 +1859,7 @@
 0084380985614	tartinade de luxe Châtaignes	60	0	14	0			
 0084401320288	Portland French Bread	256	9.3	51.2	0	0	1 slice	43
 00844369	Trader Joes Salt And Vinegar Chips	500	7.1	60.7	25	3.6		28
-0084587009038	Odyssey Feta Crumbled Traditional	70	6	2	4	0		28
+0084587009038	Odyssey Feta Crumbled Traditional	250	21.4	7.1	14.3	0		28
 0084685400041	Knorr, falafel mix	367	13.3	60	10	13.3	2 tbsp	30
 00848299	Trader Joe's Caramel macchiato creamer	200	0	26.7	10	0		15
 0084909001238	Cock Instant Tom Yum Paste	315	3.8	9.3	27	13.3		15
@@ -1982,7 +1973,7 @@
 0088313261448	Ducal Black Beans Refried	131	5.4	15.4	6.2	4.6		130
 0088365060044	cream-o-land Whole Milk	63	3.3	5.4	3.3	0		240
 0088395013515	Carlson Norwegian Cod Liver Oil Dietary Supplement	800	0	0	90			5
-0088702015638	Bonne Maman Orange Marmalade, Orange	50	0	13	0		1 tbsp	20
+0088702015638	Bonne Maman Orange Marmalade, Orange	250	0	65	0		1 tbsp	20
 0088702016758	Bonne Maman Four Fruits Preserve	250	0	65	0		1 tbsp	20
 0088702259285	Bonne Maman Peanut Chocolate Spread	576	12.1	45.5	39.4	5.8		33
 0088702284096	Bonne Maman Concord Grape Fruit Spread	225	0	55	0	0.5	1 tbsp	20
@@ -2046,3 +2037,12 @@
 0093215675002	Westminster Bakers Co Oyster & Soup Crackers	300	6.7	46.7	6.7	0		15
 0093215801005	Olde Cape Cod Oyster crackers	467	6.7	73.3	13.3	0	14 crackers	15
 00932813	Trader Joe's Tarte aux Champignons	215	7.4	26.7	8.9	2.2		135
+00935272	Simply M&S Tuna chunks	189	27.1	0	9			
+0093709600220	Gluten free whenever bars	450	5	60	22.5	5	1 bar	40
+0093709620013	Pamela's Honey graham crackers Gluten-free	500	2.8	72.2	22.2	2.8	2 pieces	36
+00938549	Trader Joe's Chocolate Hazelnut Cookies	531	3.1	59.4	31.3	3.1	2 cookies	32
+0093856990014	Chef's Choice Chefs choice coconut milk	183	1.9	4	18.6	0.3		904
+0093856992193	Nature's Charm Süße Kokoskondensmilch	375	0	65	12.5	0.4		40
+0093966000894	Organic Valley Provolone	333	23.8	0	28.6	0	1 slice	21
+0093966002034	ORGANIC VALLEY COTTAGE CHEESE	88	12.7	4.5	4.5	0	0.5 cup	110
+0093966002195	Cropp Cooperative Organic Valley Ricotta Cheese	182	10.9	5.5	12.7	0	0.25 cup	55

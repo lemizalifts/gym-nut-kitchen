@@ -1,6 +1,3 @@
-5901888021307	Go active Baton wysokobialkowy karmelowy	390	32	37	16	2.7		40
-5901888021314	Go active Baton bialkowy malinowy	368	30	30	16	12		40
-5901888029174	Biedronka Candi	334	5.4	76	0.2			
 5901926027018	Mosso Majonez Napoleoński	648	0.9	3.5	70	0		
 5901939006031	Piątnica Koktajl z białkiem serwatkowym	88	10.2	9	1.2			256
 5901939020013	Piątnica Milandia ogród smaków	276	10	5	24			
@@ -24,7 +21,6 @@
 5902121012120	Koral Solo	116	0.1	29	0			115
 5902150590989	Delikate Serek twarogowy śmietankowy	241	7.6	3.2	22			50
 5902150594710	Go active Jogurt Naturalny	83	9.2	11	0.2			140
-5902150594833	Pilos Lidl Jogurt Musli I Jeżyny	161	4	24	5.2	1.3		215
 5902160643156	Morliny Morlińska z szynki	220	14	2.8	17			
 5902160774300	Krakus Luncheon meat	291	14	0.2	26			
 5902162001473	WORLD OF TASTE STIR-FRY VEGETABLES italian style with broccoli and courgette	43	2.2	6.2	0.5			
@@ -371,7 +367,7 @@
 5941300005232	Boromir Croissant ciocolata si lapte	385	7.5	52.4	16.1			60
 5941300007137	Boromir Tortulet de Biscuiti cu Stafide	392	7	68.5	10	2		50
 5941300007687	Boromir Cozonac	390	9.8	44.5	19.2	3		50
-5941300012353	Boromir Cake Infused with Vanilla Syrup, Walnuts & Cherries	347	9.3	46	14			
+5941300012353	Boromir Cake Infused with Vanilla Syrup, Walnuts & Cherries	354	7.6	45	16			
 5941300013084	Boromir Croissant with peach jam filling	411	7	53	19			60
 5941300013091	Croisant boromir	410	7.5	50	20			
 5941300014340	Boromir Corn Cu Fistic	408	7	50	20			60
@@ -680,7 +676,7 @@
 5999559314896	Naturmind Zabpehely	370	14	55	8	11		
 5999565070168	Bíró Áfonyalekvár	166	0.4	40	0.2	0.1		
 5999571052080	Hell Energy-Drink - Classic	46	0	11	0			250
-5999571053285	Hell Energy Ice Coffee - Cappuccino	56	2.6	9.4	0.8			250
+5999571053285	Hell Energy Ice Coffee	56	2.6	9.4	0.8			250
 5999571055692	Hell Energy Lime Spritz Flavor Limited Edition Energy Drink	46	0	11	0		1 can	250
 5999860634515	Protein pancake	364	31.1	30.7	12.1			
 5999861658442	Nano Supps Protein Wraps	308	22	11	13	26		
@@ -728,7 +724,7 @@
 60225771	lu belvita petit déjeuner	433	7.7	65	14	6.9		
 6033000089731	Nestlé NIDO	504	15	48	28	0		14
 6033000680051	Nestle nutrition Nescafe	460	1.6	77.6	15.2	1.6		25
-6034000210989	Fresh Soy Drink	62	2.5	10	2			
+6034000210989	Fresh Soy Drink	62	2.5	10	2	0.9		
 6034000252064	Rush	46	0	11.5	0	0		
 6043000011571	Nestlé Nido	490	18	46	26	0		
 6044000019024	patisen chocopain aux cacahuètes	530	6.8	56	31	4		30
@@ -1036,7 +1032,7 @@
 6134951000056	Wafer rolls	512	6.9	56.6	31.2			
 6134960000979	Delicia	43	4	10	0.1			
 6135129000045	Qaada	476	7.8	59.4	17.9			
-6135129000168	Biscuit noix de coco	492	7.5	63.7	21			
+6135129000168	QAÂDA (BISCUITERIE SAI) QAADA Coconut Biscuits 170 g	477	6.7	53.4	17.7	2.2		
 6135226000061	El Taco	302	5.8	61.7	3.5			
 6135231000971	Préparation fromagère	195	6.8	6	16	0		
 6135373000013	novaceres my stevia	400	0	99.9	0			
@@ -1259,7 +1255,6 @@
 6294001850823	Galaxy جالاكسي شوكولاتة كنافه بيستاشيو ٩٠ جرام	550	7.8	50.6	37.5			
 6294003568269	Nestlé Mackintosh's	486	5	61.6	24			
 6294017100028	Maggi Soupe Chorba Tlitli Halal	38	1.1	7.6	0.5	0.6		250
-6294017118436	kitkat moment lutos 20days	100	1.1	11.3	5.5	0.3		88
 6294017137109	Maggi Mexican Fajita Mix	329	5.8	68.7	3.4	9.3		
 6297001135006	Hayatna Long Life Mile Full Creame	61	4	4.8	3	0		250
 6298044003291	Dubai Natural salted popcorn	499	9.9	62.5	23.3	3.6		20
@@ -1418,6 +1413,7 @@
 69005596	nostja Quark	117	9.7	5.1	6.4	0		
 6901009370306	Mount Elephant Lychees un light syrup	96	0.5	15	0.1	1.4		
 6901017331191	Narcissus White Rice Vinegar	4	1	1	0	0.2		
+6901055000011	Gold Plum Chinkiang Vinegar	25	1	5.2	0			1
 69013508	Bofrost Chicken Chips	198	15.3	17.6	7.2	0.8		
 6901668005915	Oreo Erdbeere/blaubeere	484	4.5	67.5	21.5	0	3 cookies	29
 6901668927910	Oreo Pêche Oolong	484	4.8	68	21			
@@ -1451,7 +1447,7 @@
 6927028302074	JHFOODS Yaki Sushi Nori	381	43	46	2.5	41.4		
 6927055989330	WUFU YUAN Tapioca Pearl	220	0	54	0	0	0.3 cup	50
 6931806802984	山姆 Greek Yogurt	60	10	4.9	0			
-6935270641865	Tang Hao He 汤好喝 chicken soup instant noodle	449	9.9	58.6	18.9	2.7		111
+6935270641865	Tang Hao He 汤好喝 chicken soup instant noodle	450	10.8	63.1	17.1	2.7		111
 6936756269511	Gummy rose	317	6.9	72	0.2			
 6936756298719	4D Gummy - Peach/Gummy	346	7.5	79	0.5			25
 6942836717834	HERSHEY'S Creamy Milk Chocolate Bar	553	8.8	53.4	32.1			
@@ -1833,7 +1829,7 @@
 7311800009531	Polarbröd Vetekaka naggande god	290	8.3	48	6.4	3.1		37.5
 7311800361707	Polarbröd Fullkorn	260	8.6	45	3.6	6.7		38
 7311841591200	Blomster ekologisk Honung	332	0	79	0	0		
-7311870010901	Arla Bregott	633	0.3	0.4	70			22.5
+7311870010901	Arla Bregott	631	0.4	0.4	69.8			22.5
 7311870011199	Arla Hushållsost	343	26	0	26			15
 7312080005756	LEKSANDS RUT BIT NORMALGRÄDDAT	350	8.9	80	1.6	20		
 7312220000054	Annas pepparkakor. Orginal	469	5.9	69	18	1.5		4.5
@@ -2046,3 +2042,7 @@
 7350068295089	Njie Chocolate chip cookie protein pudding	75	10	4.8	1.5	0		200
 7350068295515	ProPud Protlein bar Cookies N’ Dream	419	32	32	22			55
 7350071870129	Gårdshonung Blomster Honung	340	0	83	0			
+7350071870334	Gårdshonung Ekologisk Blomster Honung	340	0	83	0			
+7350090451125	Schysst käk pitabröd	250	8.3	50	1	5.1		70
+7350090451422	Schysst käk Mild Kebabsås!	410	0.8	4	45	0.3		
+7350090451439	Schysst käk Vitlök Kebabsås!	440	0.8	3.1	48			16

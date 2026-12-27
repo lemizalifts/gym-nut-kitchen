@@ -1,17 +1,3 @@
-5711953195891	Arla Cultura	64	3.3	8.1	1.4	1.4		
-5711953195945	Arla Cultura Yoghurt Blauwe Bes	82	4.9	9.1	2.2	1.6		
-5711953200434	Arla Protein Salted Caramel Pudding	73	10	7.7	1.5			
-5711953201516	Bloc de fromage au lait de vache	226	12	6.3	17			
-5711953201578	White Cheese With Herbs	581	9.1	0.5	60			
-5711953205538	Cheasy Citron Yoghurt	33	4.1	4	0.1			
-5711953209413	WENTIE CHRIS Arla CULTURA GUT HEALTH* Calcium onde	60	3.2	5.5	2.3			
-5711953212802	Kelda Currysoppa Med Kokosmjölk	67	1.5	5.9	4			
-57123912	Frankly Shot Med Gurkemeje	54	0.4	11.7	0.2	1.9		60
-5712840020043	Raw-Bite Lime	417	10	45	20			
-5712849004310	Grönt 100% Plant-Based Lasagne	101	3.8	15	2.6	1.1		
-5712870583273	Snaxters Paprika Chips	542	6	51	34			28.6
-5712870889917	Levevis Ristede løg økologisk	599	6	42	44			
-5712870914251	la campagna Ventaglini	560	6.5	56	34			28.2
 5712870929958	ØGO øko rosiner	328	3.3	75	0			
 5712870974354	Fellino Mozzarella	249	18	1.5	19	0		
 5712871019924	Premieur PARMIGIANO REGGIANO	403	32	0	30			
@@ -75,6 +61,7 @@
 5712876724755	Chef De Pomme Pommes Croquettes	201	3.1	24	9.4			120
 5712876735140	Finton Hero Sandwich Kiks	460	6.8	68	17		1 kiks	25
 5712876736659	Salling Protein Tortilla Chiafrø	279	12	41	5.7	8		
+5712876809346	Finton's Kuchenröllchen Milch & Schoko	432	6.2	53	22			35
 5712876839596	frija Deutsche Markenbutter	749	0.5	1	82.5			
 5712876903662	la Campagna Spaghetti Eisbecher	204	2.2	27.5	9.3			93
 5712877150409	Navito Tun I Olie	90	17.9	0	2.1			140
@@ -82,6 +69,7 @@
 5712877290969	frija Joghurt nach griechischer Art	115	2.9	4.5	9.2			120
 5712877425606	Salling Mørk Pålægschokolade	515	4.2	57	29			4
 5712877600379	Finton’s Bakery Rainbow Cookies	499	5	62	25			19
+5712877690356	Finton's Eierwaffeln gefüllt	500	6.1	52	29			
 5712877828315	Meal Quick Salatbox Salat mit Hartkäse & Dressing Sylter Art	179	4.5	9.7	13			
 5712877885837	ØGO Økologisk Pizza Margherita Med Fuldkorn	240	10	31	8		1 pizza	342
 5712878061698	frija Joghurt nach griechischer Art Honig	142	2.4	14	8.7			
@@ -652,7 +640,7 @@
 5900820026295	Łaciate Masło Klarowane	898	0	0	99.8	0		
 5900820026325	Pilos Cottage Cheese 3%	85	12	2.5	3			
 5900820026783	Mleko 2% Mleczna Dolina	50	3.3	4.8	2			
-5900820026905	Łaciate Protein + Serek Kremowy	63	5.4	2.2	3.6			45
+5900820026905	Łaciate Protein + Serek Kremowy	140	12	4.9	8			45
 5900820027322	Łaciaty jogurt pitny równowaga i regeneracja z magnezem i biotyną	65	2.8	9.5	1.8			
 5900820027537	Łaciate Jogurt Protein+	63	7.3	5.1	1.5	0.2		360
 5900820027636	Mlekpol Cheese Gouda	347	26	0	27			
@@ -762,6 +750,7 @@
 5901069000596	Locos Heringfilé repceolajban	152	14	4.6	8.6			175
 5901069000763	Losos Dileri Haringe	152	14	4.6	8.6			
 5901088004728	Grand 100% ябълков сок от концентрат	42	0.5	10	0.5	0.2		
+5901088006340	Grand Multi Fruit Drink	9	0.1	2	0.1		1.0 glass	250
 5901088011191	Jeronimo Martins Mus owocowy	71	0.6	15.7	0.1	2.2		
 5901088012358	Green Hills Ice Tea napój jabłkowo-brzoskwiniowy z czarną herbatą	28	0	6.9	0	0		250
 5901088012990	Polaris Napój gazowany Vital Green	20	0.5	4.9	0.5			
@@ -1601,7 +1590,7 @@
 5941194005172	Croco Snacks cu cartofi și ketchup	517	6.2	53.8	29.2			
 5941209002271	danone iaurt de baut 490	43	3.2	3.6	1.8	0		
 5941209002479	Danone iaurt natural 1,8% grasime	43	3.2	3.6	1.8			
-5941209012157	danone iaurt baut	43	3.2	3.6	1.8	0		
+5941209012157	danonede batut	43	3.2	3.6	1.8	0		
 5941209012942	Danone Multicereale	89	3.5	12	2.9	0.5		
 5941209013963	Danone Yaourt fruit rouges	81	3.6	12.1	2			
 5941209016582	Danone Ayran	26	2	2.3	1		1 doboz	320
@@ -1793,7 +1782,7 @@
 5941866623031	Mr. Plantel Plant Based Cheddar	267	0	19.5	21			
 5941867190013	Karamolegos Bakery KB Toast K	258	8.5	48	2.5	3.4		
 5941867190020	Pâine Alba Toast	258	8.5	48	2.5	3.4		
-5941867190051	KB miez Pâine albă toast	223	8	40.2	2.2	5.3		
+5941867190051	KB miez Pâine albă toast	234	8	42	2.8	4.5		
 5941867190372	Carrefour Pâine cu graham	249	10	43	2.8	4.9		
 5941868202869	gusto Paprika	536	7.1	57.1	32.1	3.6		28
 5941868208502	Gusto Cheese Balls XXL	521	4	52	33	20		30
@@ -2046,3 +2035,14 @@
 5997347541615	Peanuts	588	25	13	47			
 5997347541769	Mogyi Tökmag - pirított, sózott	448	25	2.9	37	5.8		
 5997347541974	mogyi Peanuts	598	28	15	49			
+5997347543725	Mogyi mix 02	483	17	35	30			
+5997347555605	Mogyi Nucă de Cocos	694	6	24	62			
+5997347555735	Mogyi Kókuszreszelék	694	6	24	62			
+5997347556787	Mogyi Micro pop	438	8	42	24	11		
+5997380352865	Detki vaníliás karika 0% cukor	454	6.8	56.1	24.6	8.2		13
+5997381365345	Dr. Oetker High Protein Palacinke	350	18	61	3.3	1.4	9 cakes	210
+5997465370258	Riceland Jázmin rizs	345	7.4	76	1	1		
+5997513300039	Nias Posni kolutići Rižini neslani	366	9.6	74.2	2.2			10
+5997523312053	Nissin Japanese Curry Soup	81	2.4	10.5	3.1			350
+5997523312114	Nissin Cup Noodles Beef Aromatic Spicy Soup	78	2.5	9.6	3			350
+5997523312190	Cup noodles Soba wok style teriyaki	214	5	26.2	9.3			

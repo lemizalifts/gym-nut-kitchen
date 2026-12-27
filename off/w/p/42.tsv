@@ -1,6 +1,3 @@
-0016000222083	Ghost Peanut Butter Protein Cereal	436	46.2	28.2	17.9	2.6		39
-0016000225824	General Mills Strawberry Vanilla Chex	425	5	82.5	8.8	2.5	1 cup	40
-0016000229969	Cheerios Protien Cookies N Creme	405	21.6	64.9	6.8	5.4		37
 0016000233195	Nature Valley Protein Granola Cinnamon Roll	452	17.9	64.3	10.7	7.1	0.28 cup	28
 0016000412699	Nature Valley Salted Caramel Nut Chewy Bars	500	25	35	30	12.5	1 bar	40
 0016000469655	Autumn's Gold Grain-free Toasted Coconut Almond Granola	630	14.8	37	48.1	7.4		27
@@ -10,7 +7,7 @@
 0017077128322	Lifeway KEFIR cultured lowfat milk MIXED BERRY	49	3.1	7.3	0.8	0	1 cup	240
 0017400106676	Mahatma Basmati Naturally Fragrant Rice	355	8.9	77.8	0	0	0.25 cup	45
 0017400222598	Mahatma Jasmine Brown Thai Fragrant Whole Grain Rice	356	6.7	75.6	2.2	4.4		45
-0018000005017	Pillsbury Cinnamon Rolls	318	4.5	54.5	11.4	0	1 roll with icing	44
+0018000005017	Pillsbury Cinnamon Rolls	318	4.5	54.5	11.4	1.1	1 roll with icing	44
 0018195700001	Seneca Original Apple Chips	500	0	75	21.4	7.1		28
 0018627114314	Kashi 🇺🇸Solana Beach California Dark Mocha Almond. Product of 🇺🇸USA.	400	8.6	65.7	14.3	11.4		
 0018627114321	Kashi Dark mocha bar	400	8.6	65.7	14.3	11.4		35
@@ -79,7 +76,7 @@
 0028400073721	Lay's SEA SALTED	571	7.1	53.6	35.7	3.6		28
 0028400165242	La cocina de josefina Mexican restaurant style tortilla chips	536	7.1	60.7	28.6	3.6		28
 0028400168748	Miss Vickie's Jalapeno Kettle cooked potato chips	536	7.1	57.1	28.6	3.6	15 chip	28
-0028400200684	Lay's Honey Barbecue	536	7.1	57.1	32.1	3.6	15 chips	28
+0028400200684	Lay's Honey Barbecue	536	7.1	57.1	32.1	3.6	17 chips	28
 0028400201292	Lay's Sweet Southern Heat Barbecue Flavored Potato Chips	536	7.1	57.1	32.1	3.6	17 chips	28
 0028400323826	Lay's Classic potato chips	571	7.1	53.6	35.7	3.6		28
 0028400325059	Fritolay Doritos Nacho cheese	536	7.1	64.3	28.6	3.6		28
@@ -88,7 +85,7 @@
 0028400372183	Lay's Kettle Cooked Mesquite BBQ Flavored	536	7.1	60.7	25	3.6	16 chip	28
 0028400480635	Frito Lay Mix Variety Pack	525	7.5	70	22.5	8.8		
 0028400662598	Stacy's Bagel Chips Sea Salt	464	14.3	67.9	14.3	6.2	11 chips	28
-0028400686723	Miss Vickie's Spicy Dill Pickle Flavored Kettle Cooked Potato Chips	150	2	17	8	3.6		28
+0028400686723	Miss Vickie's Spicy Dill Pickle Flavored Kettle Cooked Potato Chips	536	7.1	60.7	28.6	12.9		28
 0028400697354	FritoLay Doritos Sweet & Tangy BBQ Flavored	536	7.1	64.3	25	3.6		28
 0028400759045	Doritos Golden Sriracha	500	7.1	60.7	25	3.6		28
 0028400761918	Lays Sweet potato popables	536	3.6	60.7	32.1	3.6		28
@@ -158,7 +155,7 @@
 0034000195428	Hershey's Giant Hershey special dark mildly sweet chocolate with almonds	485	9.1	57.6	33.3	6.1		
 0034000432905	Reese's Miniature Cups Milk Chocolate & Peanut Butter	500	7.5	55.6	30.8	2.9		
 0034000476039	H.B. Reese Candy Co. Eggs	500	11.8	52.9	29.4	2.9		34
-0034325061224	Setton Farms Organic Pistachios	170	6	9	14	3	0.25 cup	30
+0034325061224	Setton Farms Organic Pistachios	567	20	30	46.7	10	0.25 cup	30
 0034360006099	LIGHT ET FRUITS Light fruits	63	5.9	5.4	0.1			125
 0034361011993	Danone Pop	163	3.2	26.9	4.6			120
 0034361633584	Skyr Light & Fred	102	12.5	12.3	0.1			145
@@ -183,7 +180,7 @@
 0036632028488	DANNON GREEK strawberry cheesecake	53	8	6	0	0	1 container	150
 0036632039019	Too good blended strawberry yogurt	53	8.7	0.7	0.7			150
 0036632072351	Silk Almond & Cashew Protein Unsweetened	36	3.2	0.8	2.4	0.4		250
-0037600260305	Hormel Natural Choice Honey deli Ham	70	10	3	1.5	0	4 slices	56
+0037600260305	Hormel Natural Choice Honey deli Ham	125	17.9	5.4	2.7	0	4 slices	56
 0038000143694	Kellogg's Kelloggs breakfast cereal	367	6.7	83.3	3.3	10	0.75 cup	30
 0038000146367	Kellogg's Corn cereals	130	2	33	0	1	75 cup	29
 0038000167782	kellogg's Special K STRAWBERRY PASTRY CRISPS	400	4	80	8	4		25
@@ -343,7 +340,7 @@
 0051000027948	Prego Flavored with Meat Italian Sauce	58	1.7	10	1.3	1.7		120
 0051000027993	Prego Marinara	50	1.7	8.3	1.3	1.4		120
 0051000050434	Prego Three Cheese Italian Sauce	50	1.7	8.3	1.3	1.7		120
-0051000167750	Campbell's Chunky Chicken Noodle Soup	100	6.7	11.3	2.9	1.3	1 can	240
+0051000167750	Campbell's Chunky Chicken Noodle Soup	46	2.9	5.4	1.3	0.4		240
 0051000196200	V8 ENERGY Peach Mango	21	0	5.1	0		1 can	237
 0051000214461	Swanson Chicken Stock	70	14	3.5	0	0.8		240
 0051228637134	Guarina Biscuit Salé Saladitas	461	8	71	16	4		
@@ -393,7 +390,6 @@
 00560184	Trader Joe's Hatch Chile Mac & Cheese	153	7.1	17.1	5.9	1.2	1 cup	170
 00560511	Trader Joe's Organic Ranch Dressing	389	3.5	3.3	42.4	0		30
 0056069513722	Barilla Sauce tomate basilico	64	1.6	7.6	2.6	1.9		
-0056200926459	French's Tomato Ketchup	20	0.2	4	0	0		15
 0056600901902	HERSHEY'S Chipits pure semi-sweet chocolate chips	467	3.6	60	31.6	5.2		25
 00567176	Trader Joe's Organic Chocolate Chip Chewy Granola Bars	417	8.3	75	10.4	4.2		24
 0056800195637	Activia	51	4	8.6	0		0.75 cup	175
@@ -991,7 +987,7 @@
 0659000749008	La Panzanella Bruschetta olive oil and sea salt	467	13.3	66.7	16.7	0		15
 0659525148690	MARLEY COFFEE WAKE UP & LIVE Café instantáneo liofilizado	282	21.9	43.5	0	0		1.5
 0660726534212	Muscle Milk Protein Powder Supplement	378	61	20.7	6.1	1.2	2 scoops	82
-0660805000973	Falcone Soft Amaretti with Chocolate Chips	150	3	15	8	1	3 cookies	30
+0660805000973	Falcone Soft Amaretti with Chocolate Chips	500	10	50	26.7	3.3	3 cookies	30
 0661625033479	tea time biscuits	439	6.5	77.4	12.9	0		
 0667888056033	Biskwi Golden Ring Shortbread Cookies	120	1	13	7	0		22
 0667888420377	The Belgian Milk Chocolate Hazelnut Crunch	550	5	55	35	2.5	4 pieces	40
@@ -1269,7 +1265,7 @@
 0850668000405	Deep River Snacks Original Sea Salt Kettle Cooked Potato Chips	536	7.1	50	35.7	3.6		28
 0851087000014	Peanut Butter & Co Smooth Operator	594	21.9	25	46.9	6.2	2 tbsp	32
 0851093004297	gimme ROASTED SEAWEED SNACKS SEA SALT & AVOCADO OIL	25	1	3.9	2	1	1 package	4.5
-0851100003374	Junkless Chewy Granola bar	381	6.5	67.7	12.9	3.2	1 bar	31
+0851100003374	JUNKLESS Chewy Granola Bars Strawberry	419	6.5	67.7	12.9	3.2	1 bar	31
 0851107003032	Brew Dr. Superberry Kombucha	17	0	4.1	0	0	14 fluid ounces	414
 0851139005318	Kachava All in one nutrition shake	387	40.3	32.3	9.7	9.7		62
 0851387007416	Vital Farms Organic Pasture-Raised Large Brown Eggs	140	12	0	10	0		50
@@ -1421,7 +1417,7 @@
 20000080	Lidl Hamburger di Pollo	132	17	0	7.1	0		
 20000813	Italiamo Sugo con Ricotta	57	3.3	6.2	1.8	1.5		
 20000820	Italiamo ARRABBIATA	38	1.3	6.3	0.6	1.3		
-2000145880008	Karls Erdbeertraum	157	0	37	0	2.5		
+2000145880008	Karls Erdbeer Fruchtaufstrich	157	0	37	0	2.5		
 2000199315853	Farm Milk Cottage Cheese	99	11	2.5	5			
 20002022	Mini Crackers Zout/Sel	433	9.8	74.8	11	2.8		31.3
 20002053	Milbona Fettarmer Fruchtjoghurt Erdbeere	88	3.4	14.5	1.4	0.2		250
@@ -1817,7 +1813,7 @@
 20767792	Milbona Edam	321	26	0	24			
 20768126	Crusti Croc Salzstangen	374	11	71	4.2	6.2		25
 20768409	Solevita Orange mild	41	0.7	9	0.2	0.2		250
-20770198	Ocean Sea Alaska Pollock Fillets Edam & Herbs	177	10.7	17.9	6.9	0.8		
+20770198	Ocean Sea Alaska Pollock Fillets Edam & Herbs	177	10.7	17.6	6.9	0.8		
 20770624	solevita saft	22	0.2	4.9	0.1	0		333
 20780272	Lidl Pindur	131	1.8	12.8	8.1	5		5
 2078667299998	HEMA Extra dark & rich Belgian chocolate	548	7.5	41	37.1	9.9		
@@ -2046,3 +2042,7 @@
 2603907000753	Mini panecillo 100% integral	248	9	46.2	1.8			
 26039572	Château Chocolat au lait	545	8.1	55.1	31.9	3.3		28.6
 26041933	Baccara Compote de Pommes ou Compote Pommes Bananes	88	0.3	19	0.1	1		
+26043081	Aldi Haricots Verts, Extra Fins	26	1.4	2.7	0.5	2.4		110
+26044118	L'olivaé Olives farcies à la pâte d'anchois	87	0	22	0			5
+26045504	Regalo Tapenade noire	262	2.2	2.4	26	5		20
+26046532	BISTRO VITE Sandwich Poulet Roti Salade	191	8.6	23	6.6	3.3		145

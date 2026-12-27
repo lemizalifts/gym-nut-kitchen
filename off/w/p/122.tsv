@@ -1,9 +1,3 @@
-9300695009175	Old El Paso Tortillas	324	7.5	55.8	6.8	2		40
-9300695009199	Old El Paso 6 Regular Tortillas Flour	324	8	55.5	7.3	2		40
-9300725011536	Hoyt’s cinnamon dutch ground	60	0.9	13	1	1.3		
-9300777090602	Chang's Original Oyster Sauce	81	2.3	16.5	0.1			25
-9305000010310	Guerro Homestyle Soft Taco	265	8.3	46.5	4.2	27.1		48
-9309001181000	Chery Creek Avocado Oil	825	0	0	93.3			15
 9310003002057	Flora Margarine	578	1	1	63.1	0		
 9310006004041	SPC Baked Beans Salt Reduced Rich Tomato	84	5	12.6	0.5	4.3		125
 9310006004980	SPC Crushed Tomatoes	31	1.3	5.7	0.1	1.6		125
@@ -59,7 +53,7 @@
 9310055105928	Kellogg's Sustain Original	376	8	73.3	3.5	6.5		40
 9310055107359	Kellogg's High Protein Oat and Soy Granola	430	24.5	57.8	10.9	14.6		15
 9310055107458	Kellogg's Rice bubbles	389	7.4	85.1	1.4	2.3		35
-9310055414044	K-Time Baked Twists Strawberry & Blueberry Flavour	362	3.2	73	7.8	7.8	1 bar	37
+9310055414044	K-Time Baked Twists Strawberry & Blueberry Flavour	362	3.2	64.9	7.8	7.8	1 bar	37
 9310055536531	Kellogg's Crunchy Nut Clusters	423	7.4	76.9	8	3.8		35
 9310055536562	Kellogg's Crispix Honey	390	5.2	88.6	0.9	1.7		30
 9310055537217	Kellogg's COCO pops CHEX	382	6	83.3	1.5	3.6	1 bowl	30
@@ -190,7 +184,7 @@
 9310645281599	Coles Full Cream Milk	65	3.3	5.1	3.5			
 9310645290010	STONE BAKED by LAURENT MINI WHITE SOURDOUGH VIENNA	237	8.7	46.2	1.7	2.3		60
 9310645309033	Coles Tomato Chutney	120	1.1	27	1	1.2		10
-9310645319193	coles STONE GROUND TORTILLA CHIPS	192	3.3	28.1	7.2	1		40
+9310645319193	coles STONE GROUND TORTILLA CHIPS	480	8.3	70.3	18	2.5		40
 9310645324517	Coles Kitchen Loaded Supreme Stone Baked Pizza	183	8	22	6.2	3		117.5
 9310645337722	Coles Light Coconut Cream	121	1	2.2	12.4	1		
 9310645357799	Coles Real chicken stock	8	0.7	1.3	0.4	0		250
@@ -231,7 +225,7 @@
 9310988010122	Thins Sour cream & Chives chips	508	6.9	53.8	28.6	3.7		25
 9310988012751	Natural Chip Company Honey soy chicken chips	540	6	53.2	34			
 9310988018210	Kettle Caramelised onion	470	9	65.5	18.5	0.5		20
-9310988018630	Natural chip company Tortilla strips	124	1.6	15.4	6	1		25
+9310988018630	Natural chip company Tortilla strips	496	6.4	61.6	24	4		25
 9310988018647	Tortilla Strips	497	6	61.2	24.8			
 9310988019231	Kettle Honey soy chicken	478	6	57.6	24.8	4		25
 9310988020275	Kettle Crushed Sea Salt	492	6.4	56.4	26	4.4		25
@@ -562,6 +556,7 @@
 93645041	Leggo's Sandwich Pickles	120	1.5	21	0.5			20
 9365055552043	Litoral Patatas riojana	100	3.9	6.9	6.1			
 93681278	Saxa Black Pepper	1	1	1	1			
+9369998013289	HAPPY MAMMOTH PREBIOTIC COLLAGEN PROTEIN	82	11.1	2.3	0	1.5		15
 9369998055951	Herman brot High protein low carb wraps	287	29.1	8.9	14.7	10.9		55
 9369998151394	FUNDAY Sour Gummy Bears	194	0.8	13.2	0	63		50
 9369999312220	CocoCoast Natural Coconut Water	22	0	5.5	0			250
@@ -702,7 +697,7 @@
 9416312200495	Much Moore Premium Awesome Foursome cravings ice cream	216	2.4	26.9	11			51
 9417574000410	Fiji water Fiji eau artésienne	0	0	0	0	0		
 9417986939001	Aunt Betty's Chocolate steamed puddings	284	4.2	52.8	6.2	0		
-9418705001016	Lisa's Original Hummus with Lemon & Garlic	35	1.3	2.3	2.1	0.9		20
+9418705001016	Lisa's Original Hummus with Lemon & Garlic	175	6.5	11.5	10.5	4.5		20
 9420063601555	Whittaker's Mango And Coconut	138	2.3	11.9	8.9			
 9421001852886	ABE'S BAGELS THE EVERYTHING THINS	284	12	52.6	1.7	3.7	1 bagel	50
 9421011267816	Rainbow Confectionery Jelly Beans	360	0	90	0	0		20
@@ -794,7 +789,6 @@
 9555615900005	Mission Wraps original	302	7.1	48.7	7.8	4		45
 9555654804326	KARTA Coconut Water	24	0	6	0	0.2		330
 9555671700083	Men's Power - Bio Herbs Tongkat Ali Ginseng Coffee -	459	4.1	77.9	14.5			
-9556001029362	Kit Kat Nestle Kitkat Bites Intl. Recipe 40g	260	4.3	28.8	13.8			40
 9556001054005	Nescafe can mocha	38	1.6	6	0.8	0.6		240
 9556001087348	Nestlé ไมโลเวเฟอร์เอนเนอร์จี	467	9.3	52	26	0		15
 9556001177278	Maggi Ayam 77g	448	9.1	61.8	18.3			
@@ -821,7 +815,7 @@
 9556041612692	Purée de piment Ayam™	78	1.7	16	0	0		
 9556041612753	Ayam Malaysian Nasi Goreng Rice Paste	209	2.2	15.3	15.6	2.2		45
 9556041614412	Ayam organic coconut milk	181	1.2	2.1	18.6	0		
-9556085305857	Cap Ping Pong 17001386 Ping Pong Gold Crackers	170	3	21	5	1	4 biscuits	33
+9556085305857	Cap Ping Pong 17001386 Ping Pong Gold Crackers	515	9.1	63.6	15.2	3	4 biscuits	33
 9556085501860	Hup Seng Sugar Crackers	480	8	68	20	4	3 pcs	25
 9556085536718	TEDDY Biscuits	486	6	71	19			
 9556086011917	Life Sauce Chilli 500g	200	0	47.3	0			15
@@ -876,7 +870,6 @@
 0000200000220	Food Club Monterey Jack	357	25	3.6	28.6	0		28.3
 0000200014012	Wotsits Lightly Salted Crisps	480	9.3	61.3	20.7	6		15
 0000244934031	Piowald Bio Erbsen Protein 82%	402	82	0	7.8			
-00003148	Quaker Apple cinnamon rice crisp	100	1	23	0.5	1		26
 00003155	Fromage en grains quebec	361	22.6	0.5	27			
 00005470	Crousresto' BAguette bressan	160	9.5	25.2	2.2	1.6		
 0000651003214	Ocean Mist Farms Romaine Hearts	18	1.2	3.5	0	2.4		85
@@ -915,7 +908,6 @@
 0002000000004	6 cookies	504	4.5	60	27			
 0002000000530	Granola Framboise	376	11.7	50.1	14.2			
 0002000000936	Monoprix Carpaccio	184	19	0	12			
-0002000001506	Khloud White Cheddar Protein Popcorn	160	7	11	10	2		
 0002000003012	Taboulé legumes poivron	211	4.2	22	11	2.4		
 0002000003456	Mousse au chocolat à l’ancienne	344	8	25	25			
 0002000012557	Salade poulet caesar	387	25	15	24			
@@ -1107,12 +1099,12 @@
 0011110027665	Roasted unsalted virginia peanuts	571	25	14.3	53.6	7.1		28
 0011110028792	Kroger Tex Mex Trail Mix	533	16.7	33.3	40	6.7		
 0011110029171	Simple Truth Hummus original	233	5	13.3	20			
-0011110032454	Kroger Crispy rice cereal	160	3	36	0.5	0		41
+0011110032454	Kroger Crispy rice cereal	390	7.3	87.8	1.2	0		41
 0011110034991	Simple Truth Incured blackforest ham	120	18	6	2	0	2 slices	50
 0011110035530	Simple Truth Edamame	122	9.5	13.5	3.4	4.1	0.5 cup	74
 0011110035646	Sweet honey fig spread, sweet honey fig	222	0	55.6	0		1 tbsp	18
 0011110036278	Kroger Creamy french dressing	433	0	20	40	0		
-0011110036360	Kroger Zesty Italian Dressing + Marinade	20	0	4	0	0	2 tbsp	30
+0011110036360	Kroger Zesty Italian Dressing + Marinade	67	0	13.3	0	0	2 tbsp	30
 0011110038081	simple truth Turkey Style Deli Slices	192	23.1	9.6	6.7			52
 0011110038968	Kroger Sour Cream Light	117	3.3	6.7	8.3	0	2 tbsp	30
 0011110039316	Private Selection Colossal Blueberries	0	0	0	0	0		
@@ -1167,7 +1159,6 @@
 0011110086006	The Kroger Co. Bone broth beef	19	3.8	0.8	0	0		240
 0011110086020	Simple Truth Organic Vegetable Broth	2	0	0.8	0	0	1 cup	240
 0011110086037	Simple Truth Organic Free Range Chicken Broth low sodium	0	0.4	0	0			
-0011110086228	Private selection Toasted sesame water crisp crackers	70	1	11	2	6.7	4 crackers	15
 0011110086549	Classic Potato Chips	571	3.6	53.6	39.3	3.6		
 0011110086709	Simple Truth Organic shirataki noodles spaghetti style	5	1	2	0	2	1 package	200
 0011110086716	Kroger Veggie Chips	500	3.6	71.4	21.4			28
@@ -1220,7 +1211,7 @@
 0011110109989	Private Selection Mexican Style Blend Shredded Cheese	357	21.4	3.6	25	0		
 0011110110572	Simple Truth Fruit and Veggie flavored drink	15	0	3.5	0	0		200
 0011110110589	Simple Truth Fruit Punch & Spinach	15	0	3.5	0			
-0011110110985	Simple Truth Protein frappe mocha	90	20	9.3	0	0		131
+0011110110985	Simple Truth Protien Frappe	90	20	1.5	0	0		325
 0011110113931	Private Selection Wide pan bread	311	11.1	57.8	5.6	2.2		
 0011110114334	Kroger Golden Corn Cream Style	88	0.8	19.2	0.8	0.8		
 0011110114426	Kroger No salt green beans	17	2	3.3	0	3		
@@ -1576,7 +1567,7 @@
 0011110964403	Kroger Wild caught peeled & deveined medium raw shrimp	71	13.2	0.9	0.9	0	13 shrimp	113.4
 0011110967848	simple truth GRASS FED GROUND BEEF	179	20.5	0	9.8	0		112
 0011110968746	Kroger GROUND TURKEY	142	19.6	0	7.1	0		112
-0011110969200	Kroger Lean Ground Beef	152	20.5	0	7.1	0		112
+0011110969200	Kroger Lean Ground Beef	152	20.3	0	7.1	0		113.4
 0011110969729	Kroger Ground Beef	250	16.8	0	20.4			
 0011110969903	simple truth organic GROUND TURKEY	134	18.8	0	6.3			112
 0011110970091	Simple Truth Sliced Uncured Ham	107	19.6	1.8	2.7	0		
@@ -1844,7 +1835,7 @@
 0013562002627	Annie's Peanut Butter Chocolate Chip Chewy Granola Bars	400	8	64	14	4	1 bar	25
 0013562011056	Annie's Homegrown Annies	348	0	82.6	0	0	1 pouch	23
 0013562011070	Annie's Homegrown Annie's organic bunny fruit snacks summer strawberry pouches	350	0	85	0	0	1 pouch	23
-0013562100996	Annie's Organic Star Pasta & Chicken Soup	37	2.1	3.7	1.2	0.4	1 cup	241
+0013562100996	Annie's Organic Star Pasta & Chicken Soup	37	2.1	3.7	1.2	0.4	1 can	396
 0013562101269	Annie's Chicken Noodle Soup	35	2.1	4.1	0.8	0.4	1 cup	243
 0013562111053	Annie's Homegrown Berry patch organic bunny fruit snacks	348	0	82.6	0		1 pouch	23
 0013562111695	Annie's Deluxe Rich & Creamy Shells & Classic Cheddar	323	12.1	49.5	8.1	4	1 cup	99
@@ -1884,7 +1875,7 @@
 0013764002371	Dave’s Killer Bread Shreddin’ Cheddar Snack Bites	464	10.7	60.7	21.4	3.6	9 pleces	28
 0013764002661	Dave's Killer Bread Organic Mini Bagels Plain Awesome	270	11.7	51.4	3.6	3.6	3 bagels	111
 0013764002753	Dave’s killer bread Dave’s Pumpkin Spice Bagel	284	10.5	55.8	3.7	4.2	1 bagel	95
-0013764023055	Dave’s killer bread powerseed Bread	100	5	18	2.5	4		42
+0013764023055	Dave’s killer bread powerseed Bread	238	11.9	42.9	6	9.5		42
 0013764027206	Dave's Killer Bread Organic Whole Wheat Bread	250	10.7	50	3.6	7.1		28
 0013764028401	LÄRABAR ORGANIC SNACK BAR COCOA BROWNIE BLITZ	420	8	66	18	14		50
 0013800030535	Stouffer’s Five cheese lasagna freshly made pasta layered between a blend of fiv	114	5.9	14.8	3.4	1.3		237
@@ -2026,7 +2017,7 @@
 00141673	Trader Joe's Refried Black Beans With Jalapeno Peppers	99	6.6	18.2	0.4	5.8		121
 0014200003259	Charms Fluffy stuff	270	0	71	0	0	1 bag	71
 0014200243389	Charms Fluffy Stuff Witches Brew Cotton Candy	383	0	100	0		1 bag	60
-0014200535491	Charms Sugar Babies	387	0	90.3	0		21.0 pieces	31
+0014200535491	Charms Sugar Babies	387	0	90.3	3.2		21 pieces	31
 0014272086976	Colombina Coffee Delight	400	0	86.7	6.7	0		
 0014272201836	Sugar wafer chocolate	500	8.3	75	16.7	0		
 0014285000235	UFC Canton Noodle	357	0	89.3	0	3.6		56
@@ -2046,3 +2037,12 @@
 0014500014344	Birds Eye Skillet Meals Sweet & Sour Chicken	47	2.1	8.4	0.5	0.4		231
 0014500015761	Birds Eye Wasabi peas	94	4.7	14.1	2.4	4.7	0.67 cup	85
 0014500015792	Birds Eye Power Blend California Style	108	4.9	17	2	3.3	1 container	306
+0014500016713	Birds Eye Brussels Sprouts	79	3.4	8	3.4	3.4		88
+0014500017406	Birds Eye Mashed Cauliflower Roasted Garlic	28	1	6	0.5	2		125
+0014500017444	Birds Eye Zucchini Lentil Pasta	141	7	16.5	5.3	1.1	1 container	284
+0014500017451	BIRDS EYE PROTEIN VEGGIE PASTA ROTINI MARINARA	116	7	18.7	1.2	1.8	1 package	284
+0014500017505	Bird's Eye Veggie Pasta Rotini Alfredo	107	7	17.6	3.5	1.4	1 container	284
+0014500017987	Birds Eye Riced Cauliflower Spanish Style	42	2.8	5.6	0.9	1.9		108
+0014500019271	BIRDS EYE SHREDDED VEGGIES Carrots & Broccoli Florets	53	2.1	3.2	2.1	3.2	1 cup	94
+0014500021830	Birds Eye Broccoli Florets	36	2.4	4.8	0	2.4		83
+0014500022684	BIRDS EYE STIR FRY VEGGIES & SAUCE Asian Style	40	1.8	9.8	0	2.7		112

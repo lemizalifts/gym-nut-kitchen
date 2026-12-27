@@ -1,17 +1,3 @@
-4061462013867	Le Gusto Ketchup - mild	101	1.3	23	0.1	1		
-4061462020322	Rio d'Oro Smoothie Plus - Apfel-Mango-Kiwi + Leinsamen	56	0.4	13	0.5	1.2		
-4061462020797	Aldi Smoothie White #5	82	0.9	11.6	3.2	1.7		
-4061462025242	Aldi Bratheringsbällchen in Dill-Aufguss	188	12	9	11			
-4061462029981	Aldi Premium Eistee - Grüntee Zitronen-Kaktusfeigen-Geschmack	26	0	6.2	0	0		250
-4061462031496	Schweizer Freilandeier 53g+ (NatureSwiss)	132	13	0	10	0		
-4061462032875	Park Street Deli Pretzel Bites with Cheese Dip	277	8.9	35.6	9.9	0	5 pretzel bites	101
-4061462036309	Aldi Tomaten-Sahne-Sauce	118	1.7	10	7.4	2.4		
-4061462037504	Aldi Steinofen-Pizza Margherita	220	9	35	4.3			300
-4061462043581	Aldi Vegane Knusper-Dinos	296	12.6	24	15	7.2		
-4061462047633	Aldi Bio Feta	276	16.5	0.7	23			
-4061462049286	Aldi Feigen-Creme mit Aceto Balsamico di Modena IGP	286	1	68	0.5	0.5		
-4061462049576	Nur Nur Natur Stille Bio-Schorle - Apfel-Zitrone-Ingwer	22	0	5	0	0.2		
-4061462053078	Böklunder Pastete Leber-Pâté mit Wildschweinfleisch und Cranberries	279	15	3	23			
 4061462072833	Aldi Crunchy Chicken Wings	278	14	15	18			
 4061462074271	Grandessa Raspberry Premium Jam	276	1.3	64.7	0.7			
 4061462078408	Aldi Sauerkirsche Bio Marmelade	141	0.9	31	0.5	2.1		
@@ -111,7 +97,7 @@
 4061462460630	Specially Selected Tomato & Basil Risotto	438	7.3	74.1	12.1	1.5		80
 4061462461248	Aldi Brioche Burger Buns - Sesam	326	8.6	52	8.8	2.1		
 4061462461910	Multinorm Black & White Protein Bar	192	14	15	9.9			45
-4061462467714	Carlini Olive Oil	800	0	0	93.3		1 bottle	15
+4061462467714	Carlini Olive Oil	800	0	0	93.3	0	1 bottle	15
 4061462468155	Aldi Das Rustikale	220	6.6	43	1			62.5
 4061462475856	MULTINORM PROTEIN Bar	324	30	36	10			45
 4061462478314	Multinorm Protein Bar Choco Brownie Flavour	324	33.3	22.2	9.8	21.1		45
@@ -502,7 +488,6 @@
 4062300278578	Hippis Kiwi in birne banane	56	0.7	12.6	0.3			
 4062300288270	Hipp biologique P'TIT VEFGGIES	74	3	9.1	2.5	2.2		
 4062300308480	Hippis	60	0.5	12.9	0.2			
-4062300319820	Hippis Phirsich Banane in Apfel mit Cookies	75	0.9	15.5	0.7			
 4062300322011	HiPP Compotes de fruits	50	0.2	11.2	0.1			
 4062300343108	Hipp Bio Getreide Reis	379	7.3	85.1	0.7	0.3		
 4062300345027	Hipp Bio Milchbrei Grieß-Banane	429	14.7	63.9	11.8			
@@ -517,7 +502,7 @@
 4062300377158	Hipp Baby gallette alla mela	387	5.9	88.9	0.7			
 4062300392274	Hipp Bio Milchbrei Kindergrieß	431	14.9	65.7	11.8			
 4062300401242	Hipp Lait de suite 2	68	6	7.2	3.7	0.1		
-4062300419520	Hipp Hafer riegel	90	1.3	13.1	3.4	0.9		20
+4062300419520	Hipp Hafer riegel	450	6.5	65.5	17	4.5		20
 4062300430327	Hipp Lait 1 Essentia	66	1.3	7.1	3.6	0.1		
 4062300432024	Hipp Biscuits bébé	424	9.7	73.8	9.5	2.1		
 4062300442641	Hipp Still Smoothie	54	0.3	11.9	0.3			200
@@ -1329,6 +1314,7 @@
 4068706076381	my Vay Veganes Geschnetzeltes	104	18	1.6	1.5	6.2		
 4068706078781	Karlsquell Malzbier	46	0	11	0			
 4068706093937	Farfalle	370	12	77	2	1.4		
+4068706094309	Trader Joe's MACADAMIA ROASTED & SALTED	762	9	5.1	77	6		
 4068706097263	Cucina Nobile Trottole	356	12	72	1.4	3.5		
 4068706102653	Cucina Aldi Pizzini	412	12	66	10	3.7		
 4068706108198	Cucina Grilled vegetables in oil	81	1.4	9.3	3.6	2.9		
@@ -1501,7 +1487,7 @@
 4069365247600	Gourmet Finest Cuisine White Tiger Garnelen	105	19	0	3.2			
 4069365249765	Aldi Bio gehackte Tomaten Basilikum	20	1.1	3.1	0.1			
 4069365252307	Gourmet Kirschtomatenssauce	43	1.3	7.4	0.7			
-4069365252697	Cucina Nobile Passierte Tomaten	35	1.8	6.4	0.2	0.5		
+4069365252697	Cucina Passierte Tomaten	35	1.8	6.4	0.2	0.4		
 4069365252758	Kings Crown tomaten passiert	39	1.8	6.4	0.2	1.9		
 4069365260333	Asia Green Garden Sweet Chilli Sauce	186	0.7	44.7	0.7			15
 4069365263389	Aldi Vegane Chicken Style Fillet	162	17.6	4.7	7.3	3.3		
@@ -1530,7 +1516,7 @@
 4069365521762	PARKVIEW COUNTRY STYLE CHICKEN BREAKFAST SAUSAGE	172	15.6	1.6	9.4			64
 4069365521861	Sunday Shoppe Aldi Pineapply Fruit Bars	101	0	24.7	0	0	1 bar	89
 4069365530702	Bremer Veggie Fiesta Burrito	227	7.8	32	7.8	2.3	1 burrito	128
-4069365539910	Loven Fresh Protein Everything Bagels	238	20	37.3	3.2	4		110
+4069365539910	Loven Fresh Protein Everything Bagels	238	20	37.3	3.2	4	1 bagel	110
 4069365551493	Mama Cozzis Bruschetta Stone Baked Thin Crust	213	8.1	27.2	7.4	1.5		136
 4069365555637	Aldi Nuss-Nougat Sticks	387	3.5	35.3	25.4	1.4		80
 4069365555644	Aldi Haselnuss-Karamell Sticks	367	3.6	34.2	23.7	1.2		80
@@ -1575,6 +1561,7 @@
 4069365878897	Wonnemeyer Mediterrane Creme - Aioli Pikant	266	2.7	10.4	23.7	0.4		200
 4069365880586	Ponnath Biohummus Rote Beete Meerrettich Hibiskus	146	5.4	5.6	9.3	9.2		
 4069365911105	Aldi Soft premium cookies Milk chocolate & coconut	522	5.8	54	28	3.9		
+4069365923764	Hofer Natives Bio Olivenöl extra	828	0	0	92			2
 4069365927816	Elevation Collagen Peptides	350	90	0	0			20
 4069365950685	Aldi Gelateria Spaghettieis	224	2	28.9	10.5	0.5		
 4069365964064	Aldi Bayerischer Leberkäs, fein	290	12	1	26	0		
@@ -1972,7 +1959,7 @@
 40891064	OceanSea Makrelen Filets	252	18	0	20	0		
 40891637	Lord Nelson English Blend	1	0	0.2	0			
 40894249	Pikok Mortadela z olivami	251	13	2.6	21			150
-40894485	Lidl Tartufata Blanche	246	4.5	5.4	21.6	2.9		
+40894485	Lidl Tartufata Blanche	258	5.2	4.1	23.9	2.7		
 40894867	Snack Day Salted crinkle cut chips	540	6.5	55	32	3		
 40895499	Fairglobe Fairer Caffé Crema	397	14.4	40.2	15.4	19.8		1000
 40896298	Favorina Weisse Schokolade	547	6.2	59	31.7	0		
@@ -2027,6 +2014,7 @@
 4099100032703	Benton's Breakfast biscuits blueberry naturally flavored	460	8	72	16	6		
 4099100032727	Clancy's Pretzels Honey Wheat	393	10.7	71.4	7.1		7 pieces	28
 4099100034721	Aldi Wild pink Salmon	98	17.9	0	2.7			112
+4099100035667	Stonemill Ground cinnamon	327	12.6	37.8	7.9	27.7		
 4099100035773	Tuscan Garden Artichoke Hearts	30	1.5	6	0	2		200
 4099100036251	Simply Nature Sea Salt Popcorn	500	7.1	64.3	25	10.7		28
 4099100036374	Natures Nectar White grape 100% juice, white grape	63	0.4	15.8	0			240
@@ -2046,3 +2034,15 @@
 4099100045666	Simply Nature Yogurt Plain	65	3.5	4.7	3.5	0	0.75 cup	170
 4099100047394	Simply Nature Extra Virgin Olive Oil	800	0	0	93.3	0	1 tbsp	15
 4099100047622	Bake Shop bakery Banana Nut sliced loaf cake	360	6	44	18	2	1 slice	50
+4099100048308	Baker's Treat Honey Buns	420	6	50	22	1		
+4099100048452	BAKE SHOP bakery Cheese danish	420	4	50	22	0		
+4099100050226	Simply Nature Unsweetened Applesauce	40	0	11.1	0	1.6	1 tbsp	126
+4099100050912	Aldi Doppel keks	500	7.1	71.4	17.9	3.6	1 piece	28
+4099100051421	Specially Selected Feta, Garlic & Herb Hummus Crisps	393	7.1	60.7	14.3	3.6		
+4099100054996	veggie burger	225	7	23.9	11.3			
+4099100055368	Aldi cocoa cereal	405	4.8	88.1	3.6	2.4		
+4099100055665	Aldi apple juice	45	0	11.5	0			
+4099100056846	happy farms by ALDI MEDIUM CHEDDAR DELI-SLICED CHEESE	381	23.8	4.8	33.3	0	1 slice	21
+4099100056914	Aldi Orange juice	46	0.8	10.8	0	0	8 oza	240
+4099100059632	Simply Nature Apple Juice Drink from Concentrate	20	0	5	0			
+4099100059755	Southern Grove Mountain Trail Mix	526	13.2	47.4	31.6	5.3		

@@ -1,41 +1,3 @@
-0708820026339	Meijer strawberry whey protein	400	66.7	17.8	6.7	0		45
-0708820075788	Meijer Dry Roasted Peanuts	567	23.3	21.4	46.7	7.1		30
-0708820088047	Meijer Split top white bread	286	7.1	53.6	3.6	3.6	1 slice	28
-0708820173859	True Goodness by meijer Great Northern Beans	85	5.4	15.4	0	5.4		130
-0708820176058	Meijer Flour tortillas	306	8.2	51	6.1	4.1	1 tortilla	49
-0708820284302	Meijer Penne Rigate	382	12.7	76.4	1.8	3.6		
-0708820294141	True Goodness Organic By Meijer Plain Kefir	63	3.8	3.8	3.3	0		240
-0708820301443	Meijer Orange Strawberry Banana 100% Juice	50	0.4	12.1	0	0	8 oza	240
-0708820586895	Meijer Honey Wheat Braids Pretzels	400	10	83.3	3.3	3.3		30
-0708820672697	Meijer Kosher Dill	0	0	0	0	0		28
-0708820734074	True Goodness by meijer Honey Nut Toasted Oats	385	5.1	84.6	2.6	2.6	0.75 cup	39
-0708820734098	Meijer True Goodness Organic Cocoa Hazelnut Puffs	441	5.9	70.6	17.6	2.9		34
-0708820734104	True Goodness by meijer Frosted Corn Flakes	364	6.8	86.4	0	2.3	1 cup	44
-0708820831841	Meijer Whey Protein	400	66.7	17.8	6.7		2 scoops	45
-0708820910652	Meijer Almondmilk	42	0.4	7.9	1	0.4	1 cup	240
-0708875205420	Blue Bike Peanut Butter Clusters Granola	500	13.3	60	23.3	10	0.25 cup	30
-0708875205543	Blue Bike Granola + Ancient Grains Coconut Chia Clusters	433	10	60	20	10		30
-07089466	Monser Energy Company Monster Energy Ultra Gold	3	0	0	0			473
-0708953102603	Lotus Foods Organic Forbidden Rice	125	3.3	27.5	1.3	2.5		45
-0708953602011	Lotus Foods Organic Forbidden Rice Ramen	371	8.6	77.1	4.3	2.9	0.5 piece	35
-0708953641034	Lotus Foods Pad Thai Brown Rice Noodles	353	7.1	75.8	2.6	3.5		56.7
-0708953641058	Lotus Foods Organic Buckwheat & Brown Rice Soba Rice Noodles	357	10.7	76.8	1.8	3.6		56.7
-0708953651019	Lotus Foods Red miso rice ramen noodle soup	386	8.8	79	3.5	5.3	1 container	57
-0708953651033	Mild tom yum rice ramen noodle soup	368	8.8	79	2.6	5.3	1 container	57
-0708953651040	Lotus Foods Spicy Kimchi Rice Ramen	339	8.9	76.8	1.8			
-0708971916787	Lofthouse Frosted Sugar Cookies	471	2.6	68.4	15.8			
-0709112457572	Slim Pasta Penne	9	0.2	0.1	0.1	4		
-0709421223905	Almond	450	17.5	57.5	15	0		
-0709434800544	La molienda, milk candy wafers	429	7.1	75	8.9	0	1 onz	28
-0709434801596	la molienda Galletas	433	3.3	73.3	13.3	3.3		
-0709586514870	poppi Ginger Lime	8	0	2.5	0	0.8	1 can	354.9
-0709951694022	Lavash	280	10	60	1	4		
-0709993304170	Natureland All purpose wheat flour type 550	345	10.3	72.4	0	3.5		29
-0709993306211	Natureland Rice Cakes Milk Chocolate	485	9.1	60.6	24.2	3		33
-0710069011014	Gefen Red Beets	32	1.6	5.6	0	1.6		125
-0710069113602	Gefen Chunk light tuna	89	23.2	0	0	0	0.25 cup	56
-0710178790855	Goodness Grazecious Organic Grass-Fed Ground Beef	214	18.8	0	15.2			
-07102653	Auchan Jumblies céréales fourrées chocolat noisette	432	9.1	61	15	8.5		30
 0710282438124	Jones Dairy Farm Organic Chicken Sausage	183	0	45	0	0		60
 07103414	Whole&simple Burrito	219	8.8	29.8	7.9	1.8		114
 0710456034008	Decas Farms Organic premium sweetened dried cranberries	130	0	33	0	2		
@@ -85,7 +47,7 @@
 0713733141901	meijer CREAMY PEANUT BUTTER	563	21.9	25	46.9	6.3	2 tbsp	32
 0713733280662	Meijer Gluten Free Soft Taco - Medium Tortilla	280	4	52	9	14	1 tortilla	50
 0713733354110	meijer Greek Whole Milk Yogurt Vanilla Blended	106	8.2	8.2	4.1	0	0.75 cup	170
-0713733359399	Meijer TRAIL MIX - Power Mix	160	4	11	12	2	0.25 cup	30
+0713733359399	Meijer TRAIL MIX - Power Mix	533	13.3	36.7	40	6.7	0.25 cup	30
 0713733362849	Meijer Fat Free Milk	38	3.3	5.4	0	0	1 cup	240
 0713733385985	meijer GARBANZO BEANS	69	3.8	12.3	0	3.8	0.5 cup	130
 0713733439176	Frederik’s Dark Chocolate Almonds	533	6.7	56.7	33.3	6.7	6 pieces	30
@@ -243,7 +205,6 @@
 0722252071453	CLIF BUILDER'S PROTEIN OREO flavored protein bars	412	29.4	45.6	13.2	5.9	1 bar	68
 0722252100696	LUNA Chocolate Dipped Coconut	455	3.8	52	29	4.8	1 bar	48
 0722252102607	CLIF BLUEBERRY ALMOND CRISP	368	16.2	63.2	8.8	7.4	1 bar	68
-0722252111906	Clif ZBAR Protein Snack Bar Chocolate Chip	130	5	23	2.5	2	1 bar	36
 0722252111920	CLIF ZBAR PROTEIN SNACK BAR CHOCOLATE FLAVORED MINT	361	13.9	63.9	8.3			
 0722252120090	Clif Chocolate chip peanut crunch	382	16.2	58.8	11.8	7.4		68
 0722252121073	Blueberry Almond Crisp Clifbar	382	16.2	63.2	8.8	7.4		68
@@ -331,7 +292,7 @@
 0724869001830	De la Rosa Mani japonés nishiyama	500	21.4	45.2	26.2			42
 0724869002226	De La Rosa Malvaviscos Bianchi Mini	49	0.5	11.7	0	0		
 0724869003209	Bianchi mini marshmallows	321	3.6	78.6	0			
-0724869007214	Mazapan de la Rosa	130	2.5	19	5	1.2		28
+0724869007214	Mazapan de la Rosa	464	8.9	67.9	17.9	4.3		28
 0724869007818	de la Rosa Mazapán Cubierto de Chocolate	568	9.1	68.2	20.5	3.2		22
 0724869007870	de la Rosa NUGS	445	6.7	58.3	20.6	1.4		50
 0724869055550	Mazapán de la Rosa NUGS	445	6.7	58.3	20.6	1.4		
@@ -657,7 +618,7 @@
 0743434018622	Lindt EXCELLENCE FUSION 70% & MILK CACAO LAIT	550	7.5	52.5	35	7.5	4 squares	40
 0743434018646	Lindt EXCELLENCE EXCELLENCE FUSION 70% CACAO & WHITE BLANC	575	7.5	52.5	37.5	5		40
 0743434021516	Lindt EXCELLENCE FUSION 85% & MILK CACAO SEA SALT	550	10	47.5	37.5	10	4 squares	40
-0743434022070	Lindt & Sprüngli LINDOR Pistachio	619	4.8	47.6	45.2	2.4		
+0743434022070	Lindt & Sprüngli LINDOR Pistachio	619	4.8	47.6	45.2	2.4	5 pieces	42
 0743448000811	Yakult Gefermenteerde melkdrank	66	1.3	15.4	0			
 0743639010001	Original Mississippi Burger Sauce	532	1.7	17.4	50.6	0.2		
 0743639200129	Mississippi Sauce Barbecue	210	1.3	50.7	0.2	0		
@@ -740,7 +701,7 @@
 0745604632102	Maliha Long Life Milk	63	3.5	4.6	3.4	0		
 0745604677103	MEDYA Bread, Whole wheat	270	7.9	48	5.2			
 0745604885379	Fresh approach ltd	29	2	3	0.2	4		
-0745760017751	Own Dark Chocolate Nuts Granola	165	4	26	6	3		40
+0745760017751	Own Dark Chocolate Nuts Granola	413	10	65	15	7.5		40
 0745760033423	Good MoodFood Coco Aminos	221	0.7	54.3	0	0.6		
 0745760279005	L'Atelier Tofu TOFU artisanal nature	100	13.8	1.8	5.3	1.7		
 0745760303359	L'Atelier Tofu Tofu artisanal fumé	137	15.2	2	7.6	0.6		
@@ -897,7 +858,6 @@
 0750515017108	FITA Crackers	501	8	63	24			
 0750515017818	M.Y. San Fita Spreads	496	8	64	24	4		25
 0750515018105	Monde M.Y. San Corporation Sky Flakes, Crackers	480	8	64	20	8	3 crackers	25
-0750515018303	M.y.san skyflakes Sky Flakes Crackers	183	11	1.2	15			1
 0750515018501	M.Y. san SKY FLAKES CRACKERS	490	9.6	65	21			
 0750515021204	M.Y. San GRAHAMS CRACKERS imp	421	8.8	79.4	8.8	2.9		34
 0750515030299	M.Y. San SkyFlakes Crackers Fit	464	12	68	16	4		25
@@ -942,7 +902,7 @@
 0752830514867	Chocolate chunks, roasted pecans, salted caramel bethlehem bar, chocolate chunks	421	5.3	61.4	21.1	3.5	1 bar	57
 0752907604934	Northwest Finest Organic Grass Fed Ground Beef	152	20.5	0	7.1			112
 0753005020282	Amidon de mais	359	0.6	87	0.4			
-0753079200009	Gama Galleta de Soda	105	2	16	3	3	1 package	24
+0753079200009	Gama Galleta de Soda	438	8.3	66.7	12.5	12.5	1 package	24
 0753081002004	ina Spaghetti Esparguetti	367	14.5	72.7	1.8	5.5	1 cup	55
 0753081010061	Gama Club Max	471	5.9	73.5	17.6	0	1 paquete	34
 0753081045070	Pasta ina Pasta Pluma	367	14.5	74.5	2.7	1.8	1 cup	55
@@ -974,7 +934,7 @@
 0753854500065	Hershey's Cookies 'n' Chocolate	526	9	60	28			40
 0753950000766	MSM Powder	0	0	0	0			
 0754003855296	Oatful protein granola	475	15	40	25			20
-0754083605446	Big Muscle Essential Whey Protein	188	24	17	3	2.6	1 scope	48
+0754083605446	Big Muscle Essential Whey Protein	392	50	35.4	6.3	5.4	1 scope	48
 0754102000696	Kramer FARMS HARD-BOILED EGGS	156	13	1.1	11			
 0754523953892	Macro Mike Peanut Plant Protein Cookie Dough	368	61.5	22.3	8	10	1 scoop	40
 0754590964760	Beyond Snack Kerela Banana Chips (Desi Masala)	507	5.6	64.9	25	6.5		
@@ -1077,6 +1037,7 @@
 0759686001183	Rellerindo Tamarind Candy	364	0	90.9	0	0	1 peice	11
 0759686241183	Vero Sandi Brochas prendidas	351	0.5	80	0.6	0.7		16
 0759686264687	Paleta Sandibrochas Rellenas Vero Pza	364	0	90.7	0.7			14
+0760203013503	Guandy Marshmallows	333	5	77.5	0		1 pack	40
 0760236083177	meijer Honey Almond granola	455	9.1	69.1	18.2	7.3		55
 0760236083207	Meijer Mixed Berry Granola	391	6.3	84.4	4.7	7.8		64
 0760236100638	True goodness Cauliflower crust veggie pizza	228	7.9	29.9	10.2	3.9		127
@@ -1301,7 +1262,7 @@
 0770981290959	Two-Bite Briwnies	430	3.5	57.8	22.2	2.5		
 0770981301990	Kimberly's Oreo Frosted Cookies	421	2.6	65.8	15.8	2.6		38
 0770981561172	Two-bite Chocolate Crossaints	333	6.3	47.6	14.3	1.6	3 croissants	63
-0770981561905	Two-bite Croissants	333	6.3	47.6	14.3	1.6	3 croissants	63
+0770981561905	Two-bite Chocolate Croissants	365	6.3	49.2	15.9	1.6	3 croissants	63
 0770981810751	Granola	455	9.1	61.8	21.8	5.5		
 0771047943819	Huer Hero Probiotic Gummy Bears	320	6.7	72	0	0	1 bag	75
 0771058807650	Nosh & Co. Bbq Almonds	580	20	22	50	12	0.5 cup	50
@@ -1352,7 +1313,7 @@
 0774005900268	Andalos Pita bread	257	7.7	51.5	1.1	5.1		80
 0774034198322	Backerhaus Signature Tuscan White Loaf	232	7.1	48.2	0.9	3.6	1 slice	56
 0774034226056	Backerhaus Sourdough Everything Bread	250	8	48.2	3.6	3.6	2 slices	112
-0774223326451	Giant Value Barbecue Flavoured Potato Chips	260	2	29	16	2	30 chips	50
+0774223326451	Giant Value Barbecue Flavoured Potato Chips	520	4	58	32	4	30 chips	50
 0774223334777	Gruau rapide	375	12.5	67.5	6.3			
 0774276118188	Traditions Mega sandwich	116	1.1	18.4	4.2	0.5	1 sandwich	190
 0774290445499	Golden Valley 12 Medium Free-Range Eggs, Brown	143	12.1	1.1	9.9	0	2 medium eggs	91
@@ -1392,7 +1353,7 @@
 0776703296001	T &T Wide Ramen Noodles	349	11.1	74.6	1.6	3.2	1 piece	63
 0776703296018	T&T Spinach Noodles	354	12.3	73.8	1.5	3.1	1 piece	65
 0776703305383	T&T Shiitake Mushroom Crisps	520	10	58	28	30		
-0776703310745	Tnt Crispy Peanuts	220	8	27	9	3	0.5 cup	50
+0776703310745	Tnt Crispy Peanuts	440	16	54	18	6	0.5 cup	50
 0776703322335	T&T Organic • Uncle T Foods • Loblaw’s Green Tea, Organic	5	0	1.1	0	0		2
 0776992050810	Digestive	467	10	66.7	17.3	3.3		30
 0777034001807	Waterbridge Dark Chocolate	525	5	55	32.5	10		40
@@ -1570,7 +1531,7 @@
 0789095225016	Sunflower	90	0	0	10	0		
 0789180659429	La Abuela Flour Tortillas	323	6.5	48.4	11.3	0	1 tortilla	31
 0789232000483	Talla’s Cantina Sweet’n’Salty Thyme Salad Topper	450	20	40	25	10		10
-0789232000506	Talla’s Cantina CayoCoco	150	7	15	6	4		34
+0789232000506	Talla’s Cantina CayoCoco	441	20.6	44.1	17.6	11.8		34
 0789232000520	Talla’s Cantina L’Ora del Garda	140	7	16	6	3		
 0789232000551	Talla’s Cantina CopaBanana	140	7	16	7	4		
 0789280049045	Partners Olive Oil & Herb Artisan Snack Crackers	400	13.3	66.7	10	0	5 crackers	15
@@ -1914,7 +1875,7 @@
 0810038790015	Roam free ranch Bison stick	417	33.3	4.2	29.2	0		24
 0810039120712	No Cow Chocolate Sea Salt Bar	350	33.3	38.3	11.7	21.7	1 bar	60
 0810039121504	No Cow Chocolate Caramel Peanut Protein Snack Bar	400	27.3	40	20	18.2		55
-0810039910610	GoMacro Organic MacroBar Mini Peanut Butter Chocolate Chip	440	16	56	16	4		
+0810039910610	GoMacro Organic MacroBar Mini Peanut Butter Chocolate Chip	440	16	56	16	4	1 bar	25
 0810039910825	Go macro Macrobar	415	18.5	50.8	18.5	3.1		65
 0810041590015	¡Yo Quiero! Chunky Guacamole	150	3.3	6.7	11.7	6.7	2 tbsp	30
 0810041590602	Giant Spicy Guacamole	150	3.3	6.7	11.7	6.7		30
@@ -2046,3 +2007,42 @@
 0810093785544	Clean Simple Eats Protein Powder Chocolate Peanut Butter	407	72.5	7.2	3.6	3.6	1 packet	27.6
 0810093786268	Clean simple eats Clear protein soda frosted lemonade	21	4.2	1.1	0	0	1 can	473
 0810093786954	CLEAN SIMPLE EATS CLEAR PROTEIN POWDER PINK BURST	357	71.4	10.7	3.6			
+0810094940157	Eat Meati Classic Steaks	92	12.5	9.2	0.8	7.5	1 steak	120
+0810095634291	OXYSHRED VOODOO BLACKBERRY	1	0	0.3	0			355
+0810095637926	Oxyshred Infinity Citrus Paradise	3	0	0.6	0	0	1 can	355
+0810095638244	Oxyshred Protein Lean Shake Chocolate Milkshake	38	7.1	0.9	0.4	0	1 bottle	425
+0810095638442	Ehp Labs Coffee	35	7.1	1.1	0.4	0.4		425
+0810095638855	OXYSHRED ENERGY BLACKBERRY LEMONADE	3	0	0	0	0		
+0810095661129	Botticelli Caramelized Onion Premium Pasta Sauce	72	1.7	6.7	4.2	1.7	1.5 cups	120
+0810100920975	Sunwarrior Rich Chocolate Protein Powder	385	61.5	15.4	5.8	11.5		26
+0810100921415	Sunwarrior Active Protein Unflavored	386	68.2	11.4	9.1	6.8	2 scoops	44
+0810102160645	Nick's Almond Chocolate Protein Bar	440	28	26	26	10		50
+0810104461337	Magic Spoon Cinnamon Toast Cereal	444	33.3	41.7	19.4	16.7	0.5 cup	36
+0810104620307	Mary Ruth's Organic Women's Multivitamin Gummies	286	0	71.4	0			14
+0810104623766	Mary Ruth’s liquid morning multivitamin plus hair growth Peach Mango	117	0	26.7	0			30
+0810111890380	Momofuku Raman Spicy soy sauce	320	11	61	4	1		
+0810113830056	Body Armor Lyte Dragonfruit Berry	4	0	1.2	0	0.3	1 bottle	591
+0810113832593	BODYARMOR Cherry Berry Lemonade	0	0	0	0	0		335
+0810113832692	BodyArmor Lyte Strawberry Banana	3	0	0.8	0	0		532
+0810113833484	BodyArmor Fit Sparkling Sports Drink	1	0	0	0			354.9
+0810113833538	Body Armor Fit Sparkling Sports Drink	1	0	0	0		1 can	354.9
+0810113833590	Bodyarmor FIT Tropical Passionfruit	1	0	0	0		1 ca 	354.9
+0810114060735	Rana Shrimp Ravioli & Lobster Sauce	187	7.5	22.4	8.2	3.7	1 cup	134
+0810114060803	Rana Chicken Alfredo Lasagna	200	7.8	16.1	6.1	0.4		230
+0810114061091	Rana Chicken Mac and cheese	171	8.8	11.2	9.8	0.5		205
+0810114061466	Rana Uncured pepperoni and mozzarella	254	13.1	27.7	10.8	1.5		130
+0810114061596	Rana French Onion-style Ravioli Bake w. Beef Sauce	174	7.8	11.5	11	1.4		218
+0810114061633	Rana Southwest-Style Linguine with Chicken & Andouille Sausage	177	11.4	14.9	9.1	1.1		175
+0810114062081	Rana Filled Gnocchi skillet meal kit	179	5	20.7	8.6	2.1		140
+0810114062197	Rana Pappardelle Beef Short Rib With Sauce	148	8.4	12.2	6.8	1.3		237
+0810114062319	Rana Rustic Beef Sauce & Creamy Burrata Cheese Ravioli	176	8.2	17.1	8.2	2.4	1 cup	170
+0810115240006	k. smoothie reds	318	4.5	72.7	4.5	13.6		22
+0810115240198	Kencko Organic Fruit Snacks	350	0	80	0	15	1 packet	20
+0810116122622	Prime Stick	215	0	53.8	0	10.8	1 stickpack	9.3
+0810116123001	Prime boisson électrolytes	269	0	64.5	0		1 stick	9.3
+0810116123322	Prime Hydration Drink	4	0	1.1	0	0		355
+0810116123506	PRIME Strawberry Banana	5	0	1	0		1 bottle	500
+0810116123551	PRIME Lemonade	5	0	1	0		1 bouteille	500
+0810116124411	Prime Hydration Drink	5	0	1.2	0		1 bottle	500
+0810116125487	PRIME Red Chill	4	0	1	0		1 bottle	500
+0810116126972	Prime Orange Cream Hydration Drink	3	0	0.6	0		1 bottle	500

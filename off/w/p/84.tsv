@@ -1,10 +1,3 @@
-0027000378823	Hunt's Diced	25	0.8	5	0	1.7		121
-0027000388075	Hunt's Tomato Paste	91	3	21.2	0	6.1		33
-0027000419021	Conagra Tapicoa Pudding	120	1.1	20.7	3.3	1.1	1 pudding cup	92
-0027000419045	Snack Pack Chocolate Pudding	76	1.1	15.2	3.8	2.2	1 pudding cup	92
-0027000419090	Snack pack Banana Cream Pie	98	0	18.5	2.7	1.1	1 pudding cup	92
-0027000419229	Snack pack Juicy Gels Strawberry	91	0	22.8	0		1 gel snack	92
-0027000485392	Orville Redenbacher's Orville redenbacher pour over movie theater butter popcorn	545	3	45.5	42.4	9.1	2 tbsp	33
 0027000500118	Hunt's Pasta Sauce Garlic & Herb	28	0.6	4.5	0	0.6	0.5 cup	125
 0027000520116	Orville Redenbacher's Gourmet Popping Corn Tender White Popcorn	485	6.1	48.5	33.3	6.1	4 cups	33
 0027000523841	Orville Redenbacher's smart pop! Butter	324	10.8	70.3	5.4	10.8	3 tbsp	37
@@ -46,14 +39,12 @@
 0028000986124	Nestlé Semi-Sweet Mini Morsels	473	3.4	60.9	27.1	3.4	0.05 total	14.8
 0028029194456	Jewel Osco Beer Battered Alaska Cod	200	11.8	18.8	8.2	0	1 piece	85
 0028190001751	Jolly Time Organic Pop Corn Yellow	458	12.1	78.8	3	18.2		33
-0028190007296	Jolly Time Blast o butter theatre style popcorn count boxes	91	0.6	12.1	6.1	0.6		33
 0028300000896	SHAMROCK FARMS whole MILK	65	3.4	5.1	3.7			354
 0028400000833	Tostitos Chunky Salsa	28	1.9	6.5	0	1.9		107.7
 0028400000888	Fritos Hot Bean Dip with Jalapeño Peppers	35	2	5	1	5.7	2 tbsp	35
 0028400001748	Lay's Sour Cream & Onion Potato Chips	541	7.1	54.1	32.9	4.7	1 package	42.5
 0028400002165	Frito Lay tortilla chips	536	7.1	64.3	25	3.6		
 0028400003568	Doritos Spicy Nacho Chips	535	6.3	62.9	28.3	6.3		31.8
-0028400006057	Doritos Nacho Cheese	210	3	25	11	1		
 0028400012058	Fritolay Frito Lay Corn Chips	571	7.1	57.1	35.7	14.3		
 0028400017190	Frito Lay Rold Gold Thins Original	393	7.1	82.1	3.6	3.6		28
 0028400017503	Lay's lays salt and vinegar	160	2	15	10	1		
@@ -73,7 +64,7 @@
 0028400228336	Simply Cheetos Crunchy White Cheddar	565	8.1	52.4	36.3	4		24.8
 0028400310543	Lay's Lightly Salted Chips	571	7.1	53.6	35.7	3.6	15 chips	28
 0028400310550	Core Power Limon Party Size Chips	536	7.1	57.1	35.7			
-0028400310581	Lay's Salt & Vinegar Flavored Potato Chips	160	2	15	10	1	17 chips	28
+0028400310581	Lay's Salt & Vinegar Flavored Potato Chips	571	7.1	53.6	35.7	3.6	17 chips	28
 0028400313988	Smartfood Movie Theater Butter	536	10.7	57.1	32.1			
 0028400324434	Ruffles Queso chips	536	7.1	53.6	35.7			
 0028400329446	Sun Chips Garden Salsa	500	7.1	67.9	21.4			
@@ -93,7 +84,7 @@
 0028400589239	Fritolay Organic Tostitos Blue Corn Tortilla Chips With Sea Salt	500	7.1	67.9	21.4	3.6		
 0028400630658	Off The Eaten Path Rice And Veggie Crisps	464	10.7	67.9	17.9		15 pieces	28
 0028400650618	Doritos	529	7.6	63	27.7			
-0028400674744	Lays Poppables honey BBQ	150	1	17	8	1		28
+0028400674744	Lays Poppables honey BBQ	536	3.6	60.7	28.6	3.6		28
 0028400679589	Simply Ruffles Sea Salted	565	4	52.4	36.3	4		24.8
 0028400683739	Ruffles Smokehouse barbecue	536	7.1	57.1	32.1	3.6	13 chips	28
 0028400700122	Frito-Lay Sun Chips Minis	500	7.1	64.3	25	7.1		28
@@ -242,7 +233,7 @@
 0031200029997	Ocean Spray 100% grapefruit juice from concentrate, grapefruit	38	0.8	8.8	0		8 oza	240
 0031200034441	Ocean Spray Craisins Dried Cranberries	334	0	85.1	0	9.1	1.16 onz	32.9
 0031200034663	Ocean Spray 100% JUICE CRANBERRY CONCORD GRAPE	54	0	15	0			
-0031200034670	Ocean Spray Cranberry cherry juice	50	0	14.2	0			
+0031200034670	Ocean Spray Cranberry cherry juice	50	0	14.2	0	0.5		
 0031200069054	Ocean Spray Pineapple Cranberry Flavoured Fruit Drink	4	0	0.4	0	0		250
 0031200200266	Ocean spray, cranberry juice cocktail, original	46	0	11.7	0		8 oza	240
 0031200201065	Ocean Spray Cranberry Juice Cocktail	46	0	11.7	0			240
@@ -266,7 +257,7 @@
 0032100002110	Fanta Naranja	612	0.2	40	44	5.2		
 0032134215029	Extreme sour hard candy	312	0	81.3	0		4 pieces	16
 0032134285053	Warheads Wedgies Cherry Lineade,Watermelon Punch, Pink Lemonade 99g	333	0	86.7	0	0		30
-0032200001228	Bulk Pea Protein Isolate	119	24	0.9	1.8	1.2		30
+0032200001228	Bulk Pea Protein Isolate	397	80	3	6	4		30
 0032251766619	Pancake Syrup	333	0	86.7	0			
 0032251963209	Chestnut hill Grade a large egg	140	12	0	10	0		50
 00322850	Marks & Spencer Golden Syrup flavored porridge	377	9.2	70.5	4.9	7.3		
@@ -396,7 +387,7 @@
 0035826089786	Whole Milk Vitamin D Pasteurized	63	3.3	5	3.3	0		240
 0035826201027	Food Lion Potato Chips Kettle BBQ	529	7.1	60	28.2	3.5		28.3
 00358811	Trader Joe's Oven Ready Breaded Cod Fillets	193	9.7	24.1	6.2	0	2 pieces	145
-0035900276866	SANDERS SEA SALT CARAMELS	180	2	28	7	1	2 pieces	40
+0035900276866	SANDERS SEA SALT CARAMELS	450	5	70	17.5	2.5	2 pieces	40
 0035900307805	SANDERS THINS DARK CHOCOLATE SEA SALT CARAMELS	433	2.4	64.3	19	4.8	6 pieces	42
 0036078510509	Caribbean Food Delight Spicy Beef Patties	268	8.5	26.1	14.1		1 patty	142
 0036192122251	Santa cruz organic mango lemonade	33	0	8.8	0	0.1	8 oza	240
@@ -504,7 +495,7 @@
 0037600591829	Hormel Pepperoni minis Original	500	17.9	0	46.4		1 sercing	28
 0038000000850	Pringles Potato Crisps	524	4.8	57.1	33.3	4.8	1 tub	21
 0038000001956	Kellogg's Cereal	381	9.5	84.1	0.4	4.8	1 container	21
-0038000016110	Kellogg's Toasted rice cereal, original	389	19.4	72.2	1.4		1 cup	36
+0038000016110	Kellogg's Toasted rice cereal, original	385	17.9	74.4	1.3	2.6		39
 0038000184949	Pringles Crema y Cebolla	544	4.8	60	32	3.6	12 unidades	25
 0038000198786	Kellogg's Cracklin' Oat Bran	411	7.1	73.2	14.3	12.5		56
 0038000198915	Kellogg's Froot loops marshmallows	379	3.4	89.7	3.4	6.9	1 cup	29
@@ -607,7 +598,7 @@
 0039978005465	Bob's Red Mill Large Flake Nutritional Food Yeast	400	53.3	33.3	3.3	20		12
 0039978013880	Bob's Red Mill Quick Cooking Rolled Oats	378	13.3	68.9	5.6	8.9	0.5 cup	45
 0039978019028	Bob's Red Mill Peanut Butter Jelly & Oats Bob's Bar	420	14	56	16	6	1 bar	50
-0039978023162	Bob's Red Mill white rice flour	150	3	33	0	0		40
+0039978023162	Bob's Red Mill white rice flour	375	7.5	82.5	0	0		40
 0039978025258	Bob's Red Mill Potato Starch	333	0	83.3	0	0	1 tbsp	12
 0039978029362	Bob's Red Mill Whole Flaxseed	548	19.4	32.3	35.5	25.8	3 tbsp	31
 0039978033307	Bob’s Red Mill Whole Ground Flaxseed Meal Whole ground flaxseed meal	462	23.1	38.5	26.9	23.1		13
@@ -623,7 +614,7 @@
 0039978123213	Bob's Red Mill Wheat Bran	346	15.4	69.2	0	38.5	0.25 cup	13
 0039978149022	Bob's Red Mill Peanut Butter Banana Naturally Flavored & Oats Bob's Bar	429	14.3	54.8	19	4.8	1 bar	42
 0039978179029	Bob's Red Mill Bob's Bar Peanut Butter Honey & Oats	429	14.3	52.4	19	7.1	1 bar	42
-0039978323781	Bob's Red Mill Oat Bran	150	5	28	2.5	4		40
+0039978323781	Bob's Red Mill Oat Bran	375	12.5	70	6.3	10		40
 0039978333087	Bob's Red Mill Overnight oats	417	16.7	65	10	10		60
 0039978334527	Bob's Red Mill Farine a pattiserie tout usage sans gluten	353	8.8	73.5	1.5			
 0040000000310	M&M's Milk Chocolate	480	4.2	73.1	18.8	2.1	1 pack	47.9
@@ -1758,8 +1749,8 @@
 0057483000324	Au Pain Doré Croissants Tout beurre	343	7.1	37.1	18.6	1.4	1 croissant	70
 00576321	Trader Joe's Uncured Bavarian Bratwurst	294	12.9	1.2	25.9			
 0057664006268	Super stack Chili and lime	536	3.6	53.6	32.1	3.6		28
-0057700017272	Sour patch kids	375	0	90	0	0	16 pieces	40
-0057700017890	Maynards fuzzy peach	375	0	90	0	0	9 morceaux	40
+0057700017272	Sour Patch Kids	375	0	90	0	0	16 pieces	40
+0057700017890	Maynards Fuzzy Peach	375	0	90	0	0	9 morceaux	40
 0057802133009	La Doctora Fiesta Chips	560	6	56	34	6	40 chips	50
 0057836000438	SUNSET WILD WONDERS MINI PEPPERS	35	1.2	7.1	0	1.2		85
 0057836021372	Sunset Angel Sweet Mini Red Lady Sweet Tomatoes	35	0	8.2	0	2.4		85
@@ -2002,7 +1993,7 @@
 0060383118068	No Name Sœur cream crème sure 14%	50	1	2	4			
 0060383119898	No Name Original Pasta Sauce	56	1.6	14.4	0	3.2		125
 0060383124717	President's Choice Mayonnaise	100	0.1	0	11			
-0060383126476	No Name Hot chocolate	150	1	29	3.5	1		35
+0060383126476	No Name Hot chocolate	429	2.9	82.9	10	2.9		35
 0060383126841	PC DOUBLE CREAM BRIE CHEESE	379	17.2	3.4	31	0		29
 0060383134013	Presidents Choice Loads of sour cream & onion rippled potato chips	500	8	58	28	4		50
 0060383147211	President's Choice Just almonds	600	20	20	53.3	6.7		15
@@ -2046,3 +2037,12 @@
 0060383714345	No Name cheese rice crackers	400	6.7	83.3	5	0	14 crackers	30
 0060383730369	No Name soy sauce	67	6.7	13.3	0			
 0060383755560	Blue Menu Twice The Fruit Raspberry Jam with Pectin	56	0.2	13.3	0	1		15
+0060383758486	President's Choice Almond cantuccini mini biscotti	469	12.5	62.5	18.8	3.1		32
+0060383758882	President's Choice Organic Tomato Ketchup	133	1.3	33.3	0	0		15
+0060383774578	PC Traditional Naan	288	8.8	48.8	7.2	2.4		125
+0060383778675	President's Choice Blue Menu Celeb original margarine	700	1	0	80	0	2 tsp	10
+0060383781842	Simply rotini	365	10	78.8	1.8	4		85
+0060383784591	President's Choice Memories Of Sicilia	0	0	0	0	0		1
+0060383789336	President's Choice Mango & Lime Medium Salsa	50	0.8	13.3	0	1.7	4 tbsp	60
+0060383859374	MENU Bleu Pois Chiches	88	4.8	14.4	1.6	3.2		125
+0060383859398	Blue Menu White Kidney Beans	64	5.6	12	0			

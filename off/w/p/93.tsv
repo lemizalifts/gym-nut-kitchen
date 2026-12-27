@@ -1,19 +1,3 @@
-3270160729234	Picard Cornes de gazelle	495	12	45	29			
-3270160730919	Picard 4 poussins glacés	444	5.9	42	28	2.5		35
-3270160731206	Picard Les inédits 6 cônes citron	230	2.3	39	6.9	1		1
-3270160738717	Picard Nougats Glacés	283	6.9	22	18	2.1		90
-3270160741519	Picard Bouillabaisse	64	9.3	1.5	2.3	0.5		
-3270160742097	Picard 4 Pavés De Saumon Atlantique	193	20	0.5	13	0.5		
-3270160745159	Picard 4 steaks de thon germon	120	27.3	0.3	1.1	0		
-3270160745234	Picard 4 tranches de thon albacore	102	24	0.5	0.5	0.5		125
-3270160746224	Picard 2 Pavé de Bonite à ventre rayé	112	26	0.5	1	0.5		
-3270160746712	Picard Crevettes Au curry rouge	101	17	1.4	3.1	0.5		
-3270160748464	Picard Filets de sole	77	18	0.5	0.4			
-3270160748969	Picard 2 Pavés de saumon et compotée fenouil tomate	196	17	1	13			
-3270160749409	Picard 2 Pavés de saumon bio Irlande	217	20	0.5	15	0		
-3270160749416	Picard Éperlans d'Amérique	79	13	1.4	2.2	0.5		
-3270160800629	La petite épicerie par Picard Feuillets à la canelle	458	6.2	75	15	1.4		
-3270160819881	Picard Steak haché de boeuf, sauce au poivre, pomme de terre et haricot vert	112	5.7	8.9	5.5	2.1		300
 3270160820153	Picard 16 Mignardises Création	370	5.9	36	22	3.9		
 3270160820313	Picard 2 Entremets Chocolat	414	6.6	40.3	24.1	4.5		75
 3270160821129	Picard Tartelette abricot	231	3	39	6.6	2.1		
@@ -31,7 +15,7 @@
 3270160822720	Picard 6 Mini-Merveilleux au chocolat	401	5.2	41	24	2.1		28
 3270160823123	Picard 12 macarons recettes pâtissières	443	8.6	55	20	4.5		
 3270160823192	Picard 4 paninis fourrés à la pâte à tartiner	337	7.6	51	11	1.7		60
-3270160823307	Picard Cheesecake au citron	347	6.8	40	18	0.5		
+3270160823307	Picard Cheesecake au citron	347	6.8	40	18	0.5		137.5
 3270160823505	2 Pains Burgers	299	8.7	51	6.3	2.5		
 3270160823512	Picard Brioche aux pralines roses	386	11	50	15	2.6		110
 3270160823741	picard Brioche Babka chocolat-noisette	370	8.7	46	16	2		
@@ -602,7 +586,7 @@
 3276550576839	Carrefour Cookies aux Pépites de Chocolat x8	457	4.8	58.1	22.1	4.1		37.5
 3276550577195	Carrefour Galette des rois frangipane	442	7.3	40	28	1.7		
 3276550577737	Carrefour Le Marché Eclairs assortiments	550	0	10.6	66			75
-3276550577904	Carrefour Trianon	481	9	45.4	29.3	3.8		
+3276550577904	Carrefour Trianon	481	9	45.4	29.3	3.8		60
 3276550614043	Carrefour BIO Pains au chocolat Pur beurre	438	7.8	44	25	2.2		
 3276555385726	Reflets de France Abricots De Provence (mûrs à Point)	0	0	9	0			
 3276555704107	Carrefour BIO Oranges Bio	46	0.8	8	0.3	2.7		
@@ -1327,7 +1311,7 @@
 3292590839475	Thiriet Galettes courgette, brocoli, carotte	126	2.9	12	6.8	2.8		
 3292590839482	Thiriet Poêlée cuisinée à la sarladaise	207	0.5	24	11	1.9		150
 3292590839505	Thiriet Poêlée cuisinée de pommes de terre, carottes violettes, fèves et girolle	136	2.7	15	6.5	2.9		
-3292590839628	Thiriet Gratin de courgettes	78	3.3	5	4.7	1.4		
+3292590839628	Thiriet Gratin de courgettes	78	3.3	5	4.7	1.4		450
 3292590841294	Thiriet Dos de Colin Lieu	81	18.3	0	0.9			
 3292590842260	Thiriet Filet de Merlu blanc	70	15	0	0.9	0		
 3292590842314	Thiriet Filet de truite arc en ciel	141	19	0	7	0		
@@ -1544,7 +1528,7 @@
 3299430030733	saveurs attitudes Confiture aux 4 fruits rouges	221	0.6	53.6	0.2			
 3299430034113	Saveurs attitudes Figues violette de Provence confiture extra	220	0.8	53	0.3	1.2		
 3299430063229	Naturgie Préparation 100% issue de fruits Abricot	161	0.9	38	0.3	1.1		
-3299430064523	Saveurs Attitudes PREPARATION 100% FRUITS 3 AGRUMES	165	0.4	40.3	0.1	0.8		
+3299430064523	Saveurs & Fruits Préparation 100% fruits trois agrumes	165	0.7	39.6	0.2	1.2		
 3299430065988	Saveurs attitudes Cassis Bio	173	1	38.6	0.5	3.2		
 3299430067173	Saveurs Attitudes Préparation de poire bio	167	0.3	40.5	0.2	1.8		
 3299431254343	Confiture de Noël	229	0.4	54.9	0.6	1.3		
@@ -1952,7 +1936,7 @@
 3329770081468	Yoplait YOP Cerise Sakura	65	3	10.4	0.8			
 3329770082274	Yoplait Délice comporté Pomme Poire 4 x 100 g	93	4.7	12.8	2.3			
 3329770083783	Yoplait Yop Dessert	86	3.9	12.5	2.1			
-3329770085282	Yoplait Petits filous tubs	33	1.4	4.4	1			32
+3329770085282	Yoplait Petits filous tubs	103	4.4	13.8	3.1			32
 3329770086203	Panier de Yoplait Aux bons morceaux de fruits pêche, abricot, poire, ananas 6 x 	90	3.3	13	2.3			
 3329770087705	Yoplait Brassé fraise	85	3.6	10.2	2.9	1.5		
 3329770089365	Yoplait Yaourt brassé à la grecque	96	2.9	9.5	4.8			
@@ -2046,3 +2030,19 @@
 3332792003240	Yeti Sorbet bio	85	0.5	21	0.5	0		
 3332792005145	Sucettes rafraîchissantes de glace à l'eau bio	72	0.5	18	0.5			
 3332792008221	Cacolac mini mousse	91	2	13	3.4	0.8		50
+3332792008702	Glace a l'eau super mario	72	0.5	18	0.5			
+3332792009396	Yeti Pokemon Electro Pop	130	0.5	21	5			
+3332792010286	Best Of	86	0.5	21	0.5			
+3332930011533	30 Oeufs - Pleine Forme	145	12.3	0.7	10.3	0.5		
+3332930830004	30 œuf frais	142	12.6	0.8	9.9			
+3333040000615	Maison Vital Ainé Oreillettes du Languedoc	546	5	51	35	3.4		
+3333040002701	Vital Ainé Madeleines pâtissiers aux oeufs frais	426	6	60	18			
+3333040007041	Vital Ainé Madeleines aux pépites de chocolat	444	6.2	58.6	20.2	1.8		14.2
+3333040007065	Vital Bio Madeleines Bio aux raisins macérés	402	5.3	59.4	15.6	1.5		
+3333040008062	Vital Ainé Cake aux deux cerises Vital Aîné	372	4.9	58	14			
+3333040008093	Vital Ainé Cake pomme poire Vital Aîné	380	4.6	56	15			
+3333040008109	Maison Vital Ainé Cake aux pruneaux Vital Aîné	360	4.7	51.3	14.5	3.2		
+3333040009199	Vital aine Croquants bio	434	8.6	78	9.2			
+3333040009823	Maison Vital Ainé Gaufres pur beurre	461	7.1	51.7	25			
+3333161991434	Champignons eminces surgeles	15	1.7	0.5	0.2	2.2		
+3333264351807	Climont Yaourt au lait de montagne myrtille	91	3.9	12.5	2.7	0.2		

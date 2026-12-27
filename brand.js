@@ -25,7 +25,7 @@ function fromOff(p) {
   food.name = [...food.name].slice(0, 80).join("");   // by whole characters: half an emoji can stop a save
   const g = num(p.serving_quantity);   // 100 is mostly a filler: a Twix has it too
   if (g >= 1 && g <= 1000 && g !== 100 && /^(g|ml|)$/i.test(p.serving_quantity_unit || "")) { food.por = "1 serving"; food.porG = one(g); }
-  return dryFix(food, String(p.categories_tags || ""));
+  return Food.fixed(dryFix(food, String(p.categories_tags || "")));
 }
 /* Some volunteers type the numbers of one serving in the place of the 100 g numbers. Crisps, biscuits, nuts and powders are almost dry, so
    100 g of them holds far more than 50 g of protein, carbs, fat and fibre. With less, the numbers are worked out again from the grams of
@@ -35,10 +35,9 @@ const DRY = /\b(tortilla chips|corn chips|biscuit|cookie|oatcakes|(rice|corn) ca
 const KIND = /en:(crisps|potato-crisps|corn-chips|tortilla-chips|popcorn|biscuits|crackers|chocolates|mueslis|granolas|breakfast-cereals|peanuts|almonds|cashew-nuts|protein-powders|puffed-rice-cakes|pretzels|cereal-bars|chocolate-candies|candies)(,|$)/;
 const WET = /\bice|icecream|juice|\blolly|glac|gela[td]|helad|sorvete|\beis\b|pudim|tarta|hot ?cake|freeze|dazs|frozen|yog|skyr|kvarg|dessert|mousse|pudding|custard|cream|shake|smoothie|drink|\bmilk$|coffee|latte|cocoa|syrup|salsa|dip\b|sauce|soup|salad|hummus|mustard|curry|korma|chicken|chick.n|\bham\b|turkey|bacon|salmon|sweet ?corn|magnum|ganache|nugget|beef|pork|fish|cod\b|king prawn|shrimp|scampi|tuna|noodle|mac and|cheesecake|cake\b|gateau|roll\b|dough|bread|crumpet|porridge|overnight|bircher|pot\b|filling|apple|carrot|shot|balls|bar\b|mochi|konjac|seeds|quiche|swirl|nut roast|cauliflower popcorn|sober|mix$/i;
 const solids = f => f.p + f.c + f.f + (f.fib || 0);
-const per100 = f => Object.assign({}, f, { kcal: Math.round(f.kcal * 100 / f.porG) }, Object.fromEntries(["p", "c", "f", "fib"].map(k => [k, f[k] == null ? null : one(f[k] * 100 / f.porG)])));
 function dryFix(f, tags) {
   if ([f.kcal, f.p, f.c, f.f].some(v => v == null) || f.kcal < 20 || solids(f) >= 50 || WET.test(f.name) && !/\b(crisps|pringles|cream crackers)\b/i.test(f.name)) return f;
-  if (f.porG <= 50 && (SNACK.test(f.name) || DRY.test(f.name) || KIND.test(tags))) { const x = per100(f), s = solids(x); if (s >= 78 && s <= 106 && x.kcal > 280 && x.kcal <= 720) return x; }
+  if (f.porG <= 50 && (SNACK.test(f.name) || DRY.test(f.name) || KIND.test(tags))) { const x = Food.per100(f), s = solids(x); if (s >= 78 && s <= 106 && x.kcal > 280 && x.kcal <= 720) return x; }
   return SNACK.test(f.name) && !(f.porG > 100) ? Object.assign(f, { kcal: null, p: null, c: null, f: null, fib: null }) : f;
 }
 /* Volunteers type this data in, so some of it is wrong. Protein and carbs give about 4 kcal a gram, fat 9 and fibre 2:
@@ -119,5 +118,5 @@ async function qr(text) {
   }).length;
   return { n, d, reads };
 }
-globalThis.Brand = { qr, SRC, codeOf, fromOff, per100, dryFix, odd, byCode, byName, scan };
+globalThis.Brand = { qr, SRC, codeOf, fromOff, dryFix, odd, byCode, byName, scan };
 })();

@@ -10,6 +10,7 @@ The nutrition app in the Gym Nut family. A person logs meals, and the data stays
 | `onboard.js`, `onboard.css`, `onboard/` | The first questions of a new person, and their photos, from `tools/onboard-pics.tsv` |
 | `store.js` | Saves on the device, then to the sheet. Google sign-in. |
 | `brand.js` | Branded foods from Open Food Facts, and the barcode reader |
+| `off/fixes.js` | Branded foods with wrong numbers at the source, and the proof for each group |
 | `micro.json` | 11 vitamins and minerals per 100 g, made by `tools/make-foods.py` |
 | `plan.js` | Maths of the calorie plan and the check-in. It must give the same first guess as `nutriPlan()` in gym-log |
 | `app.js` | Screens: Today, Food, Meals, Me |

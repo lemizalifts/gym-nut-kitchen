@@ -16,7 +16,7 @@ function twins(all) {
   const near = (a, b) => ["kcal", "p", "c", "f"].every(k => Math.abs(a[k] - b[k]) <= Math.max(k === "kcal" ? 8 : 1, b[k] * .08)), sets = new Map();
   for (const r of all) { const k = [...new Set(Food.keys(r[1].split("\t", 2)[1]))].sort().join(" "); sets.has(k) ? sets.get(k).push(r) : sets.set(k, [r]); }
   let n = 0; for (const set of sets.values()) if (set.length > 1) { const fs = set.map(r => Food.fromBrand(r[1])); set.forEach((r, i) => {
-    const f = fs[i]; if (!(f.porG <= 60) || f.kcal < 20) return; const x = Brand.per100(f), others = fs.filter(o => o !== f);
+    const f = fs[i]; if (!(f.porG <= 60) || f.kcal < 20) return; const x = Food.per100(f), others = fs.filter(o => o !== f);
     if (Brand.odd(Brand.dryFix(Object.assign({}, x), "")) || others.some(o => near(f, o)) || !others.some(o => near(x, o))) return;
     const c = r[1].split("\t"); c.splice(2, 5, x.kcal, x.p, x.c, x.f, x.fib ?? ""); r[1] = c.join("\t"); n++; if (process.env.SAY) console.error([f.name, f.kcal, x.kcal, f.porG].join(" | ")); }); }
   console.log(n, "products had the numbers of one serving, by their twins");

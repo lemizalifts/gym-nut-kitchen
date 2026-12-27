@@ -144,19 +144,22 @@ function signIn(email) {
   const n = newId(); set("authstate", { n, email, hash: /token=|error=/.test(location.hash) ? "" : location.hash });
   const p = new URLSearchParams({ client_id: CFG.clientId, redirect_uri: CFG.redirectUri, response_type: "token", scope: "https://www.googleapis.com/auth/drive.file", state: n });
   if (email) { p.set("prompt", "none"); p.set("login_hint", email); }
-  location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + p);
+  if (email && get("authstate", {}).n !== n) return false;   // no room to keep it: the answer would be lost
+  location[email ? "replace" : "assign"]("https://accounts.google.com/o/oauth2/v2/auth?" + p);
 }
 /* A new key without a question, for the account of the last one. It takes the page to Google and back, so only when still() says that nothing is lost.
    "email": not there = not known yet, "" = asked and no key came back. So a refusal or a lost answer is never asked again: the person signs in with the button. */
 async function renew(still = () => true) {
+  // signed out in the Training app in this browser: that is for both, also when its message to Google did not arrive
+  const gym = !!localStorage.getItem("gl.signedIn"); if (get("gymin") && !gym) set("email", ""); if (get("gymin", false) !== gym) set("gymin", gym);
   const email = get("email"), a = get("auth");
-  if (!email || !get("sheet") || get("onboard") || full || !navigator.onLine || (a && a.exp > Date.now() + 25 * 60000)) return false;
+  if (!email || !get("sheet") || get("onboard") || full || !navigator.onLine || (a && a.exp > Date.now() + 25 * 60000)) return;
   // with no real signal the browser would show its error page in place of the app
-  try { await fetch("https://www.googleapis.com/generate_204", { mode: "no-cors", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(1500) }); } catch (_) { return false; }
-  if (get("email") !== email || !still()) return false;
-  set("email", ""); if (full) return false;
-  signIn(email); document.body.inert = true; await new Promise(ok => setTimeout(ok, 8000)); document.body.inert = false;   // the page is gone long before, unless Google does not answer
-  return false;
+  try { await fetch("https://www.googleapis.com/generate_204", { mode: "no-cors", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(1500) }); } catch (_) { return; }
+  if (get("email") !== email || full || !still()) return;
+  set("email", ""); if (signIn(email) === false) return;
+  // the page is gone long before the 8 seconds, unless Google does not answer: then the trip stops, so it cannot take away what the person types next
+  document.body.inert = true; await new Promise(ok => setTimeout(ok, 8000)); stop(); document.body.inert = false;
 }
 async function whoami() {
   const t = token();
@@ -164,11 +167,12 @@ async function whoami() {
 }
 let refused = false;
 function readRedirect() {
-  if (!/access_token=|error=/.test(location.hash)) return;
+  if (!/access_token=|error=/.test(location.hash)) return false;
   const p = new URLSearchParams(location.hash.slice(1)), st = get("authstate", {}); del("authstate");
   refused = !p.get("access_token") && !st.email;
   if (st.n && p.get("state") === st.n && p.get("access_token")) { set("auth", { token: p.get("access_token"), exp: Date.now() + (+p.get("expires_in") || 3600) * 1000 }); st.email ? set("email", st.email) : del("email"); }
   history.replaceState(null, "", location.pathname + (st.hash || "#today"));
+  return true;
 }
 /* Google ends access for every app of the same client at once, so this only forgets the key here: the gym app stays signed in. */
 async function signOut() {
@@ -373,7 +377,7 @@ async function start() {
   try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
   // The first screen waits for the photos, but not for a database that does not answer.
   await Promise.race([readPhotos().then(tidyPhotos).then(() => started && onChange()).catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
-  readRedirect(); await renew(); started = true;
+  if (!readRedirect()) await renew(); started = true;
 }
 /* The maker's own note goes to the Feedback tab first: the form's script trusts the name "Owner" only when that row is there.
    Only the maker's sheet also holds the form's answers. */

@@ -1649,7 +1649,7 @@ const go = () => { editing = false; if ($("dlg").open) close(); fan(false); newD
 addEventListener("hashchange", go);
 addEventListener("hashchange", () => { if (LISTS.includes(route)) Share.sync(); });
 // Today with nothing open or half typed: the page can leave and come back and look the same.
-const atRest = () => !document.hidden && allowed() && route === "today" && day === today() && !$("dlg").open && $("fan").hidden && !openRow && !Store.working && !document.activeElement?.matches("input,textarea,select");
+const atRest = () => !document.hidden && allowed() && route === "today" && day === today() && !$("dlg").open && $("fan").hidden && !openRow && !$("toast").querySelector("button") && !Store.working && !document.activeElement?.matches("input,textarea,select");
 document.addEventListener("visibilitychange", () => { if (document.hidden) { Store.flush(); if (stopScan) close(); return; } if (newDay() && !$("dlg").open) render(true); if (fresh && !$("dlg").open && !q.trim() && !Store.working && !Store.full) return location.reload(); (atRest() ? Store.renew(atRest) : Promise.resolve()).then(() => { Store.sync(true); Share.sync(); }); if (navigator.serviceWorker) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}); });
 // A screen that is being typed in is not drawn again.
 const LISTS = ["meals", "shop"], redraw = () => { banner(); if (allowed() && !$("dlg").open && route !== "food" && !["link", "protein"].includes(document.activeElement?.id) && !$("protErr")?.textContent) render(true); else if (route === "food" && $("res") && !$("dlg").open) results(); };

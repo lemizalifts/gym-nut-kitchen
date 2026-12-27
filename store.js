@@ -140,17 +140,34 @@ function put(kind, items, from = Date.now()) {
 
 /* ---- Google sign-in (from gym-log) ---- */
 const token = () => { const a = get("auth"); return a && a.exp > Date.now() + 30000 ? a.token : null; };
-function signIn() {
-  const n = newId(); set("authstate", { n, hash: /token=|error=/.test(location.hash) ? "" : location.hash });
+function signIn(email) {
+  const n = newId(); set("authstate", { n, email, hash: /token=|error=/.test(location.hash) ? "" : location.hash });
   const p = new URLSearchParams({ client_id: CFG.clientId, redirect_uri: CFG.redirectUri, response_type: "token", scope: "https://www.googleapis.com/auth/drive.file", state: n });
+  if (email) { p.set("prompt", "none"); p.set("login_hint", email); }
   location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + p);
+}
+/* A new key without a question, for the account of the last one. It takes the page to Google and back, so only when still() says that nothing is lost.
+   "email": not there = not known yet, "" = asked and no key came back. So a refusal or a lost answer is never asked again: the person signs in with the button. */
+async function renew(still = () => true) {
+  const email = get("email"), a = get("auth");
+  if (!email || !get("sheet") || get("onboard") || full || !navigator.onLine || (a && a.exp > Date.now() + 25 * 60000)) return false;
+  // with no real signal the browser would show its error page in place of the app
+  try { await fetch("https://www.googleapis.com/generate_204", { mode: "no-cors", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(1500) }); } catch (_) { return false; }
+  if (get("email") !== email || !still()) return false;
+  set("email", ""); if (full) return false;
+  signIn(email); document.body.inert = true; await new Promise(ok => setTimeout(ok, 8000)); document.body.inert = false;   // the page is gone long before, unless Google does not answer
+  return false;
+}
+async function whoami() {
+  const t = token();
+  try { const j = await call("GET", "https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)"); if (token() === t && get("email") == null && j.user?.emailAddress) set("email", j.user.emailAddress); } catch (_) {}
 }
 let refused = false;
 function readRedirect() {
   if (!/access_token=|error=/.test(location.hash)) return;
   const p = new URLSearchParams(location.hash.slice(1)), st = get("authstate", {}); del("authstate");
-  refused = !p.get("access_token");
-  if (st.n && p.get("state") === st.n && p.get("access_token")) set("auth", { token: p.get("access_token"), exp: Date.now() + (+p.get("expires_in") || 3600) * 1000 });
+  refused = !p.get("access_token") && !st.email;
+  if (st.n && p.get("state") === st.n && p.get("access_token")) { set("auth", { token: p.get("access_token"), exp: Date.now() + (+p.get("expires_in") || 3600) * 1000 }); st.email ? set("email", st.email) : del("email"); }
   history.replaceState(null, "", location.pathname + (st.hash || "#today"));
 }
 /* Google ends access for every app of the same client at once, so this only forgets the key here: the gym app stays signed in. */
@@ -303,7 +320,7 @@ function sync(read) {
       if (read) { clearTimeout(linkT); linkT = 0; }
       if (read && linked() && gymTabs) await link();
       else if (read) readGym();   // not waited for: it must not hold back a save
-      tries = 0; say("");
+      tries = 0; say(""); if (get("email") == null) whoami();
       return true;
     } catch (e) {
       if (!e || !e.code) throw e;
@@ -356,7 +373,7 @@ async function start() {
   try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
   // The first screen waits for the photos, but not for a database that does not answer.
   await Promise.race([readPhotos().then(tidyPhotos).then(() => started && onChange()).catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
-  readRedirect(); started = true;
+  readRedirect(); await renew(); started = true;
 }
 /* The maker's own note goes to the Feedback tab first: the form's script trusts the name "Owner" only when that row is there.
    Only the maker's sheet also holds the form's answers. */
@@ -364,7 +381,7 @@ async function ownNote(row) {
   try { if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
-globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn: () => signIn(), renew, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
   link: setLink, linkSoon, readGood, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
   get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

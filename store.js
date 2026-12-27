@@ -151,7 +151,8 @@ function signIn(email) {
    "email": not there = not known yet, "" = asked and no key came back. So a refusal or a lost answer is never asked again: the person signs in with the button. */
 async function renew(still = () => true) {
   // signed out in the Training app in this browser: that is for both, also when its message to Google did not arrive
-  const gym = !!localStorage.getItem("gl.signedIn"); if (get("gymin") && !gym) set("email", ""); if (get("gymin", false) !== gym) set("gymin", gym);
+  let gym = false; try { gym = !!localStorage.getItem("gl.signedIn"); } catch (_) {}
+  if (get("gymin") && !gym) set("email", ""); if (get("gymin", false) !== gym) set("gymin", gym);
   const email = get("email"), a = get("auth");
   if (!email || !get("sheet") || get("onboard") || full || !navigator.onLine || (a && a.exp > Date.now() + 25 * 60000)) return;
   // with no real signal the browser would show its error page in place of the app

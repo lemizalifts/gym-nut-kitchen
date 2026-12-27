@@ -57,11 +57,13 @@ function search(list, query, max = 30) {
 const spell = t => t.replace(/\b(ch)(?:8cken|ucken|ocken|oken|ecken|ciken|cicken|iccken|i[ksvx]?ken|ick[dr]n|iclen)\b/gi, "$1icken");
 /* The numbers of g grams, worked out for 100 g. */
 const per100 = (f, g = f.porG) => Object.assign({}, f, { kcal: Math.min(900, Math.round(f.kcal * 100 / g)) }, Object.fromEntries(["p", "c", "f", "fib"].map(k => [k, f[k] == null ? null : Math.round(f[k] * 1000 / g) / 10])));
-/* A branded food that off/fixes.js knows as wrong, with its right numbers. */
+/* A branded food that off/fixes.js knows as wrong, with its right numbers and the serving that they were for. */
 let fixes = null;
 function fixed(f) {
-  fixes ||= new Map((globalThis.BRAND_FIXES || "").trim().split(/\s*\n\s*/).map(l => { const [code, kcal, g] = l.split(" "); return [code, { kcal: +kcal, g: +g }]; }));
-  const x = fixes.get(f.code); return x && x.kcal === f.kcal ? per100(f, x.g) : f;
+  fixes ||= new Map((globalThis.BRAND_FIXES || "").trim().split(/\s*\n\s*/).map(l => { const [code, kcal, g, mark] = l.split(" "); return [code, { kcal: +kcal, g: +g, mark }]; }));
+  const x = fixes.get(f.code); if (!x || x.kcal !== f.kcal) return f;
+  const n = per100(f, x.g); if (x.mark === "=") n.fib = f.fib; if (x.mark === "-") n.fib = null;
+  return x.mark === "s" ? n : Object.assign(n, { por: Math.abs(f.porG / x.g - 1) < .1 && f.por || "1 serving", porG: x.g });
 }
 /* The UK branded foods: 149,000 rows, so they stay text. keys holds the words of each row on one line, the same line number as rows. */
 const row1 = r => { const [code, name, kcal, p, c, f, fib, por, porG] = r.split("\t"); return fixed({ id: "off:" + code, code, name: spell(name), src: "Open Food Facts", kcal: +kcal, p: +p, c: +c, f: +f, fib: fib === "" ? null : +fib, ...porG ? { por: por || "1 serving", porG: +porG } : {} }); };

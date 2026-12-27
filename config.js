@@ -8,7 +8,7 @@ globalThis.KITCHEN = {
   brands: "2026-12-27", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].
   notes: [
-    ["0.29.2", "2026-12-27", ["About 800 more branded foods and drinks had the numbers of one serving in place of the numbers for 100 g. They are corrected. Days you logged and your own foods stay as they are."]],
+    ["0.29.2", "2026-12-27", ["About 780 more branded foods and drinks had the numbers of one serving in place of the numbers for 100 g. They are corrected. Days you logged and your own foods stay as they are."]],
     ["0.29.1", "2026-12-27", ["Branded foods: some had the numbers of one serving in place of the numbers for 100 g, so every amount came out too low or too high. They are corrected. The list of brands downloads again, about 50 MB. Days you logged stay as they are."]],
     ["0.29.0", "2026-12-26", ["Fruit, vegetables and other foods that come in sizes have small, medium and large marks on the scale. Tap a size to go to it."]],
     ["0.28.2", "2026-12-25", ["Progress, search and Add stay fast when you have years of food."]],

@@ -12,7 +12,8 @@ const CFG = globalThis.KITCHEN, API = "https://sheets.googleapis.com/v4/spreadsh
    The gym app is on the same web address and shares this storage. Its keys start with "gl.", ours with "gk.". */
 const PRE = "gk.";
 const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(PRE + k)); return v == null ? d : v; } catch (_) { return d; } };
-const set = (k, v) => { try { localStorage.setItem(PRE + k, JSON.stringify(v)); } catch (_) { full = true; } };
+const tight = new Set();   // what this storage had no room for
+const set = (k, v) => { try { localStorage.setItem(PRE + k, JSON.stringify(v)); tight.delete(k); return true; } catch (_) { tight.add(k); return false; } };
 const del = k => localStorage.removeItem(PRE + k);
 
 /* ---- items ---- */
@@ -87,7 +88,7 @@ async function keep(items, changes, sent = []) {
     for (const q of full ? queue().filter(q => !sent.includes(keyOf(q))) : changes) { tx.objectStore("queue").put(q, keyOf(q)); if (full) tx.objectStore(q.kind).put(data[q.kind].get(q.x.id), q.x.id); }
     for (const k of sent) tx.objectStore("queue").delete(k);
     await end; full = false;
-  } catch (_) { full = true; }   // the changes stay in memory and are still sent while the app is open
+  } catch (_) { noStore(); }   // the changes stay in memory and are still sent while the app is open
   saving--;
 }
 /* The person's own photos, by food or meal: small pictures as text. They have their own database, so an older version of the app still opens the meals.
@@ -124,6 +125,7 @@ other.onmessage = ({ data: m }) => {
   if (m.taken) noDays();   // the food is the same, so only the notes of the old Training tabs go
   if (m.sheet) { empty(); sync(true); }   // a new start would lose the changes that only this window has
   if (m.photo) m.photo[1] ? photos.set(...m.photo) : photos.delete(m.photo[0]);
+  if (m.full) noStore();   // the device did not keep these changes, so they are only in the windows
   for (const q of m.changes || []) { merge(q.kind, [q.x]); waiting.set(keyOf(q), q); }
   for (const k of m.sent || []) waiting.delete(k);
   onChange();
@@ -137,19 +139,32 @@ function put(kind, items, from = Date.now()) {
   for (const q of changes) { data[kind].set(q.x.id, q.x); waiting.set(keyOf(q), q); }
   changed(kind);
   onChange();
-  keep(changes, changes).then(() => { tell({ changes }); if (full) onChange(); return sync(); });
+  keep(changes, changes).then(() => { tell({ changes, full }); if (full) onChange(); return sync(); });
   if (linked()) linkSoon();
   return changes.map(q => q.x);
 }
 
 /* ---- Google sign-in (from gym-log) ---- */
 const token = () => { const a = get("auth"); return a && a.exp > Date.now() + 30000 ? a.token : null; };
-function signIn(email) {
-  const n = newId(); set("authstate", { n, email, hash: /token=|error=/.test(location.hash) ? "" : location.hash });
+/* Leaves the page, or gives back why not: "room" = no room to keep the answer of Google, "lost" = food that is only in memory would be lost. */
+function signIn(email, sure) {
+  const n = newId(), kept = set("authstate", { n, email, room: "x".repeat(500), hash: /token=|error=/.test(location.hash) ? "" : location.hash });
   const p = new URLSearchParams({ client_id: CFG.clientId, redirect_uri: CFG.redirectUri, response_type: "token", scope: "https://www.googleapis.com/auth/drive.file", state: n });
   if (email) { p.set("prompt", "none"); p.set("login_hint", email); }
-  if (email && get("authstate", {}).n !== n) return false;   // no room to keep it: the answer would be lost
+  if (!kept) return "room";
+  if (full && waiting.size && !pack() && !sure) return "lost";
   location[email ? "replace" : "assign"]("https://accounts.google.com/o/oauth2/v2/auth?" + p);
+}
+/* Food that is only in memory goes along to Google and back in the storage of the tab, which has its own room.
+   "trip" is made when the device cannot keep something, and is gone after a sign-out in any window, so the food never comes back for the next person. */
+const TRIP = PRE + "trip"; let trip = get("trip", "");
+const noStore = () => { full = true; if (!trip && (get("trip") || set("trip", newId()))) trip = get("trip"); };
+function pack() { try { const id = get("trip"); if (!id || id !== trip) return false; sessionStorage.setItem(TRIP, JSON.stringify({ id, sheet: get("sheet", ""), queue: queue() })); return true; } catch (_) { return false; } }
+async function unpack() {
+  let t = null; try { t = JSON.parse(sessionStorage.getItem(TRIP)); sessionStorage.removeItem(TRIP); } catch (_) {}
+  if (!t || t.id !== trip || (t.sheet && t.sheet !== get("sheet"))) return;
+  const back = t.queue.map(q => ({ kind: q.kind, x: clean(q.kind, q.x) })).filter(q => q.x && (merge(q.kind, [q.x]), data[q.kind].get(q.x.id).at === q.x.at)); for (const q of back) waiting.set(keyOf(q), q);
+  if (back.length) await keep(back, back);
 }
 /* A new key without a question, for the account of the last one. It takes the page to Google and back, so only when still() says that nothing is lost.
    "email": not there = not known yet, "" = asked and no key came back. So a refusal or a lost answer is never asked again: the person signs in with the button. */
@@ -162,7 +177,7 @@ async function renew(still = () => true) {
   // with no real signal the browser would show its error page in place of the app
   try { await fetch("https://www.googleapis.com/generate_204", { mode: "no-cors", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(1500) }); } catch (_) { return; }
   if (get("email") !== email || full || !still()) return;
-  set("email", ""); if (signIn(email) === false) return;
+  set("email", ""); if (signIn(email)) return void set("email", email);
   // the page is gone long before the 8 seconds, unless Google does not answer: then the trip stops, so it cannot take away what the person types next
   document.body.inert = true; await new Promise(ok => setTimeout(ok, 8000)); stop(); document.body.inert = false;
 }
@@ -182,6 +197,7 @@ function readRedirect() {
 /* Google ends access for every app of the same client at once, so this only forgets the key here: the gym app stays signed in. */
 async function signOut() {
   for (const k of Object.keys(localStorage)) if (k.startsWith(PRE)) localStorage.removeItem(k);
+  try { sessionStorage.removeItem(TRIP); } catch (_) {}
   if (db) { const tx = db.transaction([...kinds, "queue"], "readwrite"), end = done(tx); for (const s of tx.objectStoreNames) tx.objectStore(s).clear(); await end.catch(() => {}); }
   localStorage.setItem(PHOTOS_OUT, "1"); await Promise.race([clearPhotos().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
   tell({ out: true }); location.reload();
@@ -261,6 +277,7 @@ async function link() {
   const recs = p.recs.map(r => clean("days", Object.assign({ gone: false, at: Math.max(Date.now(), (data.days.get(r.id)?.at || 0) + 1) }, r))).filter(Boolean);
   const requests = [...p.writes.map(w => cells(gymIds.Daily, w.row, w.col, [w.v])), ...recs.length ? [more(tabNo("days"), recs.map(r => toRow("days", r)))] : [], ...set3.rows.map(s => s.row == null ? more(gymIds["App settings"], [s.cells]) : cells(gymIds["App settings"], s.row, 0, s.cells))];
   if (requests.length) await call("POST", sheetUrl(":batchUpdate"), { requests });
+  if (get("sheet") !== id) return;   // another window changed it meanwhile
   if (set3.saw) set("gymsaw", set3.saw);
   if (recs.length) { merge("days", recs); await keep(recs.map(x => ({ kind: "days", x })), []); }
   set("linked", Date.now()); onChange();
@@ -361,12 +378,13 @@ const useSheet = join(async (id, take) => {
   if (!was) set("sheet", id); ready = "";
   try {
     await openTabs(id); checkHeads(await readTabs("1", id));
-    if (was !== id) { noDays(); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
+    if (was !== id) dropDays();
     if (moved) {
       if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
       else { await tidyPhotos(); empty(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
     }
-    if (was !== id) { set("sheet", id); for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", ...get("link") === "no" ? [] : ["link"]]) del(k); goodAt = 0; }
+    if (was !== id) { set("sheet", id); dropDays();   // again: another window can have written some until now
+      for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", ...get("link") === "no" ? [] : ["link"]]) del(k); goodAt = 0; }
   } catch (e) { bad = e || {}; }
   busy = null; free();
   if (bad) {
@@ -378,6 +396,10 @@ const useSheet = join(async (id, take) => {
   if (moved) tell(lost ? { taken: true } : { sheet: true });
   return sync(true);
 });
+function dropDays() {
+  const days = queue().filter(q => q.kind === "days").map(keyOf); noDays(); if (!db) return;
+  const tx = db.transaction(["days", "queue"], "readwrite"); tx.objectStore("days").clear(); for (const k of days) tx.objectStore("queue").delete(k);
+}
 let making = false;   // five quick taps must not make five sheets
 const newSheet = join(async take => {
   if (making) return false; making = true;
@@ -388,7 +410,8 @@ const newSheet = join(async take => {
 addEventListener("online", () => sync(true));
 
 async function start() {
-  try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
+  try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { noStore(); }
+  await unpack();
   // The first screen waits for the photos, but not for a database that does not answer.
   await Promise.race([readPhotos().then(tidyPhotos).then(() => started && onChange()).catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
   if (!readRedirect()) await renew(); started = true;
@@ -399,7 +422,7 @@ async function ownNote(row) {
   try { while (joining && busy) await busy; if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
-globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn: () => signIn(), renew, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn: sure => signIn("", sure), renew, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
   link: setLink, linkSoon, readGood, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
-  get refused() { return refused; }, get full() { return full; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
+  get refused() { return refused; }, get full() { return full; }, get tight() { return tight.size > 0; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

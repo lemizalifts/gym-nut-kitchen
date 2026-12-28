@@ -111,5 +111,5 @@
 .fr[hidden]{display:none}.ph a{color:inherit;text-underline-offset:2px}.ph .tag{font-size:17px;color:var(--ink)}.ph .fine{font-size:12.5px}.pic img[src^=icons],.pc img{object-fit:contain}.kc{margin-top:0}.jb{margin-top:0}
 .lid{text-align:center;margin:18px 0 -14px;position:relative;z-index:1}.big.end{height:min(390px,54vh)}
 .hd{padding-top:calc(10px + env(safe-area-inset-top))}.ft{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-:host-context([data-contrast=more]) .fr{--mut:#24382B;--rule:#8BA08F}
+.fr[data-contrast=more]{--mut:#24382B;--rule:#8BA08F}.fr[data-t=dark][data-contrast=more]{--mut:#DCEADF;--rule:#7C9483}
 @media(min-width:600px){.ph{max-width:430px;max-height:860px;border:2px solid var(--ink);border-radius:26px}}

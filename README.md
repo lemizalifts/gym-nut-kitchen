@@ -36,7 +36,7 @@ A phone that has the app gets the undo like any new version: it downloads when t
 
 ## The sheet
 
-The app adds six tabs to the person's sheet: `Kitchen log`, `Kitchen foods`, `Kitchen meals`, `Kitchen weights`, `Kitchen plan` and `Kitchen prices`. In the gym app's sheet it also reads the morning weights (`Daily`) and the calorie target (`Targets`), and never writes there. Each tab is a list that only grows. A change adds a row with the same id, and the newest row wins. This makes a repeated request harmless and lets a person sort the tabs.
+The app adds seven tabs to the person's sheet: `Kitchen log`, `Kitchen foods`, `Kitchen meals`, `Kitchen weights`, `Kitchen plan`, `Kitchen prices` and `Kitchen days`. In the gym app's sheet it also reads the morning weights (`Daily`) and the calorie target (`Targets`). It writes there only when the person linked the two apps: the day totals and weights in `Daily`, and settings in `App settings` (`link.js`). Each Kitchen tab is a list that only grows. A change adds a row with the same id, and the newest row wins. This makes a repeated request harmless and lets a person sort the tabs.
 
 ## Shared address with the gym app
 

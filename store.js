@@ -157,9 +157,9 @@ function signIn(email, sure) {
   location[email ? "replace" : "assign"]("https://accounts.google.com/o/oauth2/v2/auth?" + p);
 }
 /* Food that is only in memory goes along to Google and back in the storage of the tab, which has its own room.
-   "trip" is made when the device cannot keep something, and is gone after a sign-out in any window (PHOTOS_OUT: one runs now), so the food never comes back for the next person. */
+   "trip" is made when the device cannot keep something, and is gone after a sign-out in any window ("out": one runs now), so the food never comes back for the next person. */
 const TRIP = PRE + "trip"; let trip = get("trip", "");
-const noStore = () => { full = true; if (!trip && !localStorage.getItem(PHOTOS_OUT) && (get("trip") || set("trip", newId()))) trip = get("trip"); };
+const noStore = () => { full = true; if (!trip && !(Date.now() - get("out", 0) < 10000) && (get("trip") || set("trip", newId()))) trip = get("trip"); };
 function pack() { try { const id = get("trip"); if (!id || id !== trip) return false; sessionStorage.setItem(TRIP, JSON.stringify({ id, sheet: get("sheet", ""), queue: queue() })); return true; } catch (_) { return false; } }
 async function unpack() {
   let t = null; try { t = JSON.parse(sessionStorage.getItem(TRIP)); sessionStorage.removeItem(TRIP); } catch (_) {}
@@ -198,10 +198,11 @@ function readRedirect() {
 /* Google ends access for every app of the same client at once, so this only forgets the key here: the gym app stays signed in. */
 async function signOut() {
   for (const k of Object.keys(localStorage)) if (k.startsWith(PRE)) localStorage.removeItem(k);
-  try { sessionStorage.removeItem(TRIP); localStorage.setItem(PHOTOS_OUT, "1"); } catch (_) {}
+  try { sessionStorage.removeItem(TRIP); } catch (_) {}
+  set("out", Date.now());
   if (db) { const tx = db.transaction([...kinds, "queue"], "readwrite"), end = done(tx); for (const s of tx.objectStoreNames) tx.objectStore(s).clear(); await end.catch(() => {}); }
   localStorage.setItem(PHOTOS_OUT, "1"); await Promise.race([clearPhotos().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
-  tell({ out: true }); location.reload();
+  del("out"); tell({ out: true }); location.reload();
 }
 
 /* Removes this app's tabs from the sheet, then everything on this device. The person's other tabs stay. */

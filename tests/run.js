@@ -1541,6 +1541,18 @@ const fat = () => P.evaluate(() => JSON.parse(Store.find("plans", "more")?.goal 
     await way("None"); const black = await kcal(); check("no milk is the black coffee", black < await whole && !/milk/.test(await P.innerText("#dlgT"))); await way("Whole"); await way("2"); check("2 sugars are 8 g of sugar", Math.abs(await kcal() - whole - 31.5) <= 1, [whole, await kcal()]); await way("Semi-skimmed"); check("the sugar stays when the milk changes", await P.getAttribute("[data-sp='2']", "aria-pressed") === "true");
     await P.click("#f .btn:not(.alt)"); await a.idle(); const got = rowsOf(s).filter(x => x[2] === "Breakfast"); check("the coffee and the sugar are in the log", got.length === 2 && got.some(x => /semi-skimmed/.test(x[3]) && x.includes(300)) && got.some(x => x[3] === "Sugar" && x.includes(8)), got);
     await open("Chicken, thigh, meat only, cooked, roasted"); check("skin and cooking, no sugar", await P.locator(".way").count() === 2 && await P.locator("[data-sp]").count() === 0, await P.locator(".way").allInnerTexts()); await P.click("[data-act=close]"); await open("Banana"); check("a food with one kind has no question", await P.locator(".way").count() === 0); check("no page errors", !a.errs.length, a.errs);
+  },
+  // tools/make-brands.js reads a download of about 1 GB. When that download fails or is cut off, it must leave the food lists as they are.
+  async brandsBuild() {
+    const os = require("os"), dir = fs.mkdtempSync(path.join(os.tmpdir(), "brands-")), COLS = ["code", "product_name", "brands", "countries_tags", "unique_scans_n", "energy-kcal_100g", "proteins_100g", "carbohydrates_100g", "fat_100g"];
+    fs.mkdirSync(dir + "/tools"); fs.mkdirSync(dir + "/off"); for (const f of ["brand.js", "food.js", "tools/make-brands.js"]) fs.copyFileSync(`${ROOT}/${f}`, `${dir}/${f}`);
+    const name = i => ["Oat", "Rye", "Corn", "Rice", "Bean"][i % 5] + " " + ["bar", "loaf", "crisps", "soup"][i % 4] + " " + String.fromCharCode(97 + i % 26, 97 + i % 23, 97 + i % 19);
+    const file = (uk, world) => [COLS, ...Array.from({ length: uk + world }, (_, i) => [5000000000000 + i, name(i), "Maker", i < uk ? "en:united-kingdom" : "en:france", 5, 389, 17, 66, 7])].map(r => r.join("\t")).join("\n") + "\n";
+    const build = input => require("child_process").spawnSync(process.execPath, ["tools/make-brands.js"], { cwd: dir, input, encoding: "utf8" });
+    const all = () => fs.readdirSync(dir + "/off", { recursive: true }).sort().map(f => fs.statSync(`${dir}/off/${f}`).isFile() ? f + fs.readFileSync(`${dir}/off/${f}`, "utf8") : f).join("\n");
+    let r = build(file(200, 100)); const full = all(); check("a full file makes the food lists", r.status === 0 && /Oat bar/.test(full) && fs.existsSync(dir + "/off/w/p/0.tsv"), r.stdout + r.stderr);
+    for (const [what, input] of [["an empty download", ""], ["a page with an error", "<html>503</html>\n"], ["a file that is cut off after half of the UK foods", file(100, 100)], ["a file with half of the foods of the world", file(200, 50)]]) { r = build(input); check(`${what} leaves the food lists as they are, and says so`, r.status === 1 && all() === full && /Nothing is changed/.test(r.stderr), r.stdout + r.stderr); }
+    r = build(file(205, 102)); check("a newer, larger file replaces them", r.status === 0 && all() !== full, r.stdout + r.stderr); fs.rmSync(dir, { recursive: true, force: true });
   }
 };
 (async () => {

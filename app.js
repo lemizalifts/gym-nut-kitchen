@@ -543,6 +543,7 @@ function erase() {
     <div class="row"><button class="btn alt" type="button" data-act="saveout">Export</button>${out ? `<button class="btn" type="button" data-act="signin">Sign in</button>` : `<button class="btn" type="button" id="wipe">Delete</button>`}</div>`);
   if ($("wipe")) $("wipe").onclick = async e => { const b = e.currentTarget; b.disabled = true; if (!id) return Store.signOut(); if (!await Store.wipe()) { b.disabled = false; $("fErr").textContent = Store.state.code === "noaccess" ? "The app cannot open your sheet. Sign out clears this device, and you can delete the tabs in Google Sheets." : Store.state.code === "auth" ? "Your sign-in has ended. Sign in on Me, then delete." : "The app could not finish. Tap Delete again when you have signal."; } };
 }
+const NO_ROOM = "This browser has no room left for the app, so it cannot sign in. Another browser works.";
 async function update() {
   if (Store.full && Store.queue().length) return toast("Some changes are not saved yet. Update later.");
   const r = await navigator.serviceWorker?.getRegistration().catch(() => null); if (fresh || !r) return location.reload();
@@ -569,7 +570,7 @@ let editing = false;   // the food page of the questions, opened from Me
 /* answers: { name, jobs, diet, leave, where }, on this device only. The ideas on Meals leave out the foods of diet and leave, "Start here" uses jobs and where. */
 const answers = () => Store.get("answers", {});
 const ASK = {
-  calm: () => reduceMotion(), dark: () => document.documentElement.dataset.theme === "dark", look(v) { Store.set("look.theme", v); dress(); },
+  noRoom: NO_ROOM, calm: () => reduceMotion(), dark: () => document.documentElement.dataset.theme === "dark", look(v) { Store.set("look.theme", v); dress(); },
   safari: navigator.standalone === false,   // an iPhone or iPad, not opened from the Home Screen
   async country() { const land = await landNow(); try { return new Intl.DisplayNames(["en-GB"], { type: "region" }).of(land.toUpperCase()); } catch (_) { return land.toUpperCase(); } },
   /* a plan from before, on this device or from the sheet */
@@ -649,7 +650,8 @@ function notices() {
   const { code, msg } = Store.state, n = Store.queue().length, w = n ? `${n} change${n === 1 ? "" : "s"} waiting.` : "", out = [], add = (t, s, act, bad) => out.push({ t, s, act, bad });
   if (code === "blocked") return [{ t: "Close the other windows of this app", s: "Then this one can open your meals.", bad: true }];
   if (!allowed()) return out;
-  if (Store.full) add("This device cannot keep your changes", "Its storage is full, or this is a private window. " + (n ? "Keep the app open until they are in your sheet." : ""), "", true);
+  if (Share.on && Share.lost) add("A change of the shared kitchen was not saved", "This browser has no room left for the app.", "", true);
+  if (Store.full || Store.tight) add("This device cannot keep your changes", "Its storage is full, or this is a private window. " + (Store.full && n ? "Keep the app open until they are in your sheet." : ""), "", true);
   if (code === "auth") add("Sign in to Google again", `${w} A sign-in lasts 1 hour.`.trim(), "signin");
   else if (code === "offline") { if (n && Store.get("sheet")) add(w.slice(0, -1), `${n === 1 ? "It saves" : "They save"} when you are online.`); }
   else if (code === "busy") add("Google is busy", w + " The app tries again by itself.");
@@ -1619,7 +1621,10 @@ const ACT = {
     const n = Math.round(glasses(day).reduce((a, x) => a + x.g, 0) / GLASS * 10) / 10; $("say").textContent = `${n} glass${n === 1 ? "" : "es"} of water`; },
   micro, fuel, fibre, prices, weigh, checkin: checkIn, planedit() { editPlan(); },
   planstop() { const p = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { gone: true })); toast("Plan removed. Your meals stay.", () => Store.put("plans", Object.assign({}, p, { gone: false }))); },
-  signin() { Store.signIn(); }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
+  signin() {
+    const no = Store.signIn(), n = Store.queue().length; if (no === "room") { close(); toast(NO_ROOM); }
+    if (no === "lost" && confirm(`This device could not keep ${n} change${n === 1 ? "" : "s"}, and a sign-in leaves this page. To keep a copy, tap Cancel, then Export in Me, Your data. Sign in and lose ${n === 1 ? "it" : "them"}?`)) Store.signIn(true);
+  }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   linkyes() { Store.link(true).then(ok => { if (ok) { ownPlan(); toast("Both apps are linked."); } }); }, ownsay: ownSay, link() { location.hash = "#me/link"; }, notes() { notesOpen = !notesOpen; banner(); }, ownok() { close(); Store.set("ownplan", { old: 1 }); render(true); }, ownundo() { close(); const o = Store.get("ownplan"), p = Store.find("plans", "plan"); Store.set("ownplan", { old: 1 }); if (p && !p.gone) Store.put("plans", Object.assign({}, p, { kcal: o.old })); render(true); }, linkno() { Store.link(false); render(true); },
   usemine() { const r = linkDay(day), on = r && r.typed; if (!r) return; Store.put("days", Object.assign({}, r, { typed: on.split(",").filter(k => !Link.FOOD.includes(k)).join() })); toast("Your meals count for this day.", () => Store.put("days", Object.assign({}, r, { typed: on, since: Date.now() }))); Store.linkSoon(7000); },   // after the Undo is gone, the sheet gets the new total
   tell, invite, privacy() { location.href = "privacy.html"; }, saveout, erase, update, csv() { give("gym-nut-kitchen-food.csv", "text/csv", foodCsv()); }, json() { give("gym-nut-kitchen.json", "application/json", allJson()); },

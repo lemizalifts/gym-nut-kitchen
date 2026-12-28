@@ -138,7 +138,7 @@ const M = {
 const main = () => $(".go.main:not(:disabled):not(.alt)", ft), keepNow = () => { clearTimeout(keepT); if (!edit && S && cur !== "hello") Store.set("onboard", { S, cur, ret }); }, keep = () => { clearTimeout(keepT); keepT = setTimeout(keepNow, 150); };
 function settle() { bd.querySelectorAll("[data-pull]").forEach(p => { p.scrollLeft = +p.dataset.at; }); bd.querySelectorAll("[data-wheel]").forEach(w => { w.scrollTop = +w.dataset.i * 36; }); }
 /* all: also the body of the page. The foot alone while a scale moves or a name is typed */
-function put(all) { const was = !!main(), x = screen(cur, S), sc = bd.scrollTop; ph.parentNode.dataset.t = app.dark() ? "dark" : "light"; hd.innerHTML = x.hd; hd.hidden = !x.hd; ft.innerHTML = x.ft; ft.hidden = !x.ft; if (all) { bd.innerHTML = x.bd; settle(); bd.scrollTop = sc; } keep(); return !was && !!main(); }
+function put(all) { const was = !!main(), x = screen(cur, S), sc = bd.scrollTop; Object.assign(ph.parentNode.dataset, { t: app.dark() ? "dark" : "light", contrast: document.documentElement.dataset.contrast }); hd.innerHTML = x.hd; hd.hidden = !x.hd; ft.innerHTML = x.ft; ft.hidden = !x.ft; if (all) { bd.innerHTML = x.bd; settle(); bd.scrollTop = sc; } keep(); return !was && !!main(); }
 function foot() { if (put(false)) M.ready(); }
 /* draws the page again after an answer, and keeps the focus */
 function again(sel, tapped) { const ready = put(true), el = sel && $(sel, bd); if (el) { el.focus({ preventScroll: true }); if (tapped) M.tap(el); } if (ready) M.ready(); }
@@ -207,7 +207,7 @@ function click(e) {
   if (d.nudge) { const u = UN[uOf(S, w)], v = Math.min(u[1], Math.max(u[0], inU(S, w) + d.nudge * u[2])); setM(w, v); $("[data-pull]", b.closest(".ms")).scrollLeft = (v - u[0]) / u[2] * u[3]; return; }
   if (d.more) { S.more = true; return again(".g4 .fd:nth-child(12)"); } if (d.kc) { const s = sums(S); S.kcal = Math.min(8000, Math.max(s.a.floor, s.kcal + +d.kc)); return again(`[data-kc="${d.kc}"]`); } if (d.jump) { ret = true; show(d.jump, -1); ret = true; }
 }
-function sign() { keepNow(); Store.signIn(); }
+function sign() { keepNow(); if (Store.signIn()) { net.say = app.noRoom; put(true); } }
 /* sets height (0) or weight (1) from a value in the unit on the screen */
 function setM(w, v) { const u = UN[uOf(S, w)], b = $(`.ms[data-w="${w}"]`, bd); S.touch[w ? "weight" : "height"] = 1; S[w ? "kg" : "cm"] = v * u[7]; S.kcal = 0; S.gymKcal = 0; if (b) { const p = $("[data-pull]", b); $("output", b).innerHTML = u[6](v); p.setAttribute("aria-valuenow", v); p.setAttribute("aria-valuetext", plain(u[6](v))); } foot(); }
 /* the age decides which other questions stand on this page */

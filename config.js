@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.30.1",
+  version: "0.30.2",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-27", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].
   notes: [
+    ["0.30.2", "2026-12-28", ["When the storage of this device is full, your food now goes along when you sign in to Google. The app also says when it cannot sign in, or when a change of the shared kitchen was not saved. More contrast now also reaches the first questions."]],
     ["0.30.1", "2026-12-28", ["If a change to another Google Sheet does not finish, the app now stays on your old sheet and says so. Before, food of the old sheet could go into the new one."]],
     ["0.30.0", "2026-12-27", ["The app now renews your Google sign-in by itself, so you do not have to sign in again each hour. For this it keeps the email address of your Google account on this device. If Google does not allow it, you still see the button."]],
     ["0.29.2", "2026-12-27", ["About 780 more branded foods and drinks had the numbers of one serving in place of the numbers for 100 g. They are corrected. Days you logged and your own foods stay as they are."]],

@@ -8,6 +8,8 @@ const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css
 let bad = 0, made = 0; const check = (name, ok, extra) => { console.log((ok ? "PASS " : "FAIL ") + name + (ok || extra === undefined ? "" : "  " + JSON.stringify(extra))); if (!ok) bad++; };
 
 const sheet = () => ({ tabs: [{ title: "Log", sheetId: 1, rows: [["mine"]] }], mode: "ok", calls: [] });
+/* s.by: more sheets, by their id */
+const oneOf = (s, req) => s.by?.[/spreadsheets\/([-\w]+)/.exec(req.url())?.[1]] || s;
 function google(s, req) {
   const url = decodeURIComponent(req.url()), body = req.postDataJSON(), json = (o, status = 200) => ({ status, contentType: "application/json", body: JSON.stringify(o) });
   s.calls.push(req.method() + " " + url.replace(/^.*spreadsheets/, ""));
@@ -35,7 +37,7 @@ async function phone(browser, s, opt = {}) {
   page.on("pageerror", e => errs.push(String(e))); page.on("console", m => { if (m.type() === "error" && !/Failed to load|net::/.test(m.text())) errs.push(m.text()); });
   await ctx.route("**/*", async r => { const u = new URL(r.request().url());
     if (u.pathname.startsWith("/drive/v3/files")) return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ files: s.files || [] }) });
-    if (u.hostname === "sheets.googleapis.com") { if (s.mode === "off") return r.abort(); if (s.delay) await new Promise(ok => setTimeout(ok, s.delay)); const a = google(s, r.request()); return a ? r.fulfill(a) : r.abort(); }
+    if (u.hostname === "sheets.googleapis.com") { const g = oneOf(s, r.request()); if (g.mode === "off") return r.abort(); if (g.delay) await new Promise(ok => setTimeout(ok, g.delay)); const a = google(g, r.request()); return a ? r.fulfill(a) : r.abort(); }
     if (u.hostname === "world.openfoodfacts.org") { const o = opt.off && opt.off(u); return !o ? r.abort() : r.fulfill(o.status ? o : { status: 200, contentType: "application/json", body: JSON.stringify(o) }); }
     if (u.pathname.startsWith("/off/") && !opt.brands) return r.fulfill({ status: 404, body: "" });
     const f = path.join(ROOT, u.pathname === "/" ? "index.html" : u.pathname); if (u.origin + "/" !== HOST || !fs.existsSync(f)) return r.fulfill({ status: 404, body: "" });
@@ -366,6 +368,32 @@ const TESTS = {
     await a.page.evaluate(() => Store.sync()); await a.idle(); check("saved when the headings are back", rowsOf(s).length === 2 && await a.queue() === 0);
     s.tabs[1].title = "Food diary"; await log(a, "banana", 70); await a.page.evaluate(() => Store.sync()); await a.idle(); check("a tab renamed while the app is open is found again", rowsOf(s, "Food diary").length === 3 && await a.queue() === 0);
     rowsOf(s, "Food diary")[0][1] = 46377; rowsOf(s, "Food diary")[1][1] = "20/12/2026"; const c = await phone(b, s); check("a date typed in the sheet keeps its day", (await c.page.evaluate(() => Store.list("log").map(x => x.day).sort().slice(0, 2).join())) === "2026-12-20,2026-12-21", await c.page.evaluate(() => Store.list("log").map(x => x.day)));
+  },
+  async changeSheet(b) {
+    const B = "b".repeat(44), C = "c".repeat(44), now = "2026-12-23T12:30:00", daily = s => s.tabs.find(t => t.title === "Daily").rows, foods = s => (s.tabs.find(t => t.title === "Kitchen log")?.rows || []).slice(1).map(x => x[3]);
+    const use = (P, id, take = false) => P.evaluate(([id, take]) => Store.useSheet(id, take), [id, take]), onto = P => P.evaluate(() => [Store.get("sheet")[0], Store.list("log").map(x => x.name).join()].join());
+    const linked = async () => { const A = gymFile(), two = gymFile(); for (const s of [A, two]) daily(s).push([46379, "", "", "", "", "", "", "", ""]); A.by = { [B]: two }; const a = await phone(b, A, { now }); await a.page.evaluate(() => Store.link(true)); await a.idle(); await log(a, "banana", 1000); await a.page.evaluate(() => Store.sync(true)); await a.idle(); return { A, two, a, P: a.page, sync: async () => { await a.page.evaluate(() => Store.sync(true)); await a.idle(); } }; };
+    for (const mode of ["busy", "off", "cut", "gone"]) {
+      const { A, two, a, P, sync } = await linked(); two.mode = mode; const ok = await use(P, B); two.mode = "ok"; await a.idle();
+      check(`the new sheet does not answer (${mode}): the old one stays, with its food`, !ok && await onto(P) === "s,Banana" && await P.evaluate(() => Store.state.code) === "", await onto(P)); await sync(); await sync();
+      check(`and the new sheet gets nothing (${mode})`, (daily(two)[2][10] ?? "") === "" && !foods(two).length, daily(two)[2]);
+      await log(a, "apple", 100); check(`and the next food goes to the old one (${mode})`, foods(A).length === 2 && !foods(two).length, foods(A));
+      const again = await use(P, B); await a.idle(); await sync(); check(`the second try works (${mode})`, again && await onto(P) === "b," && (daily(two)[2][10] ?? "") === "" && !foods(two).length && daily(A)[2][10] > 800, [await onto(P), daily(two)[2]]); check("no page errors", !a.errs.length, a.errs); await a.ctx.close();
+    }
+    { const { two, a, P, sync } = await linked(); two.delay = 1500; P.evaluate(B => { Store.useSheet(B, false); }, B).catch(() => {}); await P.waitForTimeout(700); two.delay = 0; await P.reload(); await a.idle(); await sync(); await sync();
+      check("the app closes while the new sheet has not answered: the old one stays, and the new one gets nothing", await onto(P) === "s,Banana" && (daily(two)[2][10] ?? "") === "", [await onto(P), daily(two)[2]]); await a.ctx.close(); }
+    { const A = sheet(), two = sheet(); A.by = { [B]: two }; const a = await phone(b, A, { now }), P = a.page; await log(a, "banana", 100); two.delay = 400; const moving = use(P, B); await P.waitForTimeout(600); await P.evaluate(() => { Store.put("log", { day: "2026-12-23", meal: "Lunch", name: "Typed meanwhile", g: 1, kcal: 9 }); }); await moving; await a.idle();
+      check("a food logged while the sheet changes is saved once, in the new one", foods(two).join() === "Typed meanwhile" && foods(A).join() === "Banana" && await onto(P) === "b,Typed meanwhile", [foods(A), foods(two), await onto(P)]); await a.ctx.close(); }
+    { const A = sheet(), two = sheet(), bad = Object.assign(sheet(), { mode: "gone" }); A.by = { [B]: two, [C]: bad }; const a = await phone(b, A, { now, hash: "#me/sheet" }), P = a.page; await log(a, "banana", 100); await P.evaluate(() => { location.hash = "#me/sheet"; });
+      const paste = async id => { if (!await P.$("#link")) await P.click("[data-act=swap]"); await P.uncheck("#take"); await P.fill("#link", id); await P.click("[data-act=linksheet]"); await P.waitForFunction(() => document.querySelector("#toast").innerText.trim()); await a.idle(); return P.innerText("#toast"); };
+      const said = await paste(C); check("a wrong link: the app says that the old sheet stays", /cannot open that sheet.*from before/i.test(said), said); await P.evaluate(() => { document.querySelector("#toast").textContent = ""; });
+      await paste(B); check("then the right link, meals not taken: none are copied", !foods(two).length && await onto(P) === "b," && foods(A).length === 1, foods(two)); await a.ctx.close(); }
+    for (const full of [false, true]) {
+      const A = sheet(), two = sheet(); A.by = { [B]: two }; const a = await phone(b, A, { now }), P = a.page; await log(a, "banana", 100); const Q = await a.ctx.newPage(); await Q.clock.install({ time: new Date(now) }); await Q.goto(HOST); await Q.waitForFunction(() => Store.list("log").length && !Store.working);
+      if (full) await Q.evaluate(() => { IDBObjectStore.prototype.put = () => { throw new DOMException("full", "QuotaExceededError"); }; }); if (full) { A.mode = "busy"; await Q.evaluate(() => { Store.put("log", { day: "2026-12-23", meal: "Lunch", name: "Only here", g: 1, kcal: 9 }); }); await Q.waitForFunction(() => Store.full); A.mode = "ok"; }
+      await use(P, B); await a.idle(); await Q.waitForTimeout(700); await Q.waitForFunction(() => !Store.working); const seen = await Q.evaluate(() => Store.list("log").map(x => x.name)); await Q.evaluate(() => Store.sync(true)); await a.idle();
+      if (full) check("two windows: a food that only the other window has is not lost", !seen.includes("Banana") && [...foods(two), ...foods(A)].includes("Only here") && !foods(two).includes("Banana"), [seen, foods(A), foods(two)]); else check("two windows: the other one lets go of the old food", !seen.length && !foods(two).length, [seen, foods(two)]); await a.ctx.close();
+    }
   },
   async connect(b) {
     let s = sheet(); s.busyTab = "Kitchen foods"; const a = await phone(b, s, { sheet: false }); await log(a, "banana", 100); await a.page.evaluate(() => Store.put("foods", { name: "Mine", kcal: 1, p: 0, c: 0, f: 0 })); await a.page.evaluate(() => Store.newSheet()); await a.idle();

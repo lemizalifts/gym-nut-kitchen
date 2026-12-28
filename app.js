@@ -1572,8 +1572,8 @@ function checkIn() {
 }
 
 async function connect(f, id) {
-  const take = !!$("take")?.checked, ok = await (id ? f(id, take) : f(take));
-  if (ok) { swap = false; toast("Connected."); } render(true);
+  const was = Store.get("sheet"), take = !!$("take")?.checked, ok = await (id ? f(id, take) : f(take)), { code } = Store.state;
+  if (ok) { swap = false; toast("Connected."); } else if (was) toast(`${code === "noaccess" ? "The app cannot open that sheet." : code === "offline" ? "No signal." : "That did not work."} You still use the sheet from before.`); render(true);
 }
 /* ---- taps ---- */
 const ACT = {

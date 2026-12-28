@@ -139,7 +139,7 @@ function sync() {
       const got = await read(id), c = kept(); if (!c || c.id !== id) return false;   // the person left meanwhile
       const have = new Set(got.map(e => e.id)), was = JSON.stringify(now()), S = fold(got), old = Date.now() - 60 * 864e5; for (const k in S.used) if (bornAt(k.slice(1)) < old) { delete S.used[k]; delete S.last[k]; }
       c.S = S; c.out = c.out.filter(e => !have.has(e.id)); Store.set("share", c); mark(); const ticks = takeTicks(), bad = error; putPlan(); error = ""; if (ticks || bad || JSON.stringify(now()) !== was) hooks.changed();
-      clearTimeout(timer); timer = 0; const out = kept().out.slice(0, 500); if (out.length) { await write(id, out); again = true; }   // the next read shows that they arrived
+      clearTimeout(timer); timer = 0; const out = kept().out.filter(e => !have.has(e.id)).slice(0, 500); if (out.length) { await write(id, out); again = true; }   // the next read shows that they arrived
       return true;
     } catch (e) { if (!e || !e.code) throw e; const was = error; error = e.code === "http" ? "heads" : e.code; if (error !== was) hooks.changed(); if (e.code === "busy") soon(30000); return false; }
   })().finally(() => { busy = null; if (due) { due = false; hooks.log(); } if (again) { again = false; soon(); } });

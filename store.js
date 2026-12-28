@@ -88,7 +88,7 @@ async function keep(items, changes, sent = []) {
     for (const q of full ? queue().filter(q => !sent.includes(keyOf(q))) : changes) { tx.objectStore("queue").put(q, keyOf(q)); if (full) tx.objectStore(q.kind).put(data[q.kind].get(q.x.id), q.x.id); }
     for (const k of sent) tx.objectStore("queue").delete(k);
     await end; full = false;
-  } catch (_) { full = true; }   // the changes stay in memory and are still sent while the app is open
+  } catch (_) { noStore(); }   // the changes stay in memory and are still sent while the app is open
   saving--;
 }
 /* The person's own photos, by food or meal: small pictures as text. They have their own database, so an older version of the app still opens the meals.
@@ -125,6 +125,7 @@ other.onmessage = ({ data: m }) => {
   if (m.taken) noDays();   // the food is the same, so only the notes of the old Training tabs go
   if (m.sheet) { empty(); sync(true); }   // a new start would lose the changes that only this window has
   if (m.photo) m.photo[1] ? photos.set(...m.photo) : photos.delete(m.photo[0]);
+  if (m.full) noStore();   // the device did not keep these changes, so they are only in the windows
   for (const q of m.changes || []) { merge(q.kind, [q.x]); waiting.set(keyOf(q), q); }
   for (const k of m.sent || []) waiting.delete(k);
   onChange();
@@ -138,7 +139,7 @@ function put(kind, items, from = Date.now()) {
   for (const q of changes) { data[kind].set(q.x.id, q.x); waiting.set(keyOf(q), q); }
   changed(kind);
   onChange();
-  keep(changes, changes).then(() => { tell({ changes }); if (full) onChange(); return sync(); });
+  keep(changes, changes).then(() => { tell({ changes, full }); if (full) onChange(); return sync(); });
   if (linked()) linkSoon();
   return changes.map(q => q.x);
 }
@@ -155,13 +156,14 @@ function signIn(email, sure) {
   location[email ? "replace" : "assign"]("https://accounts.google.com/o/oauth2/v2/auth?" + p);
 }
 /* Food that is only in memory goes along to Google and back in the storage of the tab, which has its own room.
-   "trip" is gone after a sign-out, so the food never comes back for the next person. */
-const TRIP = PRE + "trip";
-function pack() { try { const id = get("trip") || newId(); if (!set("trip", id)) return false; sessionStorage.setItem(TRIP, JSON.stringify({ id, sheet: get("sheet", ""), queue: queue() })); return true; } catch (_) { return false; } }
+   "trip" is made when the device cannot keep something, and is gone after a sign-out in any window, so the food never comes back for the next person. */
+const TRIP = PRE + "trip"; let trip = get("trip", "");
+const noStore = () => { full = true; if (!trip && (get("trip") || set("trip", newId()))) trip = get("trip"); };
+function pack() { try { const id = get("trip"); if (!id || id !== trip) return false; sessionStorage.setItem(TRIP, JSON.stringify({ id, sheet: get("sheet", ""), queue: queue() })); return true; } catch (_) { return false; } }
 async function unpack() {
   let t = null; try { t = JSON.parse(sessionStorage.getItem(TRIP)); sessionStorage.removeItem(TRIP); } catch (_) {}
-  if (!t || t.id !== get("trip") || t.sheet !== get("sheet", "")) return;
-  const back = t.queue.map(q => ({ kind: q.kind, x: clean(q.kind, q.x) })).filter(q => q.x && merge(q.kind, [q.x]).length); for (const q of back) waiting.set(keyOf(q), q);
+  if (!t || t.id !== trip || (t.sheet && t.sheet !== get("sheet"))) return;
+  const back = t.queue.map(q => ({ kind: q.kind, x: clean(q.kind, q.x) })).filter(q => q.x && (merge(q.kind, [q.x]), data[q.kind].get(q.x.id).at === q.x.at)); for (const q of back) waiting.set(keyOf(q), q);
   if (back.length) await keep(back, back);
 }
 /* A new key without a question, for the account of the last one. It takes the page to Google and back, so only when still() says that nothing is lost.
@@ -175,7 +177,7 @@ async function renew(still = () => true) {
   // with no real signal the browser would show its error page in place of the app
   try { await fetch("https://www.googleapis.com/generate_204", { mode: "no-cors", cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(1500) }); } catch (_) { return; }
   if (get("email") !== email || full || !still()) return;
-  set("email", ""); if (signIn(email)) return;
+  set("email", ""); if (signIn(email)) return void set("email", email);
   // the page is gone long before the 8 seconds, unless Google does not answer: then the trip stops, so it cannot take away what the person types next
   document.body.inert = true; await new Promise(ok => setTimeout(ok, 8000)); stop(); document.body.inert = false;
 }
@@ -408,7 +410,7 @@ const newSheet = join(async take => {
 addEventListener("online", () => sync(true));
 
 async function start() {
-  try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { full = true; }
+  try { db = await openDb(); await readItems(); await readQueue(); } catch (_) { noStore(); }
   await unpack();
   // The first screen waits for the photos, but not for a database that does not answer.
   await Promise.race([readPhotos().then(tidyPhotos).then(() => started && onChange()).catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);

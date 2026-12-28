@@ -544,9 +544,8 @@ function erase() {
   if ($("wipe")) $("wipe").onclick = async e => { const b = e.currentTarget; b.disabled = true; if (!id) return Store.signOut(); if (!await Store.wipe()) { b.disabled = false; $("fErr").textContent = Store.state.code === "noaccess" ? "The app cannot open your sheet. Sign out clears this device, and you can delete the tabs in Google Sheets." : Store.state.code === "auth" ? "Your sign-in has ended. Sign in on Me, then delete." : "The app could not finish. Tap Delete again when you have signal."; } };
 }
 const NO_ROOM = "This browser has no room left for the app, so it cannot sign in. Another browser works.";
-const unsent = () => Store.queue().length + Share.waiting;
 async function update() {
-  if (Store.full && unsent()) return toast("Some changes are not saved yet. Update later.");
+  if (Store.full && Store.queue().length) return toast("Some changes are not saved yet. Update later.");
   const r = await navigator.serviceWorker?.getRegistration().catch(() => null); if (fresh || !r) return location.reload();
   toast("Looking for a new version."); try { await r.update(); } catch (_) { return toast("No signal. Try again later."); }
   const w = r.installing || r.waiting; if (!w) return toast(`You have the newest version, ${CFG.version}.`);
@@ -651,7 +650,8 @@ function notices() {
   const { code, msg } = Store.state, n = Store.queue().length, w = n ? `${n} change${n === 1 ? "" : "s"} waiting.` : "", out = [], add = (t, s, act, bad) => out.push({ t, s, act, bad });
   if (code === "blocked") return [{ t: "Close the other windows of this app", s: "Then this one can open your meals.", bad: true }];
   if (!allowed()) return out;
-  if (Store.full || Store.tight) add("This device cannot keep your changes", "Its storage is full, or this is a private window. " + (Store.full && unsent() ? "Keep the app open until they are in your sheet." : ""), "", true);
+  if (Share.on && Share.lost) add("A change of the shared kitchen was not saved", "This browser has no room left for the app.", "", true);
+  if (Store.full || Store.tight) add("This device cannot keep your changes", "Its storage is full, or this is a private window. " + (Store.full && n ? "Keep the app open until they are in your sheet." : ""), "", true);
   if (code === "auth") add("Sign in to Google again", `${w} A sign-in lasts 1 hour.`.trim(), "signin");
   else if (code === "offline") { if (n && Store.get("sheet")) add(w.slice(0, -1), `${n === 1 ? "It saves" : "They save"} when you are online.`); }
   else if (code === "busy") add("Google is busy", w + " The app tries again by itself.");
@@ -1622,7 +1622,7 @@ const ACT = {
   micro, fuel, fibre, prices, weigh, checkin: checkIn, planedit() { editPlan(); },
   planstop() { const p = Store.find("plans", "plan"); Store.put("plans", Object.assign({}, p, { gone: true })); toast("Plan removed. Your meals stay.", () => Store.put("plans", Object.assign({}, p, { gone: false }))); },
   signin() {
-    const no = Store.signIn(), n = unsent(); if (no === "room") { close(); toast(NO_ROOM); }
+    const no = Store.signIn(), n = Store.queue().length; if (no === "room") { close(); toast(NO_ROOM); }
     if (no === "lost" && confirm(`This device could not keep ${n} change${n === 1 ? "" : "s"}, and a sign-in leaves this page. To keep a copy, tap Cancel, then Export in Me, Your data. Sign in and lose ${n === 1 ? "it" : "them"}?`)) Store.signIn(true);
   }, sync() { Store.sync(true).then(ok => { if (ok) toast("Everything is saved."); }); },
   linkyes() { Store.link(true).then(ok => { if (ok) { ownPlan(); toast("Both apps are linked."); } }); }, ownsay: ownSay, link() { location.hash = "#me/link"; }, notes() { notesOpen = !notesOpen; banner(); }, ownok() { close(); Store.set("ownplan", { old: 1 }); render(true); }, ownundo() { close(); const o = Store.get("ownplan"), p = Store.find("plans", "plan"); Store.set("ownplan", { old: 1 }); if (p && !p.gone) Store.put("plans", Object.assign({}, p, { kcal: o.old })); render(true); }, linkno() { Store.link(false); render(true); },
@@ -1632,7 +1632,7 @@ const ACT = {
   birth, eating() { editing = true; render(); }, later() { Store.set("later", Date.now()); render(true); }, swap() { swap = !swap; render(true); },
   gymsheet() { return connect(Store.useSheet, Store.gymSheet()); }, usefound(b) { return connect(Store.useSheet, b.dataset.id); }, newsheet() { return connect(Store.newSheet); },
   async linksheet() { const id = Store.sheetIdOf($("link").value); if (!id) { $("linkErr").textContent = "That is not a Google Sheets link."; return; } return connect(Store.useSheet, id); },
-  signout() { const n = unsent(), ph = Store.photos.size ? " Your own photos are only on this device and will be deleted." : ""; if (confirm((n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?") + ph)) Store.signOut(); }
+  signout() { const n = Store.queue().length + Share.waiting, ph = Store.photos.size ? " Your own photos are only on this device and will be deleted." : ""; if (confirm((n ? `${n} change${n > 1 ? "s are" : " is"} not in a sheet yet and will be deleted. Sign out?` : "Sign out and remove your meals from this device?") + ph)) Store.signOut(); }
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!e.target.closest(".nt")) shutNotes(); if (b) ACT[b.dataset.act](b); });
 document.addEventListener("input", e => { if (e.target.dataset.lg) { const r = line.rows[+e.target.dataset.lg]; Object.assign(r, { g: numIn(e.target.value) || null, mine: true, guess: false }); e.target.closest(".lr").querySelector(".n").textContent = rowKcal(r); $("lineAdd").textContent = lineBtn(); } if (e.target.id === "q") { q = e.target.value; if (scrollY) scrollTo(0, 0); results(); } if (e.target.id === "meQ") { meQ = e.target.value; meFilter(); scrollTo(0, 0); } });

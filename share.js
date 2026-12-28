@@ -68,14 +68,14 @@ function diff(list, was, now) {
    kept: { id: the sheet, me, S: the lists as Google has them, out: changes that wait, plan: the foods for this person's planned meals at the last look, dev: this device, live: when it first saw each food at home, made: the logs made on it }.
    It is read again for each step, so two open windows do not write over each other. */
 const kept = () => Store.get("share", null), newId = () => Date.now().toString(36) + [...crypto.getRandomValues(new Uint32Array(2))].map(n => n.toString(36)).join("");
-let hooks = { changed() {}, plan: () => [], got: () => ({}), take() {}, log() {} }, error = "", busy = null, again = false, due = false, timer = 0, seenS = "", view = nil();
+let hooks = { changed() {}, plan: () => [], got: () => ({}), take() {}, log() {} }, error = "", lost = false, busy = null, again = false, due = false, timer = 0, seenS = "", view = nil();
 /* The lists with the waiting changes on top. */
 function now() { const c = kept(); if (!c) return nil(); const k = JSON.stringify([c.S, c.out]); if (k !== seenS) { seenS = k; view = fold(c.out, c.S); } return view; }
 const rows = (list, f = () => true) => Object.entries(now()[list]).filter(([k, x]) => (list === "shop" ? !x.out : live(x)) && f(k.slice(1))).map(([k, x]) => ({ key: k.slice(1), name: x.name, food: x.food || {}, g: x.g, day: x.day, got: x.got, next: x.next }));
 function add(events) {
   const c = kept(); if (!c || !events.length) return; const at = Date.now();
   // A row that no phone would read is not sent.
-  c.out.push(...events.map(e => Object.assign({ id: newId(), at }, e, e.g > MOST ? { g: MOST } : e.g < -MOST ? { g: -MOST } : {})).filter(e => fromRow(toRow(e)))); Store.set("share", c); mark(); soon();
+  c.out.push(...events.map(e => Object.assign({ id: newId(), at }, e, e.g > MOST ? { g: MOST } : e.g < -MOST ? { g: -MOST } : {})).filter(e => fromRow(toRow(e)))); lost = !Store.set("share", c); if (lost) return hooks.changed(); mark(); soon();
 }
 /* Changes a list and gives the way back. A food that was taken out comes back as it was, with what was used from it. */
 const change = (list, was, next) => { add(diff(list, was, next)); return () => { const v = now()[list]; add(diff(list, next, was).map(e => e.op === "put" && v["$" + e.key]?.out ? { list, key: e.key, op: "back" } : e)); }; };
@@ -183,5 +183,5 @@ async function pick() {
   }).build().setVisible(true));
 }
 globalThis.Share = { fold, diff, fromRow, toRow, HEAD, rows, change, eaten, tick, sync, join, create, people, invite, remove, leave, mine, pick,
-  get on() { return !!kept(); }, get id() { return kept()?.id || ""; }, get me() { return kept()?.me || ""; }, get error() { return error; }, soon, get waiting() { return kept()?.out.length || 0; }, get working() { return !!busy || !!timer; }, set hooks(h) { hooks = h; } };
+  get on() { return !!kept(); }, get id() { return kept()?.id || ""; }, get me() { return kept()?.me || ""; }, get error() { return error; }, get lost() { return lost; }, soon, get waiting() { return kept()?.out.length || 0; }, get working() { return !!busy || !!timer; }, set hooks(h) { hooks = h; } };
 })();

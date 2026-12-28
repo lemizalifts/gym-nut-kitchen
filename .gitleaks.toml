@@ -1,0 +1,11 @@
+# gitleaks settings for the "secrets" check. Keeps all of gitleaks' own rules.
+[extend]
+useDefault = true
+
+# The Google Picker key in config.js is a browser key: Google makes it public in every page that uses the Picker.
+# It is locked to https://lemizalifts.github.io/* and to the Google Picker API only (Kyle checked, 18 Dec 2026).
+# Only this exact key is allowed; any other Google key still fails the check.
+[allowlist]
+description = "Public Google Picker browser key, locked to the site and the Picker API"
+regexTarget = "match"
+regexes = ['''AIzaSyCT-dkbbvR0mqWt98rfwMsCpt9BcWv1jGY''']

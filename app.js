@@ -673,8 +673,10 @@ const shutNotes = () => { if (notesOpen) { notesOpen = false; banner(); } };
 addEventListener("keydown", e => { if (e.key === "Escape") shutNotes(); });
 Fx.swipe($("view"), ".sw", () => ACT.usualadd()); Fx.slide($("view"), ".sl .f4", e => delRow(e.dataset.id));
 let toastT;
+/* An open window covers all that is outside it, so the message goes inside. */
+const toastUp = (at = $("dlg").open ? $("dlg") : document.body) => { if ($("toast").parentNode !== at) at.append($("toast")); };
 function toast(text, undo) {
-  clearTimeout(toastT);
+  clearTimeout(toastT); toastUp();
   $("toast").innerHTML = `<span>${esc(text)}</span>${undo ? `<button class="link" type="button">Undo</button>` : ""}`;
   if (undo) $("toast").querySelector("button").onclick = () => { $("toast").innerHTML = ""; undo(); };
   toastT = setTimeout(() => { $("toast").innerHTML = ""; }, 6000);
@@ -718,7 +720,7 @@ document.addEventListener("click", e => { const b = e.target.closest(".chips but
 
 /* ---- windows ---- */
 let opener = "";
-const open = html => { const on = $("dlg").open; if (!on) opener = nameOf(document.activeElement); $("dlg").innerHTML = html; if (on) $("dlgT").focus(); else { $("dlg").showModal(); sheetFx(); } };
+const open = html => { const on = $("dlg").open; if (!on) opener = nameOf(document.activeElement); toastUp(document.body); $("dlg").innerHTML = html; if (on) $("dlgT").focus(); else { $("dlg").showModal(); sheetFx(); } toastUp(); };
 const close = () => $("dlg").close();
 const head = t => `<div class="dh"><h2 id="dlgT" tabindex="-1">${esc(t)}</h2><button class="sq" type="button" data-act="close" aria-label="Close">×</button></div>`;
 /* One window for a new entry and for a change to one. food = values per 100 g. */
@@ -1164,7 +1166,7 @@ async function idea(i) {
 }
 const makeHome = () => { const xs = good(); if (xs.length) make("A meal from your food", "Tick what goes in.", xs.map((x, i) => { const k = Home.kindOf(x.name), u = homeUnit(x); return { f: x, g: Math.min(x.left ?? 1e9, k ? Home.plate(k, x) : u ? u.g : x.porG || 100), on: i < 2, note: `${leftSay(x)}${x.by ? ` · ${byDay(x.by)}` : ""}` }; })); };
 /* ---- one kitchen for two people ---- */
-const shareErr = { auth: "Sign in to Google again. Then try once more.", offline: "That did not work. Check your signal and try again.", noaccess: "Google does not open the shared list for this account. Ask your partner to share it again.", heads: "That file is not a shared kitchen, or its headings were changed.", busy: "Google is busy. Try again in a minute." };
+const shareErr = { auth: "Sign in to Google again. Then try once more.", offline: "That did not work. Check your signal and try again.", noaccess: "Google does not open the shared list for this account. Ask your partner to share it again.", heads: "That file is not a shared kitchen, or its headings were changed.", busy: "Google is busy. Try again in a minute.", full: "This browser has no room left for the app, so your kitchen is not shared." };
 const shareBtn = style => shown("adult") || Share.on ? `<button type="button" class="btn alt full" data-act="sharehome"${style ? ` style="${style}"` : ""}>${Share.on ? "Shared kitchen" : "Share with a partner"}</button>` : "";
 async function shareHome() {
   const mine = () => ({ home: asShared(atHome()), shop: ownThings(readBag().own) }), mail = `<label for="sm">Your partner's Google email<input class="in" id="sm" type="email" autocomplete="off" autocapitalize="none" placeholder="name@gmail.com"></label>`, err = `<p class="err" id="fErr" role="alert"></p>`;
@@ -1667,7 +1669,7 @@ Share.hooks = { changed: redraw, today, got: () => Store.get("shop", {}).got || 
 setInterval(() => { if (Share.on && !document.hidden && LISTS.includes(route)) Share.sync(); }, 20000);
 addEventListener("online", () => Share.sync());
 addEventListener("storage", e => { if (e.key === "gk.share") redraw(); });   // another window of this app
-$("dlg").addEventListener("close", () => { cookStop(); fbStop(); stopScan?.(); stopScan = null; if (route !== "food") render(true); else results(); focusOn(opener); });
+$("dlg").addEventListener("close", () => { toastUp(); cookStop(); fbStop(); stopScan?.(); stopScan = null; if (route !== "food") render(true); else results(); focusOn(opener); });
 
 Store.start().then(() => { go(); if (Store.refused) toast("Google did not give access, so your meals stay on this device. You can sign in again in Me."); if (allowed()) { keepSafe(); if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) setTimeout(loadBrands, 3000); } postNotes(); Share.sync(); Store.sync(true).then(ok => { if (ok || !Store.get("sheet")) ownPlan(); }); });
 // A phone can keep the app open for weeks. The new version shows when the person comes back to it.

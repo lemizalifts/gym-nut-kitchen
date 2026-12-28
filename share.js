@@ -148,11 +148,12 @@ function sync() {
 /* Starts to use a shared sheet. What this phone has and the sheet does not have goes in. A food that both have keeps the amount in the sheet. */
 async function join(id, mine) {
   const S = fold(await read(id)), main = Store.get("sheet") || newId(), me = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("kitchen " + main)))].slice(0, 6).map(b => b.toString(16).padStart(2, "0")).join("");
-  Store.set("share", { id, me, S, out: [], plan: null, live: {}, dev: newId() }); error = "";
+  if (!Store.set("share", { id, me, S, out: [], plan: null, live: {}, dev: newId() })) throw { code: "full" }; error = "";
   for (const list of ["home", "shop"]) add(diff(list, [], mine[list].filter(x => { const y = S[list]["$" + x.key]; return !(list === "home" ? live(y) : y && !y.out); })));
   add([{ list: "plan", key: me, op: "join", log: kept().dev }]); hooks.changed(); return sync();
 }
 async function create(mine) {
+  const room = Store.set("room", [mine, mine, "x".repeat(2000)]); Store.del("room"); if (!room) throw { code: "full" };   // before a file is made that this device cannot keep
   const j = await Store.call("POST", API, { properties: { title: `${CFG.name} shared` }, sheets: [{ properties: { title: TAB, gridProperties: { frozenRowCount: 1, columnCount: HEAD.length } }, data: [{ rowData: [{ values: HEAD.map(h => ({ userEnteredValue: { stringValue: h } })) }] }] }] });
   await join(j.spreadsheetId, mine); return j.spreadsheetId;
 }

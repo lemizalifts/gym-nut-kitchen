@@ -14,7 +14,7 @@ const PRE = "gk.";
 const get = (k, d) => { try { const v = JSON.parse(localStorage.getItem(PRE + k)); return v == null ? d : v; } catch (_) { return d; } };
 const tight = new Set();   // what this storage had no room for
 const set = (k, v) => { try { localStorage.setItem(PRE + k, JSON.stringify(v)); tight.delete(k); return true; } catch (_) { tight.add(k); return false; } };
-const del = k => localStorage.removeItem(PRE + k);
+const del = k => { localStorage.removeItem(PRE + k); tight.delete(k); };
 
 /* ---- items ---- */
 const TABS = {
@@ -128,6 +128,7 @@ other.onmessage = ({ data: m }) => {
   if (m.full) noStore();   // the device did not keep these changes, so they are only in the windows
   for (const q of m.changes || []) { merge(q.kind, [q.x]); waiting.set(keyOf(q), q); }
   for (const k of m.sent || []) waiting.delete(k);
+  if (m.sent && db && !waiting.size) full = false;
   onChange();
 };
 
@@ -156,9 +157,9 @@ function signIn(email, sure) {
   location[email ? "replace" : "assign"]("https://accounts.google.com/o/oauth2/v2/auth?" + p);
 }
 /* Food that is only in memory goes along to Google and back in the storage of the tab, which has its own room.
-   "trip" is made when the device cannot keep something, and is gone after a sign-out in any window, so the food never comes back for the next person. */
+   "trip" is made when the device cannot keep something, and is gone after a sign-out in any window ("out": one runs now), so the food never comes back for the next person. */
 const TRIP = PRE + "trip"; let trip = get("trip", "");
-const noStore = () => { full = true; if (!trip && (get("trip") || set("trip", newId()))) trip = get("trip"); };
+const noStore = () => { full = true; if (!trip && !(Date.now() - get("out", 0) < 10000) && (get("trip") || set("trip", newId()))) trip = get("trip"); };
 function pack() { try { const id = get("trip"); if (!id || id !== trip) return false; sessionStorage.setItem(TRIP, JSON.stringify({ id, sheet: get("sheet", ""), queue: queue() })); return true; } catch (_) { return false; } }
 async function unpack() {
   let t = null; try { t = JSON.parse(sessionStorage.getItem(TRIP)); sessionStorage.removeItem(TRIP); } catch (_) {}
@@ -198,9 +199,10 @@ function readRedirect() {
 async function signOut() {
   for (const k of Object.keys(localStorage)) if (k.startsWith(PRE)) localStorage.removeItem(k);
   try { sessionStorage.removeItem(TRIP); } catch (_) {}
+  set("out", Date.now());
   if (db) { const tx = db.transaction([...kinds, "queue"], "readwrite"), end = done(tx); for (const s of tx.objectStoreNames) tx.objectStore(s).clear(); await end.catch(() => {}); }
   localStorage.setItem(PHOTOS_OUT, "1"); await Promise.race([clearPhotos().catch(() => {}), new Promise(ok => setTimeout(ok, 1500))]);
-  tell({ out: true }); location.reload();
+  del("out"); tell({ out: true }); location.reload();
 }
 
 /* Removes this app's tabs from the sheet, then everything on this device. The person's other tabs stay. */
@@ -422,7 +424,7 @@ async function ownNote(row) {
   try { while (joining && busy) await busy; if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
-globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn: sure => signIn("", sure), renew, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
+globalThis.Store = { photos, setPhoto, ownNote, get, set, del, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn: sure => signIn("", sure), renew, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,
   link: setLink, linkSoon, readGood, get linked() { return linked() && gymTabs; }, get canLink() { return gymTabs && !linked() && get("link") !== "no"; }, get gym() { return gymTabs; }, set hooks(h) { hooks = h; }, any: kind => [...data[kind].values()], flush() { if (linkT) sync(true); },
   get refused() { return refused; }, get full() { return full; }, get tight() { return tight.size > 0; }, get working() { return !started || saving > 0 || joining > 0 || gymReads > 0 || !!linkT || !!busy; }, get state() { return state; }, set onChange(f) { onChange = f; } };
 })();

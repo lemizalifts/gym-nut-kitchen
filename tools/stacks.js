@@ -5,27 +5,31 @@
    access who wants to go around it. An undo needs no proof: title Revert "...", text "Reverts #N" or "This reverts commit".
    Run: R=<owner/repo> node tools/stacks.js <pull request> [--status]   (needs gh; --status writes the commit status "stacks") */
 const { execFileSync } = require("child_process");
-const CODE = /\.([cm]?js|json|css|html|sh|py|ya?ml)$|^\.github\//, TESTED = /^(?!(config|sw)\.js$)[^/]+\.js$/, T = "(\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d)Z";
-const LINE = new RegExp(`^Stacks: astack [^|\\s][^|]*\\| mstack [^|\\s][^|]*\\| pstack\\+ponytail loaded ${T}, first edit ${T}, [^|\\s][^|]*\\| gstack in the review`, "m");
-const GSTACK = /^gstack: \d+ findings?, 0 open\. The Stacks line is true\./m, NO_RED = /^No red test: \S.+/m, AGREED = /^No red test: agreed, \S.+/m;
-const LATE = /^Loaded late: \S.+/m, LATE_OK = /^Loaded late: agreed, \S.+/m;   // the honest way out when the order was missed: it stays visible
-const RULES = /^\.github\/|^tools\/stacks\.js$/, RULES_OK = /^Rules change: agreed, \S.+/m, RUNS = ["missing", "queued", "in_progress", "waiting", "pending", "requested"];
-const undo = (title, text) => /^(\w+: )?revert "/i.test(title) && /^(Reverts (\S+)?#\d+|This reverts commit [0-9a-f]{7,40})/mi.test(text);
+const CODE = /\.([cm]?js|json|webmanifest|css|html|sh|py|ya?ml|toml)$|^\.github\//i, TESTED = /^(?!(config|sw)\.js$)[^/]+\.js$/, T = "(\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d)Z";
+const LINE = new RegExp(`^Stacks: astack [^|\\s<][^|]*\\| mstack [^|\\s<][^|]*\\| pstack\\+ponytail loaded ${T}, first edit ${T}, [^|\\s<][^|]*\\| gstack in the review`);
+const GSTACK = /^gstack: \d+ findings?, 0 open\. The Stacks line is true\.\s*$/m, NO_RED = /^No red test: [^\s<].+/m, AGREED = /^No red test: agreed, [^\s<].+/m;
+const LATE = /^Loaded late: [^\s<].+/m, LATE_OK = /^Loaded late: agreed, [^\s<].+/m;   // the honest way out when the order was missed: it stays visible
+const RULES = /^\.github\/|^tools\/stacks\.js$/, RULES_OK = /^Rules change: agreed, [^\s<].+/m, RUNS = ["missing", "queued", "in_progress", "waiting", "pending", "requested"];
+// a hidden or fenced line is an example, not a proof
+const plain = s => (s || "").replace(/\r/g, "").replace(/<!--[^]*?(-->|$)/g, "").replace(/^ *(```|~~~)[^]*?(^ *\1.*$|$(?![^]))/gm, "");
+// the undo of an undo brings the change back, so it needs the proof
+const undo = (title, text) => /^(\w+: )?revert "(?!revert ")[^]*"( \(#\d+\))?$/i.test(title) && /^(Reverts (\S+)?#\d+|This reverts commit [0-9a-f]{7,40})/mi.test(text);
 const isCode = files => files.some(f => CODE.test(f)), needsRed = files => files.some(f => TESTED.test(f));
 // the newest run of a check that decided something: another label starts one that is skipped
 const newest = (runs, name) => { const c = runs.filter(x => x.name === name && x.app && x.app.slug === "github-actions" && x.conclusion !== "skipped").sort((a, b) => b.id - a.id)[0]; return c ? c.conclusion || c.status : "missing"; };
 /* What is missing, [] = nothing. wait = it can still come by itself: the review, or a check that runs */
 const judge = ({ title = "", body, comments, sha, files, redGreen, owner = "lemizalifts" }) => {
-  const out = [], add = (why, wait = false) => out.push({ why, wait }), text = (body || "").replace(/\r/g, "").replace(/<!--[^]*?(-->|$)/g, "");
+  const out = [], add = (why, wait = false) => out.push({ why, wait }), text = plain(body);
   if (!isCode(files) || undo(title, text)) return out;   // an undo is never slower
-  const m = LINE.exec(text); if (!m) add("the pull request text has no complete Stacks line");
-  const review = comments.filter(c => c.user && c.user.login === owner && c.body.startsWith(`REVIEW ${sha} `)).sort((a, b) => b.id - a.id)[0], said = (review ? review.body : "").replace(/\r/g, "");
-  if (!review) add("no separate review of this version", true); else if (!/^REVIEW \S+ VERIFIED\b/.test(said)) add("the review found a fault"); else if (!GSTACK.test(said)) add('the review has no line "gstack: N findings, 0 open. The Stacks line is true."');
+  const m = LINE.exec(text.split("\n").filter(l => l.startsWith("Stacks:")).pop() || "");   // a corrected line comes last
+  if (!m) add("the pull request text has no complete Stacks line");
+  const review = comments.filter(c => c.user && c.user.login === owner && sha.startsWith(((/^\W*review\s+([0-9a-f]{7,40})\b/i.exec(c.body) || [])[1] || "none").toLowerCase())).sort((a, b) => b.id - a.id)[0], said = plain(review && review.body);
+  if (!review) add("no separate review of this version", true); else if (!said.startsWith(`REVIEW ${sha} VERIFIED`)) add("the review found a fault"); else if (!GSTACK.test(said) || /^gstack: \d+ findings?, [1-9]/m.test(said)) add('the review has no line "gstack: N findings, 0 open. The Stacks line is true."');
   if (m && m[1] > m[2] && !(LATE.test(text) && LATE_OK.test(said))) add("pstack and ponytail were loaded after the first edit");
   if (files.some(f => RULES.test(f)) && review && !RULES_OK.test(said)) add('the change edits the checks, and the review has no line "Rules change: agreed, <reason>"');
   if (needsRed(files) && redGreen !== "success" && !(NO_RED.test(text) && AGREED.test(said))) add(redGreen === "failure" ? "no changed test fails on the old code and passes on the new code" : `the check red-green is ${redGreen} (the label red-green starts it again)`, RUNS.includes(redGreen));
   return out; };
-module.exports = { judge, isCode, needsRed, newest };
+module.exports = { judge, isCode, undo, newest };
 
 if (require.main === module) {
   const R = process.env.R, n = process.argv[2]; if (!/^[\w.-]+\/[\w.-]+$/.test(R || "") || !/^\d+$/.test(n || "")) throw new Error("R or the number is not set");

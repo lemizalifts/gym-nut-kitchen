@@ -674,7 +674,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") shutNotes(); });
 Fx.swipe($("view"), ".sw", () => ACT.usualadd()); Fx.slide($("view"), ".sl .f4", e => delRow(e.dataset.id));
 let toastT;
 /* An open window covers all that is outside it, so the message goes inside. */
-const toastUp = () => ($("dlg").open ? $("dlg") : document.body).append($("toast"));
+const toastUp = (at = $("dlg").open ? $("dlg") : document.body) => { if ($("toast").parentNode !== at) at.append($("toast")); };
 function toast(text, undo) {
   clearTimeout(toastT); toastUp();
   $("toast").innerHTML = `<span>${esc(text)}</span>${undo ? `<button class="link" type="button">Undo</button>` : ""}`;
@@ -720,7 +720,7 @@ document.addEventListener("click", e => { const b = e.target.closest(".chips but
 
 /* ---- windows ---- */
 let opener = "";
-const open = html => { const on = $("dlg").open; if (!on) opener = nameOf(document.activeElement); document.body.append($("toast")); $("dlg").innerHTML = html; toastUp(); if (on) $("dlgT").focus(); else { $("dlg").showModal(); toastUp(); sheetFx(); } };
+const open = html => { const on = $("dlg").open; if (!on) opener = nameOf(document.activeElement); toastUp(document.body); $("dlg").innerHTML = html; if (on) $("dlgT").focus(); else { $("dlg").showModal(); sheetFx(); } toastUp(); };
 const close = () => $("dlg").close();
 const head = t => `<div class="dh"><h2 id="dlgT" tabindex="-1">${esc(t)}</h2><button class="sq" type="button" data-act="close" aria-label="Close">×</button></div>`;
 /* One window for a new entry and for a change to one. food = values per 100 g. */

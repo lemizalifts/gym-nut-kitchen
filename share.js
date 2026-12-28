@@ -153,7 +153,7 @@ async function join(id, mine) {
   add([{ list: "plan", key: me, op: "join", log: kept().dev }]); hooks.changed(); return sync();
 }
 async function create(mine) {
-  const room = Store.set("room", [mine, "x".repeat(2000)]); Store.set("room", null); if (!room) throw { code: "full" };   // before a file is made that this device cannot keep
+  const room = Store.set("room", [mine, mine, "x".repeat(2000)]); Store.del("room"); if (!room) throw { code: "full" };   // before a file is made that this device cannot keep
   const j = await Store.call("POST", API, { properties: { title: `${CFG.name} shared` }, sheets: [{ properties: { title: TAB, gridProperties: { frozenRowCount: 1, columnCount: HEAD.length } }, data: [{ rowData: [{ values: HEAD.map(h => ({ userEnteredValue: { stringValue: h } })) }] }] }] });
   await join(j.spreadsheetId, mine); return j.spreadsheetId;
 }

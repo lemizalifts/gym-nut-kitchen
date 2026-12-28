@@ -45,4 +45,3 @@ Both apps are on `lemizalifts.github.io`, so they share browser storage. This ap
 ## Before the first public release
 
 - Add `https://lemizalifts.github.io/gym-nut-kitchen/` to the redirect addresses of the Google client.
-- In gym-log, make `sw.js` delete only its own old caches. Now it deletes every cache on the address, so each gym app update also removes this app's offline copy.

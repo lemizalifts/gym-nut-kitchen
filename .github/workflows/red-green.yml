@@ -3,12 +3,12 @@
 name: Red-green
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, labeled]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, edited]   # edited: the job is skipped, but it wakes the workflow "Stacks"
 permissions:
   contents: read
 jobs:
   red-green:
-    if: ${{ !github.event.pull_request.draft && (github.event.action != 'labeled' || github.event.label.name == 'red-green') }}
+    if: ${{ !github.event.pull_request.draft && github.event.action != 'edited' && (github.event.action != 'labeled' || github.event.label.name == 'red-green') }}
     concurrency:
       group: red-green-${{ github.ref }}
       cancel-in-progress: true

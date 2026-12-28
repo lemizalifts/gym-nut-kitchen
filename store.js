@@ -120,7 +120,7 @@ const other = new BroadcastChannel("kitchen");
 const tell = m => other.postMessage(m);
 other.onmessage = ({ data: m }) => {
   if (m.out || (m.sheet && !full)) return location.reload();
-  if (m.sheet) empty();   // a new start would lose the changes that only this window has
+  if (m.sheet) { empty(); sync(true); }   // a new start would lose the changes that only this window has
   if (m.photo) m.photo[1] ? photos.set(...m.photo) : photos.delete(m.photo[0]);
   for (const q of m.changes || []) { merge(q.kind, [q.x]); waiting.set(keyOf(q), q); }
   for (const k of m.sent || []) waiting.delete(k);
@@ -266,7 +266,7 @@ async function link() {
 /* The sessions of the training app, for Progress. Read when that page opens, at most once in 10 minutes. A new block empties the tab, so days read before stay. */
 let goodAt = 0;
 async function readGood() {
-  if (Date.now() - goodAt < 6e5 || !token() || !linked()) return; const id = get("sheet"); goodAt = Date.now();
+  if (Date.now() - goodAt < 6e5 || !token() || !linked()) return; goodAt = Date.now(); while (busy) await busy; const id = get("sheet");
   try { await openTabs(); if (!gymTabs || gymIds.Log == null) return;
     const [daily, log] = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&ranges='Daily'!A1:G400&ranges='Log'!A1:Q"))).valueRanges.map(v => v.values || []), was = get("gymgood", {}), now = Object.assign({}, was, Link.goodDays(daily, log, dayOf));
     if (get("sheet") === id && JSON.stringify(now) !== JSON.stringify(was)) { set("gymgood", now); onChange(); }
@@ -372,15 +372,17 @@ const useSheet = join(async (id, take) => {
     if (!was && (take || bad.code === "http" || bad.code === "noaccess")) del("sheet");
     ready = ""; say(bad.code, bad.msg); if (was || again) sync(true); return false;
   }
-  if (moved) tell({ sheet: true });
   state = { code: "" };
-  return sync(true);
+  if (moved && !lost) tell({ sheet: true });
+  const ok = await sync(true);
+  if (moved && lost) tell({ sheet: true });   // not before: the other window would send the same rows too
+  return ok;
 });
 let making = false;   // five quick taps must not make five sheets
 const newSheet = join(async take => {
   if (making) return false; making = true;
   try { const j = await call("POST", API, { properties: { title: CFG.name } }); return await useSheet(j.spreadsheetId, take); }
-  catch (e) { say(e.code || "http", e.msg); return false; }
+  catch (e) { say(e.code || "http", e.msg); if (get("sheet")) sync(true); return false; }
   finally { making = false; }
 });
 addEventListener("online", () => sync(true));
@@ -394,7 +396,7 @@ async function start() {
 /* The maker's own note goes to the Feedback tab first: the form's script trusts the name "Owner" only when that row is there.
    Only the maker's sheet also holds the form's answers. */
 async function ownNote(row) {
-  try { if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
+  try { while (busy) await busy; if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
 globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn: () => signIn(), renew, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,

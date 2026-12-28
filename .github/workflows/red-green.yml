@@ -1,0 +1,49 @@
+# The proof of "test first" (Kyle 28 Dec, tools/stacks.js): the tests of the pull request must fail on the old code. The
+# check "test" proves that they pass on the new code. The label "red-green" starts it again.
+name: Red-green
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+permissions:
+  contents: read
+jobs:
+  red-green:
+    if: ${{ !github.event.pull_request.draft && (github.event.action != 'labeled' || github.event.label.name == 'red-green') }}
+    concurrency:
+      group: red-green-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { SHA: "${{ github.event.pull_request.head.sha }}" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { fetch-depth: 0, persist-credentials: false, ref: "${{ github.event.pull_request.head.sha }}" }
+      - run: if [ -f tests/stacks.js ]; then node tests/stacks.js; fi   # a branch from before this file
+      - id: need
+        run: |
+          base=$(git merge-base "$SHA" origin/main); [ "$base" != "$(git rev-parse "$SHA")" ] || { echo "Already on main: there is no old code to test on."; exit 1; }
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          git diff --no-renames --name-only "$base" "$SHA" > "$RUNNER_TEMP/files"
+          if ! grep -E '^[^/]+\.js$' "$RUNNER_TEMP/files" | grep -qvE '^(config|sw)\.js$'; then echo "No app code changed: no red test is needed." | tee -a "$GITHUB_STEP_SUMMARY"
+          elif ! grep -qE '^tests/(run|gates|pics)\.js$' "$RUNNER_TEMP/files"; then echo "The app code changed and no test changed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.need.outputs.go == 'yes'
+        with: { node-version: 22 }
+      - if: steps.need.outputs.go == 'yes'
+        run: npm install --no-save --no-package-lock playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: The new tests on the old code
+        if: steps.need.outputs.go == 'yes'
+        env: { BASE: "${{ steps.need.outputs.base }}" }
+        run: |
+          old="$RUNNER_TEMP/old"; git worktree add -q --detach "$old" "$BASE"; rm -rf "$old/tests"; cp -r tests "$old/tests"; ln -s "$PWD/node_modules" "$old/node_modules"
+          # a new helper file outside the app is no proof, so the old code gets it too
+          git diff --no-renames --name-only --diff-filter=A "$BASE" "$SHA" -- 'tools/*' | while read -r f; do mkdir -p "$old/$(dirname "$f")"; cp "$f" "$old/$f"; done
+          # each changed test file runs twice on the old code: one failure can be chance. A crash counts too: the check "test" proves that it does not crash on the new code
+          for t in $(sed -nE 's#^tests/(run|gates)\.js$#run#p; s#^tests/pics\.js$#pics#p' "$RUNNER_TEMP/files" | sort -u); do
+            bad=0; for n in 1 2; do (cd "$old" && node "tests/$t.js") > "$RUNNER_TEMP/$n.txt" 2>&1 || bad=$((bad + 1)); grep '^FAIL' "$RUNNER_TEMP/$n.txt" | sed 's/  .*//' | sort -u > "$RUNNER_TEMP/$n.fail" || true; [ "$bad" = "$n" ] || break; done
+            [ "$bad" = 2 ] || continue
+            if [ ! -s "$RUNNER_TEMP/1.fail" ] && [ ! -s "$RUNNER_TEMP/2.fail" ]; then tail -5 "$RUNNER_TEMP/2.txt" | cut -c1-200; else comm -12 "$RUNNER_TEMP/1.fail" "$RUNNER_TEMP/2.fail" | tee "$RUNNER_TEMP/both" | cut -c1-200; [ -s "$RUNNER_TEMP/both" ] || continue; fi
+            echo "tests/$t.js is red on the old code, as it must be." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          done
+          echo "No changed test fails twice on the old code: they prove nothing about this change." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1

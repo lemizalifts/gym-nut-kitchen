@@ -9,12 +9,16 @@ on:
   workflow_run:
     workflows: [Red-green]
     types: [completed]
+  workflow_dispatch:   # when a status is old or missing
+    inputs: { number: { description: The number of the pull request, required: true } }
 permissions:
   contents: read
   pull-requests: read
   issues: read
   checks: read
   statuses: write
+concurrency:
+  group: stacks-${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number }}
 jobs:
   stacks-status:
     if: github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.comment.user.login == 'lemizalifts')
@@ -23,7 +27,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       R: ${{ github.repository }}
-      N: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number }}
+      N: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: main, persist-credentials: false }

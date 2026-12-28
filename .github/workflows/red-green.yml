@@ -24,7 +24,7 @@ jobs:
           base=$(git merge-base "$SHA" origin/main); echo "base=$base" >> "$GITHUB_OUTPUT"
           git diff --no-renames --name-only "$base" "$SHA" > "$RUNNER_TEMP/files"
           if ! grep -E '^[^/]+\.js$' "$RUNNER_TEMP/files" | grep -qvE '^(config|sw)\.js$'; then echo "No app code changed: no red test is needed." | tee -a "$GITHUB_STEP_SUMMARY"
-          elif ! grep -qE '^tests/(run|gates)\.js$' "$RUNNER_TEMP/files"; then echo "The app code changed and no test changed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          elif ! grep -qE '^tests/(run|gates|pics)\.js$' "$RUNNER_TEMP/files"; then echo "The app code changed and no test changed." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
           else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         if: steps.need.outputs.go == 'yes'
@@ -36,6 +36,9 @@ jobs:
         env: { BASE: "${{ steps.need.outputs.base }}" }
         run: |
           old="$RUNNER_TEMP/old"; git worktree add -q --detach "$old" "$BASE"; rm -rf "$old/tests"; cp -r tests "$old/tests"; ln -s "$PWD/node_modules" "$old/node_modules"
-          (cd "$old" && node tests/run.js) > "$RUNNER_TEMP/old.txt" 2>&1 || true
+          (cd "$old" && { node tests/pics.js; node tests/run.js; }) > "$RUNNER_TEMP/old.txt" 2>&1 || true
+          # a new file that the old code does not have stops the tests at the start: that is red too
+          new=$(git diff --no-renames --name-only --diff-filter=A "$BASE" "$SHA" -- '*.js' | sed 's#.*/##' | paste -sd'|')
+          if [ -n "$new" ] && grep 'Cannot find module' "$RUNNER_TEMP/old.txt" | grep -E "/($new)'"; then echo "Red on the old code: it does not have this file." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           grep -c '^PASS' "$RUNNER_TEMP/old.txt" || { echo "The tests did not run."; tail -5 "$RUNNER_TEMP/old.txt"; exit 1; }
           if grep '^FAIL' "$RUNNER_TEMP/old.txt" | cut -c1-200 | tee -a "$GITHUB_STEP_SUMMARY" | grep -q .; then echo "Red on the old code, as it must be."; else echo "Every test passes on the old code too: they prove nothing about this change." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi

@@ -63,6 +63,7 @@ const merge = (kind, items) => { const out = items.filter(x => { if (!x) return 
 const made = {}, times = Object.fromEntries(kinds.map(k => [k, 0])), changed = kind => { delete made[kind]; times[kind]++; };
 const lists = kind => made[kind] ||= { live: [...data[kind].values()].filter(x => !x.gone), days: null };
 const list = kind => lists(kind).live.slice();
+const empty = () => { for (const k of kinds) { data[k].clear(); changed(k); } };
 /* Every row of one day, the deleted ones too. */
 function onDay(kind, d) {
   const m = lists(kind); if (!m.days) { m.days = new Map(); for (const x of data[kind].values()) { const xs = m.days.get(x.day); if (xs) xs.push(x); else m.days.set(x.day, [x]); } }
@@ -112,13 +113,16 @@ async function readQueue() {
   for (const q of await all("queue")) { const x = q && TABS[q.kind] && clean(q.kind, q.x); if (x) { waiting.set(keyOf({ kind: q.kind, x }), { kind: q.kind, x }); merge(q.kind, [x]); } }
 }
 const queue = () => [...waiting.values()];
+const noDays = () => { data.days.clear(); changed("days"); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); };
 
 let onChange = () => {}, state = { code: "" };
 const say = (code, msg = "") => { state = { code, msg }; onChange(); };
 const other = new BroadcastChannel("kitchen");
 const tell = m => other.postMessage(m);
 other.onmessage = ({ data: m }) => {
-  if (m.out) return location.reload();
+  if (m.out || (m.sheet && !full)) return location.reload();
+  if (m.taken) noDays();   // the food is the same, so only the notes of the old Training tabs go
+  if (m.sheet) { empty(); sync(true); }   // a new start would lose the changes that only this window has
   if (m.photo) m.photo[1] ? photos.set(...m.photo) : photos.delete(m.photo[0]);
   for (const q of m.changes || []) { merge(q.kind, [q.x]); waiting.set(keyOf(q), q); }
   for (const k of m.sent || []) waiting.delete(k);
@@ -207,7 +211,7 @@ async function call(method, url, body) {
   if (!j) throw { code: "offline" };   // the answer was cut off
   return j;
 }
-const sheetUrl = path => API + "/" + encodeURIComponent(get("sheet")) + path;
+const sheetUrl = (path, id = get("sheet")) => API + "/" + encodeURIComponent(id) + path;
 const sheetIdOf = v => (String(v || "").match(/\/d\/([-\w]{25,})/) || String(v || "").match(/^\s*([-\w]{25,})\s*$/) || [])[1] || "";
 // The gym app's own sheet, when the person uses the gym app in this browser
 const gymSheet = () => { try { return sheetIdOf(JSON.parse(localStorage.getItem("gl.settings")).sheetId); } catch (_) { return ""; } };
@@ -216,7 +220,7 @@ const gymSheet = () => { try { return sheetIdOf(JSON.parse(localStorage.getItem(
 const tabNo = k => 710000000 + kinds.indexOf(k), titles = {};
 const at = (kind, cells) => `'${titles[kind].replace(/'/g, "''")}'!${cells}`;
 const ranges = rows => kinds.map(k => "ranges=" + encodeURIComponent(at(k, "A1:" + String.fromCharCode(64 + TABS[k].cols.length) + rows))).join("&");
-const readTabs = async rows => (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ranges(rows)))).valueRanges.map(v => v.values || []);
+const readTabs = async (rows, id) => (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&" + ranges(rows), id))).valueRanges.map(v => v.values || []);
 /* The gym app's own tabs, only read: the morning weights (Daily, column I) and the calories it asks for (Targets). They are
    not ours, so when they cannot be read the food is still saved. A new training block empties Daily: weights read before stay. */
 let gymTabs = false, gymReads = 0, gymIds = {};
@@ -264,7 +268,7 @@ async function link() {
 /* The sessions of the training app, for Progress. Read when that page opens, at most once in 10 minutes. A new block empties the tab, so days read before stay. */
 let goodAt = 0;
 async function readGood() {
-  if (Date.now() - goodAt < 6e5 || !token() || !linked()) return; const id = get("sheet"); goodAt = Date.now();
+  if (Date.now() - goodAt < 6e5 || !token() || !linked()) return; goodAt = Date.now(); while (joining && busy) await busy; if (!linked()) return; const id = get("sheet");
   try { await openTabs(); if (!gymTabs || gymIds.Log == null) return;
     const [daily, log] = (await call("GET", sheetUrl("/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&ranges='Daily'!A1:G400&ranges='Log'!A1:Q"))).valueRanges.map(v => v.values || []), was = get("gymgood", {}), now = Object.assign({}, was, Link.goodDays(daily, log, dayOf));
     if (get("sheet") === id && JSON.stringify(now) !== JSON.stringify(was)) { set("gymgood", now); onChange(); }
@@ -272,16 +276,16 @@ async function readGood() {
 }
 const setLink = on => { set("link", on ? get("sheet") : "no"); onChange(); return on ? sync(true) : Promise.resolve(true); };
 let ready = "";   // the sheet id whose tabs were found since the app opened
-async function openTabs() {
-  const id = get("sheet"); if (ready === id) return;
-  const look = async () => { const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)"))).sheets.map(s => s.properties);
+async function openTabs(id = get("sheet")) {
+  if (ready === id) return;
+  const look = async () => { const have = (await call("GET", sheetUrl("?fields=sheets.properties(title,sheetId)", id))).sheets.map(s => s.properties);
     gymIds = Object.fromEntries(["Daily", "Targets", "App settings", "Program", "Cardio", "Log", "Feedback", "Form Responses 1"].map(t => [t, have.find(s => s.title === t)?.sheetId]));
     gymTabs = ["Daily", "Targets"].every(t => have.some(s => s.title === t));
     for (const k of kinds) titles[k] = (have.find(s => s.sheetId === tabNo(k)) || {}).title || TABS[k].title;
     return kinds.filter(k => !have.some(s => s.title === titles[k])); };
   const add = await look();
   // tabs and their headers go in one request, so a tab can never be left without its header
-  if (add.length) try { await call("POST", sheetUrl(":batchUpdate"), { requests: add.flatMap(k => { const sheetId = tabNo(k); return [
+  if (add.length) try { await call("POST", sheetUrl(":batchUpdate", id), { requests: add.flatMap(k => { const sheetId = tabNo(k); return [
     { addSheet: { properties: { sheetId, title: TABS[k].title, gridProperties: { rowCount: 1000, columnCount: TABS[k].cols.length, frozenRowCount: 1 } } } },
     { updateCells: { start: { sheetId, rowIndex: 0, columnIndex: 0 }, fields: "userEnteredValue", rows: [{ values: TABS[k].head.map(h => ({ userEnteredValue: { stringValue: h } })) }] } }]; }) }); }
   catch (e) { if (!e || e.code !== "http" || (await look()).length) throw e; }   // another window or device made them a moment earlier
@@ -344,32 +348,41 @@ async function mySheets() {
   const j = await call("GET", "https://www.googleapis.com/drive/v3/files?orderBy=modifiedTime%20desc&pageSize=50&fields=files(id,name)&q=" + encodeURIComponent(q));
   return (j.files || []).filter(f => sheetIdOf(f.id) && !/backup|kitchen shared$/i.test(f.name)).slice(0, 6);
 }
-/* Connect a sheet. When the sheet before it is gone, or with take, everything on this device is saved again in the new one. */
+/* Connect a sheet. When the sheet before it is gone, or with take, everything on this device is saved again in the new one.
+   "sheet" stays the old one until the new one has answered and the food of the old one is off this device: a change that fails, or an app that closes in the middle, never puts old food in the new sheet. */
 let joining = 0;   // a sheet is being connected
 const join = f => async (...a) => { joining++; try { return await f(...a); } finally { joining--; } };
 const useSheet = join(async (id, take) => {
-  const was = get("sheet"), lost = take || state.code === "noaccess"; clearTimeout(timer); if (busy) await busy;
-  if (was && was !== id && !lost && !await sync()) return false;   // changes that wait for the old sheet go there first
-  set("sheet", id); ready = "";
-  try { await openTabs(); checkHeads(await readTabs("1")); }
-  catch (e) {
-    if (!e || !e.code) throw e;
-    if (take || e.code === "http" || e.code === "noaccess") { if (was) set("sheet", was); else del("sheet"); ready = ""; }
-    say(e.code, e.msg); return false;
-  }
-  if (was !== id) { for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", ...get("link") === "no" ? [] : ["link"]]) del(k); goodAt = 0; data.days.clear(); changed("days"); for (const [k, q] of waiting) if (q.kind === "days") waiting.delete(k); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
-  if (was && was !== id) {
-    if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
-    else { await tidyPhotos(); for (const k of kinds) { data[k].clear(); changed(k); } if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
+  clearTimeout(timer); while (busy) await busy;
+  const was = get("sheet"), moved = was && was !== id, lost = take || state.code === "noaccess";
+  if (moved && !lost && !await sync()) return false;   // changes that wait for the old sheet go there first
+  while (busy) await busy;
+  let free, bad; busy = new Promise(ok => { free = ok; });   // a save that starts now waits
+  if (!was) set("sheet", id); ready = "";
+  try {
+    await openTabs(id); checkHeads(await readTabs("1", id));
+    if (was !== id) { noDays(); if (db) db.transaction("days", "readwrite").objectStore("days").clear(); }
+    if (moved) {
+      if (lost) { const everything = kinds.flatMap(kind => [...data[kind].values()].map(x => ({ kind, x }))); for (const q of everything) waiting.set(keyOf(q), q); await keep([], everything); }
+      else { await tidyPhotos(); empty(); if (db) { const tx = db.transaction(kinds, "readwrite"), end = done(tx); for (const k of kinds) tx.objectStore(k).clear(); await end.catch(() => {}); } }
+    }
+    if (was !== id) { set("sheet", id); for (const k of ["gymkg", "gymkcal", "gymsaw", "gymlog", "gymrests", "gymweek", "gymgood", ...get("link") === "no" ? [] : ["link"]]) del(k); goodAt = 0; }
+  } catch (e) { bad = e || {}; }
+  busy = null; free();
+  if (bad) {
+    if (!bad.code) throw bad;
+    if (!was && (take || bad.code === "http" || bad.code === "noaccess")) del("sheet");
+    ready = ""; say(bad.code, bad.msg); if (was || again) sync(true); return false;
   }
   state = { code: "" };
+  if (moved) tell(lost ? { taken: true } : { sheet: true });
   return sync(true);
 });
 let making = false;   // five quick taps must not make five sheets
 const newSheet = join(async take => {
   if (making) return false; making = true;
   try { const j = await call("POST", API, { properties: { title: CFG.name } }); return await useSheet(j.spreadsheetId, take); }
-  catch (e) { say(e.code || "http", e.msg); return false; }
+  catch (e) { say(e.code || "http", e.msg); if (get("sheet")) sync(true); return false; }
   finally { making = false; }
 });
 addEventListener("online", () => sync(true));
@@ -383,7 +396,7 @@ async function start() {
 /* The maker's own note goes to the Feedback tab first: the form's script trusts the name "Owner" only when that row is there.
    Only the maker's sheet also holds the form's answers. */
 async function ownNote(row) {
-  try { if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
+  try { while (joining && busy) await busy; if (!token() || !get("sheet")) return false; await openTabs(); if (gymIds.Feedback == null || gymIds["Form Responses 1"] == null) return false;
     await call("POST", sheetUrl(":batchUpdate"), { requests: [{ appendCells: { sheetId: gymIds.Feedback, fields: "userEnteredValue", rows: [{ values: row.map(cellOf) }] } }] }); return true; } catch (_) { return false; }
 }
 globalThis.Store = { photos, setPhoto, ownNote, get, set, start, list, onDay, times, find: (kind, id) => data[kind].get(id), put, queue, token, call, signIn: () => signIn(), renew, signOut, wipe, sheetIdOf, gymSheet, mySheets, useSheet, newSheet, sync,

@@ -128,6 +128,7 @@ other.onmessage = ({ data: m }) => {
   if (m.full) noStore();   // the device did not keep these changes, so they are only in the windows
   for (const q of m.changes || []) { merge(q.kind, [q.x]); waiting.set(keyOf(q), q); }
   for (const k of m.sent || []) waiting.delete(k);
+  if (m.sent && db && !waiting.size) full = false;
   onChange();
 };
 
@@ -159,7 +160,7 @@ function signIn(email, sure) {
    "trip" is made when the device cannot keep something, and is gone after a sign-out in any window, so the food never comes back for the next person. */
 const TRIP = PRE + "trip"; let trip = get("trip", "");
 const noStore = () => { full = true; if (!trip && (get("trip") || set("trip", newId()))) trip = get("trip"); };
-function pack() { try { const id = get("trip"); if (!id || id !== trip) return false; sessionStorage.setItem(TRIP, JSON.stringify({ id, sheet: get("sheet", ""), queue: queue() })); return true; } catch (_) { return false; } }
+function pack() { try { if (!trip) noStore(); const id = get("trip"); if (!id || id !== trip) return false; sessionStorage.setItem(TRIP, JSON.stringify({ id, sheet: get("sheet", ""), queue: queue() })); return true; } catch (_) { return false; } }
 async function unpack() {
   let t = null; try { t = JSON.parse(sessionStorage.getItem(TRIP)); sessionStorage.removeItem(TRIP); } catch (_) {}
   if (!t || t.id !== trip || (t.sheet && t.sheet !== get("sheet"))) return;

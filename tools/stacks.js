@@ -13,7 +13,7 @@ const RULES = /^\.github\/|^tools\/stacks\.js$/, RULES_OK = /^Rules change: agre
 // a hidden or fenced line is an example, not a proof
 const plain = s => (s || "").replace(/\r/g, "").replace(/<!--[^]*?(-->|$)/g, "").replace(/^ *(```|~~~)[^]*?(^ *\1.*$|$(?![^]))/gm, "");
 // the undo of an undo brings the change back, so it needs the proof
-const undo = (title, text) => /^(\w+: )?revert "(?!revert ")[^]*"( \(#\d+\))?$/i.test(title) && /^(Reverts (\S+)?#\d+|This reverts commit [0-9a-f]{7,40})/mi.test(text);
+const undo = (title, text) => /^(\w+: )?revert "(?!(\w+: )?revert ")[^]*"( \(#\d+\))?$/i.test(title) && /^(Reverts (\S+)?#\d+|This reverts commit [0-9a-f]{7,40})/mi.test(text);
 const isCode = files => files.some(f => CODE.test(f)), needsRed = files => files.some(f => TESTED.test(f));
 // the newest run of a check that decided something: another label starts one that is skipped
 const newest = (runs, name) => { const c = runs.filter(x => x.name === name && x.app && x.app.slug === "github-actions" && x.conclusion !== "skipped").sort((a, b) => b.id - a.id)[0]; return c ? c.conclusion || c.status : "missing"; };
@@ -23,7 +23,7 @@ const judge = ({ title = "", body, comments, sha, files, redGreen, owner = "lemi
   if (!isCode(files) || undo(title, text)) return out;   // an undo is never slower
   const m = LINE.exec(text.split("\n").filter(l => l.startsWith("Stacks:")).pop() || "");   // a corrected line comes last
   if (!m) add("the pull request text has no complete Stacks line");
-  const review = comments.filter(c => c.user && c.user.login === owner && sha.startsWith(((/^\W*review\s+([0-9a-f]{7,40})\b/i.exec(c.body) || [])[1] || "none").toLowerCase())).sort((a, b) => b.id - a.id)[0], said = plain(review && review.body);
+  const review = comments.filter(c => c.user && c.user.login === owner && sha.startsWith(((/^\W*review\W+(?:of\s+)?([0-9a-f]{7,40})\b/i.exec(c.body) || [])[1] || "none").toLowerCase())).sort((a, b) => b.id - a.id)[0], said = plain(review && review.body);
   if (!review) add("no separate review of this version", true); else if (!said.startsWith(`REVIEW ${sha} VERIFIED`)) add("the review found a fault"); else if (!GSTACK.test(said) || /^gstack: \d+ findings?, [1-9]/m.test(said)) add('the review has no line "gstack: N findings, 0 open. The Stacks line is true."');
   if (m && m[1] > m[2] && !(LATE.test(text) && LATE_OK.test(said))) add("pstack and ponytail were loaded after the first edit");
   if (files.some(f => RULES.test(f)) && review && !RULES_OK.test(said)) add('the change edits the checks, and the review has no line "Rules change: agreed, <reason>"');

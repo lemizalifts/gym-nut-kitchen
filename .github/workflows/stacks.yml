@@ -2,10 +2,10 @@
 # main requires this status, so GitHub refuses a merge without it, also by hand. Runs main's copy, nothing from the pull request.
 name: Stacks
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, edited, ready_for_review]
   issue_comment:   # the review
     types: [created, edited, deleted]
+  # Red-green runs on each event of a pull request, also on a new text. Not pull_request_target: GitHub blocks it in public
+  # repositories since 2 Dec 2026
   workflow_run:
     workflows: [Red-green]
     types: [completed]
@@ -21,13 +21,13 @@ jobs:
   stacks-status:
     if: github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.comment.user.login == 'lemizalifts')
     concurrency:   # here, so that a comment that the job skips cannot take the place of a review that waits
-      group: stacks-${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number }}
+      group: stacks-${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
       R: ${{ github.repository }}
-      N: ${{ github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number }}
+      N: ${{ github.event.issue.number || github.event.workflow_run.pull_requests[0].number || inputs.number }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: main, persist-credentials: false }

@@ -30,7 +30,7 @@ GitHub publishes each push to `main` in about 50 seconds. Then the workflow "Liv
 2. On a new branch from `main`: `git revert <the commit on main>`. If other releases came after it, `config.js` and `sw.js` clash. For these two: `git checkout --ours config.js sw.js`.
 3. In `config.js`, set `version` to the next new number, never back to an old one, and keep the notes of the other versions. Add a note that says what was taken back.
 4. `node tools/stamp.js`, then `git add -A` and `git revert --continue` (`git commit` if nothing clashed).
-5. `node tests/run.js`, push, open the pull request. Merge when `test` and `secrets` are green, then wait for a green "Live check".
+5. `node tests/run.js`, push, open the pull request. Merge when `test` is green, then wait for a green "Live check".
 
 A phone that has the app gets the undo like any new version: it downloads when the app opens and shows the next time.
 

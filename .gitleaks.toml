@@ -1,4 +1,4 @@
-# gitleaks settings for the "secrets" check. Keeps all of gitleaks' own rules.
+# gitleaks settings for the "Secret scan" step of tests.yml. Keeps all of gitleaks' own rules.
 [extend]
 useDefault = true
 

@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.30.4",
+  version: "0.31.0",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-27", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].
   notes: [
+    ["0.31.0", "2026-12-31", ["The app has a new icon: the green squirrel with a blueberry, above the letters GN."]],
     ["0.30.4", "2026-12-28", ["In the dark, today's number on Progress is easier to read."]],
     ["0.30.3", "2026-12-28", ["Short messages, such as \"Google sends them an email\", now show on top of an open window."]],
     ["0.30.2", "2026-12-28", ["When the storage of this device is full, your food now goes along when you sign in to Google. The app also says when it cannot sign in, or when a change of the shared kitchen was not saved. More contrast now also reaches the first questions."]],

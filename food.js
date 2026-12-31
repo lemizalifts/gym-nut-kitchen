@@ -180,6 +180,7 @@ function units(f) {
   const row = (f.code ? f.kcal > 170 && f.kcal < 330 && /\b(bread|loaf|toastie|bloomer)\b/.test(name) && !NOBREAD.test(name) ? BREAD : f.kcal > 110 && f.kcal < 160 && f.c < 2.5 && f.p > 10.5 && f.p < 15 && /\beggs?\b/.test(name) && !NOEGG.test(name) ? EGG : [] : (COUNTED.find(u => u[0].test(name)) || [0, []])[1]).slice(), size = /\b(thick|large)\b/.exec(name); if (size && row[2] && row[2].startsWith(size[1])) row.unshift(...row.splice(2, 2));
   const plainServing = /^(serving|portion)/.test(mine[0] || ""); if ((f.code || f.everyday === 0) && mine.length && !plainServing) { add(mine); return out; }
   add(row); if (plainServing || !row.length) add(mine);
+  if (!out.length && f.serv) add(["serving", f.serv]);   // typed by the person
   return out;
 }
 const many = (n, one) => n <= 1 || /(\d|\b(medium|large|small|regular|whole|tbsp|tsp))$|s$/.test(one) ? one : one.replace(/(ch|sh|x|ato)$/, "$1e").replace(/([^aeiou])y$/, "$1ie") + "s";

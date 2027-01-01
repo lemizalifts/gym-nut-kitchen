@@ -11,11 +11,11 @@ const today = () => iso(new Date());
 const fmt = v => typeof v === "number" && isFinite(v) ? v.toLocaleString("en-GB") : "–";
 let day = today(), route = "today", sub = "", meQ = "", meal = "", q = "", generic = null;
 
-/* Age: nobody under 13, and 13 to 17 with a parent's or guardian's yes, as in the gym app. Under 18, calorie numbers are
-   off until the person turns them on. */
+/* Age: nobody under 13, and 13 to 17 with a parent's or guardian's yes, as in the gym app. Under 18, no calorie or
+   nutrient number shows, whatever "numbers" holds: a phone can still have a true from before 0.32.1. */
 const age = () => ageOn(Store.get("dob", ""), today());
 const allowed = () => { const a = age(); return a != null && a >= 13 && (a >= 18 || Store.get("guardian", false)); };
-const numbers = () => Store.get("numbers", null) ?? age() >= 18;
+const numbers = () => age() >= 18 && Store.get("numbers", true);
 /* What a part of the app can need before it shows. A new part asks shown("name of its need"), or names the need in its list. A new setting or window also gets a line in tests/gates.js. */
 const NEED = { numbers, adult: () => age() >= 18, plan: () => age() >= 18 && numbers(), vitamins: () => age() >= 19 && numbers(), target: () => !!planKcal(), linked: () => Store.linked, uk: () => british() }, shown = need => !need || NEED[need]();
 
@@ -452,7 +452,7 @@ const meCard = (k, body) => `<section class="card"><h2>${ME[k][0]}</h2>${body}</
 const meRow = (name, text, act, label) => `<div class="f"><div><b>${name}</b><p class="mut">${text}</p></div><button class="btn alt" type="button" data-act="${act}">${label}</button></div>`;
 const mePages = () => ({
   ...age() >= 18 && numbers() ? { plan: [planKcal() ? Plan.GOALS[plan().goal] : plan() ? kgToday() ? "On hold" : "Add your weight" : "Not made yet", planCard] } : {},
-  numbers: [numbers() ? "Shown" : "Hidden", numbersCard],
+  ...shown("adult") ? { numbers: [numbers() ? "Shown" : "Hidden", numbersCard] } : {},
   you: [`Age ${age()}`, () => meCard("you", meRow("Birth date", new Date(Store.get("dob") + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "birth", "Change") + meRow("How you eat", eatingText(), "eating", "Change") + (shown("plan") ? pickRow("Weight unit", "unit", UNITS, unit()) : ""))],
   look: [lookText(), () => meCard("look", LOOK.map(x => pickRow(x[1], "look-" + x[0], x[2], lookOf(x))).join(""))],
   getbrands: [worldPart === 1 ? "All on this device" : worldPart ? `${Math.floor(worldPart * 100)}% on this device` : "Tap to download"],
@@ -472,7 +472,7 @@ function sheetCard() {
 }
 const linkPage = () => Store.canLink ? linkCard() : Store.linked ? `<section class="card"><h2>Training app</h2><p>Linked. What you type in one app shows in the other.</p><button class="link" type="button" data-act="linkno">Stop the link on this device</button></section>` : `<section class="card"><h2>Training app</h2><p>Not linked.</p><button class="btn alt full" type="button" data-act="linkyes" style="margin-top:12px">Link both apps</button></section>`;
 const numbersCard = () => `<section class="card"><h2>Numbers and protein</h2><label class="tick"><input type="checkbox" id="numbers" ${numbers() ? "checked" : ""}> Show calorie and nutrient numbers</label><p class="mut">When this is off, you can log your meals with no numbers on the screens.</p>
-        <div id="guide" ${numbers() ? "" : "hidden"}>${age() >= 18 ? `<label for="protein" style="margin-top:14px">Protein guide for each meal (g), if you want one<input class="in" id="protein" inputmode="decimal" autocomplete="off" value="${Store.get("protein", 0) || ""}"></label><p class="err" id="protErr" role="alert"></p><p class="mut" style="margin-top:6px">A meal that reaches it turns green. 25 to 40 g suits most adults. It is only a guide: the total for the day counts more.</p>` : ""}</div></section>`;
+        <div id="guide" ${numbers() ? "" : "hidden"}><label for="protein" style="margin-top:14px">Protein guide for each meal (g), if you want one<input class="in" id="protein" inputmode="decimal" autocomplete="off" value="${Store.get("protein", 0) || ""}"></label><p class="err" id="protErr" role="alert"></p><p class="mut" style="margin-top:6px">A meal that reaches it turns green. 25 to 40 g suits most adults. It is only a guide: the total for the day counts more.</p></div></section>`;
 const ME_STOP = /^(how|do|does|did|i|i'm|im|my|me|the|a|an|to|can|could|where|what|which|is|it|its|in|of|for|on|at|please|change|set|find|want|wanna|need|make|get|go|be|are|you|your|this|that|with|and|all|from|edit|see|show|use|turn|put|there|here|way|should|would|will|like|just|some)$/;
 function meFilter() {
   const all = meQ.toLowerCase().replace(/[?!.,;:]+/g, " ").split(/\s+/).filter(Boolean), keep = all.filter(w => !ME_STOP.test(w)), words = keep.length ? keep : all; let any = false;
@@ -562,7 +562,6 @@ function saveAge() {
   if (a == null) return no("Type your birth date.");
   if (a < 13) return no("Sorry, you must be 13 or over to use this app.");
   if (a < 18 && !$("guard").checked) { $("guardRow").hidden = false; return no("Ask a parent or guardian first, then tick the box."); }
-  if (a < 18 && !(age() < 18)) Store.set("numbers", null);   // calorie numbers start off under 18
   Store.set("dob", v); Store.set("guardian", a < 18); return true;
 }
 /* ---- the first questions (onboard.js) ---- */
@@ -585,7 +584,7 @@ const ASK = {
     if (only) { Store.set("answers", Object.assign(answers(), { diet: s.diet, leave: s.leave })); ASK.cancel(); return toast("Saved."); }
     Store.set("dob", s.dob); Store.set("guardian", s.teen); Store.set("onboard", null);
     if (s.diet) Store.set("answers", { name: s.name.trim(), jobs: s.jobs.filter(x => !s.teen || !["goal", "vit"].includes(x)), diet: s.diet, leave: s.leave, where: s.where });
-    if (s.teen || s.numbers) Store.set("numbers", s.teen ? null : s.numbers !== "none");
+    if (!s.teen && s.numbers) Store.set("numbers", s.numbers !== "none");
     if (!s.back) {
       if (s.kgNow) { if (s.wu !== unit()) Store.set("unit", s.wu); if (s.kgNow !== kgToday()) saveWeight(today(), Math.round(s.kg * 100) / 100); }
       if (s.plan) { const { log, fatPct, ...p } = s.plan, m = Object.assign({}, log && { log }, fatPct && { fatPct }, s.own && { own: 1 }), row = { day: today(), gone: false }, rows = [{ id: "plan", ...row, ...p }, ...Object.keys(m).length || Store.find("plans", "more") ? [{ id: "more", ...row, goal: JSON.stringify(m) }] : []];
@@ -1323,15 +1322,15 @@ function fuelTile() {
   const last = lastFood(), h = last && (Date.now() - last.t) / 36e5;
   return `<button type="button" class="ti" data-act="fuel" style="--sc:var(--c3)"><span class="hd">${s ? "Before " + esc(s) : "Before training"}</span><span class="tn">${last ? `Last food ${new Date(last.t).toTimeString().slice(0, 5)}` : "No food logged today"}<small>${last ? SOON[fuelAt(h)] : "Tap to see what to eat before you train."}</small></span></button>`;
 }
-const fibreAim = () => age() < 16 ? 25 : 30;   // UK government advice, g a day
+const FIBRE = 30;   // UK government advice for adults, g a day
 function fibreTile(t) {
   if (!t || !numbers()) return "";
   const none = t.fib == null;
-  return `<button type="button" class="ti wide" data-act="fibre" style="--sc:var(--c0)"><span class="hd">Fibre</span><span class="tn">${none ? "Not known" : `${whole(t.fib)}${plus(t, "fib")} g of ${fibreAim()} g`}<small>${none ? "Your foods have no fibre figure." : t.part?.length ? "+ means the real amount is higher: some foods have no figure." : "Tap to see where it comes from."}</small></span>${none ? "" : `<span class="pgr" aria-hidden="true"><i style="width:${Math.min(100, t.fib / fibreAim() * 100)}%"></i></span>`}</button>`;
+  return `<button type="button" class="ti wide" data-act="fibre" style="--sc:var(--c0)"><span class="hd">Fibre</span><span class="tn">${none ? "Not known" : `${whole(t.fib)}${plus(t, "fib")} g of ${FIBRE} g`}<small>${none ? "Your foods have no fibre figure." : t.part?.length ? "+ means the real amount is higher: some foods have no figure." : "Tap to see where it comes from."}</small></span>${none ? "" : `<span class="pgr" aria-hidden="true"><i style="width:${Math.min(100, t.fib / FIBRE * 100)}%"></i></span>`}</button>`;
 }
 function fibre() {
   const xs = onDay(day).filter(x => x.fib >= .5).sort((a, b) => b.fib - a.fib).slice(0, 5);
-  open(`${head("Fibre")}<p>UK advice is ${fibreAim()} g a day${age() < 16 ? " at your age" : " for adults"}. ${xs.length ? "Most of it on this day came from:" : "No food on this day has a fibre figure of 0.5 g or more."}</p>${xs.length ? `<ul class="list">${xs.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${gramsText(x)}</span></span><span class="k">${fmt(Math.round(x.fib * 10) / 10)} g</span></span></li>`).join("")}</ul>` : ""}
+  open(`${head("Fibre")}<p>UK advice is ${FIBRE} g a day for adults. ${xs.length ? "Most of it on this day came from:" : "No food on this day has a fibre figure of 0.5 g or more."}</p>${xs.length ? `<ul class="list">${xs.map(x => `<li><span class="item"><span><b>${esc(x.name)}</b><span>${gramsText(x)}</span></span><span class="k">${fmt(Math.round(x.fib * 10) / 10)} g</span></span></li>`).join("")}</ul>` : ""}
     <p class="mut" style="margin-top:12px">Beans, lentils, wholemeal bread, oats, nuts, fruit and vegetables have a lot. Add more a little at a time, and drink enough with it.</p><div class="row"><button class="btn" type="button" data-act="close">OK</button></div>`);
 }
 const helpTiles = (d, t) => { const x = unnamedTile(d) + fibreTile(t) + microTile() + (d === today() ? fuelTile() + fitTile() : ""); return x && `<div class="gr two">${x}</div>`; };

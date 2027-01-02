@@ -3,11 +3,12 @@ globalThis.KITCHEN = {
   name: "Gym Nut Kitchen",
   short: "Nut Kitchen",
   tagline: "Nuts about good food",
-  version: "0.32.0",
+  version: "0.32.1",
   // The day of the Open Food Facts file that off/*.tsv was made from (tools/make-brands.js).
   brands: "2026-12-27", brandBlocks: 667,
   // What is new, newest first: version, day, what changed for the person. A line about something that a setting or age hides is [its name in NEED in app.js, text].
   notes: [
+    ["0.32.1", "2027-01-01", ["Under 18, the app now always shows food without numbers. The switch for them on Me is gone until you are 18."]],
     ["0.32.0", "2026-12-31", ["A food with no serving size on its label can now have one: open the food, tap Serving and type the grams once. Then you can count it in servings."]],
     ["0.31.0", "2026-12-31", ["The app has a new icon: the green squirrel with a blueberry, above the letters GN."]],
     ["0.30.4", "2026-12-28", ["In the dark, today's number on Progress is easier to read."]],
